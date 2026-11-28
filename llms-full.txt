@@ -57,6 +57,10 @@ with a contributing guide and an `llms.txt` for coding agents.
 
 ## What's new
 
+**1.86 — A lighter start.** The editor appears sooner: the Animation, UV, Shader, HUD and Timeline editors load in the
+background once it is up ([Faster start](https://docs.theprototype.app/performance.md#faster-start)), and the tool list an AI app reads at the start
+of every chat is about 40 % smaller ([the connector](https://docs.theprototype.app/ai/claude-connector.md#tool-families)).
+
 **1.85 — AI apps that know your screen.** An AI app working in your tab ([the connector](https://docs.theprototype.app/ai/claude-connector.md)) can now:
 
 - **[Read your screen](https://docs.theprototype.app/ai/your-files-and-screen.md#what-claude-can-read-from-your-screen)**: your selection, the open
@@ -13700,6 +13704,10 @@ quality**, or turning automatic quality off and on gives it a fresh start.
 Nothing to switch on: the mesh editor's face and edge tools, ambient occlusion, the *What's new* text, the file preview
 window, the KTX2 texture reader and the FBX importer now arrive the first time you use them. The editor fetches the mesh
 tools quietly in the background right after it opens, so the first double-click into Edit Mesh is not a wait.
+
+*Since 1.86* the **Animation, UV, Shader, HUD and Timeline editors**, the mesh toolbox and **Settings ▸ AI** load in the
+background once the editor is up, instead of before it: about 120 KB less to download before the editor appears. With
+**Save-Data** on, or on a 2G link, they load the first time you open them instead.
 
 On a slow connection, the very first use of one of these (before the background fetch has finished) can take a moment
 longer, once. A phone in plain **Shaded** view never downloads the ambient occlusion effect at all.
@@ -29031,6 +29039,11 @@ Since 1.81, while you look through a scene camera (Preview, a game camera, a seq
 recording), the *current* view is that camera, with its framing ([details](https://docs.theprototype.app/ai/agent-spatial.md#the-camera-you-look-through)).
 
 ### Tool families
+
+*Since 1.86* Claude receives a short description of every tool (the list it reads at the start of every chat is about
+40 % smaller). When it needs the full fields, limits or an example of one, it asks the app itself (`what_can_you_do`
+with a tool name): you may see that call before a less common request. If a call has a wrong value, the app's answer
+names the field, what it expects and that same call, so Claude can put it right on the next try.
 
 To keep its list short, Claude on claude.ai reaches the newer tools in **families**: one tool with an `action`. They do
 exactly what the agent tools of the same job do, with the same limits:

@@ -48,6 +48,10 @@ with a contributing guide and an `llms.txt` for coding agents.
 
 ## What's new
 
+**1.86 — A lighter start.** The editor appears sooner: the Animation, UV, Shader, HUD and Timeline editors load in the
+background once it is up ([Faster start](https://docs.theprototype.app/performance.md#faster-start)), and the tool list an AI app reads at the start
+of every chat is about 40 % smaller ([the connector](https://docs.theprototype.app/ai/claude-connector.md#tool-families)).
+
 **1.85 — AI apps that know your screen.** An AI app working in your tab ([the connector](https://docs.theprototype.app/ai/claude-connector.md)) can now:
 
 - **[Read your screen](https://docs.theprototype.app/ai/your-files-and-screen.md#what-claude-can-read-from-your-screen)**: your selection, the open

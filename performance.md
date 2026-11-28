@@ -265,6 +265,10 @@ Nothing to switch on: the mesh editor's face and edge tools, ambient occlusion, 
 window, the KTX2 texture reader and the FBX importer now arrive the first time you use them. The editor fetches the mesh
 tools quietly in the background right after it opens, so the first double-click into Edit Mesh is not a wait.
 
+*Since 1.86* the **Animation, UV, Shader, HUD and Timeline editors**, the mesh toolbox and **Settings ▸ AI** load in the
+background once the editor is up, instead of before it: about 120 KB less to download before the editor appears. With
+**Save-Data** on, or on a 2G link, they load the first time you open them instead.
+
 On a slow connection, the very first use of one of these (before the background fetch has finished) can take a moment
 longer, once. A phone in plain **Shaded** view never downloads the ambient occlusion effect at all.
 
