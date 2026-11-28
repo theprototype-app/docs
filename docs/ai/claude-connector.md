@@ -152,6 +152,11 @@ recording), the *current* view is that camera, with its framing ([details](agent
 
 ### Tool families
 
+*Since 1.86* Claude receives a short description of every tool (the list it reads at the start of every chat is about
+40 % smaller). When it needs the full fields, limits or an example of one, it asks the app itself (`what_can_you_do`
+with a tool name): you may see that call before a less common request. If a call has a wrong value, the app's answer
+names the field, what it expects and that same call, so Claude can put it right on the next try.
+
 To keep its list short, Claude on claude.ai reaches the newer tools in **families**: one tool with an `action`. They do
 exactly what the agent tools of the same job do, with the same limits:
 
