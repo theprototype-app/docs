@@ -144,6 +144,12 @@ can undo them from their own screen.
 Or just say **"undo that"**: Claude takes back its own last step. If someone has changed the same things since,
 it changes nothing and tells you who changed what.
 
+*Since 1.87* Claude can also tell you what your undo steps were, who made them and when (`undo_last` with `history`), say
+what its own undo would take back before doing it (`preview`), and press **your** Undo and Redo for you ("undo what I
+did", `press`, back to a step with `to`). The first time, you are asked: **Always / This time / No**; **Settings ▸
+Privacy ▸ Press my Undo and Redo** takes it back. It goes in order only and never undoes over someone else's newer change.
+While it waits for you (`wait_for_edit`, also with `since`), every answer says who changed what.
+
 **Screenshots** have a 4:3 shape whatever your window's shape, except the *current* view, which keeps your canvas. Claude
 can pick the angle (front, back, left, right, top, below, iso, or a yaw and pitch), a camera position and target, the objects to
 frame, a zoom (0.1-10) and a margin (0.5-4). It is told which camera it used, and your own view never moves.
@@ -170,6 +176,7 @@ exactly what the agent tools of the same job do, with the same limits:
 | `assets` | `search`, `place`, `prefab`, `image` | `search_assets`, `place_asset`, `prefab` ([Worlds](agent-world.md)), `add_image` ([Undo, pivots and images](agent-assist.md)) |
 | `effects` | `terrain`, `scatter`, `water`, `particles`, `sound`, `music` | `terrain`, `scatter`, `water`, `create_particles`, `place_sound`, `set_music` ([Worlds with an agent](agent-world.md)) |
 | `run` | `inspect`, `validate`, `logs`, `photo`, `ui`, `stats` | `inspect_runtime`, `validate_scene`, `logs` ([Test and fix a game](agent-runtime.md)), `take_photo`, `ui_state`, `scene_stats` ([Your screen](your-files-and-screen.md#what-claude-can-read-from-your-screen)) |
+| `timeline` | `list`, `create`, `edit`, `keys`, `clips`, `play`, `clip_file`, `open` | `list_sequences`, `create_sequence`, `edit_sequence`, `key_object`, `list_clips`, `play_clip`, `edit_clip`, `show_timeline` (*since 1.87*) |
 
 `undo_last` is a tool of its own. A look-only connection can still use the actions that only read (`list_materials`,
 `get_material`, `shader_nodes`, `get_post`, `environment`, `hud` `list`, `assets` `search`, and `run` `inspect`,
@@ -304,6 +311,48 @@ Worlds ([Worlds with an agent](agent-world.md)):
 - `list_scene` `near` / `bounds` take `by: "touches"` or `"inside"`; `sceneBudget` has `callsBySource` and never calls
   a frame on the screen's refresh slow.
 - Claude keeps your names and ids as they are: object names, prefab ids and undo lines are not rewritten.
+
+**New in 1.87** — every Inspector setting by name, rigs, the Timeline and your undo; **37** tools (`rig` and the
+`timeline` family are new):
+
+- **Any setting by its name**: `list_scene` with `describe` (an object's uuid or exact name, `"scene"` or
+  `"joint:<id>"`) answers every field of its Inspector sections by path: label, current value, range, step and unit,
+  choices, and whether it is read-only. `paths` narrows it (`["light", "physics.lock"]`). `update_objects` takes `set`
+  beside the old fields: `{"light.angle": 30, "physics.lock.rx": true, "tags.add": "coin"}`. One call is one undo step;
+  a value out of range is refused with the range, never clamped, and each wrong path is refused on its own.
+- **Objects**: object (name, visible, shadows, render order, click-through), light (colour, intensity, distance, cone
+  angle in degrees, penumbra, shadow map size, bias and softness), physics (body, mass, bounciness, friction, collider,
+  sensor, collision groups, lock rotation or position per axis, continuous collision, gravity scale, damping), decal
+  (image, size, opacity, roughness, wrap angle, tint), tags (`tags.add`, `tags.remove`), layer, and an object's Script
+  nodes (read; unbind from a Library file).
+- **The scene's physics and Play settings**: `{uuid: "scene", set: {"world.gravity": -1.62, "play.flying": "removed"}}`.
+  It asks you (or the host) first, like the sky. Fields: gravity, time scale, ground (on, height, grip, bounce), out of
+  bounds, scene material, drag, spin drag, continuous collision, knock; pointer, grab reach, flying, start the
+  simulation, the playing banner.
+- **Cameras**: `create_objects` with `kind: "camera"` (`orthographic: true` for a flat one); `camera.fov`, `orthoSize`,
+  `near`, `far`, `aspect`, `guide`, `pip`; `camera.fromView: true` is **Set from view**.
+- **Joints after you make them**: `joint.axis`, `joint.limits`, `joint.motor`, the spring's `rest`, `stiffness` and
+  `damping`, a rope's `length`, `joint.contacts` (radians for a hinge, metres for a slider). `delete_objects` with
+  `"joint:<id>"` removes one joint.
+- Nothing here reaches Settings, an account, this device's preferences or anything on the never-touch list.
+- **`rig`** sets, reads and removes the constraints of **Inspector ▸ Constraints** (look at, copy, parent, limit
+  rotation, two-bone IK, chain IK; up to 16 per object) on a whole object, a child part or a bone. `set` adds (`kind`)
+  or changes (`id`) them, all or none, as one undo step; `list` says each one's status this frame ("on target", "out of
+  reach by 0.12 m"); `remove` takes them off. Joints turn about each part's own origin, so build them as pivot groups
+  (`edit_shape` `pivot_group`). Two worked recipes (a hydraulic arm, a leg reaching a point) are in
+  `what_can_you_do {tool: "rig"}`.
+- **`timeline`**: `create` builds a whole cutscene in one call (camera shots, clips of objects, sound with a caption,
+  events for an On Sequence Event node, property keys; autoplay and loop); `edit` changes one in one undo step (when
+  two people edit one sequence, the later edit wins); `keys` animates a whole object with keys and easing (move, turn,
+  scale, fade, colour, show and hide, light intensity, a camera's lens); `clips` and `play` read and play an object's
+  clips for everyone; `clip_file` puts a .tpanim on an object or trims, splits, joins, loops or re-keys one (a changed
+  motion is always a new file); `open` shows a sequence or a clip on your own screen, with the same rules as `show`.
+  A preview here is never shown to the others, never in Play, and never while anyone records or films.
+- **Look changes for the whole session**: when Claude asks to change the sky, the lights, the post effects, the baked
+  light or a look preset, you can answer **This session** or **Always**, and it stops asking for that kind.
+  **Settings ▸ Privacy** lists what you allowed, with **Revoke**. A guest's assistant still asks the host. The
+  scene's default shader, a checkpoint restore and the Quality question still ask every time. `status` says whether
+  this connection may only look or may edit, and finds a question Claude lost track of (`openQuestions`).
 
 Claude reads its tool list when it connects, so it sees these after the connector reconnects.
 
