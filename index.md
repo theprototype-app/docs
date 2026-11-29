@@ -48,6 +48,11 @@ with a contributing guide and an `llms.txt` for coding agents.
 
 ## What's new
 
+**1.87 — Claude changes anything by name.** An AI app ([the connector](https://docs.theprototype.app/ai/claude-connector.md)) can read and change
+every Inspector setting of an object, the scene's physics and Play settings, cameras and joints by name, rig motion
+with constraints, make cutscenes and animate objects on the Timeline, and tell you what your undo steps were and press
+your own Undo after asking ([what is new](https://docs.theprototype.app/ai/claude-connector.md#tool-families)).
+
 **1.86 — A lighter start.** The editor appears sooner: the Animation, UV, Shader, HUD and Timeline editors load in the
 background once it is up ([Faster start](https://docs.theprototype.app/performance.md#faster-start)), and the tool list an AI app reads at the start
 of every chat is about 40 % smaller ([the connector](https://docs.theprototype.app/ai/claude-connector.md#tool-families)).

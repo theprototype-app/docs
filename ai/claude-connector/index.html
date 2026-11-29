@@ -64,7 +64,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Use theprototype from claude.ai and voice", "url": "https://docs.theprototype.app/ai/claude-connector/", "description": "Add theprototype as a connector in claude.ai, press Connect Claude in your open theprototype tab, and talk Claude through building — in a chat on the web or desktop, in the Claude phone app, or…", "dateModified": "2026-11-28", "about": {"@type": "SoftwareApplication", "name": "ThePrototype", "softwareVersion": "1.65.0"}, "image": [{"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/ai-claude-connector/connect-card.webp", "caption": "The AI window's Connect Claude card, before you sign in."}]}</script>
+        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Use theprototype from claude.ai and voice", "url": "https://docs.theprototype.app/ai/claude-connector/", "description": "Add theprototype as a connector in claude.ai, press Connect Claude in your open theprototype tab, and talk Claude through building — in a chat on the web or desktop, in the Claude phone app, or…", "dateModified": "2026-11-29", "about": {"@type": "SoftwareApplication", "name": "ThePrototype", "softwareVersion": "1.65.0"}, "image": [{"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/ai-claude-connector/connect-card.webp", "caption": "The AI window's Connect Claude card, before you sign in."}]}</script>
 </head>
   
   
@@ -7864,6 +7864,11 @@ into the tab yourself; then ask Claude to place or change them.</p>
 can undo them from their own screen.</p>
 <p>Or just say <strong>"undo that"</strong>: Claude takes back its own last step. If someone has changed the same things since,
 it changes nothing and tells you who changed what.</p>
+<p><em>Since 1.87</em> Claude can also tell you what your undo steps were, who made them and when (<code>undo_last</code> with <code>history</code>), say
+what its own undo would take back before doing it (<code>preview</code>), and press <strong>your</strong> Undo and Redo for you ("undo what I
+did", <code>press</code>, back to a step with <code>to</code>). The first time, you are asked: <strong>Always / This time / No</strong>; <strong>Settings ▸
+Privacy ▸ Press my Undo and Redo</strong> takes it back. It goes in order only and never undoes over someone else's newer change.
+While it waits for you (<code>wait_for_edit</code>, also with <code>since</code>), every answer says who changed what.</p>
 <p><strong>Screenshots</strong> have a 4:3 shape whatever your window's shape, except the <em>current</em> view, which keeps your canvas. Claude
 can pick the angle (front, back, left, right, top, below, iso, or a yaw and pitch), a camera position and target, the objects to
 frame, a zoom (0.1-10) and a margin (0.5-4). It is told which camera it used, and your own view never moves.
@@ -7924,6 +7929,11 @@ exactly what the agent tools of the same job do, with the same limits:</p>
 <td><code>run</code></td>
 <td><code>inspect</code>, <code>validate</code>, <code>logs</code>, <code>photo</code>, <code>ui</code>, <code>stats</code></td>
 <td><code>inspect_runtime</code>, <code>validate_scene</code>, <code>logs</code> (<a href="../agent-runtime/">Test and fix a game</a>), <code>take_photo</code>, <code>ui_state</code>, <code>scene_stats</code> (<a href="../your-files-and-screen/#what-claude-can-read-from-your-screen">Your screen</a>)</td>
+</tr>
+<tr>
+<td><code>timeline</code></td>
+<td><code>list</code>, <code>create</code>, <code>edit</code>, <code>keys</code>, <code>clips</code>, <code>play</code>, <code>clip_file</code>, <code>open</code></td>
+<td><code>list_sequences</code>, <code>create_sequence</code>, <code>edit_sequence</code>, <code>key_object</code>, <code>list_clips</code>, <code>play_clip</code>, <code>edit_clip</code>, <code>show_timeline</code> (<em>since 1.87</em>)</td>
 </tr>
 </tbody>
 </table>
@@ -8060,6 +8070,48 @@ device your Statistics judges for.
   a frame on the screen's refresh slow.</li>
 <li>Claude keeps your names and ids as they are: object names, prefab ids and undo lines are not rewritten.</li>
 </ul>
+<p><strong>New in 1.87</strong> — every Inspector setting by name, rigs, the Timeline and your undo; <strong>37</strong> tools (<code>rig</code> and the
+<code>timeline</code> family are new):</p>
+<ul>
+<li><strong>Any setting by its name</strong>: <code>list_scene</code> with <code>describe</code> (an object's uuid or exact name, <code>"scene"</code> or
+  <code>"joint:&lt;id&gt;"</code>) answers every field of its Inspector sections by path: label, current value, range, step and unit,
+  choices, and whether it is read-only. <code>paths</code> narrows it (<code>["light", "physics.lock"]</code>). <code>update_objects</code> takes <code>set</code>
+  beside the old fields: <code>{"light.angle": 30, "physics.lock.rx": true, "tags.add": "coin"}</code>. One call is one undo step;
+  a value out of range is refused with the range, never clamped, and each wrong path is refused on its own.</li>
+<li><strong>Objects</strong>: object (name, visible, shadows, render order, click-through), light (colour, intensity, distance, cone
+  angle in degrees, penumbra, shadow map size, bias and softness), physics (body, mass, bounciness, friction, collider,
+  sensor, collision groups, lock rotation or position per axis, continuous collision, gravity scale, damping), decal
+  (image, size, opacity, roughness, wrap angle, tint), tags (<code>tags.add</code>, <code>tags.remove</code>), layer, and an object's Script
+  nodes (read; unbind from a Library file).</li>
+<li><strong>The scene's physics and Play settings</strong>: <code>{uuid: "scene", set: {"world.gravity": -1.62, "play.flying": "removed"}}</code>.
+  It asks you (or the host) first, like the sky. Fields: gravity, time scale, ground (on, height, grip, bounce), out of
+  bounds, scene material, drag, spin drag, continuous collision, knock; pointer, grab reach, flying, start the
+  simulation, the playing banner.</li>
+<li><strong>Cameras</strong>: <code>create_objects</code> with <code>kind: "camera"</code> (<code>orthographic: true</code> for a flat one); <code>camera.fov</code>, <code>orthoSize</code>,
+  <code>near</code>, <code>far</code>, <code>aspect</code>, <code>guide</code>, <code>pip</code>; <code>camera.fromView: true</code> is <strong>Set from view</strong>.</li>
+<li><strong>Joints after you make them</strong>: <code>joint.axis</code>, <code>joint.limits</code>, <code>joint.motor</code>, the spring's <code>rest</code>, <code>stiffness</code> and
+  <code>damping</code>, a rope's <code>length</code>, <code>joint.contacts</code> (radians for a hinge, metres for a slider). <code>delete_objects</code> with
+  <code>"joint:&lt;id&gt;"</code> removes one joint.</li>
+<li>Nothing here reaches Settings, an account, this device's preferences or anything on the never-touch list.</li>
+<li><strong><code>rig</code></strong> sets, reads and removes the constraints of <strong>Inspector ▸ Constraints</strong> (look at, copy, parent, limit
+  rotation, two-bone IK, chain IK; up to 16 per object) on a whole object, a child part or a bone. <code>set</code> adds (<code>kind</code>)
+  or changes (<code>id</code>) them, all or none, as one undo step; <code>list</code> says each one's status this frame ("on target", "out of
+  reach by 0.12 m"); <code>remove</code> takes them off. Joints turn about each part's own origin, so build them as pivot groups
+  (<code>edit_shape</code> <code>pivot_group</code>). Two worked recipes (a hydraulic arm, a leg reaching a point) are in
+  <code>what_can_you_do {tool: "rig"}</code>.</li>
+<li><strong><code>timeline</code></strong>: <code>create</code> builds a whole cutscene in one call (camera shots, clips of objects, sound with a caption,
+  events for an On Sequence Event node, property keys; autoplay and loop); <code>edit</code> changes one in one undo step (when
+  two people edit one sequence, the later edit wins); <code>keys</code> animates a whole object with keys and easing (move, turn,
+  scale, fade, colour, show and hide, light intensity, a camera's lens); <code>clips</code> and <code>play</code> read and play an object's
+  clips for everyone; <code>clip_file</code> puts a .tpanim on an object or trims, splits, joins, loops or re-keys one (a changed
+  motion is always a new file); <code>open</code> shows a sequence or a clip on your own screen, with the same rules as <code>show</code>.
+  A preview here is never shown to the others, never in Play, and never while anyone records or films.</li>
+<li><strong>Look changes for the whole session</strong>: when Claude asks to change the sky, the lights, the post effects, the baked
+  light or a look preset, you can answer <strong>This session</strong> or <strong>Always</strong>, and it stops asking for that kind.
+  <strong>Settings ▸ Privacy</strong> lists what you allowed, with <strong>Revoke</strong>. A guest's assistant still asks the host. The
+  scene's default shader, a checkpoint restore and the Quality question still ask every time. <code>status</code> says whether
+  this connection may only look or may edit, and finds a question Claude lost track of (<code>openQuestions</code>).</li>
+</ul>
 <p>Claude reads its tool list when it connects, so it sees these after the connector reconnects.</p>
 <h2 id="stop-it">Stop it</h2>
 <ul>
@@ -8104,7 +8156,7 @@ device your Statistics judges for.
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    2026-11-28
+    2026-11-29
   </span>
 
     
