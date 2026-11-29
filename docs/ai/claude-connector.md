@@ -171,11 +171,11 @@ exactly what the agent tools of the same job do, with the same limits:
 | `create_shape` | `lathe`, `tube`, `extrude`, `mesh`, `import`, `text`, `path` | `create_lathe`, `create_tube`, `extrude_shape`, `create_mesh`, `import_shape`, `create_text` ([Shapes and modelling](agent-geometry.md)), `create_path` ([Paths](../paths.md#for-agents)) |
 | `edit_shape` | `params`, `mesh`, `update`, `duplicate`, `pivot`, `pivot_group`, `simplify` | `set_geometry`, `edit_mesh`, `update_mesh`, `duplicate`, `set_pivot`, `create_pivot`, `simplify_mesh` |
 | `set_look` | `material`, `list_materials`, `get_material`, `shader`, `edit_shader`, `assign_shader`, `shader_nodes`, `post`, `get_post`, `post_graph`, `unwrap`, `uv`, `quality`, `sky`, `light`, `environment` | `set_material` … `set_uv`, `set_quality` ([Materials and looks](agent-look.md)); `set_sky`, `set_light`, `get_environment` ([HUD, sky and play](agent-scene.md)) |
-| `hud` | `create`, `list`, `update`, `panel` | `create_hud`, `list_hud`, `edit_hud`, `hud_panel` ([HUD, sky and play](agent-scene.md)) |
+| `hud` | `create`, `list`, `update`, `panel`, `select` | `create_hud`, `list_hud`, `edit_hud`, `hud_panel` ([HUD, sky and play](agent-scene.md)), `select_hud` (*since 1.88*) |
 | `game_setup` | `spawn`, `play_camera`, `levels`, `portal`, `checkpoint`, `loading` | `place_spawn`, `set_play_camera`, `set_levels`, `set_portal`, `set_checkpoint`, `set_loading` ([HUD, sky and play](agent-scene.md)) |
 | `assets` | `search`, `place`, `prefab`, `image` | `search_assets`, `place_asset`, `prefab` ([Worlds](agent-world.md)), `add_image` ([Undo, pivots and images](agent-assist.md)) |
 | `effects` | `terrain`, `scatter`, `water`, `particles`, `sound`, `music` | `terrain`, `scatter`, `water`, `create_particles`, `place_sound`, `set_music` ([Worlds with an agent](agent-world.md)) |
-| `run` | `inspect`, `validate`, `logs`, `photo`, `ui`, `stats` | `inspect_runtime`, `validate_scene`, `logs` ([Test and fix a game](agent-runtime.md)), `take_photo`, `ui_state`, `scene_stats` ([Your screen](your-files-and-screen.md#what-claude-can-read-from-your-screen)) |
+| `run` | `inspect`, `validate`, `logs`, `photo`, `ui`, `stats`, `debug`, `play`, `press` | `inspect_runtime`, `validate_scene`, `logs` ([Test and fix a game](agent-runtime.md)), `take_photo`, `ui_state`, `scene_stats` ([Your screen](your-files-and-screen.md#what-claude-can-read-from-your-screen)), `flow_debug`, `play_mode`, `press_game` (*since 1.88*) |
 | `timeline` | `list`, `create`, `edit`, `keys`, `clips`, `play`, `clip_file`, `open` | `list_sequences`, `create_sequence`, `edit_sequence`, `key_object`, `list_clips`, `play_clip`, `edit_clip`, `show_timeline` (*since 1.87*) |
 
 `undo_last` is a tool of its own. A look-only connection can still use the actions that only read (`list_materials`,
@@ -353,6 +353,43 @@ Worlds ([Worlds with an agent](agent-world.md)):
   **Settings ▸ Privacy** lists what you allowed, with **Revoke**. A guest's assistant still asks the host. The
   scene's default shader, a checkpoint restore and the Quality question still ask every time. `status` says whether
   this connection may only look or may edit, and finds a question Claude lost track of (`openQuestions`).
+
+**New in 1.88** — Claude works the editors the way you do; still **37** tools:
+
+- **The Node editor**: `update_flow_nodes` takes `disconnect` (a wire in the graph text's own words,
+  `"a.out -> b.in"`, or an edge id), `move` (to a place, by an offset or next to a node), `tidy` (the editor's Tidy on
+  the top level of the graph), `group` / `ungroup`, and `muted` / `collapsed` on any node. `create_flow_nodes` makes a
+  `note` (text, title, colour, a frame around nodes). `list_scene` with `flow` and `positions` gives each card's place.
+  Structural changes wait while someone else holds the flow. Each call is one undo step for everyone.
+- **The Shader editor**: `set_look` `edit_shader` takes `disconnect`, `move` and `tidy` too; `get_material` with
+  `positions` gives each shader card's place.
+- **Your Debugger**: `run` `debug` puts breakpoints on nodes, steps, resumes and pauses, and watches a variable, a
+  player value or a node. It is your tab's own: never in the scene, never sent, and step / resume / pause act only while
+  you play. It never starts Play.
+- **The HUD**: `hud` `list` gives each element's style; `hud` `update` duplicates elements (a panel brings its rows) and
+  arranges them (align, distribute, equal size); `hud` `select` opens your HUD Editor on a screen with the elements it
+  means selected (never in Play; it asks like `show` does).
+- **Materials and faces**: `set_look` `material` with `from` copies a whole material from another object (every slot,
+  its textures and their tiling; the copy's texture is its own); when the material is shared with copies, the answer
+  says how many objects changed (`objectsChanged`). `faces` takes `slot` (the faces a material slot draws) and
+  directions: top / up, bottom / down, front, back, right, left are the object's own sides and turn with it (`angle`
+  widens the pick). `faces` with `slot` moves faces onto a slot that exists; `get_material` lists each slot's faces.
+  `uv` with `tileSize` sets one repeat's size in metres (`0.3`, or `[u, v]`), and every material answer gives
+  `tileMetres`.
+- **Testing your game**: `run` `play` starts and stops Play on your own screen (`here: true` = where your view is),
+  never in VR, and Stop puts your editor view back. `run` `press` presses a HUD button, sets a slider, toggle, dropdown
+  or tabs, or clicks an object as a player while you play, and answers the nodes that fired and the game state before
+  and after. A press counts for everyone in the session, like your own; it never types into a text field. If you
+  pressed Play yourself, the answer says so (`startedBy: "person"`) and Claude stops it only when you ask. Each asks
+  you once on its own: **Start and stop Play for me** and **Press game buttons for me** ([It asks first](your-files-and-screen.md#it-asks-first)).
+- **Layouts and windows**: `show` `arrange` makes several layout moves in one call, all or nothing, with one **Back**
+  (put panels in the dock, a sidebar or a floating window, close them, split the dock side by side, group floating
+  windows as tabs, set the dock height and sidebar widths). `show` `layout` lists, applies, saves and deletes your
+  layouts; applying one while the Code editor has unsaved tabs asks you first. `maximize` works on floating windows
+  too. Pop-out and full screen put a button on your screen, because the browser needs your click. Claude can open an
+  Inspector or Configure Scene section (expanded and scrolled to), collapse or expand one, and type in the Inspector's
+  filter. Not in a headset, not while you drag a window, not while **Windows ▸ Lock layout** is on; on a phone only
+  open, close and layouts.
 
 Claude reads its tool list when it connects, so it sees these after the connector reconnects.
 
