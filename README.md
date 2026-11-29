@@ -105,3 +105,8 @@ there (exit 1); commit what it regenerated in the release's docs PR. The rules: 
 
 Fonts baked into the callouts: Caveat and Atkinson Hyperlegible, both under the SIL Open Font License 1.1
 (`tools/shots/fonts/OFL-*.txt`).
+
+## Licence
+
+Text and images: CC BY 4.0. Code samples and the site tooling: MIT. The names "theprototype" and
+"theprototype.app" and the logo are under neither. The details are in [`LICENSE`](LICENSE).

@@ -362,6 +362,11 @@ theme:
     view: material/eye
 
 repo_url: https://github.com/theprototype-app/docs
+# roadmap 109: the licence line in every page footer (LICENSE has the details)
+copyright: >-
+  Copyright &copy; 2024-2026 AlexZ005 and contributors. Text and images:
+  <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Code samples: MIT.
+  <a href="https://github.com/theprototype-app/docs/blob/docs/LICENSE">Licence details</a>
 edit_uri: edit/docs/
 
 markdown_extensions:
