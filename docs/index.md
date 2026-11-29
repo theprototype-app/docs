@@ -52,6 +52,12 @@ with a contributing guide and an `llms.txt` for coding agents.
 
 ## What's new
 
+**1.88 — Claude works the editors like you do.** An AI app ([the connector](ai/claude-connector.md)) can unplug,
+move, tidy and group nodes in the Node and Shader editors, use your own Debugger, line up and duplicate HUD elements,
+copy a whole material and size textures in metres, start Play on your screen and press your game's buttons to test
+it, and arrange your whole layout in one step. Every exported game now carries the engine's MIT licence
+([what is new](ai/claude-connector.md#tool-families)).
+
 **1.87 — Claude changes anything by name.** An AI app ([the connector](ai/claude-connector.md)) can read and change
 every Inspector setting of an object, the scene's physics and Play settings, cameras and joints by name, rig motion
 with constraints, make cutscenes and animate objects on the Timeline, and tell you what your undo steps were and press
