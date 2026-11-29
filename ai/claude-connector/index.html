@@ -7907,8 +7907,8 @@ exactly what the agent tools of the same job do, with the same limits:</p>
 </tr>
 <tr>
 <td><code>hud</code></td>
-<td><code>create</code>, <code>list</code>, <code>update</code>, <code>panel</code></td>
-<td><code>create_hud</code>, <code>list_hud</code>, <code>edit_hud</code>, <code>hud_panel</code> (<a href="../agent-scene/">HUD, sky and play</a>)</td>
+<td><code>create</code>, <code>list</code>, <code>update</code>, <code>panel</code>, <code>select</code></td>
+<td><code>create_hud</code>, <code>list_hud</code>, <code>edit_hud</code>, <code>hud_panel</code> (<a href="../agent-scene/">HUD, sky and play</a>), <code>select_hud</code> (<em>since 1.88</em>)</td>
 </tr>
 <tr>
 <td><code>game_setup</code></td>
@@ -7927,8 +7927,8 @@ exactly what the agent tools of the same job do, with the same limits:</p>
 </tr>
 <tr>
 <td><code>run</code></td>
-<td><code>inspect</code>, <code>validate</code>, <code>logs</code>, <code>photo</code>, <code>ui</code>, <code>stats</code></td>
-<td><code>inspect_runtime</code>, <code>validate_scene</code>, <code>logs</code> (<a href="../agent-runtime/">Test and fix a game</a>), <code>take_photo</code>, <code>ui_state</code>, <code>scene_stats</code> (<a href="../your-files-and-screen/#what-claude-can-read-from-your-screen">Your screen</a>)</td>
+<td><code>inspect</code>, <code>validate</code>, <code>logs</code>, <code>photo</code>, <code>ui</code>, <code>stats</code>, <code>debug</code>, <code>play</code>, <code>press</code></td>
+<td><code>inspect_runtime</code>, <code>validate_scene</code>, <code>logs</code> (<a href="../agent-runtime/">Test and fix a game</a>), <code>take_photo</code>, <code>ui_state</code>, <code>scene_stats</code> (<a href="../your-files-and-screen/#what-claude-can-read-from-your-screen">Your screen</a>), <code>flow_debug</code>, <code>play_mode</code>, <code>press_game</code> (<em>since 1.88</em>)</td>
 </tr>
 <tr>
 <td><code>timeline</code></td>
@@ -8111,6 +8111,43 @@ device your Statistics judges for.
   <strong>Settings ▸ Privacy</strong> lists what you allowed, with <strong>Revoke</strong>. A guest's assistant still asks the host. The
   scene's default shader, a checkpoint restore and the Quality question still ask every time. <code>status</code> says whether
   this connection may only look or may edit, and finds a question Claude lost track of (<code>openQuestions</code>).</li>
+</ul>
+<p><strong>New in 1.88</strong> — Claude works the editors the way you do; still <strong>37</strong> tools:</p>
+<ul>
+<li><strong>The Node editor</strong>: <code>update_flow_nodes</code> takes <code>disconnect</code> (a wire in the graph text's own words,
+  <code>"a.out -&gt; b.in"</code>, or an edge id), <code>move</code> (to a place, by an offset or next to a node), <code>tidy</code> (the editor's Tidy on
+  the top level of the graph), <code>group</code> / <code>ungroup</code>, and <code>muted</code> / <code>collapsed</code> on any node. <code>create_flow_nodes</code> makes a
+  <code>note</code> (text, title, colour, a frame around nodes). <code>list_scene</code> with <code>flow</code> and <code>positions</code> gives each card's place.
+  Structural changes wait while someone else holds the flow. Each call is one undo step for everyone.</li>
+<li><strong>The Shader editor</strong>: <code>set_look</code> <code>edit_shader</code> takes <code>disconnect</code>, <code>move</code> and <code>tidy</code> too; <code>get_material</code> with
+  <code>positions</code> gives each shader card's place.</li>
+<li><strong>Your Debugger</strong>: <code>run</code> <code>debug</code> puts breakpoints on nodes, steps, resumes and pauses, and watches a variable, a
+  player value or a node. It is your tab's own: never in the scene, never sent, and step / resume / pause act only while
+  you play. It never starts Play.</li>
+<li><strong>The HUD</strong>: <code>hud</code> <code>list</code> gives each element's style; <code>hud</code> <code>update</code> duplicates elements (a panel brings its rows) and
+  arranges them (align, distribute, equal size); <code>hud</code> <code>select</code> opens your HUD Editor on a screen with the elements it
+  means selected (never in Play; it asks like <code>show</code> does).</li>
+<li><strong>Materials and faces</strong>: <code>set_look</code> <code>material</code> with <code>from</code> copies a whole material from another object (every slot,
+  its textures and their tiling; the copy's texture is its own); when the material is shared with copies, the answer
+  says how many objects changed (<code>objectsChanged</code>). <code>faces</code> takes <code>slot</code> (the faces a material slot draws) and
+  directions: top / up, bottom / down, front, back, right, left are the object's own sides and turn with it (<code>angle</code>
+  widens the pick). <code>faces</code> with <code>slot</code> moves faces onto a slot that exists; <code>get_material</code> lists each slot's faces.
+  <code>uv</code> with <code>tileSize</code> sets one repeat's size in metres (<code>0.3</code>, or <code>[u, v]</code>), and every material answer gives
+  <code>tileMetres</code>.</li>
+<li><strong>Testing your game</strong>: <code>run</code> <code>play</code> starts and stops Play on your own screen (<code>here: true</code> = where your view is),
+  never in VR, and Stop puts your editor view back. <code>run</code> <code>press</code> presses a HUD button, sets a slider, toggle, dropdown
+  or tabs, or clicks an object as a player while you play, and answers the nodes that fired and the game state before
+  and after. A press counts for everyone in the session, like your own; it never types into a text field. If you
+  pressed Play yourself, the answer says so (<code>startedBy: "person"</code>) and Claude stops it only when you ask. Each asks
+  you once on its own: <strong>Start and stop Play for me</strong> and <strong>Press game buttons for me</strong> (<a href="../your-files-and-screen/#it-asks-first">It asks first</a>).</li>
+<li><strong>Layouts and windows</strong>: <code>show</code> <code>arrange</code> makes several layout moves in one call, all or nothing, with one <strong>Back</strong>
+  (put panels in the dock, a sidebar or a floating window, close them, split the dock side by side, group floating
+  windows as tabs, set the dock height and sidebar widths). <code>show</code> <code>layout</code> lists, applies, saves and deletes your
+  layouts; applying one while the Code editor has unsaved tabs asks you first. <code>maximize</code> works on floating windows
+  too. Pop-out and full screen put a button on your screen, because the browser needs your click. Claude can open an
+  Inspector or Configure Scene section (expanded and scrolled to), collapse or expand one, and type in the Inspector's
+  filter. Not in a headset, not while you drag a window, not while <strong>Windows ▸ Lock layout</strong> is on; on a phone only
+  open, close and layouts.</li>
 </ul>
 <p>Claude reads its tool list when it connects, so it sees these after the connector reconnects.</p>
 <h2 id="stop-it">Stop it</h2>
