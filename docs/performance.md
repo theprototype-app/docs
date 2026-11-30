@@ -122,6 +122,15 @@ last few seconds. The refresh button re-reads everything and resets the wire cou
 
 The whole set rides along in the [diagnostics bundle](connection.md#diagnostics-you-can-copy).
 
+### Shadows redraw only when something changes
+
+<!-- mac-shadow-cubes -->
+*Since 1.89* a light's shadow is redrawn only when the light, or something near it, changes, so shadows cost nothing
+while nothing moves: on the Tavern starter a still frame drops from 426 to 67 draw calls. While things move,
+shadowed point lights catch up a few per frame on the lower **Shadow detail** settings. In Play, the sun's shadow is no
+longer redrawn every frame because of resting physics objects or a slowly moving camera. Statistics shows the shadow
+maps drawn each frame.
+
 ## The overload gateway
 
 Four stages, in the order a heavy scene meets them. Nothing here is silent, and every stop is
@@ -158,6 +167,9 @@ in a row — the simulation stops once and says so:
 
 with **Resume**. Consecutive, not cumulative: one hitch while a texture uploads is not a scene
 that is too heavy.
+
+The guard counts only the physics' own work, so a page stall is not taken for a slow device. In Play you are held in
+place while the physics is stopped, instead of walking through the walls ([details](physics.md#how-it-stays-in-sync)).
 
 ### 4. A window that cannot draw pauses instead of freezing
 

@@ -201,6 +201,21 @@ These settings belong to the character (another character using the same clip fi
   clips off and plays the files under the same names (the model file is not changed; undo brings
   the embedded clips back).
 
+### Edit as keys
+
+<!-- 108-clip-keys -->
+*Since 1.89* a clip file opens as keys. In the clip tools, **Edit as keys** turns a clip (a `.tpanim`, a pose Claude
+made, a VRMA or glTF clip, or a model's own clip) into keys on that character; the file stays as it was. Keys on a
+character are stored on the character: one clip, with rows such as "Hips Rotation X" for each bone. Move any key and it
+plays changed for everyone, and after a reload too. On a phone the clip tools are on the **Channels** pane.
+
+- **Save as clip file** writes the keys to a new "(edited)" `.tpanim` beside the original.
+- A clip made for another skeleton is refused with the reason, or offers **Retarget**.
+- With people on older versions in the session, Edit as keys says: "People on older versions will not see this motion
+  until you save it as a clip file". They keep the keys, but their screens do not move the bones until you do.
+- Opening a `.tpanim` lands in the Animation window with that clip chosen and its clip tools showing, on phones too:
+  double-click it with a character selected, or drop it on a character.
+
 ### Flow nodes
 
 - **Play Animation** gains **Crossfade (s)**: changing clip blends from the one already playing.
@@ -256,6 +271,11 @@ a hand, a lamp on a rotor arm) — or lets go, staying where it was.
 `keys[].pos` metres `[x, y, z]`, `rot` Euler degrees `[x, y, z]` (or a quaternion), `scale` a factor;
 `mode: "relative"` (default) = offsets from each part's rest pose, `"absolute"` = local values. A turn
 longer than 90° between two keys is split so a full turn spins. `play: false` assigns without playing.
+
+*Since 1.89* it also poses a whole character by joint name ("raise her right arm", "turn his head left", "crouch"):
+each pose is one undo step, saved with the scene and seen by everyone, and a second request changes only the joints it
+names. It can put one character's clip on another ("use the knight's walk on the robot") and set up the Locomotion
+preset ([the connector's list](ai/claude-connector.md#tool-families)).
 
 ## Re-rigged in another tool?
 
