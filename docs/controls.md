@@ -436,6 +436,16 @@ In a behaviour's Open view, a param's knob drags its value, not the graph.
 Fields that hold a distance or an angle also accept a typed **unit** (`12cm`, `4in`,
 `90deg`) — see [Units](units.md).
 
+#### Maths in number fields
+
+<!-- mac-number-maths -->
+*Since 1.89* number fields do maths: type `2*(3+1)`, `10-2.5` or `(1+2)/4` in any number box (the Inspector, Configure
+Scene, tool windows, node cards) and press <kbd>Enter</kbd>. `+=2`, `-=1`, `*=1.5` and `/=2` change the value that is
+there, and with several objects selected they change each object's own value. A comma works as the decimal point.
+Maths that does not add up keeps the old value and says "Not a number". A plain number still applies as you type; a
+sum waits for <kbd>Enter</kbd> (or for you to leave the field). On a phone or tablet the number keypad has no operator
+keys; use a hardware keyboard for maths.
+
 #### Number fields and undo
 
 Since 1.27 every number field you can drag — the Inspector's **Position** / **Rotation** / **Scale** and its other

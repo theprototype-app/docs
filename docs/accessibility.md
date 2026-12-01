@@ -123,6 +123,15 @@ Everything in the editor can be reached and used from the keyboard.
   menu, notifications, the Connect drawer, notes and the peers panel close with <kbd>Esc</kbd> too.
 - **Number fields** in Properties: type a value and <kbd>Enter</kbd> commits and keeps your place, so the next
   <kbd>Tab</kbd> goes to the next field.
+- **Rows of pills are one stop** (*since 1.89*): in Configure Scene, the Inspector and the other windows (the Shader
+  editor, the Explorer's view, the Profiler, File preview, Export 3D, Recording, People, the Touch controls layout and
+  the clip tools), a row of pill buttons is one <kbd>Tab</kbd> stop. The arrow keys move along it without pressing,
+  and <kbd>Enter</kbd> or <kbd>Space</kbd> picks.
+- **<kbd>Esc</kbd> in a text field** puts back what it had before you started typing and leaves the field, in Configure
+  Scene, the Inspector, the node, HUD and Shader editors, the Timeline, the clip tools, Animation states and Settings.
+  Every text field shows the focus ring when you move by keyboard.
+- **The colour picker's colour area** is one stop: <kbd>←</kbd> / <kbd>→</kbd> change the saturation and
+  <kbd>↑</kbd> / <kbd>↓</kbd> the brightness. Screen readers hear the Inspector's pill rows as named groups.
 
 **Settings ▸ Shortcuts** lists <kbd>F6</kbd> and "Esc leaves the viewport" under Navigation. <kbd>F6</kbd> cannot be
 rebound.
