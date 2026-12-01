@@ -64,7 +64,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Vector Shapes and SVG", "url": "https://docs.theprototype.app/vector-shapes/", "description": "Logos, signs, icons, floor plans, a star over a door: vector shapes are flat outlines with a fill and a stroke that stay sharp at any size. You can combine them, edit their points, import and…", "dateModified": "2026-11-25"}</script>
+        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Vector Shapes and SVG", "url": "https://docs.theprototype.app/vector-shapes/", "description": "Logos, signs, icons, floor plans, a star over a door: vector shapes are flat outlines with a fill and a stroke that stay sharp at any size. You can combine them, edit their points, import and…", "dateModified": "2026-11-30"}</script>
 </head>
   
   
@@ -1194,6 +1194,15 @@
   <a href="#extrude" class="md-nav__link">
     <span class="md-ellipsis">
       Extrude
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sweep-and-loft" class="md-nav__link">
+    <span class="md-ellipsis">
+      Sweep and loft
     </span>
   </a>
   
@@ -7594,6 +7603,15 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#sweep-and-loft" class="md-nav__link">
+    <span class="md-ellipsis">
+      Sweep and loft
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#svg-files" class="md-nav__link">
     <span class="md-ellipsis">
       SVG files
@@ -7823,6 +7841,19 @@ you edit its mesh, its points and depth lock, like any edited shape.</p>
 <p><strong>Shape ▸ Bake to mesh…</strong> (or the button in Properties) turns a shape into an ordinary mesh. One undo brings the
 shape back.</p>
 <p>In the <a href="../2d-scenes/">2D view</a>, the toolbar's <strong>Extrude</strong> makes the selection 10 cm deep, or flat again.</p>
+<h2 id="sweep-and-loft">Sweep and loft</h2>
+<!-- 108-loft -->
+<p><em>New in 1.89.</em></p>
+<ul>
+<li><strong>Shape ▸ Sweep along path</strong> sweeps a shape along another shape or a <a href="../paths/">Path</a>, with twist and taper.</li>
+<li><strong>Shape ▸ Loft through sections</strong> makes a solid through several shapes in a row, such as a vase through rings.</li>
+</ul>
+<p>You can edit both afterwards in the Inspector, and Claude can make them and check a build in words: what floats,
+what is buried, open edges, and its size against the scene. A large sweep or loft (tens of thousands of triangles) can
+be undone after it is made or deleted.</p>
+<p>Older versions (1.84 to 1.88) see a sweep or loft as a plain mesh and keep up with every edit. If someone on an older
+version edits its mesh, it becomes a plain mesh for everyone. With an older version in the session, a loft over about
+166,000 triangles is refused with the reason.</p>
 <h2 id="svg-files">SVG files</h2>
 <ul>
 <li><strong>Import</strong>: drop an <code>.svg</code> file on the viewport. Scripts, embedded web pages and links to other sites are taken
@@ -7872,7 +7903,7 @@ as a plain mesh in the right place, and a solid as a plain solid; it cannot edit
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    2026-11-25
+    2026-11-30
   </span>
 
     

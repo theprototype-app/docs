@@ -64,7 +64,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Physics & Simulation", "url": "https://docs.theprototype.app/physics/", "description": "Drop, stack, collide, weld and throw. ThePrototype has a real-time rigid-body simulation (Rapier) you can start at any moment — objects fall, pile up and knock each other over, and everyone in the…", "dateModified": "2026-11-26", "about": {"@type": "SoftwareApplication", "name": "ThePrototype", "softwareVersion": "1.71.0"}, "image": [{"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/physics/sim-on-load-setting.webp", "caption": "Configure Scene ▸ Camera ▸ Start view with Start simulation on load ticked."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/physics/flying-setting.webp", "caption": "Configure Scene ▸ Physics ▸ Play mode."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/physics/sunken-pool.webp", "caption": "Toys floating in a pool sunk into the ground."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/physics/floats.webp", "caption": "A wooden crate floating in a pool."}]}</script>
+        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Physics & Simulation", "url": "https://docs.theprototype.app/physics/", "description": "Drop, stack, collide, weld and throw. ThePrototype has a real-time rigid-body simulation (Rapier) you can start at any moment — objects fall, pile up and knock each other over, and everyone in the…", "dateModified": "2026-11-30", "about": {"@type": "SoftwareApplication", "name": "ThePrototype", "softwareVersion": "1.71.0"}, "image": [{"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/physics/sim-on-load-setting.webp", "caption": "Configure Scene ▸ Camera ▸ Start view with Start simulation on load ticked."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/physics/flying-setting.webp", "caption": "Configure Scene ▸ Physics ▸ Play mode."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/physics/sunken-pool.webp", "caption": "Toys floating in a pool sunk into the ground."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/physics/floats.webp", "caption": "A wooden crate floating in a pool."}]}</script>
 </head>
   
   
@@ -8465,7 +8465,15 @@ player sees it. Detaching while no simulation runs is quiet.</p>
 <li><strong>The fastest device runs the physics</strong> (<em>since 1.64</em>). While a simulation runs, every peer reports its frame time;
   when another device is clearly faster (at most 60 % of the runner's frame time, for 3 s), the run moves there —
   bodies keep their speed, and Stop's undo and Reset still go back to where the run began. It never moves to an AI
-  agent's tab or a view-only peer, and not while the runner walks on its own world in Play.</li>
+  agent's tab or a view-only peer. <em>Since 1.89</em> it never moves in the middle of Play either: a device that is playing
+  keeps running its own physics even when it is slow, and the run waits until that player leaves Play.</li>
+<li><strong>Every player collides with the level</strong> (<em>since 1.89</em>). In a shared game, each player's own device keeps them out
+  of walls, gates and steps, and moving objects another device simulates block you where you see them. The
+  simulation itself (falling crates, pushes, joints) still runs on one device. Pickups, sensors, checkpoints and
+  portals are judged by each player's own device for their own player, and counted once. If the player whose device
+  runs the physics leaves, everyone else keeps the level's walls until they leave Play.</li>
+<li><strong>Physics stopped in Play</strong> (too slow for this device, or a step that failed) holds you in place instead of letting
+  you walk through every wall, and a card says why, with <strong>Resume</strong> (or <kbd>P</kbd>). Looking around still works.</li>
 <li>The sim uses a fixed timestep, so it runs at the same speed for everyone even when a browser tab is throttled in the
   background. <em>Since 1.64</em> a slow device that runs the physics alone keeps real time too — it takes more catch-up steps
   per frame, sized from what a step costs on that device — instead of falling into slow motion.</li>
@@ -8495,7 +8503,7 @@ player sees it. Detaching while no simulation runs is quiet.</p>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    2026-11-26
+    2026-11-30
   </span>
 
     

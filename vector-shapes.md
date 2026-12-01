@@ -91,6 +91,22 @@ shape back.
 
 In the [2D view](https://docs.theprototype.app/2d-scenes.md), the toolbar's **Extrude** makes the selection 10 cm deep, or flat again.
 
+## Sweep and loft
+
+<!-- 108-loft -->
+*New in 1.89.*
+
+- **Shape ▸ Sweep along path** sweeps a shape along another shape or a [Path](https://docs.theprototype.app/paths.md), with twist and taper.
+- **Shape ▸ Loft through sections** makes a solid through several shapes in a row, such as a vase through rings.
+
+You can edit both afterwards in the Inspector, and Claude can make them and check a build in words: what floats,
+what is buried, open edges, and its size against the scene. A large sweep or loft (tens of thousands of triangles) can
+be undone after it is made or deleted.
+
+Older versions (1.84 to 1.88) see a sweep or loft as a plain mesh and keep up with every edit. If someone on an older
+version edits its mesh, it becomes a plain mesh for everyone. With an older version in the session, a loft over about
+166,000 triangles is refused with the reason.
+
 ## SVG files
 
 - **Import**: drop an `.svg` file on the viewport. Scripts, embedded web pages and links to other sites are taken

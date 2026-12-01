@@ -39,6 +39,9 @@ A **key** is a value at a time. Click a channel row at the playhead to add one; 
 !!! note "Emission needs a colour"
     Emission is a *strength* multiplied by an emission colour, and a default material's is black — so turning the strength up alone would light nothing. The properties panel has one **Emission** block with both Strength and Colour; leave the colour alone and the object glows in its own.
 
+A character's clip file (`.tpanim`, VRMA, glTF) can be edited here as keys too: **Edit as keys** in its clip tools,
+then **Save as clip file** ([Edit as keys](https://docs.theprototype.app/characters-and-motion.md#edit-as-keys), *since 1.89*).
+
 ### Movements play from where the object is
 
 A position channel is stored as an **offset from its first key**, not as an absolute place in the world. Move an object after animating it and the clip runs from its new home: a door authored at the origin opens wherever you later put it, and a lift you drag up one floor still travels the same distance from there.

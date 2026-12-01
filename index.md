@@ -48,6 +48,19 @@ with a contributing guide and an `llms.txt` for coding agents.
 
 ## What's new
 
+**1.89 — Walls for every player.** In a shared game, every player now collides with the level's walls, gates and
+steps on their own device, not only the player whose device runs the physics, and a player who started inside a floor
+stands on it at once ([how it stays in sync](https://docs.theprototype.app/physics.md#how-it-stays-in-sync)). Notices a player must read (a guest
+leaving, a failed save, a paused game) now show in Play too. Bodies with legs [walk on them](https://docs.theprototype.app/constraints-and-ik.md#walk-on-legs),
+joints get servos and stroke stops, and a clip file opens as keys you can edit
+([Edit as keys](https://docs.theprototype.app/characters-and-motion.md#edit-as-keys)). New [Sweep and loft](https://docs.theprototype.app/vector-shapes.md#sweep-and-loft) shapes, number
+fields that [do maths](https://docs.theprototype.app/controls.md#maths-in-number-fields), Configure Scene and the Inspector by
+[keyboard alone](https://docs.theprototype.app/accessibility.md#keyboard-navigation), and shadows that cost nothing while nothing moves. An AI app
+([the connector](https://docs.theprototype.app/ai/claude-connector.md)) can point at things on your screen, read your open panels (it asks first),
+pose characters by joint name, fix how a texture sits, preview shaders before using them (each one is test-compiled
+first), find in your files, go back to a scene version, record this device's performance and hand a task to your own
+Assistant ([what is new](https://docs.theprototype.app/ai/claude-connector.md#tool-families)).
+
 **1.88 — Claude works the editors like you do.** An AI app ([the connector](https://docs.theprototype.app/ai/claude-connector.md)) can unplug,
 move, tidy and group nodes in the Node and Shader editors, use your own Debugger, line up and duplicate HUD elements,
 copy a whole material and size textures in metres, start Play on your screen and press your game's buttons to test

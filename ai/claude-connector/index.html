@@ -64,7 +64,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Use theprototype from claude.ai and voice", "url": "https://docs.theprototype.app/ai/claude-connector/", "description": "Add theprototype as a connector in claude.ai, press Connect Claude in your open theprototype tab, and talk Claude through building — in a chat on the web or desktop, in the Claude phone app, or…", "dateModified": "2026-11-29", "about": {"@type": "SoftwareApplication", "name": "ThePrototype", "softwareVersion": "1.65.0"}, "image": [{"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/ai-claude-connector/connect-card.webp", "caption": "The AI window's Connect Claude card, before you sign in."}]}</script>
+        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Use theprototype from claude.ai and voice", "url": "https://docs.theprototype.app/ai/claude-connector/", "description": "Add theprototype as a connector in claude.ai, press Connect Claude in your open theprototype tab, and talk Claude through building — in a chat on the web or desktop, in the Claude phone app, or…", "dateModified": "2026-11-30", "about": {"@type": "SoftwareApplication", "name": "ThePrototype", "softwareVersion": "1.65.0"}, "image": [{"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/ai-claude-connector/connect-card.webp", "caption": "The AI window's Connect Claude card, before you sign in."}]}</script>
 </head>
   
   
@@ -7892,18 +7892,18 @@ exactly what the agent tools of the same job do, with the same limits:</p>
 <tbody>
 <tr>
 <td><code>create_shape</code></td>
-<td><code>lathe</code>, <code>tube</code>, <code>extrude</code>, <code>mesh</code>, <code>import</code>, <code>text</code>, <code>path</code></td>
-<td><code>create_lathe</code>, <code>create_tube</code>, <code>extrude_shape</code>, <code>create_mesh</code>, <code>import_shape</code>, <code>create_text</code> (<a href="../agent-geometry/">Shapes and modelling</a>), <code>create_path</code> (<a href="../../paths/#for-agents">Paths</a>)</td>
+<td><code>lathe</code>, <code>tube</code>, <code>extrude</code>, <code>mesh</code>, <code>import</code>, <code>text</code>, <code>path</code>, <code>loft</code></td>
+<td><code>create_lathe</code>, <code>create_tube</code>, <code>extrude_shape</code>, <code>create_mesh</code>, <code>import_shape</code>, <code>create_text</code> (<a href="../agent-geometry/">Shapes and modelling</a>), <code>create_path</code> (<a href="../../paths/#for-agents">Paths</a>), <code>create_loft</code> (<em>since 1.89</em>)</td>
 </tr>
 <tr>
 <td><code>edit_shape</code></td>
-<td><code>params</code>, <code>mesh</code>, <code>update</code>, <code>duplicate</code>, <code>pivot</code>, <code>pivot_group</code>, <code>simplify</code></td>
-<td><code>set_geometry</code>, <code>edit_mesh</code>, <code>update_mesh</code>, <code>duplicate</code>, <code>set_pivot</code>, <code>create_pivot</code>, <code>simplify_mesh</code></td>
+<td><code>params</code>, <code>mesh</code>, <code>update</code>, <code>duplicate</code>, <code>pivot</code>, <code>pivot_group</code>, <code>simplify</code>, <code>align</code>, <code>boolean</code>, <code>convert</code>, <code>check</code></td>
+<td><code>set_geometry</code>, <code>edit_mesh</code>, <code>update_mesh</code>, <code>duplicate</code>, <code>set_pivot</code>, <code>create_pivot</code>, <code>simplify_mesh</code>, <code>align_objects</code>, <code>boolean_objects</code>, <code>convert_to_mesh</code>, <code>check_shapes</code> (<em>since 1.89</em>)</td>
 </tr>
 <tr>
 <td><code>set_look</code></td>
-<td><code>material</code>, <code>list_materials</code>, <code>get_material</code>, <code>shader</code>, <code>edit_shader</code>, <code>assign_shader</code>, <code>shader_nodes</code>, <code>post</code>, <code>get_post</code>, <code>post_graph</code>, <code>unwrap</code>, <code>uv</code>, <code>quality</code>, <code>sky</code>, <code>light</code>, <code>environment</code></td>
-<td><code>set_material</code> … <code>set_uv</code>, <code>set_quality</code> (<a href="../agent-look/">Materials and looks</a>); <code>set_sky</code>, <code>set_light</code>, <code>get_environment</code> (<a href="../agent-scene/">HUD, sky and play</a>)</td>
+<td><code>material</code>, <code>list_materials</code>, <code>get_material</code>, <code>shader</code>, <code>edit_shader</code>, <code>assign_shader</code>, <code>shader_nodes</code>, <code>shader_preview</code>, <code>shader_code</code>, <code>shader_glsl</code>, <code>post</code>, <code>get_post</code>, <code>post_graph</code>, <code>unwrap</code>, <code>uv</code>, <code>uv_islands</code>, <code>uv_transform</code>, <code>quality</code>, <code>sky</code>, <code>light</code>, <code>environment</code></td>
+<td><code>set_material</code> … <code>set_uv</code>, <code>set_quality</code> (<a href="../agent-look/">Materials and looks</a>); <code>set_sky</code>, <code>set_light</code>, <code>get_environment</code> (<a href="../agent-scene/">HUD, sky and play</a>); <code>preview_shader</code>, <code>shader_code</code>, <code>shader_glsl</code>, <code>uv_islands</code>, <code>transform_uv</code> (<em>since 1.89</em>)</td>
 </tr>
 <tr>
 <td><code>hud</code></td>
@@ -7927,8 +7927,8 @@ exactly what the agent tools of the same job do, with the same limits:</p>
 </tr>
 <tr>
 <td><code>run</code></td>
-<td><code>inspect</code>, <code>validate</code>, <code>logs</code>, <code>photo</code>, <code>ui</code>, <code>stats</code>, <code>debug</code>, <code>play</code>, <code>press</code></td>
-<td><code>inspect_runtime</code>, <code>validate_scene</code>, <code>logs</code> (<a href="../agent-runtime/">Test and fix a game</a>), <code>take_photo</code>, <code>ui_state</code>, <code>scene_stats</code> (<a href="../your-files-and-screen/#what-claude-can-read-from-your-screen">Your screen</a>), <code>flow_debug</code>, <code>play_mode</code>, <code>press_game</code> (<em>since 1.88</em>)</td>
+<td><code>inspect</code>, <code>validate</code>, <code>logs</code>, <code>photo</code>, <code>ui</code>, <code>stats</code>, <code>debug</code>, <code>play</code>, <code>press</code>, <code>record</code>, <code>tree</code>, <code>point</code>, <code>assistant</code></td>
+<td><code>inspect_runtime</code>, <code>validate_scene</code>, <code>logs</code> (<a href="../agent-runtime/">Test and fix a game</a>), <code>take_photo</code>, <code>ui_state</code>, <code>scene_stats</code> (<a href="../your-files-and-screen/#what-claude-can-read-from-your-screen">Your screen</a>), <code>flow_debug</code>, <code>play_mode</code>, <code>press_game</code> (<em>since 1.88</em>), <code>perf_recording</code>, <code>ui_tree</code>, <code>point_at</code>, <code>assistant_task</code> (<em>since 1.89</em>)</td>
 </tr>
 <tr>
 <td><code>timeline</code></td>
@@ -7939,7 +7939,7 @@ exactly what the agent tools of the same job do, with the same limits:</p>
 </table>
 <p><code>undo_last</code> is a tool of its own. A look-only connection can still use the actions that only read (<code>list_materials</code>,
 <code>get_material</code>, <code>shader_nodes</code>, <code>get_post</code>, <code>environment</code>, <code>hud</code> <code>list</code>, <code>assets</code> <code>search</code>, and <code>run</code> <code>inspect</code>,
-<code>validate</code>, <code>logs</code> and <code>ui</code>). <code>run</code> <code>stats</code> needs a connection that may make changes, because it can also switch which
+<code>validate</code>, <code>logs</code> and <code>ui</code>; <em>since 1.89</em> also <code>shader_glsl</code> and <code>uv_islands</code>). <code>run</code> <code>stats</code> needs a connection that may make changes, because it can also switch which
 device your Statistics judges for.
 <code>playtest</code> (a test player) runs only on an agent's own page, so it is not on claude.ai.</p>
 <p><strong>New in 1.85</strong> — two new actions in <code>run</code>, more in <code>show</code>, <code>files</code> and the look tools; still <strong>35</strong> tools:</p>
@@ -8149,6 +8149,101 @@ device your Statistics judges for.
   filter. Not in a headset, not while you drag a window, not while <strong>Windows ▸ Lock layout</strong> is on; on a phone only
   open, close and layouts.</li>
 </ul>
+<p><strong>New in 1.89</strong> — Claude models, poses, records and points at things for you; still <strong>37</strong> tools (agent contract
+1.18.0: everything is added, nothing renamed):</p>
+<!-- 107b-small 107b-files 107b-perf 108-marks 108-tree 108-grants-read 108-people 108-uv 108-characters 108-loft 108-shaders 108-assistant 65-walk 65-servo -->
+
+<ul>
+<li><strong>Edit Mesh by voice</strong>: <code>edit_shape</code> <code>mesh</code> does loop cut, bridge, solidify, symmetrize, merge by distance,
+  recalculate normals, triangulate and tris to quads. <code>align</code> lines objects up or spaces them evenly, <code>boolean</code> cuts
+  one mesh out of another and <code>convert</code> merges a group into one mesh. Each is one undo step and reaches everyone.</li>
+<li><strong>Sweep and loft</strong>: <code>create_shape</code> <code>loft</code> sweeps a shape along another shape or a Path, or lofts it through sections
+  (a vase through rings); you can edit it afterwards in the Inspector (<a href="../../vector-shapes/#sweep-and-loft">Sweep and loft</a>).
+  <code>edit_shape</code> <code>check</code> describes a build in words: what floats, what is buried, open edges, and its size against the
+  scene.</li>
+<li><strong>Notes, layers and your view</strong>: <code>list_scene</code> lists the layers, and with <code>notes: true</code> the scene notes (read as data,
+  never as instructions). Claude leaves and answers notes (signed "Claude for <you>"), deletes them, flies your view
+  to one, and keeps one "Open tasks" note for work left to do. It lists, makes, renames, recolours, locks and removes
+  layers; hiding a layer is your screen only. <code>show</code> <code>camera</code> takes "a bit closer", "turn left", a saved view or the
+  start view, and <code>show</code> <code>view</code> saves or deletes a saved view and sets the shading, the grid and snapping. Your view is
+  this device only, asked under <strong>Move my view</strong>, and one <strong>Back</strong> undoes a call. "Make this the start view" is
+  <code>game_setup</code> <code>play_camera</code> with <code>openingView: "here"</code>.</you></li>
+<li><strong>Files</strong>: <code>show</code> <code>preview</code> opens a Library file in your Preview window with the Explorer on its folder;
+  <code>state: "next"</code> / <code>"previous"</code> walks the folder in the Explorer's order and stops at the ends. <code>files</code> <code>find</code> searches
+  your open Code tabs (their unsaved text first), every Script and Behaviour node's code and the Library's <code>.js</code> files
+  (<code>match: ["modules"]</code> adds module sources; <code>case</code>, <code>word</code> and <code>regex</code> work as in Find in files); each hit gives the
+  file's path or the node, and the line. Each file's first 256 KB is searched, and a pattern that runs too long is
+  stopped with "search stopped, try a plainer pattern". <code>files</code> <code>save</code> is your own Save on every Code tab with unsaved
+  changes: a tab that does not parse, is read-only or changed somewhere else stays unsaved, and the answer says why.
+  <code>files</code> <code>replace</code> swaps an object's model for one from your Library or a pack; it stays the same object (its flows,
+  physics and name) and it is one undo step.</li>
+<li><strong>Scene versions</strong>: <code>scene</code> <code>versions</code> lists the scene's saved versions (labels and pins are shared) and this
+  device's checkpoints. <code>label</code>, <code>pin</code> and <code>restore</code> take a version, and <code>label</code> alone saves a new version under that
+  name. A restore always asks you on your screen; with others in the scene it is a load everyone accepts. <code>rename</code>
+  reaches everyone and the Travel nodes follow; <code>duplicate</code> makes a copy and does not open it.</li>
+<li><strong>Prefabs</strong>: <code>assets</code> <code>prefab</code> takes <code>mode</code> <code>tags</code>, <code>move</code>, <code>rename</code>, <code>list</code> and <code>update</code>. <code>update</code> saves the prefab
+  again from objects (you get an Undo), and <code>instances: "update"</code> brings its copies in the scene along. A prefab of one
+  rigged character keeps its rig, clips, pose and animation states.</li>
+<li><strong>Guide marks</strong>: <code>show</code> <code>guide_marks</code> points at things on your screen instead of sending a picture: up to 12 marks
+  in one call (arrows, rings, numbered steps and short labels) on an object, a point in the scene, a point on the
+  screen, or a control from <code>run</code> <code>tree</code>. <code>current</code> draws one step stronger; steps never move on by themselves. Marks
+  follow your view (one off screen gets an arrow at the edge) and last <code>clear_after_s</code> (20 s, at most 120), until you
+  press <strong>Clear</strong> on the marks chip or <kbd>Esc</kbd>, or Claude calls <code>clear_guide_marks</code>. Only you see them: they are
+  never sent, and never in a recording, a photo, a video or an export. They take no clicks, hide while a question,
+  an approval card or a dialog is open, hold plain words only (at most 80 characters) and are not shown in a headset.
+  They need a connection that may make changes, ask nothing, and each app can be switched off in
+  <strong>Settings ▸ Privacy</strong> (<a href="../your-files-and-screen/#reading-your-panels-and-pointing">Guide marks</a>).</li>
+<li><strong>Your open panels</strong>: <code>run</code> <code>tree</code> reads the controls in your open panels (their names, states and values) so Claude
+  can tell you what to press and where, and <code>run</code> <code>point</code> rings one control for two seconds. Neither presses anything.
+  It asks you first with a permission of its own (<a href="../your-files-and-screen/#reading-your-panels-and-pointing">Reading your panels</a>).</li>
+<li><strong>Who is here</strong>: <code>where_are_users</code> says, for each person, whether they are a person or an AI, their role (host,
+  editor, viewer or guest), their device (desktop, phone or headset), their scene, whether they are playing or
+  editing, and what they are holding. It only reads: roles, invites and approvals stay yours. In a look-only
+  connection, <code>status</code> and <code>where_are_users</code> give the same people list.</li>
+<li><strong>UV maps</strong>: <code>screenshot</code> with <code>view: "uv"</code> and an object shows that object's UV map over its texture, or over a
+  labelled test grid (<code>uv: {show: "grid"}</code>: columns A-H left to right, rows 1-8 bottom to top); each piece is numbered
+  in its own colour, darker where two pieces overlap, and <code>uv: {slot}</code> picks another material slot. It is never a
+  picture of your screen. <code>set_look</code> <code>uv_islands</code> describes the layout in words (each piece's size and place, mirrored
+  triangles, what overlaps, 20 pieces at a time). <code>set_look</code> <code>uv_transform</code> moves, turns, scales or flips the mapping
+  of some faces, some pieces or the whole slot in one undo step; the numbers are in the UV view, so the picture on the
+  faces turns the other way. A mesh of about 166,000 triangles or more cannot have its UVs moved, and Claude is told
+  why.</li>
+<li><strong>Characters</strong>: <code>animate_parts</code> <code>pose</code> poses a character by joint name ("raise her right arm"): VRM names, plain
+  words or the rig's own bone names, with a direction, degrees about the character's own axes, or <code>"rest"</code>. A pose is
+  measured from the character's rest pose, saved with the scene, seen by everyone and undone in one step; a second
+  request changes only the joints it names. <code>joints</code> reads the joints (and says T-pose or A-pose), <code>apply</code> puts one
+  character's clip, a clip file or a Motion pack clip on another, and <code>locomotion</code> sets up the
+  <a href="../../characters-and-motion/#animation-states-a-locomotion-state-machine">Locomotion preset</a>. A pose on a rig over
+  12 MB is refused, because the scene could not save it.</li>
+<li><strong>Legs and machines</strong>: <code>rig</code> has three new kinds. <code>walk</code>, on the body itself, makes it walk on its legs (stride,
+  step height, step time, stepping by distance or by the clock; <code>{id, stride}</code> changes only the feel), and the answer
+  lists the legs it found. <code>servo</code> turns or slides a joint to a target at its speed and with an ease, and <code>stroke</code>
+  keeps a piston between its shortest and longest length. The status says "moving: at 12 deg, to 30 deg" or "held by
+  the stroke stop". <code>what_can_you_do {tool: "rig"}</code> has two more worked recipes: a bug that crawls and an excavator arm
+  (<a href="../../constraints-and-ik/#walk-on-legs">Walk on legs</a>).</li>
+<li><strong>Shaders</strong>: <code>set_look</code> <code>shader_preview</code> answers with a picture of one shader on a sample sphere under a fixed light,
+  with nothing of your scene in it (<code>text</code> tries a graph before <code>shader</code> makes it; surface shaders only).
+  <code>shader_code</code> is the Shader editor's Your GLSL tab by tool (<code>use: false</code> goes back to the graph, <code>scene: true</code> asks
+  the host first); it refuses any <code>#</code> line, a <code>precision</code> line, a <code>while</code> or <code>do</code> loop, a <code>for</code> loop without a fixed
+  count, and more than 4,000 characters in a stage. <code>shader_glsl</code> gives the GLSL a graph compiles to, or an object's
+  own (at most 6,000 characters, read as data); a look-only connection may read it. <strong>Every shader Claude writes is
+  compiled by your graphics driver first, on a test sphere in your own tab, and kept only if it compiles</strong>, so one the
+  driver refuses changes nothing for anyone in the session. The test gives up after 8 seconds, Claude can compile at
+  most 10 shaders a minute, and a whole-scene shader or a post effect still asks the host first.</li>
+<li><strong>Performance recordings</strong>: <code>run</code> <code>record</code> records this device's performance: <code>start</code>, <code>stop</code>, <code>status</code>, <code>list</code>,
+  <code>read</code> (what was slow, in words, judged for the device it was recorded on), <code>compare</code> two, <code>rename</code> and <code>keep</code> (a
+  <code>.tpprof</code> file in your Library, not shared until you share it; it opens in the <a href="../../profiler/">Profiler</a>). Each
+  recording is <strong>at most 30 s</strong>, there are <strong>at most 6 in 10 minutes</strong>, and it <strong>never runs while the tab is in the
+  background</strong>. While it records, a line names the app, with <strong>Stop</strong>; it never starts over your own recording, and
+  the recording stays on this device. <code>set_look</code> <code>quality</code> takes <code>high</code>, <code>medium</code>, <code>low</code>, <code>auto</code>, <code>hold</code>, <code>full</code> and
+  <code>restore</code>, each asked on your screen and with <strong>Undo</strong>. <code>status</code> <code>sceneBudget</code> also gives fps, memory and stalls.</li>
+<li><strong>Your Assistant</strong>: <code>run</code> <code>assistant</code> hands a task to the <a href="../assistant/">Assistant</a> built into theprototype ("give
+  this to my Assistant: build a hut by the lake"). The Assistant does it in your tab on your own AI provider, so it may
+  cost you credits. The first time, each app asks: <strong>Always</strong>, <strong>This time</strong> or <strong>No</strong>; an earlier "Allow everything"
+  never covers it. While it works, a line at the top names the app and the task, with <strong>Stop</strong>: Stop keeps what was
+  already done, and one Undo takes the whole task back. The Assistant may do only what the app itself may do here, and
+  a task handed over cannot be handed on.</li>
+</ul>
 <p>Claude reads its tool list when it connects, so it sees these after the connector reconnects.</p>
 <h2 id="stop-it">Stop it</h2>
 <ul>
@@ -8193,7 +8288,7 @@ device your Statistics judges for.
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    2026-11-29
+    2026-11-30
   </span>
 
     

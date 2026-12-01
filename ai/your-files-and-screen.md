@@ -95,7 +95,9 @@ app*) is offered no **Always**, and an earlier **Always** does not count for it.
 **Move my view** and **Open code for me**. On is the same as **Always**; off asks again next time. All three are off to
 start with, and they apply to this device only. *Since 1.88* two more are asked on their own and listed here with
 **Revoke**: **Start and stop Play for me** and **Press game buttons for me** (an earlier "allow everything" does not
-cover them). Below them, every other permission you gave (another app's, or a
+cover them). *Since 1.89* two more are asked on their own in the same way: **See the names and values of controls in
+your open panels** and **Give tasks to my Assistant** ([below](#reading-your-panels-and-pointing)). Below them, every
+other permission you gave (another app's, or a
 **This time**) has its own line with **Revoke**, and **Revoke all** takes everything back: every app asks again.
 
 ### When it waits
@@ -115,6 +117,27 @@ device you are on, Quality and what it lowered by itself, which panels are open 
 do on your screen. `run` `stats` reads the Statistics and Profiler numbers. Its `target` switches which device your
 Statistics judges for (Quest, phone or desktop) on this device only, and you get a line with **Back**.
 
+### Reading your panels and pointing
+
+<!-- 108-tree 108-grants-read 108-marks 108-assistant -->
+*Since 1.89* Claude can read the controls in your open panels (their names, states and values) to tell you what to
+press and where, and ring one control for two seconds to show you. It never presses anything.
+
+- **It asks first.** The first time an app reads your open panels, your tab asks: *See the names and values of
+  controls in your open panels*, with **Always**, **This time** or **No**. An older **Allow everything** does not
+  cover it. **Settings ▸ Privacy** lists it with **Revoke**.
+- **Secret fields** always read as hidden. Sign-in, your account, Settings, consent pages, publishing, connected apps
+  and payment are never read.
+- **Guide marks** (arrows, rings, numbered steps and short labels Claude draws on your screen instead of sending a
+  picture) and the two-second ring ask nothing. Only you see them, they take no clicks, and **Clear** or
+  <kbd>Esc</kbd> takes them away. Each app has a **Guide marks** switch in **Settings ▸ Privacy**, on to start with.
+  The first time an app draws, a notice says so. Off: nothing is drawn, and the app is told.
+- **Giving a task to your Assistant.** An AI app can hand a job to the [Assistant](https://docs.theprototype.app/ai/assistant.md) built into
+  theprototype, which does it in your tab on your own AI provider (so it may cost you credits). The first time, you
+  are asked for that app: **Always**, **This time** or **No**; **Allow everything** never covers it. While it works, a
+  line at the top names the app and the task, with **Stop**, and one Undo takes the whole task back. Revoke it in
+  **Settings ▸ Privacy** (**Give tasks to my Assistant**).
+
 ## Your scenes
 
 `scene` lists the scenes in your Library (which one is open, and whether it has unsaved changes), opens one, or makes a
@@ -127,6 +150,10 @@ new empty scene and opens it. Opening replaces what is on your screen.
   first keeps them in **Sessions** as *Backup before "…"*, so you can bring them back.
 - Say nothing, and your tab asks: **Save and open** / **Open without saving** / **Cancel**.
 - When other people are in your session, your tab always asks, whatever the request said.
+
+*Since 1.89* `scene` also lists the scene's saved versions and this device's checkpoints, names and pins a version,
+and goes back to one. A restore always asks you on your screen first, and with others in the scene everyone accepts it.
+It can rename a scene (the Travel nodes follow) or copy one without opening it.
 
 Only the host changes the scene of a session: as a guest in someone else's session you are told so, and a viewer
 cannot change it either. After a switch the AI app cannot undo its steps from before it. At most

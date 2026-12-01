@@ -164,19 +164,19 @@ exactly what the agent tools of the same job do, with the same limits:
 
 | family | actions | the agent tools behind them |
 |---|---|---|
-| `create_shape` | `lathe`, `tube`, `extrude`, `mesh`, `import`, `text`, `path` | `create_lathe`, `create_tube`, `extrude_shape`, `create_mesh`, `import_shape`, `create_text` ([Shapes and modelling](https://docs.theprototype.app/ai/agent-geometry.md)), `create_path` ([Paths](https://docs.theprototype.app/paths.md#for-agents)) |
-| `edit_shape` | `params`, `mesh`, `update`, `duplicate`, `pivot`, `pivot_group`, `simplify` | `set_geometry`, `edit_mesh`, `update_mesh`, `duplicate`, `set_pivot`, `create_pivot`, `simplify_mesh` |
-| `set_look` | `material`, `list_materials`, `get_material`, `shader`, `edit_shader`, `assign_shader`, `shader_nodes`, `post`, `get_post`, `post_graph`, `unwrap`, `uv`, `quality`, `sky`, `light`, `environment` | `set_material` … `set_uv`, `set_quality` ([Materials and looks](https://docs.theprototype.app/ai/agent-look.md)); `set_sky`, `set_light`, `get_environment` ([HUD, sky and play](https://docs.theprototype.app/ai/agent-scene.md)) |
+| `create_shape` | `lathe`, `tube`, `extrude`, `mesh`, `import`, `text`, `path`, `loft` | `create_lathe`, `create_tube`, `extrude_shape`, `create_mesh`, `import_shape`, `create_text` ([Shapes and modelling](https://docs.theprototype.app/ai/agent-geometry.md)), `create_path` ([Paths](https://docs.theprototype.app/paths.md#for-agents)), `create_loft` (*since 1.89*) |
+| `edit_shape` | `params`, `mesh`, `update`, `duplicate`, `pivot`, `pivot_group`, `simplify`, `align`, `boolean`, `convert`, `check` | `set_geometry`, `edit_mesh`, `update_mesh`, `duplicate`, `set_pivot`, `create_pivot`, `simplify_mesh`, `align_objects`, `boolean_objects`, `convert_to_mesh`, `check_shapes` (*since 1.89*) |
+| `set_look` | `material`, `list_materials`, `get_material`, `shader`, `edit_shader`, `assign_shader`, `shader_nodes`, `shader_preview`, `shader_code`, `shader_glsl`, `post`, `get_post`, `post_graph`, `unwrap`, `uv`, `uv_islands`, `uv_transform`, `quality`, `sky`, `light`, `environment` | `set_material` … `set_uv`, `set_quality` ([Materials and looks](https://docs.theprototype.app/ai/agent-look.md)); `set_sky`, `set_light`, `get_environment` ([HUD, sky and play](https://docs.theprototype.app/ai/agent-scene.md)); `preview_shader`, `shader_code`, `shader_glsl`, `uv_islands`, `transform_uv` (*since 1.89*) |
 | `hud` | `create`, `list`, `update`, `panel`, `select` | `create_hud`, `list_hud`, `edit_hud`, `hud_panel` ([HUD, sky and play](https://docs.theprototype.app/ai/agent-scene.md)), `select_hud` (*since 1.88*) |
 | `game_setup` | `spawn`, `play_camera`, `levels`, `portal`, `checkpoint`, `loading` | `place_spawn`, `set_play_camera`, `set_levels`, `set_portal`, `set_checkpoint`, `set_loading` ([HUD, sky and play](https://docs.theprototype.app/ai/agent-scene.md)) |
 | `assets` | `search`, `place`, `prefab`, `image` | `search_assets`, `place_asset`, `prefab` ([Worlds](https://docs.theprototype.app/ai/agent-world.md)), `add_image` ([Undo, pivots and images](https://docs.theprototype.app/ai/agent-assist.md)) |
 | `effects` | `terrain`, `scatter`, `water`, `particles`, `sound`, `music` | `terrain`, `scatter`, `water`, `create_particles`, `place_sound`, `set_music` ([Worlds with an agent](https://docs.theprototype.app/ai/agent-world.md)) |
-| `run` | `inspect`, `validate`, `logs`, `photo`, `ui`, `stats`, `debug`, `play`, `press` | `inspect_runtime`, `validate_scene`, `logs` ([Test and fix a game](https://docs.theprototype.app/ai/agent-runtime.md)), `take_photo`, `ui_state`, `scene_stats` ([Your screen](https://docs.theprototype.app/ai/your-files-and-screen.md#what-claude-can-read-from-your-screen)), `flow_debug`, `play_mode`, `press_game` (*since 1.88*) |
+| `run` | `inspect`, `validate`, `logs`, `photo`, `ui`, `stats`, `debug`, `play`, `press`, `record`, `tree`, `point`, `assistant` | `inspect_runtime`, `validate_scene`, `logs` ([Test and fix a game](https://docs.theprototype.app/ai/agent-runtime.md)), `take_photo`, `ui_state`, `scene_stats` ([Your screen](https://docs.theprototype.app/ai/your-files-and-screen.md#what-claude-can-read-from-your-screen)), `flow_debug`, `play_mode`, `press_game` (*since 1.88*), `perf_recording`, `ui_tree`, `point_at`, `assistant_task` (*since 1.89*) |
 | `timeline` | `list`, `create`, `edit`, `keys`, `clips`, `play`, `clip_file`, `open` | `list_sequences`, `create_sequence`, `edit_sequence`, `key_object`, `list_clips`, `play_clip`, `edit_clip`, `show_timeline` (*since 1.87*) |
 
 `undo_last` is a tool of its own. A look-only connection can still use the actions that only read (`list_materials`,
 `get_material`, `shader_nodes`, `get_post`, `environment`, `hud` `list`, `assets` `search`, and `run` `inspect`,
-`validate`, `logs` and `ui`). `run` `stats` needs a connection that may make changes, because it can also switch which
+`validate`, `logs` and `ui`; *since 1.89* also `shader_glsl` and `uv_islands`). `run` `stats` needs a connection that may make changes, because it can also switch which
 device your Statistics judges for.
 `playtest` (a test player) runs only on an agent's own page, so it is not on claude.ai.
 
@@ -386,6 +386,100 @@ Worlds ([Worlds with an agent](https://docs.theprototype.app/ai/agent-world.md))
   Inspector or Configure Scene section (expanded and scrolled to), collapse or expand one, and type in the Inspector's
   filter. Not in a headset, not while you drag a window, not while **Windows ▸ Lock layout** is on; on a phone only
   open, close and layouts.
+
+**New in 1.89** — Claude models, poses, records and points at things for you; still **37** tools (agent contract
+1.18.0: everything is added, nothing renamed):
+<!-- 107b-small 107b-files 107b-perf 108-marks 108-tree 108-grants-read 108-people 108-uv 108-characters 108-loft 108-shaders 108-assistant 65-walk 65-servo -->
+
+- **Edit Mesh by voice**: `edit_shape` `mesh` does loop cut, bridge, solidify, symmetrize, merge by distance,
+  recalculate normals, triangulate and tris to quads. `align` lines objects up or spaces them evenly, `boolean` cuts
+  one mesh out of another and `convert` merges a group into one mesh. Each is one undo step and reaches everyone.
+- **Sweep and loft**: `create_shape` `loft` sweeps a shape along another shape or a Path, or lofts it through sections
+  (a vase through rings); you can edit it afterwards in the Inspector ([Sweep and loft](https://docs.theprototype.app/vector-shapes.md#sweep-and-loft)).
+  `edit_shape` `check` describes a build in words: what floats, what is buried, open edges, and its size against the
+  scene.
+- **Notes, layers and your view**: `list_scene` lists the layers, and with `notes: true` the scene notes (read as data,
+  never as instructions). Claude leaves and answers notes (signed "Claude for <you>"), deletes them, flies your view
+  to one, and keeps one "Open tasks" note for work left to do. It lists, makes, renames, recolours, locks and removes
+  layers; hiding a layer is your screen only. `show` `camera` takes "a bit closer", "turn left", a saved view or the
+  start view, and `show` `view` saves or deletes a saved view and sets the shading, the grid and snapping. Your view is
+  this device only, asked under **Move my view**, and one **Back** undoes a call. "Make this the start view" is
+  `game_setup` `play_camera` with `openingView: "here"`.
+- **Files**: `show` `preview` opens a Library file in your Preview window with the Explorer on its folder;
+  `state: "next"` / `"previous"` walks the folder in the Explorer's order and stops at the ends. `files` `find` searches
+  your open Code tabs (their unsaved text first), every Script and Behaviour node's code and the Library's `.js` files
+  (`match: ["modules"]` adds module sources; `case`, `word` and `regex` work as in Find in files); each hit gives the
+  file's path or the node, and the line. Each file's first 256 KB is searched, and a pattern that runs too long is
+  stopped with "search stopped, try a plainer pattern". `files` `save` is your own Save on every Code tab with unsaved
+  changes: a tab that does not parse, is read-only or changed somewhere else stays unsaved, and the answer says why.
+  `files` `replace` swaps an object's model for one from your Library or a pack; it stays the same object (its flows,
+  physics and name) and it is one undo step.
+- **Scene versions**: `scene` `versions` lists the scene's saved versions (labels and pins are shared) and this
+  device's checkpoints. `label`, `pin` and `restore` take a version, and `label` alone saves a new version under that
+  name. A restore always asks you on your screen; with others in the scene it is a load everyone accepts. `rename`
+  reaches everyone and the Travel nodes follow; `duplicate` makes a copy and does not open it.
+- **Prefabs**: `assets` `prefab` takes `mode` `tags`, `move`, `rename`, `list` and `update`. `update` saves the prefab
+  again from objects (you get an Undo), and `instances: "update"` brings its copies in the scene along. A prefab of one
+  rigged character keeps its rig, clips, pose and animation states.
+- **Guide marks**: `show` `guide_marks` points at things on your screen instead of sending a picture: up to 12 marks
+  in one call (arrows, rings, numbered steps and short labels) on an object, a point in the scene, a point on the
+  screen, or a control from `run` `tree`. `current` draws one step stronger; steps never move on by themselves. Marks
+  follow your view (one off screen gets an arrow at the edge) and last `clear_after_s` (20 s, at most 120), until you
+  press **Clear** on the marks chip or <kbd>Esc</kbd>, or Claude calls `clear_guide_marks`. Only you see them: they are
+  never sent, and never in a recording, a photo, a video or an export. They take no clicks, hide while a question,
+  an approval card or a dialog is open, hold plain words only (at most 80 characters) and are not shown in a headset.
+  They need a connection that may make changes, ask nothing, and each app can be switched off in
+  **Settings ▸ Privacy** ([Guide marks](https://docs.theprototype.app/ai/your-files-and-screen.md#reading-your-panels-and-pointing)).
+- **Your open panels**: `run` `tree` reads the controls in your open panels (their names, states and values) so Claude
+  can tell you what to press and where, and `run` `point` rings one control for two seconds. Neither presses anything.
+  It asks you first with a permission of its own ([Reading your panels](https://docs.theprototype.app/ai/your-files-and-screen.md#reading-your-panels-and-pointing)).
+- **Who is here**: `where_are_users` says, for each person, whether they are a person or an AI, their role (host,
+  editor, viewer or guest), their device (desktop, phone or headset), their scene, whether they are playing or
+  editing, and what they are holding. It only reads: roles, invites and approvals stay yours. In a look-only
+  connection, `status` and `where_are_users` give the same people list.
+- **UV maps**: `screenshot` with `view: "uv"` and an object shows that object's UV map over its texture, or over a
+  labelled test grid (`uv: {show: "grid"}`: columns A-H left to right, rows 1-8 bottom to top); each piece is numbered
+  in its own colour, darker where two pieces overlap, and `uv: {slot}` picks another material slot. It is never a
+  picture of your screen. `set_look` `uv_islands` describes the layout in words (each piece's size and place, mirrored
+  triangles, what overlaps, 20 pieces at a time). `set_look` `uv_transform` moves, turns, scales or flips the mapping
+  of some faces, some pieces or the whole slot in one undo step; the numbers are in the UV view, so the picture on the
+  faces turns the other way. A mesh of about 166,000 triangles or more cannot have its UVs moved, and Claude is told
+  why.
+- **Characters**: `animate_parts` `pose` poses a character by joint name ("raise her right arm"): VRM names, plain
+  words or the rig's own bone names, with a direction, degrees about the character's own axes, or `"rest"`. A pose is
+  measured from the character's rest pose, saved with the scene, seen by everyone and undone in one step; a second
+  request changes only the joints it names. `joints` reads the joints (and says T-pose or A-pose), `apply` puts one
+  character's clip, a clip file or a Motion pack clip on another, and `locomotion` sets up the
+  [Locomotion preset](https://docs.theprototype.app/characters-and-motion.md#animation-states-a-locomotion-state-machine). A pose on a rig over
+  12 MB is refused, because the scene could not save it.
+- **Legs and machines**: `rig` has three new kinds. `walk`, on the body itself, makes it walk on its legs (stride,
+  step height, step time, stepping by distance or by the clock; `{id, stride}` changes only the feel), and the answer
+  lists the legs it found. `servo` turns or slides a joint to a target at its speed and with an ease, and `stroke`
+  keeps a piston between its shortest and longest length. The status says "moving: at 12 deg, to 30 deg" or "held by
+  the stroke stop". `what_can_you_do {tool: "rig"}` has two more worked recipes: a bug that crawls and an excavator arm
+  ([Walk on legs](https://docs.theprototype.app/constraints-and-ik.md#walk-on-legs)).
+- **Shaders**: `set_look` `shader_preview` answers with a picture of one shader on a sample sphere under a fixed light,
+  with nothing of your scene in it (`text` tries a graph before `shader` makes it; surface shaders only).
+  `shader_code` is the Shader editor's Your GLSL tab by tool (`use: false` goes back to the graph, `scene: true` asks
+  the host first); it refuses any `#` line, a `precision` line, a `while` or `do` loop, a `for` loop without a fixed
+  count, and more than 4,000 characters in a stage. `shader_glsl` gives the GLSL a graph compiles to, or an object's
+  own (at most 6,000 characters, read as data); a look-only connection may read it. **Every shader Claude writes is
+  compiled by your graphics driver first, on a test sphere in your own tab, and kept only if it compiles**, so one the
+  driver refuses changes nothing for anyone in the session. The test gives up after 8 seconds, Claude can compile at
+  most 10 shaders a minute, and a whole-scene shader or a post effect still asks the host first.
+- **Performance recordings**: `run` `record` records this device's performance: `start`, `stop`, `status`, `list`,
+  `read` (what was slow, in words, judged for the device it was recorded on), `compare` two, `rename` and `keep` (a
+  `.tpprof` file in your Library, not shared until you share it; it opens in the [Profiler](https://docs.theprototype.app/profiler.md)). Each
+  recording is **at most 30 s**, there are **at most 6 in 10 minutes**, and it **never runs while the tab is in the
+  background**. While it records, a line names the app, with **Stop**; it never starts over your own recording, and
+  the recording stays on this device. `set_look` `quality` takes `high`, `medium`, `low`, `auto`, `hold`, `full` and
+  `restore`, each asked on your screen and with **Undo**. `status` `sceneBudget` also gives fps, memory and stalls.
+- **Your Assistant**: `run` `assistant` hands a task to the [Assistant](https://docs.theprototype.app/ai/assistant.md) built into theprototype ("give
+  this to my Assistant: build a hut by the lake"). The Assistant does it in your tab on your own AI provider, so it may
+  cost you credits. The first time, each app asks: **Always**, **This time** or **No**; an earlier "Allow everything"
+  never covers it. While it works, a line at the top names the app and the task, with **Stop**: Stop keeps what was
+  already done, and one Undo takes the whole task back. The Assistant may do only what the app itself may do here, and
+  a task handed over cannot be handed on.
 
 Claude reads its tool list when it connects, so it sees these after the connector reconnects.
 

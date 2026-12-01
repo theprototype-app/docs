@@ -64,7 +64,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Your files, screen and scenes", "url": "https://docs.theprototype.app/ai/your-files-and-screen/", "description": "These act for you, on your own screen, so only an assistant in your own tab gets them: an AI app through the connector, or the in-app assistant. An agent that joined your session with an invite…", "dateModified": "2026-11-29"}</script>
+        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Your files, screen and scenes", "url": "https://docs.theprototype.app/ai/your-files-and-screen/", "description": "These act for you, on your own screen, so only an assistant in your own tab gets them: an AI app through the connector, or the in-app assistant. An agent that joined your session with an invite…", "dateModified": "2026-11-30"}</script>
 </head>
   
   
@@ -7177,6 +7177,21 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="What Claude can read from your screen">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#reading-your-panels-and-pointing" class="md-nav__link">
+    <span class="md-ellipsis">
+      Reading your panels and pointing
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -7519,6 +7534,21 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="What Claude can read from your screen">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#reading-your-panels-and-pointing" class="md-nav__link">
+    <span class="md-ellipsis">
+      Reading your panels and pointing
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -7649,7 +7679,9 @@ app</em>) is offered no <strong>Always</strong>, and an earlier <strong>Always</
 <strong>Move my view</strong> and <strong>Open code for me</strong>. On is the same as <strong>Always</strong>; off asks again next time. All three are off to
 start with, and they apply to this device only. <em>Since 1.88</em> two more are asked on their own and listed here with
 <strong>Revoke</strong>: <strong>Start and stop Play for me</strong> and <strong>Press game buttons for me</strong> (an earlier "allow everything" does not
-cover them). Below them, every other permission you gave (another app's, or a
+cover them). <em>Since 1.89</em> two more are asked on their own in the same way: <strong>See the names and values of controls in
+your open panels</strong> and <strong>Give tasks to my Assistant</strong> (<a href="#reading-your-panels-and-pointing">below</a>). Below them, every
+other permission you gave (another app's, or a
 <strong>This time</strong>) has its own line with <strong>Revoke</strong>, and <strong>Revoke all</strong> takes everything back: every app asks again.</p>
 <h3 id="when-it-waits">When it waits</h3>
 <ul>
@@ -7666,6 +7698,26 @@ Inspector, the graph in the Flow editor, what the Shader editor shows, the open 
 device you are on, Quality and what it lowered by itself, which panels are open and where, and what you allowed it to
 do on your screen. <code>run</code> <code>stats</code> reads the Statistics and Profiler numbers. Its <code>target</code> switches which device your
 Statistics judges for (Quest, phone or desktop) on this device only, and you get a line with <strong>Back</strong>.</p>
+<h3 id="reading-your-panels-and-pointing">Reading your panels and pointing</h3>
+<!-- 108-tree 108-grants-read 108-marks 108-assistant -->
+<p><em>Since 1.89</em> Claude can read the controls in your open panels (their names, states and values) to tell you what to
+press and where, and ring one control for two seconds to show you. It never presses anything.</p>
+<ul>
+<li><strong>It asks first.</strong> The first time an app reads your open panels, your tab asks: <em>See the names and values of
+  controls in your open panels</em>, with <strong>Always</strong>, <strong>This time</strong> or <strong>No</strong>. An older <strong>Allow everything</strong> does not
+  cover it. <strong>Settings ▸ Privacy</strong> lists it with <strong>Revoke</strong>.</li>
+<li><strong>Secret fields</strong> always read as hidden. Sign-in, your account, Settings, consent pages, publishing, connected apps
+  and payment are never read.</li>
+<li><strong>Guide marks</strong> (arrows, rings, numbered steps and short labels Claude draws on your screen instead of sending a
+  picture) and the two-second ring ask nothing. Only you see them, they take no clicks, and <strong>Clear</strong> or
+  <kbd>Esc</kbd> takes them away. Each app has a <strong>Guide marks</strong> switch in <strong>Settings ▸ Privacy</strong>, on to start with.
+  The first time an app draws, a notice says so. Off: nothing is drawn, and the app is told.</li>
+<li><strong>Giving a task to your Assistant.</strong> An AI app can hand a job to the <a href="../assistant/">Assistant</a> built into
+  theprototype, which does it in your tab on your own AI provider (so it may cost you credits). The first time, you
+  are asked for that app: <strong>Always</strong>, <strong>This time</strong> or <strong>No</strong>; <strong>Allow everything</strong> never covers it. While it works, a
+  line at the top names the app and the task, with <strong>Stop</strong>, and one Undo takes the whole task back. Revoke it in
+  <strong>Settings ▸ Privacy</strong> (<strong>Give tasks to my Assistant</strong>).</li>
+</ul>
 <h2 id="your-scenes">Your scenes</h2>
 <p><code>scene</code> lists the scenes in your Library (which one is open, and whether it has unsaved changes), opens one, or makes a
 new empty scene and opens it. Opening replaces what is on your screen.</p>
@@ -7677,6 +7729,9 @@ new empty scene and opens it. Opening replaces what is on your screen.</p>
 <li>Say nothing, and your tab asks: <strong>Save and open</strong> / <strong>Open without saving</strong> / <strong>Cancel</strong>.</li>
 <li>When other people are in your session, your tab always asks, whatever the request said.</li>
 </ul>
+<p><em>Since 1.89</em> <code>scene</code> also lists the scene's saved versions and this device's checkpoints, names and pins a version,
+and goes back to one. A restore always asks you on your screen first, and with others in the scene everyone accepts it.
+It can rename a scene (the Travel nodes follow) or copy one without opening it.</p>
 <p>Only the host changes the scene of a session: as a guest in someone else's session you are told so, and a viewer
 cannot change it either. After a switch the AI app cannot undo its steps from before it. At most
 4 switches a minute.</p>
@@ -7712,7 +7767,7 @@ cannot change it either. After a switch the AI app cannot undo its steps from be
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    2026-11-29
+    2026-11-30
   </span>
 
     

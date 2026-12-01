@@ -64,7 +64,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Constraints and IK", "url": "https://docs.theprototype.app/constraints-and-ik/", "description": "Select one object and open Inspector ▸ Constraints. Pick a kind from Add a constraint:", "dateModified": "2026-11-23"}</script>
+        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Constraints and IK", "url": "https://docs.theprototype.app/constraints-and-ik/", "description": "Select one object and open Inspector ▸ Constraints. Pick a kind from Add a constraint:", "dateModified": "2026-11-30"}</script>
 </head>
   
   
@@ -1560,6 +1560,24 @@
   <a href="#from-the-flow-graph" class="md-nav__link">
     <span class="md-ellipsis">
       From the flow graph
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#walk-on-legs" class="md-nav__link">
+    <span class="md-ellipsis">
+      Walk on legs
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#servos-and-stroke-stops" class="md-nav__link">
+    <span class="md-ellipsis">
+      Servos and stroke stops
     </span>
   </a>
   
@@ -7492,6 +7510,24 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#walk-on-legs" class="md-nav__link">
+    <span class="md-ellipsis">
+      Walk on legs
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#servos-and-stroke-stops" class="md-nav__link">
+    <span class="md-ellipsis">
+      Servos and stroke stops
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#exporting-bake-constraints" class="md-nav__link">
     <span class="md-ellipsis">
       Exporting: Bake constraints
@@ -7571,6 +7607,18 @@ constraint sends nothing while it runs.</p>
 <td><strong>Chain IK (tail, tentacle)</strong></td>
 <td>Bends a chain of <strong>Joints</strong> (2-16) above the tip towards the target. More <strong>Iterations</strong> = closer, slower.</td>
 </tr>
+<tr>
+<td><strong>Walk on legs (finds the legs)</strong></td>
+<td><em>Since 1.89.</em> Makes a body with legs walk on them. See <a href="#walk-on-legs">Walk on legs</a>.</td>
+</tr>
+<tr>
+<td><strong>Servo (turn or slide to a target)</strong></td>
+<td><em>Since 1.89.</em> Turns or slides a joint to a target angle or length. See <a href="#servos-and-stroke-stops">Servos and stroke stops</a>.</td>
+</tr>
+<tr>
+<td><strong>Stroke stop (a piston between two parts)</strong></td>
+<td><em>Since 1.89.</em> Keeps a piston between its shortest and longest length.</td>
+</tr>
 </tbody>
 </table>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../img/constraints-and-ik/constraints-section.png" data-desc-position="bottom"><img alt="Inspector ▸ Constraints with a Two-bone IK (Tip, Target, Pole, On target) above a Limit rotation on Z from -150 to 0, and Add a constraint at the bottom" src="../img/constraints-and-ik/constraints-section.png"></a></p>
@@ -7604,6 +7652,36 @@ and the lists open with <kbd>Enter</kbd> or <kbd>Space</kbd> and take the arrow 
 </ul>
 <p>Both are local to each computer like <a href="../nodes/setcolor/">Set Color</a>: every peer runs the same graph, so every peer gets
 the same weight and target. When the node stops, the constraint goes back to its own settings.</p>
+<h2 id="walk-on-legs">Walk on legs</h2>
+<!-- 65-walk mac-biped-steps -->
+<p><em>New in 1.89.</em> <strong>Inspector ▸ Constraints ▸ Add ▸ Walk on legs</strong> finds the legs of the selected body (two-legged
+characters, and bodies with four, six or eight legs: a rigged model's bones, or parts you built) and gives each foot an
+IK. Then move the body as you like: along a path, as a player, or with physics. Its feet step onto the ground, up
+slopes and steps and onto moving platforms, and the body rides its feet. A person-sized walker climbs stairs up to
+about 18 cm (60 % of its knee height).</p>
+<ul>
+<li>Tune <strong>stride</strong>, <strong>step height</strong>, <strong>step time</strong> and <strong>tilt</strong>.</li>
+<li>How fast and how high the body goes belongs to whatever moves it (Follow Path, Wander, a player, physics).</li>
+<li><strong>By distance</strong> (the default) steps each foot when the body has carried it a stride, so the gait is the same on every
+  computer. <strong>Same feet for everyone</strong> also plants the feet in the same spots on every computer.</li>
+<li>The <strong>Walk on Legs</strong> flow node switches it on and off, and Claude can set it up too (a bug that crawls, for example).</li>
+</ul>
+<p>Older versions keep the constraint as it is and show the legs at rest.</p>
+<h2 id="servos-and-stroke-stops">Servos and stroke stops</h2>
+<!-- 65-servo -->
+<p><em>New in 1.89.</em> A joint can move to an angle. Give it a <strong>Servo</strong> and it turns (or slides) to the target at its speed and
+with an ease, and every computer plays the same move. 0° is the pose the joint was built in. A <strong>Stroke stop</strong> keeps a
+piston between its shortest and longest length, so the rod never leaves the barrel: put it on the joint that drives the
+piston, after its servo.</p>
+<p>Two flow nodes in the <strong>Animation</strong> group drive them:</p>
+<ul>
+<li><strong>Set Joint Target</strong> moves a servo to a target in degrees (or metres for a slide). Speed 0 uses the servo's own speed.
+  Wire a trigger and it moves on the pulse; unwired, it follows the value. A flow command is this tab's own and is not
+  saved (like Rotate To); a target set in the Inspector, or by Claude, is the saved one. During a game's Pause the servo
+  keeps moving.</li>
+<li><strong>Joint Reached Target</strong> fires when a move ends: the joint arrived, or the stroke stop held it while the move ran out.</li>
+</ul>
+<p>Claude can build both, for example an excavator arm with two servos and two pistons.</p>
 <h2 id="exporting-bake-constraints">Exporting: Bake constraints</h2>
 <p>A GLTF export normally carries the pose you set by hand. Turn on <strong>Bake constraints</strong> in
 <a href="../saving/#save-options">Save options</a> (under <strong>Scene and GLTF files are made for</strong>) to export the pose your
@@ -7634,7 +7712,7 @@ constraints and IK make right now instead. Scenes (<code>.tpscene</code>) and pr
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    2026-11-23
+    2026-11-30
   </span>
 
     

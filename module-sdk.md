@@ -478,6 +478,17 @@ api.letterOf(event)  // the same for a bare letter, or null — use it in your o
                      // handlers so a Cyrillic or Greek layout reaches your shortcuts too
 ```
 
+<!-- mac-play-notices mac-play-stop-walls -->
+**Notices in Play** (*since 1.89*): ordinary toasts are not shown to a player while they play. For anything a player
+must read, pass `play`:
+
+```js
+api.toast('You are now an editor', actions, { play: true })   // also shown to a player in Play
+```
+
+In Play it shows as a card under the Playing banner (also on embeds, play links and the play page), with your module's
+name as its source and at most one button (the first action). The editor's toast keeps every button.
+
 ### Building in the shared scene
 
 ```js

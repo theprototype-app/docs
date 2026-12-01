@@ -374,7 +374,15 @@ Physics uses an **authoritative** model: the peer who starts the run is the only
 - **The fastest device runs the physics** (*since 1.64*). While a simulation runs, every peer reports its frame time;
   when another device is clearly faster (at most 60 % of the runner's frame time, for 3 s), the run moves there —
   bodies keep their speed, and Stop's undo and Reset still go back to where the run began. It never moves to an AI
-  agent's tab or a view-only peer, and not while the runner walks on its own world in Play.
+  agent's tab or a view-only peer. *Since 1.89* it never moves in the middle of Play either: a device that is playing
+  keeps running its own physics even when it is slow, and the run waits until that player leaves Play.
+- **Every player collides with the level** (*since 1.89*). In a shared game, each player's own device keeps them out
+  of walls, gates and steps, and moving objects another device simulates block you where you see them. The
+  simulation itself (falling crates, pushes, joints) still runs on one device. Pickups, sensors, checkpoints and
+  portals are judged by each player's own device for their own player, and counted once. If the player whose device
+  runs the physics leaves, everyone else keeps the level's walls until they leave Play.
+- **Physics stopped in Play** (too slow for this device, or a step that failed) holds you in place instead of letting
+  you walk through every wall, and a card says why, with **Resume** (or <kbd>P</kbd>). Looking around still works.
 - The sim uses a fixed timestep, so it runs at the same speed for everyone even when a browser tab is throttled in the
   background. *Since 1.64* a slow device that runs the physics alone keeps real time too — it takes more catch-up steps
   per frame, sized from what a step costs on that device — instead of falling into slow motion.
