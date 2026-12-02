@@ -23,9 +23,17 @@ What every app needs:
 
 - a theprototype account, signed in on theprototype.app;
 - a theprototype tab that **stays open and in front** while the app works — the tools run there;
-- **Connect Claude** pressed in that tab once (in the AI window, or **Settings ▸ AI ▸ AI apps that
-  work in your scene**). The button is called Connect Claude, and it connects every app you allowed:
-  the chip then names the app that is working, for example **ChatGPT connected · this tab**.
+- **AI building** switched on in that tab: the switch at the top of the AI window (the same control is the
+  **Connect AI** button in **Settings ▸ AI ▸ AI apps that work in your scene**). It works for every app you allowed:
+  the window then reads, for example, **On in this tab · ChatGPT is connected**, and the top-bar chip
+  **ChatGPT connected · this tab**. Switching it off stops the app at once.
+
+**One tab at a time per account: turning it on in another tab moves it there.** This holds across
+browsers and devices signed in to the same account. The tab you switch on in tells you if another tab
+has it (*On in another tab. The AI builds there.*) and offers **Use this tab**; pressing it moves the
+AI there, and the tab you left says *Moved to another tab. This tab is off now.* with its own
+**Use this tab** to bring it back. Nothing moves without that press, and a network blip of the same
+tab never counts as another tab.
 
 When an app signs in, theprototype's approval page names **where it returns**. A badge (Claude,
 ChatGPT) appears only for that app's own exact address. Any other app shows the name it gave itself
@@ -103,7 +111,11 @@ These need an app version that can add a **remote** MCP server with **OAuth sign
 runs local (stdio) servers or takes an API key, it cannot use the connector yet; use a
 [provider](providers.md) for the app's own assistant instead.
 
-### What works where
+### Apps we have tested
+
+The AI window lists no products: it states what an app needs (remote MCP servers with OAuth
+sign-in) and links here.
+
 
 | App | Add the server | Sign in | Build (edit tools) | Screenshots come through | Follows theprototype's instructions | Checked |
 |---|---|---|---|---|---|---|
