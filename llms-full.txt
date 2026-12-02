@@ -28904,9 +28904,17 @@ What every app needs:
 
 - a theprototype account, signed in on theprototype.app;
 - a theprototype tab that **stays open and in front** while the app works — the tools run there;
-- **Connect Claude** pressed in that tab once (in the AI window, or **Settings ▸ AI ▸ AI apps that
-  work in your scene**). The button is called Connect Claude, and it connects every app you allowed:
-  the chip then names the app that is working, for example **ChatGPT connected · this tab**.
+- **AI building** switched on in that tab: the switch at the top of the AI window (the same control is the
+  **Connect AI** button in **Settings ▸ AI ▸ AI apps that work in your scene**). It works for every app you allowed:
+  the window then reads, for example, **On in this tab · ChatGPT is connected**, and the top-bar chip
+  **ChatGPT connected · this tab**. Switching it off stops the app at once.
+
+**One tab at a time per account: turning it on in another tab moves it there.** This holds across
+browsers and devices signed in to the same account. The tab you switch on in tells you if another tab
+has it (*On in another tab. The AI builds there.*) and offers **Use this tab**; pressing it moves the
+AI there, and the tab you left says *Moved to another tab. This tab is off now.* with its own
+**Use this tab** to bring it back. Nothing moves without that press, and a network blip of the same
+tab never counts as another tab.
 
 When an app signs in, theprototype's approval page names **where it returns**. A badge (Claude,
 ChatGPT) appears only for that app's own exact address. Any other app shows the name it gave itself
@@ -28984,7 +28992,10 @@ These need an app version that can add a **remote** MCP server with **OAuth sign
 runs local (stdio) servers or takes an API key, it cannot use the connector yet; use a
 [provider](https://docs.theprototype.app/ai/providers.md) for the app's own assistant instead.
 
-### What works where
+### Apps we have tested
+
+The AI window lists no products: it states what an app needs (remote MCP servers with OAuth
+sign-in) and links here.
 
 | App | Add the server | Sign in | Build (edit tools) | Screenshots come through | Follows theprototype's instructions | Checked |
 |---|---|---|---|---|---|---|
@@ -29037,7 +29048,7 @@ Source: https://docs.theprototype.app/ai/claude-connector/ (Markdown: https://do
 
 # Use theprototype from claude.ai and voice
 
-Add **theprototype** as a connector in claude.ai, press **Connect Claude** in your open
+Add **theprototype** as a connector in claude.ai, switch on **AI building** in your open
 theprototype tab, and talk Claude through building — in a chat on the web or desktop, in the
 Claude phone app, or out loud in voice mode. Claude works **in your own tab, with your own
 access**: everything it does shows up for everyone in your session and can be undone, exactly
@@ -29074,8 +29085,8 @@ like your own edits.
 ## Connect your tab (each time you build)
 
 1. Open theprototype.app, sign in, and open or join the scene you want to work on.
-2. Press the **AI** button and press **Connect Claude** (also in **Settings ▸ AI ▸ Connected apps**).
-   A chip reads **Claude connected · this tab**. The AI button always opens the Chat window on its **Assistant** tab
+2. Press the **AI** button and switch on **AI building** (also **Connect AI** in **Settings ▸ AI ▸ Connected apps**).
+   The window reads **On in this tab · Claude is connected** and a chip **Claude connected · this tab**. The AI button always opens the Chat window on its **Assistant** tab
    (since 1.65 the AI assistant is a tab of the one Chat window); signed out,
    the same card offers **Sign in to connect**, which opens your profile menu at the top right, the one place to
    sign in. With no AI provider set up, the window also offers **Use your own AI provider** (**Open settings**).
@@ -29090,8 +29101,10 @@ like your own edits.
 2. **Add to Claude** adds the connector in claude.ai — **once only**.
 3. **How it works** opens **this page**.
 
-One tab at a time: pressing Connect Claude in a second tab asks first, then moves the connection
-there. If your network blips, the tab reconnects by itself.
+One tab at a time per account: turning it on in another tab moves it there. The second tab first
+says *On in another tab. The AI builds there.*; **Use this tab** moves it, and the first tab says
+*Moved to another tab. This tab is off now.* If your network blips, the tab reconnects by itself.
+See [Use any AI](https://docs.theprototype.app/ai/use-any-ai.md#ai-apps-that-work-in-your-scene-the-connector).
 
 !!! warning "Keep the tab open — and in front"
     Claude's tools run in that tab. If you close it, Claude answers *"No theprototype tab is
@@ -29522,8 +29535,8 @@ Claude reads its tool list when it connects, so it sees these after the connecto
 
 ## Stop it
 
-- **Disconnect** (next to the chip, or in **Settings ▸ AI ▸ Connected apps**) stops Claude at once, including
-  a step it is in the middle of. Press Connect Claude again to continue.
+- Switching **AI building** off (or **Disconnect** next to the chip, or in **Settings ▸ AI ▸ Connected apps**) stops
+  Claude at once, including a step it is in the middle of. Switch it on again to continue.
 - **Revoke** in **Settings ▸ AI ▸ Connected apps** removes the connector's access to your account
   completely; the AI app (claude.ai) has to be approved again before it can work in any tab. **Disconnect
   everything** there does it for every connected app at once. You can also remove the connector in claude.ai's
