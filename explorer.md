@@ -147,6 +147,8 @@ Right-click a file ▸ **Share with peers**, or a folder ▸ **Share folder**, a
 
 Every card carries a small dot that says whose it is: teal for a file you shared, sky blue for a peer's, a hollow ring for one that is no longer shared but still yours. A dot in the top corner means the file is shared but its bytes are not on your device yet — open it, or right-click ▸ **Download from peers**.
 
+The Explorer says who shared a file, and asks before downloading file types that can run code.
+
 ### Ask before sharing
 
 Add a file while you are connected and a strip appears below the Library: *Share "‹name›" with the session?* with **Share** and **Keep local**. Connecting with a library full of local files asks once for all of them (*Share your 12 files with the session?*), and there **Stash mine** is the third choice. Tick **Apply to all my files, now and from now on** to make it a rule — everything you add from now on is shared, or nothing is and you are not asked again. **File settings** opens the same rule in Settings.

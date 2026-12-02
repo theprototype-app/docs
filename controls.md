@@ -296,18 +296,19 @@ builds its own grid.
 *Figure: <kbd>1</kbd> Move, <kbd>2</kbd> Rotate, <kbd>3</kbd> Scale in the **Separate** gizmo style — the same buttons are on the bottom bar.*
 ### Gizmo styles
 
-*New in 1.79.* The handles come in five styles. **Settings ▸ Scene ▸ Gizmo ▸ Gizmo style**:
+*New in 1.79.* The handles come in four styles. **Settings ▸ Controls ▸ Gizmo ▸ Gizmo style** (*since 1.90*; the
+Gizmo card was in Settings ▸ Scene before):
 
 | Style | What you get |
 |---|---|
-| **Auto** (the default) | **All in one** with a mouse or a pen, **Touch puck** on a touch screen |
+| **All in one** (the default) | arrows, plane squares, rings and resize cubes together, plus a centre knob (<kbd>Shift</kbd> + the knob moves freely) |
+| **Puck** | the touch puck, made for a thumb: slide the ground disc to move, the lift arrow raises, the ring turns and the knob resizes evenly; tap the disc for the per-axis handles |
 | **Separate** | the classic gizmo: one tool's handles at a time (the picture above) |
-| **All in one** | arrows, plane squares, rings and resize cubes together, plus a centre knob (<kbd>Shift</kbd> + the knob moves freely) |
-| **Touch puck** | made for a thumb: slide the ground disc to move, the lift arrow raises, the ring turns and the knob resizes evenly; tap the disc for the per-axis handles |
 | **Box** | a box at the object's size: a face arrow pushes or pulls one side (the opposite side stays), a corner resizes evenly about the opposite corner, the arc turns it, and the size (*W × H × D m*) shows while you drag |
 
-So with a mouse you now get **All in one** unless you pick another style; pick **Separate** for the gizmo of earlier
-versions. **Handle size** (Small / Medium / Large) makes every handle smaller or bigger, and **Show** switches off the handle kinds
+*Since 1.90* **All in one** is the default on every device. A phone or tablet that had the touch puck by default now
+shows the All in one gizmo; the puck is still there, in **Gizmo style**. A style you picked yourself is kept. Pick
+**Separate** for the gizmo of earlier versions. **Handle size** (Small / Medium / Large) makes every handle smaller or bigger, and **Show** switches off the handle kinds
 you do not want in the style you use. These are settings of **this device**: nobody else sees your style, and a drag
 does exactly what it did before (one undo step, the same live update for everyone in the session). The gizmo is not
 shown in VR.
@@ -315,8 +316,33 @@ shown in VR.
 **Press a tool again to step its handles.** Pressing <kbd>1</kbd> / <kbd>2</kbd> / <kbd>3</kbd> — or the Move, Rotate
 or Scale button — on the tool that is already active steps it: **that tool's handles → all in one → hidden** → that
 tool's handles again. The button shows small corner ticks while it is on all in one and is dimmed while hidden; picking
-another tool always lands on that tool's own handles. In the All in one, Touch puck and Box styles the buttons filter
+another tool always lands on that tool's own handles. In the All in one, Puck and Box styles the buttons filter
 the handles by tool, and these styles start on all in one.
+
+**On a phone or tablet** (*since 1.90*) All in one starts with the current tool's handles only, each one big enough
+for a finger. Tap the round knob in the middle to switch between Move, Rotate and Scale. Press the tool button again
+to see every handle at once. With a mouse nothing changes.
+
+**Axis chips on the puck** (*since 1.90*). Next to the orientation chip the puck has chips for **X**, **Y**, **Z**
+and the **XY**, **YZ**, **XZ** planes. Pick one and the puck moves, turns and resizes only along it; an axis shows as
+a line through the object. Pick it again to drag freely.
+
+### Gizmo orientation
+
+*New in 1.90.* The orientation decides which axes the handles follow:
+
+| Orientation | The handles follow |
+|---|---|
+| **World** | the world axes |
+| **Local** | the object's own axes |
+| **Face** | a face you click, on this object or another one |
+| **Custom** | a frame you turn yourself |
+
+Pick it in the Inspector, under **Gizmo orientation**, or on the chip beside the gizmo. It is yours for the session:
+it is not saved and nobody else gets it. Typed values keep their meaning.
+
+Resize along a direction that is not the object's own is not offered. You get the even resize, and the line *Scale
+along this direction needs Deform or Edit Mesh*.
 
 **Press a tool button and drag** to transform at once: press on Move, Rotate or Scale, drag away from the button, and
 the selection moves, turns or resizes as you drag; let go to keep it. It works on the bottom bar and on the phone's

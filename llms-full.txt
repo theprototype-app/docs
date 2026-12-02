@@ -57,6 +57,15 @@ with a contributing guide and an `llms.txt` for coding agents.
 
 ## What's new
 
+**1.90 — Play your way.** Play can start where you are, where you look, or at the scene's start point:
+[Play starts from](https://docs.theprototype.app/play-here.md#play-starts-from) is a choice kept on this device. Published games, play links, guests
+and VR always start at the scene's start point. People you let in as viewers can now
+[play your game with you](https://docs.theprototype.app/connection.md#the-request-and-how-it-ends), and in a scene that is not a game the host can
+answer a join request without leaving Play. The gizmo is [All in one](https://docs.theprototype.app/controls.md#gizmo-styles) on every device, with
+the puck in Settings ▸ Controls ▸ Gizmo style; on phones and tablets it starts with the current tool's handles, each
+one big enough for a finger. New: a [gizmo orientation](https://docs.theprototype.app/controls.md#gizmo-orientation) (World, Local, Face, Custom)
+and axis chips on the puck.
+
 **1.89 — Walls for every player.** In a shared game, every player now collides with the level's walls, gates and
 steps on their own device, not only the player whose device runs the physics, and a player who started inside a floor
 stands on it at once ([how it stays in sync](https://docs.theprototype.app/physics.md#how-it-stays-in-sync)). Notices a player must read (a guest
@@ -165,7 +174,7 @@ mesh finishes about three times faster. AI agents can bisect and smooth-subdivid
   style); [Move now, Rotate now, Resize now](https://docs.theprototype.app/controls.md#move-now-rotate-now-resize-now) with axis locks and typed
   numbers, in the 3D view, the UV editor and Edit Mesh; Fly with WASD and Fly direction; and
   [new gizmo styles](https://docs.theprototype.app/controls.md#gizmo-styles) — with a mouse you now get **All in one**, on a touch screen the
-  **Touch puck** (Settings ▸ Scene ▸ Gizmo picks **Separate** for the classic one). Press a tool again to step its
+  **Touch puck** (Settings ▸ Controls ▸ Gizmo picks **Separate** for the classic one). Press a tool again to step its
   handles; press a tool button and drag to transform at once.
 - **Painting and the UV editor**: [pen pressure](https://docs.theprototype.app/uv-editor.md#pen-pressure) tints with Opacity and gains Size +
   opacity, brushes gain [Spacing and Smoothing](https://docs.theprototype.app/uv-editor.md#spacing-and-smoothing), and
@@ -1281,18 +1290,19 @@ builds its own grid.
 *Figure: <kbd>1</kbd> Move, <kbd>2</kbd> Rotate, <kbd>3</kbd> Scale in the **Separate** gizmo style — the same buttons are on the bottom bar.*
 ### Gizmo styles
 
-*New in 1.79.* The handles come in five styles. **Settings ▸ Scene ▸ Gizmo ▸ Gizmo style**:
+*New in 1.79.* The handles come in four styles. **Settings ▸ Controls ▸ Gizmo ▸ Gizmo style** (*since 1.90*; the
+Gizmo card was in Settings ▸ Scene before):
 
 | Style | What you get |
 |---|---|
-| **Auto** (the default) | **All in one** with a mouse or a pen, **Touch puck** on a touch screen |
+| **All in one** (the default) | arrows, plane squares, rings and resize cubes together, plus a centre knob (<kbd>Shift</kbd> + the knob moves freely) |
+| **Puck** | the touch puck, made for a thumb: slide the ground disc to move, the lift arrow raises, the ring turns and the knob resizes evenly; tap the disc for the per-axis handles |
 | **Separate** | the classic gizmo: one tool's handles at a time (the picture above) |
-| **All in one** | arrows, plane squares, rings and resize cubes together, plus a centre knob (<kbd>Shift</kbd> + the knob moves freely) |
-| **Touch puck** | made for a thumb: slide the ground disc to move, the lift arrow raises, the ring turns and the knob resizes evenly; tap the disc for the per-axis handles |
 | **Box** | a box at the object's size: a face arrow pushes or pulls one side (the opposite side stays), a corner resizes evenly about the opposite corner, the arc turns it, and the size (*W × H × D m*) shows while you drag |
 
-So with a mouse you now get **All in one** unless you pick another style; pick **Separate** for the gizmo of earlier
-versions. **Handle size** (Small / Medium / Large) makes every handle smaller or bigger, and **Show** switches off the handle kinds
+*Since 1.90* **All in one** is the default on every device. A phone or tablet that had the touch puck by default now
+shows the All in one gizmo; the puck is still there, in **Gizmo style**. A style you picked yourself is kept. Pick
+**Separate** for the gizmo of earlier versions. **Handle size** (Small / Medium / Large) makes every handle smaller or bigger, and **Show** switches off the handle kinds
 you do not want in the style you use. These are settings of **this device**: nobody else sees your style, and a drag
 does exactly what it did before (one undo step, the same live update for everyone in the session). The gizmo is not
 shown in VR.
@@ -1300,8 +1310,33 @@ shown in VR.
 **Press a tool again to step its handles.** Pressing <kbd>1</kbd> / <kbd>2</kbd> / <kbd>3</kbd> — or the Move, Rotate
 or Scale button — on the tool that is already active steps it: **that tool's handles → all in one → hidden** → that
 tool's handles again. The button shows small corner ticks while it is on all in one and is dimmed while hidden; picking
-another tool always lands on that tool's own handles. In the All in one, Touch puck and Box styles the buttons filter
+another tool always lands on that tool's own handles. In the All in one, Puck and Box styles the buttons filter
 the handles by tool, and these styles start on all in one.
+
+**On a phone or tablet** (*since 1.90*) All in one starts with the current tool's handles only, each one big enough
+for a finger. Tap the round knob in the middle to switch between Move, Rotate and Scale. Press the tool button again
+to see every handle at once. With a mouse nothing changes.
+
+**Axis chips on the puck** (*since 1.90*). Next to the orientation chip the puck has chips for **X**, **Y**, **Z**
+and the **XY**, **YZ**, **XZ** planes. Pick one and the puck moves, turns and resizes only along it; an axis shows as
+a line through the object. Pick it again to drag freely.
+
+### Gizmo orientation
+
+*New in 1.90.* The orientation decides which axes the handles follow:
+
+| Orientation | The handles follow |
+|---|---|
+| **World** | the world axes |
+| **Local** | the object's own axes |
+| **Face** | a face you click, on this object or another one |
+| **Custom** | a frame you turn yourself |
+
+Pick it in the Inspector, under **Gizmo orientation**, or on the chip beside the gizmo. It is yours for the session:
+it is not saved and nobody else gets it. Typed values keep their meaning.
+
+Resize along a direction that is not the object's own is not offered. You get the even resize, and the line *Scale
+along this direction needs Deform or Edit Mesh*.
 
 **Press a tool button and drag** to transform at once: press on Move, Rotate or Scale, drag away from the button, and
 the selection moves, turns or resizes as you drag; let go to keep it. It works on the bottom bar and on the phone's
@@ -3264,7 +3299,7 @@ Custom themes are saved in this browser. To use one on another device, copy the 
 - **Render mode** — Shaded, Shaded + AO or Wireframe, per device (<kbd>Z</kbd> cycles them), and since 1.79 the
   **Draw as** modes for checking a model, in the Preview menu at the top right of the 3D view: see
   [Camera & View](https://docs.theprototype.app/camera.md#render-mode-view).
-- **Gizmo** — the style and size of the transform handles: **Settings ▸ Scene ▸ Gizmo** (see
+- **Gizmo** — the style and size of the transform handles: **Settings ▸ Controls ▸ Gizmo** (see
   [Gizmo styles](https://docs.theprototype.app/controls.md#gizmo-styles)).
 - **Toolbar** — which buttons the bottom bar shows, in what order and where: see [The toolbar](https://docs.theprototype.app/controls.md#the-toolbar).
 - **FPS and draw calls** — a small counter in any mode: **Settings ▸ Interface ▸ Viewport ▸ Show FPS + draw calls**.
@@ -3651,7 +3686,8 @@ cache uses the older Cache Storage, and where neither exists everything download
 | Require approval to join | new in 1.76 | **Connection ▸ Require approval to join** — this session only, off when you leave; see [Blocking a guest](https://docs.theprototype.app/connection.md#blocking-a-guest) |
 | New sign-in alerts · Your data | new in 1.76 | **Account ▸ Email ▸ New sign-in alerts** and **Account ▸ Your data**, on theprototype.app; see [Your account and data](https://docs.theprototype.app/account-and-data.md) |
 | Keymap preset · Fly with WASD · Fly direction | new in 1.79 | **Shortcuts ▸ Keymap** — **ThePrototype** (the default) / **Blender style** / **Unity / Maya style**, and the two fly rows, this device only; see [Keymap presets](https://docs.theprototype.app/controls.md#keymap-presets) |
-| Gizmo style · Handle size · Show | new in 1.79 | **Scene ▸ Gizmo** — **Auto** (the default: All in one with a mouse, Touch puck on touch) / **Separate** / **All in one** / **Touch puck** / **Box**, this device only; see [Gizmo styles](https://docs.theprototype.app/controls.md#gizmo-styles) |
+| Gizmo style · Handle size · Show | new in 1.79, in **Scene ▸ Gizmo** (until 1.89) | **Controls ▸ Gizmo** — **All in one** (the default on every device) / **Puck** / **Separate** / **Box**, this device only; see [Gizmo styles](https://docs.theprototype.app/controls.md#gizmo-styles) |
+| Play starts from | new in 1.90 | **Scene ▸ Play ▸ Play starts from** — **Start point** / **Where I am** / **Where I look**, this device only; see [Play starts from](https://docs.theprototype.app/play-here.md#play-starts-from) |
 | Haptic tick | Touch controls (until 1.78) | **Touch controls ▸ Touch feedback** — **Off** / **Light** / **Medium** / **Strong** and four switches, this device only; your old choice carries over. See [Touch feedback](https://docs.theprototype.app/touch-controls.md#touch-feedback) |
 | Pen only draws | new in 1.79 | **Controls ▸ Pen and touch** — on by default, this device only; also in the UV editor's Brush panel. See [Touch](https://docs.theprototype.app/uv-editor.md#touch) |
 | Shadow quality · Scene shadow quality | the Shadow quality row, now with a second | **Scene ▸ Performance ▸ Shadow quality** caps what this device draws; **Scene shadow quality** opens **Configure Scene ▸ Lights**, where the scene's own level is set for everyone. See [Shadow quality](https://docs.theprototype.app/camera.md#shadow-quality) |
@@ -4324,6 +4360,14 @@ A connection request waits for the host. Three things can end it, and each one s
 - **Nobody answers** — after **90 seconds** the request cancels itself on both sides and offers **Try again**, instead of sitting on *Requesting* for ever.
 
 While it is open the requester sees a countdown beside *Requesting*, and your card says how long that person has been waiting (*asked 34s ago*). An expired card can still be approved — approving simply dials them back. Dialling somebody who is not online ends the request too, rather than leaving it up beside a toast saying they are unreachable. If a connection is stuck, the panel offers a **Retry** that closes the stale link and reconnects.
+
+**Viewers can play** (*since 1.90*). While you are in Play, people you let in as viewers can collect pickups, score
+and set off trigger zones; they still cannot edit, and per-player zones and clicks do not count for them yet.
+
+**Answering while you play** (*since 1.90*). In a scene that is not a game, press <kbd>Esc</kbd> while you play: a
+short menu opens with **Join requests**, where **Admit** and **Decline** work by keyboard, mouse or gamepad. **Admit**
+lets the person in as a viewer. In a game the pause menu has the same page: see
+[Joining while you play](https://docs.theprototype.app/make-it-feel-like-a-real-game.md#joining-while-you-play).
 
 **When a guest approves someone** (*since 1.54.1*). A guest's **Approve** lets that person in at the guest only. The
 host decides for itself, with its own settings: an approval card of its own, or no card where the room lets people in
@@ -5130,6 +5174,8 @@ Oversized **scenes** are held at the door too, with their own ask — see
 Right-click a file ▸ **Share with peers**, or a folder ▸ **Share folder**, and everyone in the session gets it — in the same place in their tree. A shared folder shares whatever you drop into it later; **Unshare** on one file inside it takes that one back out, and the app remembers that decision over any rule. Unsharing never deletes anybody's copy.
 
 Every card carries a small dot that says whose it is: teal for a file you shared, sky blue for a peer's, a hollow ring for one that is no longer shared but still yours. A dot in the top corner means the file is shared but its bytes are not on your device yet — open it, or right-click ▸ **Download from peers**.
+
+The Explorer says who shared a file, and asks before downloading file types that can run code.
 
 ### Ask before sharing
 
@@ -22945,14 +22991,35 @@ It is the quickest way to try one corner of a big level without walking there fr
 
 ## Where you land
 
-- **Across the floor:** always where the camera is, facing your view (the camera's heading; looking straight down
+- **Across the floor:** where the camera is, facing your view (the camera's heading; looking straight down
   still faces the way the top of the screen points).
-- **Height:** on a *grounded* scene (the default) your eyes stay at the scene's eye height. With flying allowed, or a
-  walk controller with physics running, the player stands on the surface under the camera.
+- **Height:** the player stands on the surface under the camera. *Since 1.90* that works on roofs, raised floors and
+  hills too.
 - **Nothing under the camera** (you are looking out over the edge of the world): the scene's own spawn.
-- **One round only.** The next ordinary **Play** uses the scene's spawn again.
+- **One round only.** The next ordinary **Play** starts from your [Play starts from](#play-starts-from) choice.
+
+*Since 1.90* Play here follows the view choice you picked last in [Play starts from](#play-starts-from): after
+**Where I look** it starts on the surface at the centre of your view.
 
 Play is a sandbox, as always: what changes during Play is not kept.
+
+## Play starts from
+
+*New in 1.90.* An ordinary **Play** can start in three places. You choose:
+
+| Choice | Play starts |
+|---|---|
+| **Start point** | at the scene's start point, where the game puts a player. A scene without one starts where you are |
+| **Where I am** | on the surface under your view |
+| **Where I look** | on the surface at the centre of your view |
+
+The choice is kept on this device. You find it in three places:
+
+- the **Play** button's right-click menu (long-press on a phone), under *Play starts from*;
+- **Settings ▸ Scene ▸ Play ▸ Play starts from**;
+- **Configure Scene ▸ Play ▸ Play starts from**, marked *Only you*.
+
+Published games, play links, guests and VR always start at the scene's start point.
 
 
 ---
@@ -23757,6 +23824,10 @@ gains **Continue**.
 
 When someone asks to join while you host and play, a small card appears over the game. Press **Esc** (or **Start**)
 and pick **Join requests** to let them in or say no, without leaving the game. The game keeps running for everyone.
+
+A scene that is not a game has this too: while you play it, **Esc** opens a short menu with **Join requests**.
+**Admit** and **Decline** work by keyboard, mouse or gamepad. **Admit** lets the person in as a viewer, and
+[viewers can play](https://docs.theprototype.app/connection.md#the-request-and-how-it-ends) your game with you.
 
 **Auto-admit while playing** (Game menus) lets people in by itself while you host and play, and says who came in. AI
 agents and people you blocked always ask, even with it on, and so does everyone while **Require approval to join**

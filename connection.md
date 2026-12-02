@@ -195,6 +195,14 @@ A connection request waits for the host. Three things can end it, and each one s
 
 While it is open the requester sees a countdown beside *Requesting*, and your card says how long that person has been waiting (*asked 34s ago*). An expired card can still be approved — approving simply dials them back. Dialling somebody who is not online ends the request too, rather than leaving it up beside a toast saying they are unreachable. If a connection is stuck, the panel offers a **Retry** that closes the stale link and reconnects.
 
+**Viewers can play** (*since 1.90*). While you are in Play, people you let in as viewers can collect pickups, score
+and set off trigger zones; they still cannot edit, and per-player zones and clicks do not count for them yet.
+
+**Answering while you play** (*since 1.90*). In a scene that is not a game, press <kbd>Esc</kbd> while you play: a
+short menu opens with **Join requests**, where **Admit** and **Decline** work by keyboard, mouse or gamepad. **Admit**
+lets the person in as a viewer. In a game the pause menu has the same page: see
+[Joining while you play](https://docs.theprototype.app/make-it-feel-like-a-real-game.md#joining-while-you-play).
+
 **When a guest approves someone** (*since 1.54.1*). A guest's **Approve** lets that person in at the guest only. The
 host decides for itself, with its own settings: an approval card of its own, or no card where the room lets people in
 automatically (an open room, or *Allow guests to join automatically*). A guest's **Copy your invite link**

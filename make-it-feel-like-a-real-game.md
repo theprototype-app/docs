@@ -76,6 +76,10 @@ gains **Continue**.
 When someone asks to join while you host and play, a small card appears over the game. Press **Esc** (or **Start**)
 and pick **Join requests** to let them in or say no, without leaving the game. The game keeps running for everyone.
 
+A scene that is not a game has this too: while you play it, **Esc** opens a short menu with **Join requests**.
+**Admit** and **Decline** work by keyboard, mouse or gamepad. **Admit** lets the person in as a viewer, and
+[viewers can play](https://docs.theprototype.app/connection.md#the-request-and-how-it-ends) your game with you.
+
 **Auto-admit while playing** (Game menus) lets people in by itself while you host and play, and says who came in. AI
 agents and people you blocked always ask, even with it on, and so does everyone while **Require approval to join**
 (Settings ▸ Connection) is on.
