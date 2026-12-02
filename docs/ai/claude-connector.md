@@ -1,6 +1,6 @@
 # Use theprototype from claude.ai and voice
 
-Add **theprototype** as a connector in claude.ai, press **Connect Claude** in your open
+Add **theprototype** as a connector in claude.ai, switch on **AI building** in your open
 theprototype tab, and talk Claude through building — in a chat on the web or desktop, in the
 Claude phone app, or out loud in voice mode. Claude works **in your own tab, with your own
 access**: everything it does shows up for everyone in your session and can be undone, exactly
@@ -37,8 +37,8 @@ like your own edits.
 ## Connect your tab (each time you build)
 
 1. Open theprototype.app, sign in, and open or join the scene you want to work on.
-2. Press the **AI** button and press **Connect Claude** (also in **Settings ▸ AI ▸ Connected apps**).
-   A chip reads **Claude connected · this tab**. The AI button always opens the Chat window on its **Assistant** tab
+2. Press the **AI** button and switch on **AI building** (also **Connect AI** in **Settings ▸ AI ▸ Connected apps**).
+   The window reads **On in this tab · Claude is connected** and a chip **Claude connected · this tab**. The AI button always opens the Chat window on its **Assistant** tab
    (since 1.65 the AI assistant is a tab of the one Chat window); signed out,
    the same card offers **Sign in to connect**, which opens your profile menu at the top right, the one place to
    sign in. With no AI provider set up, the window also offers **Use your own AI provider** (**Open settings**).
@@ -57,8 +57,10 @@ The AI window's Connect Claude card, before you sign in.
 3. **How it works** opens **this page**.
 </div>
 
-One tab at a time: pressing Connect Claude in a second tab asks first, then moves the connection
-there. If your network blips, the tab reconnects by itself.
+One tab at a time per account: turning it on in another tab moves it there. The second tab first
+says *On in another tab. The AI builds there.*; **Use this tab** moves it, and the first tab says
+*Moved to another tab. This tab is off now.* If your network blips, the tab reconnects by itself.
+See [Use any AI](use-any-ai.md#ai-apps-that-work-in-your-scene-the-connector).
 
 !!! warning "Keep the tab open — and in front"
     Claude's tools run in that tab. If you close it, Claude answers *"No theprototype tab is
@@ -489,8 +491,8 @@ Claude reads its tool list when it connects, so it sees these after the connecto
 
 ## Stop it
 
-- **Disconnect** (next to the chip, or in **Settings ▸ AI ▸ Connected apps**) stops Claude at once, including
-  a step it is in the middle of. Press Connect Claude again to continue.
+- Switching **AI building** off (or **Disconnect** next to the chip, or in **Settings ▸ AI ▸ Connected apps**) stops
+  Claude at once, including a step it is in the middle of. Switch it on again to continue.
 - **Revoke** in **Settings ▸ AI ▸ Connected apps** removes the connector's access to your account
   completely; the AI app (claude.ai) has to be approved again before it can work in any tab. **Disconnect
   everything** there does it for every connected app at once. You can also remove the connector in claude.ai's
