@@ -14084,6 +14084,11 @@ that <kbd>Enter</kbd> sends it.
 **What is sent:** the picture, your note and boxes, the app version and your device (and the frame data, if ticked),
 with your account only when **Send as** is ticked. Nothing leaves the device unless you press **Send**.
 
+The report also carries the scene's budget lines: the device profile they were judged by (`phone`, `vr` or `desktop`),
+the worst tier, and each budget with its value. *Changed in 1.89.1:* a phone is judged by phone limits (it used to
+read `vr`), and when the frame time is your display's own refresh the frame row is left unjudged, with a `display`
+line that says the display caps the frame rate.
+
 ## Profiling the headset from the desktop
 
 A headset is where the budget matters and where the Profiler is hardest to read, so you can
