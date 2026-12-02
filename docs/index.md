@@ -52,6 +52,15 @@ with a contributing guide and an `llms.txt` for coding agents.
 
 ## What's new
 
+**1.90 — Play your way.** Play can start where you are, where you look, or at the scene's start point:
+[Play starts from](play-here.md#play-starts-from) is a choice kept on this device. Published games, play links, guests
+and VR always start at the scene's start point. People you let in as viewers can now
+[play your game with you](connection.md#the-request-and-how-it-ends), and in a scene that is not a game the host can
+answer a join request without leaving Play. The gizmo is [All in one](controls.md#gizmo-styles) on every device, with
+the puck in Settings ▸ Controls ▸ Gizmo style; on phones and tablets it starts with the current tool's handles, each
+one big enough for a finger. New: a [gizmo orientation](controls.md#gizmo-orientation) (World, Local, Face, Custom)
+and axis chips on the puck.
+
 **1.89 — Walls for every player.** In a shared game, every player now collides with the level's walls, gates and
 steps on their own device, not only the player whose device runs the physics, and a player who started inside a floor
 stands on it at once ([how it stays in sync](physics.md#how-it-stays-in-sync)). Notices a player must read (a guest
@@ -160,7 +169,7 @@ mesh finishes about three times faster. AI agents can bisect and smooth-subdivid
   style); [Move now, Rotate now, Resize now](controls.md#move-now-rotate-now-resize-now) with axis locks and typed
   numbers, in the 3D view, the UV editor and Edit Mesh; Fly with WASD and Fly direction; and
   [new gizmo styles](controls.md#gizmo-styles) — with a mouse you now get **All in one**, on a touch screen the
-  **Touch puck** (Settings ▸ Scene ▸ Gizmo picks **Separate** for the classic one). Press a tool again to step its
+  **Touch puck** (Settings ▸ Controls ▸ Gizmo picks **Separate** for the classic one). Press a tool again to step its
   handles; press a tool button and drag to transform at once.
 - **Painting and the UV editor**: [pen pressure](uv-editor.md#pen-pressure) tints with Opacity and gains Size +
   opacity, brushes gain [Spacing and Smoothing](uv-editor.md#spacing-and-smoothing), and
