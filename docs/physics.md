@@ -385,7 +385,7 @@ Physics uses an **authoritative** model: the peer who starts the run is the only
 - **One run at a time** — if someone else is simulating, your play button is disabled and a toast names who's running it.
 - **Two people pressing play at the same moment** both start a run for an instant; the one with the lower peer id keeps it, and the other sees *"‹name› is simulating too — handing the physics over (lower id keeps it)"*.
 - **Someone joining mid-run is told the run is happening**, so their grab and their [knock](#the-knock) work from the first second instead of after the next restart.
-- **Watching peers interpolate.** The simulating peer sends about ten poses a second per moving body; everyone else eases between them instead of snapping, so a fast throw looks smooth rather than stepped. It costs nothing on the wire and never changes *where* an object ends up — only how it gets there.
+- **Watching peers interpolate.** The simulating peer sends about ten poses a second per moving body; everyone else eases between them instead of snapping, so a fast throw looks smooth rather than stepped. It costs nothing on the wire and never changes *where* an object ends up — only how it gets there. *Since 1.91* this holds on a screen that draws slowly too (a background tab, a slow device): bodies no longer crawl and jump there.
 - **A throw you make is applied exactly.** When you are not the peer running the simulation, releasing an object sends the release velocity itself, so the object leaves your hand immediately and in the direction you threw it rather than being reconstructed from position updates.
 - **The fastest device runs the physics** (*since 1.64*). While a simulation runs, every peer reports its frame time;
   when another device is clearly faster (at most 60 % of the runner's frame time, for 3 s), the run moves there —
@@ -397,6 +397,11 @@ Physics uses an **authoritative** model: the peer who starts the run is the only
   simulation itself (falling crates, pushes, joints) still runs on one device. Pickups, sensors, checkpoints and
   portals are judged by each player's own device for their own player, and counted once. If the player whose device
   runs the physics leaves, everyone else keeps the level's walls until they leave Play.
+- **Another player takes over when the host leaves** (*since 1.91*). In a shared game, when the player whose device
+  runs the physics leaves (closes the tab, reloads or loses the connection), another player in the game takes over:
+  moving objects keep moving, and the game's counters, sensors and scores keep going. After a lost connection the game
+  resumes after 15-25 s and says *"The game's host left. ‹name› now runs it."* Viewers never take it over; a room with
+  only viewers left pauses and says so.
 - **Physics stopped in Play** (too slow for this device, or a step that failed) holds you in place instead of letting
   you walk through every wall, and a card says why, with **Resume** (or <kbd>P</kbd>). Looking around still works.
 - The sim uses a fixed timestep, so it runs at the same speed for everyone even when a browser tab is throttled in the

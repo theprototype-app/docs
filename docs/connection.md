@@ -235,7 +235,7 @@ Selecting an object **locks it** so two people can't fight over the same thing:
 
 - The person holding an object shows as a small avatar over it, and Properties says **‹name› is editing this**
   (read-only, with **Request**). The Object list row says **Held by ‹name›**.
-- To take over, press **Request** (or **Request control** in the object's right-click menu); the holder gets an Approve/Deny prompt.
+- To take over, press **Request** (or **Request control** in the object's right-click menu); the holder gets an Approve/Deny prompt, which stays until they answer (*since 1.91*).
 - The host can switch the room to **Only while editing**: selecting then takes nothing, and an object is held from your
   first change until about 3 seconds after the last.
 

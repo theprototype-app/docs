@@ -85,6 +85,8 @@ Triggers feed the [Object Selector](nodes/objectselector.md), never the reverse.
 **into** On Click — or On Grab, On Hit, On Impact, On Enter / On Exit, Animation Finished / Marker / State — means the
 trigger never fires. *Since 1.64* such a wire is drawn **dashed red** with a warning chip. The chip explains the
 problem and offers **Reverse wire**, which fixes it in one undo step; the wire's right-click menu offers Reverse as well.
+*Since 1.91* a wire into an Object Selector that matches no objects offers **Pick the selector** instead: it selects
+that card, so you can change its tag, group or name.
 
 **My click does nothing?** Look for a dashed red wire first, then read the trigger's card: it says why it did not fire
 ([Why did this not fire?](debugger.md#why-did-this-not-fire)).
