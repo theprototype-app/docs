@@ -47,7 +47,8 @@ When the code is good, everything that runs it reloads — on every player's scr
 
 **Unsaved changes are guarded.** Closing a tab with unsaved edits asks first. Closing the whole workspace with unsaved
 files asks **Save all / Don't save / Cancel** — a file whose code has an error is not saved, and the dialog says so.
-Leaving the page with unsaved code shows the browser's warning.
+Leaving the page with unsaved code shows the browser's warning. *Since 1.91* opening a scene with a remembered layout
+no longer closes the Code window over unsaved tabs: Code stays open and a notice tells you why.
 
 **Undo and redo** (<kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Ctrl</kbd>+<kbd>Y</kbd>) step through saved code edits, on every
 peer; an open tab follows them.

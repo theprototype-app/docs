@@ -57,6 +57,20 @@ with a contributing guide and an `llms.txt` for coding agents.
 
 ## What's new
 
+**1.91 — Bones and fixes.** A model you built in the app can
+[get bones](https://docs.theprototype.app/characters-and-motion.md#bones-for-things-you-build) from the connected AI, then bend with clips,
+constraints and [Script nodes that move bones](https://docs.theprototype.app/nodes/script.md#bones). Clips play in
+[layers](https://docs.theprototype.app/characters-and-motion.md#clip-layers): over the current clip, on chosen bones, additive, at a weight. Two new
+constraints, [Damped follow and Spring chain](https://docs.theprototype.app/constraints-and-ik.md#add-a-constraint), make ears trail and tails swing.
+The Explorer takes [SVG drawings](https://docs.theprototype.app/explorer.md#svg-drawings), and [reference images](https://docs.theprototype.app/reference-images.md#change-it) get
+a gizmo, Lay flat, Calibrate scale, flip, crop and grayscale. In a shared game
+[another player takes over](https://docs.theprototype.app/physics.md#how-it-stays-in-sync) when the player running the physics leaves. Accepting a
+session load [keeps a backup](https://docs.theprototype.app/saving.md#accepting-a-load-keeps-a-backup) first, questions someone is waiting on
+[stay on screen](https://docs.theprototype.app/interface.md#dialogs), and the connected AI can
+[fill in the publish form](https://docs.theprototype.app/publish-your-game.md#let-the-ai-fill-it-in) for you to check and publish. Fixes: undo
+brings back every value of a material you switched and the selection of a deleted object, Mac shortcut labels read as
+macOS writes them, and a browser that is too old gets one plain sentence.
+
 **1.90 — Play your way.** Play can start where you are, where you look, or at the scene's start point:
 [Play starts from](https://docs.theprototype.app/play-here.md#play-starts-from) is a choice kept on this device. Published games, play links, guests
 and VR always start at the scene's start point. People you let in as viewers can now
@@ -1007,7 +1021,7 @@ How to move the camera, select and transform objects, and find every keyboard sh
 
 [Try it](https://theprototype.app/)
 
-- **Orbit** — drag with the left mouse button (right-drag also orbits; a quick right-click *tap* opens the context menu instead).
+- **Orbit** — drag with the left mouse button (right-drag also orbits; a quick right-click *tap* opens the context menu instead, when you let go, so a right-drag never opens it).
 - **Zoom** — mouse wheel. A two-finger swipe on a trackpad pans instead; see [The mouse wheel](#the-mouse-wheel) if yours does the wrong thing.
 - **Fly** — hold <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> to pan on the camera's horizontal plane, <kbd>Q</kbd>/<kbd>E</kbd> to fly down/up, hold <kbd>Shift</kbd> for 3× speed. These keys fly only while the 3D view has the keyboard — if a panel has it, click the 3D view first (see [Keys follow the panel you are in](#keys-follow-the-panel-you-are-in)). *Since 1.79* two settings shape it, in **Settings ▸ Shortcuts ▸ Keymap** and in the viewport menu ▸ **View**: **Fly with WASD** — **Always** (the default) or **Only while holding the right mouse button** — and **Fly direction** — **Level** (the default: W / S stay on the horizontal plane) or **Where I look** (W / S follow the view; Q / E still go straight down and up). The fly direction toggle can be given a key in **Settings ▸ Shortcuts**.
 - **Focus** — <kbd>F</kbd> frames the selected object.
@@ -1319,7 +1333,8 @@ to see every handle at once. With a mouse nothing changes.
 
 **Axis chips on the puck** (*since 1.90*). Next to the orientation chip the puck has chips for **X**, **Y**, **Z**
 and the **XY**, **YZ**, **XZ** planes. Pick one and the puck moves, turns and resizes only along it; an axis shows as
-a line through the object. Pick it again to drag freely.
+a line through the object. Pick it again to drag freely. *Since 1.91* dragging from the Move, Rotate or Resize
+button keeps to the picked axis too.
 
 ### Gizmo orientation
 
@@ -1862,6 +1877,10 @@ windows, menus and every setting.
 Shortcuts are inert while you type in a text field and while play mode owns the keyboard. The same list is shown in **Settings ▸ Shortcuts** (<kbd>Ctrl</kbd>+<kbd>/</kbd> opens it directly), where a click on a shortcut's keys rebinds it and **Reset all** puts the defaults back.
 
 The keys in the table are the **3D view's**: they fire while the 3D view has focus. A panel you click in gets its own keys — see [Keys follow the panel you are in](#keys-follow-the-panel-you-are-in).
+
+**On a Mac** (*since 1.91*) shortcut labels read as macOS writes them: <kbd>⌘</kbd> <kbd>⇧</kbd> <kbd>⌥</kbd>
+<kbd>⌃</kbd> in menus, tooltips, the shortcut sheet, **Settings ▸ Shortcuts** and the command palette, and sentences
+say Cmd and Option. Windows and Linux labels are unchanged.
 
 **Every keyboard layout works.** A letter shortcut is matched by the letter printed on the key when there is one — AZERTY, Dvorak and QWERTZ keep their own labels — and by the key's **physical position** otherwise, so <kbd>G</kbd>, <kbd>F</kbd>, <kbd>Ctrl</kbd>+<kbd>Z</kbd> and <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> work on Russian, Greek, Hebrew, Arabic and CJK layouts without switching. Where the browser can tell, **Settings ▸ Shortcuts** shows your layout's own label beside each letter (*п on your layout*); where it cannot, a note says letter shortcuts follow the QWERTY position.
 
@@ -2548,6 +2567,10 @@ discards your edits, leaving a session to join another, exporting everything whe
 for this device. Passive results — *Saved*, *Copied*, *Exported…* — stay [toasts](https://docs.theprototype.app/notifications.md#toasts) and are kept
 in the notification centre. Requests from other people (to load a session, to take control, to see your private scene)
 stay cards in the corner, like connection requests: a dialog would take over your screen from afar.
+
+*Since 1.91* a question someone else is waiting on stays on screen until you answer it: an AI's question (delete these
+files? open that scene?), a request to take control of an object you are editing, and the **Stop** button while you
+render a photo for someone. They used to close by themselves after 15 seconds.
 
 ![Delete this flow? as a dialog over the dimmed screen, with Delete flow in red beside Cancel.](https://docs.theprototype.app/img/interface/dialog-delete-flow.webp)
 *Figure: A confirmation is a dialog over the dimmed screen.*
@@ -4386,7 +4409,7 @@ Selecting an object **locks it** so two people can't fight over the same thing:
 
 - The person holding an object shows as a small avatar over it, and Properties says **‹name› is editing this**
   (read-only, with **Request**). The Object list row says **Held by ‹name›**.
-- To take over, press **Request** (or **Request control** in the object's right-click menu); the holder gets an Approve/Deny prompt.
+- To take over, press **Request** (or **Request control** in the object's right-click menu); the holder gets an Approve/Deny prompt, which stays until they answer (*since 1.91*).
 - The host can switch the room to **Only while editing**: selecting then takes nothing, and an object is held from your
   first change until about 3 seconds after the last.
 
@@ -5057,6 +5080,7 @@ Drag files from your computer anywhere onto the Explorer panel:
 | Kind | Extensions |
 |---|---|
 | Images | png, jpg, webp, heic, heif (see [below](#heic-heif-photos)) |
+| Drawings | svg (cleaned first, see [SVG drawings](#svg-drawings)) |
 | Audio | mp3, wav, ogg |
 | Text / config | txt, json |
 | 3D objects | glb, gltf, obj, stl, fbx |
@@ -5109,6 +5133,19 @@ someone imports a HEIC, and runs off the main thread.
 
 Limits: the longest side is capped at 8192 px; only the primary image of a burst or Live Photo is kept; a damaged file
 is refused with *Could not read <name>: …*. The original `.heic` is not kept in the Library.
+
+### SVG drawings
+
+*New in 1.91.* The Explorer takes `.svg` drawings. Each one is cleaned as it comes in: only plain shapes, gradients,
+clips, masks and text are kept. Scripts, embedded pages, event handlers, links that leave the file and styles are left
+out, and a message says what was left out. A drawing over 2 MB once cleaned, with more than 256 KB of style sheet, or
+with a style sheet that sets too much on too many elements is refused with a message.
+
+- Drag it onto **empty space** in the 3D view to get editable [vector shapes](https://docs.theprototype.app/vector-shapes.md).
+- Drag it onto an **object** to use it as its texture.
+
+A drawing a peer shares arrives cleaned the same way. A connected AI app sees SVG files in the file list; it does not
+read their text.
 
 ### When a model is too heavy
 
@@ -7513,6 +7550,8 @@ version edits its mesh, it becomes a plain mesh for everyone. With an older vers
 - **Import**: drop an `.svg` file on the viewport. Scripts, embedded web pages and links to other sites are taken
   out first; files up to 2 MB, 500 shapes and 40 000 points are read. One shape holds up to 4 000 points: a longer
   path is simplified to fit, and a message says from how many points to how many.
+- **From the Explorer** (*since 1.91*): add the `.svg` to the [Explorer](https://docs.theprototype.app/explorer.md#svg-drawings) and drag it onto
+  empty space for editable shapes, or onto an object to use it as its texture.
 - **Export**: **Shape ▸ Export SVG** saves the selected shapes as an `.svg` file. Importing it again gives the same
   shapes.
 
@@ -8035,6 +8074,19 @@ the way of the objects you are placing.
 - **On the ground / Facing the view**, and **Move here** (or **Face the view**) to re-place it from where you look now.
 - **Share with session** — see below.
 - **Remove** (the bin).
+
+*Since 1.91* each image has real tools too:
+
+- **Move**, **Rotate** and **Scale** put a gizmo on the image, and the pose fields take typed numbers.
+- **Lay flat** turns it to lie face up and **Stand up** turns it upright, each keeping the way it points.
+- **Lock** keeps it where it is. Unlock it to move, turn or scale it again.
+- **Calibrate scale…**: click two points on the image whose real distance you know, then type that distance. The
+  image is scaled to match.
+- **Flip H** and **Flip V** mirror it; **Crop** trims each side (in percent); grayscale shows it in shades of grey, so
+  colour in the scene stands out over it.
+- **Reset** puts the image back as it was when you opened the window. Reference images are not in Undo.
+
+People on older versions see the plain image, without the flip, crop or grayscale.
 
 ## What it is not
 
@@ -9950,6 +10002,18 @@ clip that is playing:
 These settings belong to the character (another character using the same clip file keeps its own).
 *Loop it*, *Trim*, *Split* and *Join* make **new** clip files; the original stays in the Explorer.
 
+### Clip layers
+
+*New in 1.91.* A clip can play **over** the one already playing instead of replacing it: a wave over a walk, a head
+turn over an idle. The row under the clip tools has:
+
+- **layer**: play over the model's current clip.
+- **bones**: bone names, comma separated, each with its whole branch (*Spine* = the upper body). Empty = every bone.
+- **additive**: add the clip as an offset from its first frame, instead of replacing the bones it moves.
+- **weight**: how much of it shows (0 = off, 1 = all of it).
+
+They save, undo and reach everyone like the other clip settings.
+
 ### Split and join (cut a long take into Walk, Turn, Stop)
 
 - Move the **playhead** to preview a moment (only on your screen), set the **in** and **out** markers
@@ -10010,6 +10074,16 @@ Animation window ▸ **Animation states…** opens the states window for the sel
   such as `jump`) and **On Animation State** (a pulse when the character enters a state).
 - The graph is part of the character: it is saved, replicated and exported with it, and every peer
   runs it itself, so a character looks the same for everyone without extra traffic.
+
+## Bones for things you build
+
+*New in 1.91.* A model you made in the app (one mesh, or a group of parts such as a body, head, legs and tail) can get
+a skeleton, so it bends. Ask the connected AI app ("give the dragon bones, with a tail that bends"): it places the
+bones, and the skin weights are worked out for you. It is one step to undo.
+
+After that it is a rigged model like any other: the [Skeleton window](#skeleton-rig-fix-ups) edits it,
+[constraints and IK](https://docs.theprototype.app/constraints-and-ik.md) hold its bones, clips key them, and a
+[Script node can move them](https://docs.theprototype.app/nodes/script.md#bones). People on 1.90 or older receive it as an ordinary rigged import.
 
 ## Animate imported parts
 
@@ -10095,6 +10169,8 @@ Select one object and open **Inspector ▸ Constraints**. Pick a kind from **Add
 | **Walk on legs (finds the legs)** | *Since 1.89.* Makes a body with legs walk on them. See [Walk on legs](#walk-on-legs). |
 | **Servo (turn or slide to a target)** | *Since 1.89.* Turns or slides a joint to a target angle or length. See [Servos and stroke stops](#servos-and-stroke-stops). |
 | **Stroke stop (a piston between two parts)** | *Since 1.89.* Keeps a piston between its shortest and longest length. |
+| **Damped follow (ears after a head)** | *Since 1.91.* Follows the target like Copy transform, but trails it by a set lag, like ears catching up after a turning head. |
+| **Spring chain (a tail that swings)** | *Since 1.91.* The tip and the joints above it swing from how the object moves: a tail, an antenna. |
 
 ![Inspector ▸ Constraints with a Two-bone IK (Tip, Target, Pole, On target) above a Limit rotation on Z from -150 to 0, and Add a constraint at the bottom](https://docs.theprototype.app/img/constraints-and-ik/constraints-section.png)
 
@@ -10936,7 +11012,7 @@ Physics uses an **authoritative** model: the peer who starts the run is the only
 - **One run at a time** — if someone else is simulating, your play button is disabled and a toast names who's running it.
 - **Two people pressing play at the same moment** both start a run for an instant; the one with the lower peer id keeps it, and the other sees *"‹name› is simulating too — handing the physics over (lower id keeps it)"*.
 - **Someone joining mid-run is told the run is happening**, so their grab and their [knock](#the-knock) work from the first second instead of after the next restart.
-- **Watching peers interpolate.** The simulating peer sends about ten poses a second per moving body; everyone else eases between them instead of snapping, so a fast throw looks smooth rather than stepped. It costs nothing on the wire and never changes *where* an object ends up — only how it gets there.
+- **Watching peers interpolate.** The simulating peer sends about ten poses a second per moving body; everyone else eases between them instead of snapping, so a fast throw looks smooth rather than stepped. It costs nothing on the wire and never changes *where* an object ends up — only how it gets there. *Since 1.91* this holds on a screen that draws slowly too (a background tab, a slow device): bodies no longer crawl and jump there.
 - **A throw you make is applied exactly.** When you are not the peer running the simulation, releasing an object sends the release velocity itself, so the object leaves your hand immediately and in the direction you threw it rather than being reconstructed from position updates.
 - **The fastest device runs the physics** (*since 1.64*). While a simulation runs, every peer reports its frame time;
   when another device is clearly faster (at most 60 % of the runner's frame time, for 3 s), the run moves there —
@@ -10948,6 +11024,11 @@ Physics uses an **authoritative** model: the peer who starts the run is the only
   simulation itself (falling crates, pushes, joints) still runs on one device. Pickups, sensors, checkpoints and
   portals are judged by each player's own device for their own player, and counted once. If the player whose device
   runs the physics leaves, everyone else keeps the level's walls until they leave Play.
+- **Another player takes over when the host leaves** (*since 1.91*). In a shared game, when the player whose device
+  runs the physics leaves (closes the tab, reloads or loses the connection), another player in the game takes over:
+  moving objects keep moving, and the game's counters, sensors and scores keep going. After a lost connection the game
+  resumes after 15-25 s and says *"The game's host left. ‹name› now runs it."* Viewers never take it over; a room with
+  only viewers left pauses and says so.
 - **Physics stopped in Play** (too slow for this device, or a step that failed) holds you in place instead of letting
   you walk through every wall, and a card says why, with **Resume** (or <kbd>P</kbd>). Looking around still works.
 - The sim uses a fixed timestep, so it runs at the same speed for everyone even when a browser tab is throttled in the
@@ -12275,10 +12356,27 @@ A legacy scene format, hidden by default. Enable it via **Save options ▸ Offer
 
 - **Save current scene** stores a named snapshot with a thumbnail. (<kbd>Ctrl</kbd>+<kbd>S</kbd> no longer does this — it saves the open scene to the Explorer.)
 - **Load** restores a slot. With peers connected, loading is a *proposal* — everyone gets an Accept/Decline toast and the load only applies when all peers accept.
+  See [Accepting a load keeps a backup](#accepting-a-load-keeps-a-backup).
 - **⤵ Import objects…** cherry-picks individual objects out of a session into the current scene.
 - **⬇ .json / ⬇ .zip** downloads a session — the `.zip` variant bundles the scene's assets, like a `.tpscene`.
 - **Import session file** accepts `.json` and `.zip`; a zip restores its assets into the Explorer first.
 - Rename and delete slots inline.
+
+**Save current scene** on a scene too large to write out says it is too large to save (*since 1.91*; it used to fail
+without a word).
+
+### Accepting a load keeps a backup
+
+*Since 1.91.* When you accept a session someone else proposed, the app keeps a backup of your own scene first. A card
+names it (*Backup before …*) and has **Restore backup**.
+
+- If your scene is too large to back up, you decline automatically and are told why.
+- If the person who proposed the load cannot back up their own scene, everyone who accepted is told the session was not
+  loaded, and nobody's scene changes. The proposer gets a notice that stays until they close it, with
+  **Download scene**.
+- When you join a session, a backup that cannot be written no longer clears your scene.
+- Only the person who proposed a load can stop it. A session name from someone else is shown as plain text, at most 80
+  characters.
 
 ## Autosave
 
@@ -13919,6 +14017,9 @@ Still stuck? In Chrome or Edge, open `chrome://gpu` (`edge://gpu`) and look at t
 is what the app needs; *Disabled* or *Unavailable* says the browser has switched it off. The page also sends one short
 [error report](https://docs.theprototype.app/privacy.md#anonymous-error-reports) about the missing WebGL, if reports are on.
 
+**A browser older than the app needs** (*since 1.91*) shows one plain sentence naming what it needs (Chrome or Edge
+111, Firefox 114, Safari 16.4 or iOS 16.4, or newer, with WebGL 2) instead of an error page or buttons that do nothing.
+
 ### "The 3D view has stopped"
 
 This card appears when the browser takes the page's graphics away while you are using it — after a graphics driver
@@ -14310,6 +14411,8 @@ Triggers feed the [Object Selector](https://docs.theprototype.app/nodes/objectse
 **into** On Click — or On Grab, On Hit, On Impact, On Enter / On Exit, Animation Finished / Marker / State — means the
 trigger never fires. *Since 1.64* such a wire is drawn **dashed red** with a warning chip. The chip explains the
 problem and offers **Reverse wire**, which fixes it in one undo step; the wire's right-click menu offers Reverse as well.
+*Since 1.91* a wire into an Object Selector that matches no objects offers **Pick the selector** instead: it selects
+that card, so you can change its tag, group or name.
 
 **My click does nothing?** Look for a dashed red wire first, then read the trigger's card: it says why it did not fire
 ([Why did this not fire?](https://docs.theprototype.app/debugger.md#why-did-this-not-fire)).
@@ -14935,7 +15038,8 @@ When the code is good, everything that runs it reloads — on every player's scr
 
 **Unsaved changes are guarded.** Closing a tab with unsaved edits asks first. Closing the whole workspace with unsaved
 files asks **Save all / Don't save / Cancel** — a file whose code has an error is not saved, and the dialog says so.
-Leaving the page with unsaved code shows the browser's warning.
+Leaving the page with unsaved code shows the browser's warning. *Since 1.91* opening a scene with a remembered layout
+no longer closes the Code window over unsaved tabs: Code stays open and a notice tells you why.
 
 **Undo and redo** (<kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Ctrl</kbd>+<kbd>Y</kbd>) step through saved code edits, on every
 peer; an open tab follows them.
@@ -18786,6 +18890,36 @@ const ray = api.raycast(inputs.from, [0, -1, 0], 20);
 return { hit: !!ray, gap: ray ? ray.distance : 20 };
 ```
 
+### Bones
+
+*Since 1.91* (`api.version` 3). An effect script on an object with bones (an imported rigged model, or one that
+[got bones](https://docs.theprototype.app/characters-and-motion.md#bones-for-things-you-build) in the app) can pose them every frame:
+
+| Call | Returns | Where |
+|---|---|---|
+| `api.bone(name)` | one bone: `position`, `quaternion`, `rotation`, `rest`, `reset()`, `rotateX/Y/Z(angle)`, `worldPosition()` | effects on an object with bones |
+| `api.bones()` | the bone names | effects on an object with bones |
+| `api.ik({chain: [upper, lower, end], target: [x, y, z], pole})` | bends the chain so its end reaches a point in the world (a foot on a step); three bones bend toward the pole, longer chains curl | effects on an object with bones |
+| `api.ground(point)` or `api.ground([p1, p2, …])` | the surface straight below each point: `height`, `point`, `normal` | effects on an object with bones |
+| `api.motion()` | how the object moves: `velocity`, `speed`, `heading`, `turnRate`, `distance` | effects on an object with bones |
+
+- Bones start every frame from their own pose, like the object does. When the script stops, the skeleton goes back
+  to its rest pose.
+- Every screen runs the script itself, so nothing extra is sent.
+- Each frame the model's clip plays first, then your script (and any flow effect on a bone), then walking legs and
+  constraints. A bone you turn on top of a playing clip stays turned; before 1.91 it could be lost, or flicker to its
+  rest pose for a frame.
+- Check before using them: `if ((api.version ?? 1) >= 3) …`. People on 1.90 or older see a script error on such a node
+  until they update.
+
+```js
+// a tail that sways
+api.bone('Tail')?.rotateY(Math.sin(time * 3) * 0.4);
+```
+
+A script written for a newer version of the app shows *This script needs a newer version of the app. Update to run
+it.* instead of an error, and stops until it is changed.
+
 ### The lint
 
 A script with typed sockets runs on every peer and must give every peer the same answer, so code
@@ -20454,6 +20588,10 @@ values and pulses below
 The card lists the poses. Move or turn the object where you want it, then press **Set** beside a pose to keep where it
 stands now. **Add pose** adds a named one before the last (name it *ajar*, *half*…); **×** removes one. *Go to* reaches
 a pose by its name or number.
+
+*Since 1.91* an [Object Selector](https://docs.theprototype.app/nodes/objectselector.md) that picks by **tag**, **group** or **name** works too, so one node
+can open every door in a set. People on 1.90 or older draw every door of such a set on the one captured pose until
+they update.
 
 ## Parameters
 
@@ -25842,6 +25980,13 @@ The **Export** tab shows the same scene rows, plus the rows of the preset you pi
 Each fix is one step you can undo with <kbd>Ctrl</kbd>+<kbd>Z</kbd>. An AI app connected to your scene sees the same list
 (in `save_scene`'s answer) and can tell you about it, but publishing and every fix stay your press.
 
+### Let the AI fill it in
+
+*Since 1.91.* A connected AI app can get your scene ready to publish: it runs the check above and fills in the title,
+summary and tags. It asks you first, like opening a panel. Read what it wrote, then press **Publish** yourself: the
+button waits a moment after the fill, and <kbd>Enter</kbd> never submits the form. The AI cannot publish, update or
+unpublish.
+
 ## The offline zip
 
 **Export** builds a zip that is the whole game: the player (the slim one, not the editor), your scene, every pack piece
@@ -29286,7 +29431,7 @@ exactly what the agent tools of the same job do, with the same limits:
 | family | actions | the agent tools behind them |
 |---|---|---|
 | `create_shape` | `lathe`, `tube`, `extrude`, `mesh`, `import`, `text`, `path`, `loft` | `create_lathe`, `create_tube`, `extrude_shape`, `create_mesh`, `import_shape`, `create_text` ([Shapes and modelling](https://docs.theprototype.app/ai/agent-geometry.md)), `create_path` ([Paths](https://docs.theprototype.app/paths.md#for-agents)), `create_loft` (*since 1.89*) |
-| `edit_shape` | `params`, `mesh`, `update`, `duplicate`, `pivot`, `pivot_group`, `simplify`, `align`, `boolean`, `convert`, `check` | `set_geometry`, `edit_mesh`, `update_mesh`, `duplicate`, `set_pivot`, `create_pivot`, `simplify_mesh`, `align_objects`, `boolean_objects`, `convert_to_mesh`, `check_shapes` (*since 1.89*) |
+| `edit_shape` | `params`, `mesh`, `update`, `duplicate`, `pivot`, `pivot_group`, `simplify`, `align`, `boolean`, `convert`, `check`, `bones` | `set_geometry`, `edit_mesh`, `update_mesh`, `duplicate`, `set_pivot`, `create_pivot`, `simplify_mesh`, `align_objects`, `boolean_objects`, `convert_to_mesh`, `check_shapes` (*since 1.89*), `create_bones` (*since 1.91*) |
 | `set_look` | `material`, `list_materials`, `get_material`, `shader`, `edit_shader`, `assign_shader`, `shader_nodes`, `shader_preview`, `shader_code`, `shader_glsl`, `post`, `get_post`, `post_graph`, `unwrap`, `uv`, `uv_islands`, `uv_transform`, `quality`, `sky`, `light`, `environment` | `set_material` … `set_uv`, `set_quality` ([Materials and looks](https://docs.theprototype.app/ai/agent-look.md)); `set_sky`, `set_light`, `get_environment` ([HUD, sky and play](https://docs.theprototype.app/ai/agent-scene.md)); `preview_shader`, `shader_code`, `shader_glsl`, `uv_islands`, `transform_uv` (*since 1.89*) |
 | `hud` | `create`, `list`, `update`, `panel`, `select` | `create_hud`, `list_hud`, `edit_hud`, `hud_panel` ([HUD, sky and play](https://docs.theprototype.app/ai/agent-scene.md)), `select_hud` (*since 1.88*) |
 | `game_setup` | `spawn`, `play_camera`, `levels`, `portal`, `checkpoint`, `loading` | `place_spawn`, `set_play_camera`, `set_levels`, `set_portal`, `set_checkpoint`, `set_loading` ([HUD, sky and play](https://docs.theprototype.app/ai/agent-scene.md)) |
@@ -29601,6 +29746,20 @@ Worlds ([Worlds with an agent](https://docs.theprototype.app/ai/agent-world.md))
   never covers it. While it works, a line at the top names the app and the task, with **Stop**: Stop keeps what was
   already done, and one Undo takes the whole task back. The Assistant may do only what the app itself may do here, and
   a task handed over cannot be handed on.
+
+**New in 1.91** — bones, clip layers and a publish form filled in for you:
+
+- **Bones**: `edit_shape` `bones` gives a model built in the app (one mesh, or a group of parts) a skeleton with
+  automatic skin weights, in one undo step ([Bones for things you build](https://docs.theprototype.app/characters-and-motion.md#bones-for-things-you-build)).
+  `screenshot` can draw the bones, or one bone's skin weights, into that picture only.
+- **Motion**: `edit_clip` sets a clip's layer, bones, additive and weight ([Clip layers](https://docs.theprototype.app/characters-and-motion.md#clip-layers));
+  `animate_parts` keys an imported rig's bones by name; `rig` sets Damped follow and Spring chain. `inspect` with
+  `motion` measures a character's steps and foot sliding, from the picture as drawn.
+- **Publish**: Claude can get your scene ready to publish: it runs the publish check and fills in the title, summary
+  and tags, after asking you. You read it and press **Publish** yourself; Claude cannot publish, update or unpublish
+  ([Let the AI fill it in](https://docs.theprototype.app/publish-your-game.md#let-the-ai-fill-it-in)).
+- **A shorter list**: the tool list is about 14 % smaller (Claude reads field types and limits when it needs them, with
+  `what_can_you_do`), and the tools no longer tell Claude to take a screenshot after every change.
 
 Claude reads its tool list when it connects, so it sees these after the connector reconnects.
 

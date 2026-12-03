@@ -41,6 +41,13 @@ The **Export** tab shows the same scene rows, plus the rows of the preset you pi
 Each fix is one step you can undo with <kbd>Ctrl</kbd>+<kbd>Z</kbd>. An AI app connected to your scene sees the same list
 (in `save_scene`'s answer) and can tell you about it, but publishing and every fix stay your press.
 
+### Let the AI fill it in
+
+*Since 1.91.* A connected AI app can get your scene ready to publish: it runs the check above and fills in the title,
+summary and tags. It asks you first, like opening a panel. Read what it wrote, then press **Publish** yourself: the
+button waits a moment after the fill, and <kbd>Enter</kbd> never submits the form. The AI cannot publish, update or
+unpublish.
+
 ## The offline zip
 
 **Export** builds a zip that is the whole game: the player (the slim one, not the editor), your scene, every pack piece

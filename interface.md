@@ -523,6 +523,10 @@ for this device. Passive results — *Saved*, *Copied*, *Exported…* — stay [
 in the notification centre. Requests from other people (to load a session, to take control, to see your private scene)
 stay cards in the corner, like connection requests: a dialog would take over your screen from afar.
 
+*Since 1.91* a question someone else is waiting on stays on screen until you answer it: an AI's question (delete these
+files? open that scene?), a request to take control of an object you are editing, and the **Stop** button while you
+render a photo for someone. They used to close by themselves after 15 seconds.
+
 ![Delete this flow? as a dialog over the dimmed screen, with Delete flow in red beside Cancel.](https://docs.theprototype.app/img/interface/dialog-delete-flow.webp)
 *Figure: A confirmation is a dialog over the dimmed screen.*
 ## On a phone

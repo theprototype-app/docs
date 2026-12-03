@@ -167,7 +167,7 @@ exactly what the agent tools of the same job do, with the same limits:
 | family | actions | the agent tools behind them |
 |---|---|---|
 | `create_shape` | `lathe`, `tube`, `extrude`, `mesh`, `import`, `text`, `path`, `loft` | `create_lathe`, `create_tube`, `extrude_shape`, `create_mesh`, `import_shape`, `create_text` ([Shapes and modelling](https://docs.theprototype.app/ai/agent-geometry.md)), `create_path` ([Paths](https://docs.theprototype.app/paths.md#for-agents)), `create_loft` (*since 1.89*) |
-| `edit_shape` | `params`, `mesh`, `update`, `duplicate`, `pivot`, `pivot_group`, `simplify`, `align`, `boolean`, `convert`, `check` | `set_geometry`, `edit_mesh`, `update_mesh`, `duplicate`, `set_pivot`, `create_pivot`, `simplify_mesh`, `align_objects`, `boolean_objects`, `convert_to_mesh`, `check_shapes` (*since 1.89*) |
+| `edit_shape` | `params`, `mesh`, `update`, `duplicate`, `pivot`, `pivot_group`, `simplify`, `align`, `boolean`, `convert`, `check`, `bones` | `set_geometry`, `edit_mesh`, `update_mesh`, `duplicate`, `set_pivot`, `create_pivot`, `simplify_mesh`, `align_objects`, `boolean_objects`, `convert_to_mesh`, `check_shapes` (*since 1.89*), `create_bones` (*since 1.91*) |
 | `set_look` | `material`, `list_materials`, `get_material`, `shader`, `edit_shader`, `assign_shader`, `shader_nodes`, `shader_preview`, `shader_code`, `shader_glsl`, `post`, `get_post`, `post_graph`, `unwrap`, `uv`, `uv_islands`, `uv_transform`, `quality`, `sky`, `light`, `environment` | `set_material` … `set_uv`, `set_quality` ([Materials and looks](https://docs.theprototype.app/ai/agent-look.md)); `set_sky`, `set_light`, `get_environment` ([HUD, sky and play](https://docs.theprototype.app/ai/agent-scene.md)); `preview_shader`, `shader_code`, `shader_glsl`, `uv_islands`, `transform_uv` (*since 1.89*) |
 | `hud` | `create`, `list`, `update`, `panel`, `select` | `create_hud`, `list_hud`, `edit_hud`, `hud_panel` ([HUD, sky and play](https://docs.theprototype.app/ai/agent-scene.md)), `select_hud` (*since 1.88*) |
 | `game_setup` | `spawn`, `play_camera`, `levels`, `portal`, `checkpoint`, `loading` | `place_spawn`, `set_play_camera`, `set_levels`, `set_portal`, `set_checkpoint`, `set_loading` ([HUD, sky and play](https://docs.theprototype.app/ai/agent-scene.md)) |
@@ -482,6 +482,20 @@ Worlds ([Worlds with an agent](https://docs.theprototype.app/ai/agent-world.md))
   never covers it. While it works, a line at the top names the app and the task, with **Stop**: Stop keeps what was
   already done, and one Undo takes the whole task back. The Assistant may do only what the app itself may do here, and
   a task handed over cannot be handed on.
+
+**New in 1.91** — bones, clip layers and a publish form filled in for you:
+
+- **Bones**: `edit_shape` `bones` gives a model built in the app (one mesh, or a group of parts) a skeleton with
+  automatic skin weights, in one undo step ([Bones for things you build](https://docs.theprototype.app/characters-and-motion.md#bones-for-things-you-build)).
+  `screenshot` can draw the bones, or one bone's skin weights, into that picture only.
+- **Motion**: `edit_clip` sets a clip's layer, bones, additive and weight ([Clip layers](https://docs.theprototype.app/characters-and-motion.md#clip-layers));
+  `animate_parts` keys an imported rig's bones by name; `rig` sets Damped follow and Spring chain. `inspect` with
+  `motion` measures a character's steps and foot sliding, from the picture as drawn.
+- **Publish**: Claude can get your scene ready to publish: it runs the publish check and fills in the title, summary
+  and tags, after asking you. You read it and press **Publish** yourself; Claude cannot publish, update or unpublish
+  ([Let the AI fill it in](https://docs.theprototype.app/publish-your-game.md#let-the-ai-fill-it-in)).
+- **A shorter list**: the tool list is about 14 % smaller (Claude reads field types and limits when it needs them, with
+  `what_can_you_do`), and the tools no longer tell Claude to take a screenshot after every change.
 
 Claude reads its tool list when it connects, so it sees these after the connector reconnects.
 

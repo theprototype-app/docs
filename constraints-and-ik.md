@@ -20,6 +20,8 @@ Select one object and open **Inspector ▸ Constraints**. Pick a kind from **Add
 | **Walk on legs (finds the legs)** | *Since 1.89.* Makes a body with legs walk on them. See [Walk on legs](#walk-on-legs). |
 | **Servo (turn or slide to a target)** | *Since 1.89.* Turns or slides a joint to a target angle or length. See [Servos and stroke stops](#servos-and-stroke-stops). |
 | **Stroke stop (a piston between two parts)** | *Since 1.89.* Keeps a piston between its shortest and longest length. |
+| **Damped follow (ears after a head)** | *Since 1.91.* Follows the target like Copy transform, but trails it by a set lag, like ears catching up after a turning head. |
+| **Spring chain (a tail that swings)** | *Since 1.91.* The tip and the joints above it swing from how the object moves: a tail, an antenna. |
 
 ![Inspector ▸ Constraints with a Two-bone IK (Tip, Target, Pole, On target) above a Limit rotation on Z from -150 to 0, and Add a constraint at the bottom](https://docs.theprototype.app/img/constraints-and-ik/constraints-section.png)
 

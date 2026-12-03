@@ -305,6 +305,9 @@ Still stuck? In Chrome or Edge, open `chrome://gpu` (`edge://gpu`) and look at t
 is what the app needs; *Disabled* or *Unavailable* says the browser has switched it off. The page also sends one short
 [error report](https://docs.theprototype.app/privacy.md#anonymous-error-reports) about the missing WebGL, if reports are on.
 
+**A browser older than the app needs** (*since 1.91*) shows one plain sentence naming what it needs (Chrome or Edge
+111, Firefox 114, Safari 16.4 or iOS 16.4, or newer, with WebGL 2) instead of an error page or buttons that do nothing.
+
 ### "The 3D view has stopped"
 
 This card appears when the browser takes the page's graphics away while you are using it — after a graphics driver

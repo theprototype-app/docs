@@ -169,6 +169,36 @@ const ray = api.raycast(inputs.from, [0, -1, 0], 20);
 return { hit: !!ray, gap: ray ? ray.distance : 20 };
 ```
 
+### Bones
+
+*Since 1.91* (`api.version` 3). An effect script on an object with bones (an imported rigged model, or one that
+[got bones](https://docs.theprototype.app/characters-and-motion.md#bones-for-things-you-build) in the app) can pose them every frame:
+
+| Call | Returns | Where |
+|---|---|---|
+| `api.bone(name)` | one bone: `position`, `quaternion`, `rotation`, `rest`, `reset()`, `rotateX/Y/Z(angle)`, `worldPosition()` | effects on an object with bones |
+| `api.bones()` | the bone names | effects on an object with bones |
+| `api.ik({chain: [upper, lower, end], target: [x, y, z], pole})` | bends the chain so its end reaches a point in the world (a foot on a step); three bones bend toward the pole, longer chains curl | effects on an object with bones |
+| `api.ground(point)` or `api.ground([p1, p2, …])` | the surface straight below each point: `height`, `point`, `normal` | effects on an object with bones |
+| `api.motion()` | how the object moves: `velocity`, `speed`, `heading`, `turnRate`, `distance` | effects on an object with bones |
+
+- Bones start every frame from their own pose, like the object does. When the script stops, the skeleton goes back
+  to its rest pose.
+- Every screen runs the script itself, so nothing extra is sent.
+- Each frame the model's clip plays first, then your script (and any flow effect on a bone), then walking legs and
+  constraints. A bone you turn on top of a playing clip stays turned; before 1.91 it could be lost, or flicker to its
+  rest pose for a frame.
+- Check before using them: `if ((api.version ?? 1) >= 3) …`. People on 1.90 or older see a script error on such a node
+  until they update.
+
+```js
+// a tail that sways
+api.bone('Tail')?.rotateY(Math.sin(time * 3) * 0.4);
+```
+
+A script written for a newer version of the app shows *This script needs a newer version of the app. Update to run
+it.* instead of an error, and stops until it is changed.
+
 ### The lint
 
 A script with typed sockets runs on every peer and must give every peer the same answer, so code

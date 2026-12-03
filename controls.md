@@ -13,7 +13,7 @@ How to move the camera, select and transform objects, and find every keyboard sh
 
 [Try it](https://theprototype.app/)
 
-- **Orbit** — drag with the left mouse button (right-drag also orbits; a quick right-click *tap* opens the context menu instead).
+- **Orbit** — drag with the left mouse button (right-drag also orbits; a quick right-click *tap* opens the context menu instead, when you let go, so a right-drag never opens it).
 - **Zoom** — mouse wheel. A two-finger swipe on a trackpad pans instead; see [The mouse wheel](#the-mouse-wheel) if yours does the wrong thing.
 - **Fly** — hold <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> to pan on the camera's horizontal plane, <kbd>Q</kbd>/<kbd>E</kbd> to fly down/up, hold <kbd>Shift</kbd> for 3× speed. These keys fly only while the 3D view has the keyboard — if a panel has it, click the 3D view first (see [Keys follow the panel you are in](#keys-follow-the-panel-you-are-in)). *Since 1.79* two settings shape it, in **Settings ▸ Shortcuts ▸ Keymap** and in the viewport menu ▸ **View**: **Fly with WASD** — **Always** (the default) or **Only while holding the right mouse button** — and **Fly direction** — **Level** (the default: W / S stay on the horizontal plane) or **Where I look** (W / S follow the view; Q / E still go straight down and up). The fly direction toggle can be given a key in **Settings ▸ Shortcuts**.
 - **Focus** — <kbd>F</kbd> frames the selected object.
@@ -325,7 +325,8 @@ to see every handle at once. With a mouse nothing changes.
 
 **Axis chips on the puck** (*since 1.90*). Next to the orientation chip the puck has chips for **X**, **Y**, **Z**
 and the **XY**, **YZ**, **XZ** planes. Pick one and the puck moves, turns and resizes only along it; an axis shows as
-a line through the object. Pick it again to drag freely.
+a line through the object. Pick it again to drag freely. *Since 1.91* dragging from the Move, Rotate or Resize
+button keeps to the picked axis too.
 
 ### Gizmo orientation
 
@@ -868,6 +869,10 @@ windows, menus and every setting.
 Shortcuts are inert while you type in a text field and while play mode owns the keyboard. The same list is shown in **Settings ▸ Shortcuts** (<kbd>Ctrl</kbd>+<kbd>/</kbd> opens it directly), where a click on a shortcut's keys rebinds it and **Reset all** puts the defaults back.
 
 The keys in the table are the **3D view's**: they fire while the 3D view has focus. A panel you click in gets its own keys — see [Keys follow the panel you are in](#keys-follow-the-panel-you-are-in).
+
+**On a Mac** (*since 1.91*) shortcut labels read as macOS writes them: <kbd>⌘</kbd> <kbd>⇧</kbd> <kbd>⌥</kbd>
+<kbd>⌃</kbd> in menus, tooltips, the shortcut sheet, **Settings ▸ Shortcuts** and the command palette, and sentences
+say Cmd and Option. Windows and Linux labels are unchanged.
 
 **Every keyboard layout works.** A letter shortcut is matched by the letter printed on the key when there is one — AZERTY, Dvorak and QWERTZ keep their own labels — and by the key's **physical position** otherwise, so <kbd>G</kbd>, <kbd>F</kbd>, <kbd>Ctrl</kbd>+<kbd>Z</kbd> and <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> work on Russian, Greek, Hebrew, Arabic and CJK layouts without switching. Where the browser can tell, **Settings ▸ Shortcuts** shows your layout's own label beside each letter (*п on your layout*); where it cannot, a note says letter shortcuts follow the QWERTY position.
 

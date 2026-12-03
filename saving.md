@@ -140,10 +140,27 @@ A legacy scene format, hidden by default. Enable it via **Save options ▸ Offer
 
 - **Save current scene** stores a named snapshot with a thumbnail. (<kbd>Ctrl</kbd>+<kbd>S</kbd> no longer does this — it saves the open scene to the Explorer.)
 - **Load** restores a slot. With peers connected, loading is a *proposal* — everyone gets an Accept/Decline toast and the load only applies when all peers accept.
+  See [Accepting a load keeps a backup](#accepting-a-load-keeps-a-backup).
 - **⤵ Import objects…** cherry-picks individual objects out of a session into the current scene.
 - **⬇ .json / ⬇ .zip** downloads a session — the `.zip` variant bundles the scene's assets, like a `.tpscene`.
 - **Import session file** accepts `.json` and `.zip`; a zip restores its assets into the Explorer first.
 - Rename and delete slots inline.
+
+**Save current scene** on a scene too large to write out says it is too large to save (*since 1.91*; it used to fail
+without a word).
+
+### Accepting a load keeps a backup
+
+*Since 1.91.* When you accept a session someone else proposed, the app keeps a backup of your own scene first. A card
+names it (*Backup before …*) and has **Restore backup**.
+
+- If your scene is too large to back up, you decline automatically and are told why.
+- If the person who proposed the load cannot back up their own scene, everyone who accepted is told the session was not
+  loaded, and nobody's scene changes. The proposer gets a notice that stays until they close it, with
+  **Download scene**.
+- When you join a session, a backup that cannot be written no longer clears your scene.
+- Only the person who proposed a load can stop it. A session name from someone else is shown as plain text, at most 80
+  characters.
 
 ## Autosave
 

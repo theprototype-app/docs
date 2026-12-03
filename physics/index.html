@@ -64,7 +64,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Physics & Simulation", "url": "https://docs.theprototype.app/physics/", "description": "Drop, stack, collide, weld and throw. ThePrototype has a real-time rigid-body simulation (Rapier) you can start at any moment — objects fall, pile up and knock each other over, and everyone in the…", "dateModified": "2026-11-30", "about": {"@type": "SoftwareApplication", "name": "ThePrototype", "softwareVersion": "1.71.0"}, "image": [{"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/physics/sim-on-load-setting.webp", "caption": "Configure Scene ▸ Camera ▸ Start view with Start simulation on load ticked."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/physics/flying-setting.webp", "caption": "Configure Scene ▸ Physics ▸ Play mode."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/physics/sunken-pool.webp", "caption": "Toys floating in a pool sunk into the ground."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/physics/floats.webp", "caption": "A wooden crate floating in a pool."}]}</script>
+        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Physics & Simulation", "url": "https://docs.theprototype.app/physics/", "description": "Drop, stack, collide, weld and throw. ThePrototype has a real-time rigid-body simulation (Rapier) you can start at any moment — objects fall, pile up and knock each other over, and everyone in the…", "dateModified": "2026-12-03", "about": {"@type": "SoftwareApplication", "name": "ThePrototype", "softwareVersion": "1.71.0"}, "image": [{"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/physics/sim-on-load-setting.webp", "caption": "Configure Scene ▸ Camera ▸ Start view with Start simulation on load ticked."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/physics/flying-setting.webp", "caption": "Configure Scene ▸ Physics ▸ Play mode."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/physics/sunken-pool.webp", "caption": "Toys floating in a pool sunk into the ground."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/physics/floats.webp", "caption": "A wooden crate floating in a pool."}]}</script>
 </head>
   
   
@@ -8460,7 +8460,7 @@ player sees it. Detaching while no simulation runs is quiet.</p>
 <li><strong>One run at a time</strong> — if someone else is simulating, your play button is disabled and a toast names who's running it.</li>
 <li><strong>Two people pressing play at the same moment</strong> both start a run for an instant; the one with the lower peer id keeps it, and the other sees <em>"‹name› is simulating too — handing the physics over (lower id keeps it)"</em>.</li>
 <li><strong>Someone joining mid-run is told the run is happening</strong>, so their grab and their <a href="#the-knock">knock</a> work from the first second instead of after the next restart.</li>
-<li><strong>Watching peers interpolate.</strong> The simulating peer sends about ten poses a second per moving body; everyone else eases between them instead of snapping, so a fast throw looks smooth rather than stepped. It costs nothing on the wire and never changes <em>where</em> an object ends up — only how it gets there.</li>
+<li><strong>Watching peers interpolate.</strong> The simulating peer sends about ten poses a second per moving body; everyone else eases between them instead of snapping, so a fast throw looks smooth rather than stepped. It costs nothing on the wire and never changes <em>where</em> an object ends up — only how it gets there. <em>Since 1.91</em> this holds on a screen that draws slowly too (a background tab, a slow device): bodies no longer crawl and jump there.</li>
 <li><strong>A throw you make is applied exactly.</strong> When you are not the peer running the simulation, releasing an object sends the release velocity itself, so the object leaves your hand immediately and in the direction you threw it rather than being reconstructed from position updates.</li>
 <li><strong>The fastest device runs the physics</strong> (<em>since 1.64</em>). While a simulation runs, every peer reports its frame time;
   when another device is clearly faster (at most 60 % of the runner's frame time, for 3 s), the run moves there —
@@ -8472,6 +8472,11 @@ player sees it. Detaching while no simulation runs is quiet.</p>
   simulation itself (falling crates, pushes, joints) still runs on one device. Pickups, sensors, checkpoints and
   portals are judged by each player's own device for their own player, and counted once. If the player whose device
   runs the physics leaves, everyone else keeps the level's walls until they leave Play.</li>
+<li><strong>Another player takes over when the host leaves</strong> (<em>since 1.91</em>). In a shared game, when the player whose device
+  runs the physics leaves (closes the tab, reloads or loses the connection), another player in the game takes over:
+  moving objects keep moving, and the game's counters, sensors and scores keep going. After a lost connection the game
+  resumes after 15-25 s and says <em>"The game's host left. ‹name› now runs it."</em> Viewers never take it over; a room with
+  only viewers left pauses and says so.</li>
 <li><strong>Physics stopped in Play</strong> (too slow for this device, or a step that failed) holds you in place instead of letting
   you walk through every wall, and a card says why, with <strong>Resume</strong> (or <kbd>P</kbd>). Looking around still works.</li>
 <li>The sim uses a fixed timestep, so it runs at the same speed for everyone even when a browser tab is throttled in the
@@ -8503,7 +8508,7 @@ player sees it. Detaching while no simulation runs is quiet.</p>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    2026-11-30
+    2026-12-03
   </span>
 
     

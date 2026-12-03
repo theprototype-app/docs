@@ -48,6 +48,20 @@ with a contributing guide and an `llms.txt` for coding agents.
 
 ## What's new
 
+**1.91 — Bones and fixes.** A model you built in the app can
+[get bones](https://docs.theprototype.app/characters-and-motion.md#bones-for-things-you-build) from the connected AI, then bend with clips,
+constraints and [Script nodes that move bones](https://docs.theprototype.app/nodes/script.md#bones). Clips play in
+[layers](https://docs.theprototype.app/characters-and-motion.md#clip-layers): over the current clip, on chosen bones, additive, at a weight. Two new
+constraints, [Damped follow and Spring chain](https://docs.theprototype.app/constraints-and-ik.md#add-a-constraint), make ears trail and tails swing.
+The Explorer takes [SVG drawings](https://docs.theprototype.app/explorer.md#svg-drawings), and [reference images](https://docs.theprototype.app/reference-images.md#change-it) get
+a gizmo, Lay flat, Calibrate scale, flip, crop and grayscale. In a shared game
+[another player takes over](https://docs.theprototype.app/physics.md#how-it-stays-in-sync) when the player running the physics leaves. Accepting a
+session load [keeps a backup](https://docs.theprototype.app/saving.md#accepting-a-load-keeps-a-backup) first, questions someone is waiting on
+[stay on screen](https://docs.theprototype.app/interface.md#dialogs), and the connected AI can
+[fill in the publish form](https://docs.theprototype.app/publish-your-game.md#let-the-ai-fill-it-in) for you to check and publish. Fixes: undo
+brings back every value of a material you switched and the selection of a deleted object, Mac shortcut labels read as
+macOS writes them, and a browser that is too old gets one plain sentence.
+
 **1.90 — Play your way.** Play can start where you are, where you look, or at the scene's start point:
 [Play starts from](https://docs.theprototype.app/play-here.md#play-starts-from) is a choice kept on this device. Published games, play links, guests
 and VR always start at the scene's start point. People you let in as viewers can now
