@@ -112,6 +112,8 @@ version edits its mesh, it becomes a plain mesh for everyone. With an older vers
 - **Import**: drop an `.svg` file on the viewport. Scripts, embedded web pages and links to other sites are taken
   out first; files up to 2 MB, 500 shapes and 40 000 points are read. One shape holds up to 4 000 points: a longer
   path is simplified to fit, and a message says from how many points to how many.
+- **From the Explorer** (*since 1.91*): add the `.svg` to the [Explorer](explorer.md#svg-drawings) and drag it onto
+  empty space for editable shapes, or onto an object to use it as its texture.
 - **Export**: **Shape ▸ Export SVG** saves the selected shapes as an `.svg` file. Importing it again gives the same
   shapes.
 

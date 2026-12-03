@@ -188,6 +188,18 @@ clip that is playing:
 These settings belong to the character (another character using the same clip file keeps its own).
 *Loop it*, *Trim*, *Split* and *Join* make **new** clip files; the original stays in the Explorer.
 
+### Clip layers
+
+*New in 1.91.* A clip can play **over** the one already playing instead of replacing it: a wave over a walk, a head
+turn over an idle. The row under the clip tools has:
+
+- **layer**: play over the model's current clip.
+- **bones**: bone names, comma separated, each with its whole branch (*Spine* = the upper body). Empty = every bone.
+- **additive**: add the clip as an offset from its first frame, instead of replacing the bones it moves.
+- **weight**: how much of it shows (0 = off, 1 = all of it).
+
+They save, undo and reach everyone like the other clip settings.
+
 ### Split and join (cut a long take into Walk, Turn, Stop)
 
 - Move the **playhead** to preview a moment (only on your screen), set the **in** and **out** markers
@@ -252,6 +264,16 @@ Animation window ▸ **Animation states…** opens the states window for the sel
   such as `jump`) and **On Animation State** (a pulse when the character enters a state).
 - The graph is part of the character: it is saved, replicated and exported with it, and every peer
   runs it itself, so a character looks the same for everyone without extra traffic.
+
+## Bones for things you build
+
+*New in 1.91.* A model you made in the app (one mesh, or a group of parts such as a body, head, legs and tail) can get
+a skeleton, so it bends. Ask the connected AI app ("give the dragon bones, with a tail that bends"): it places the
+bones, and the skin weights are worked out for you. It is one step to undo.
+
+After that it is a rigged model like any other: the [Skeleton window](#skeleton-rig-fix-ups) edits it,
+[constraints and IK](constraints-and-ik.md) hold its bones, clips key them, and a
+[Script node can move them](nodes/script.md#bones). People on 1.90 or older receive it as an ordinary rigged import.
 
 ## Animate imported parts
 

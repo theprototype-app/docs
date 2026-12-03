@@ -35,6 +35,10 @@ The card lists the poses. Move or turn the object where you want it, then press 
 stands now. **Add pose** adds a named one before the last (name it *ajar*, *half*…); **×** removes one. *Go to* reaches
 a pose by its name or number.
 
+*Since 1.91* an [Object Selector](objectselector.md) that picks by **tag**, **group** or **name** works too, so one node
+can open every door in a set. People on 1.90 or older draw every door of such a set on the one captured pose until
+they update.
+
 ## Parameters
 
 | Parameter | Default | Meaning |

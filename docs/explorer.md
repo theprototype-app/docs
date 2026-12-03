@@ -29,6 +29,7 @@ Drag files from your computer anywhere onto the Explorer panel:
 | Kind | Extensions |
 |---|---|
 | Images | png, jpg, webp, heic, heif (see [below](#heic-heif-photos)) |
+| Drawings | svg (cleaned first, see [SVG drawings](#svg-drawings)) |
 | Audio | mp3, wav, ogg |
 | Text / config | txt, json |
 | 3D objects | glb, gltf, obj, stl, fbx |
@@ -81,6 +82,19 @@ someone imports a HEIC, and runs off the main thread.
 
 Limits: the longest side is capped at 8192 px; only the primary image of a burst or Live Photo is kept; a damaged file
 is refused with *Could not read <name>: …*. The original `.heic` is not kept in the Library.
+
+### SVG drawings
+
+*New in 1.91.* The Explorer takes `.svg` drawings. Each one is cleaned as it comes in: only plain shapes, gradients,
+clips, masks and text are kept. Scripts, embedded pages, event handlers, links that leave the file and styles are left
+out, and a message says what was left out. A drawing over 2 MB once cleaned, with more than 256 KB of style sheet, or
+with a style sheet that sets too much on too many elements is refused with a message.
+
+- Drag it onto **empty space** in the 3D view to get editable [vector shapes](vector-shapes.md).
+- Drag it onto an **object** to use it as its texture.
+
+A drawing a peer shares arrives cleaned the same way. A connected AI app sees SVG files in the file list; it does not
+read their text.
 
 ### When a model is too heavy
 
