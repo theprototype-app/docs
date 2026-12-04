@@ -61,6 +61,7 @@ columns, lamp shades.
 | `profile` | `[[radius, height], …]` from bottom to top, 2 to 200 points, in metres. Start and end at radius 0 to close the bottom and the top. |
 | `segments` | steps around the axis, 3 to 128 (default 12; 32 or more looks round) |
 | `phiStart`, `phiLength` | a partial turn, in radians (default a full turn) |
+| `on` | *since 1.92*: a side view on a reference image — see [On a reference image](#on-a-reference-image) |
 | `name`, `position`, `rotation`, `scale`, `color`, `physics` | as in `create_objects` (physics defaults to static) |
 | `parentUuid` | a group to make it in: the position, rotation, scale and the profile are then in the group's own space |
 | `castShadow`, `receiveShadow` | shadows, on by default |
@@ -95,6 +96,7 @@ A flat outline pushed out into a solid: signs, letters, logos, floor plans, gear
 | `depth` | thickness along +Z, in metres (default 0.2). The solid is centred on it, so it stands upright facing +Z. To lay it flat, rotate it by `[-1.5708, 0, 0]`. |
 | `bevel` | `true`, or `{thickness, size, segments}`, to round the edges |
 | `curveSegments` | 1 to 32 |
+| `on` | *since 1.92*: draw it on a reference image, in the picture's pixels — see [On a reference image](#on-a-reference-image) |
 | `name`, `position`, `rotation`, `scale`, `color`, `physics` | as in `create_objects` |
 | `parentUuid` | a group to make it in: the position, rotation, scale and the outline are then in the group's own space |
 | `castShadow`, `receiveShadow` | shadows, on by default |
@@ -227,33 +229,188 @@ To change a text, call `set_geometry` (`edit_shape {action: "params"}`) with the
 
 ### edit_mesh: model a mesh
 
-Runs [Edit Mesh](../mesh-editing.md) operations on a selection of a mesh's faces or vertices.
+Runs [Edit Mesh](../mesh-editing.md) operations on a selection of a mesh's faces, edges or vertices.
 
 | field | what it does |
 |---|---|
 | `object` | the mesh's uuid |
-| `select` | which part, in the object's **own** (local) space. `mode` is `faces` (default) or `vertices`. Then any of: `indices` (numbers from a preview), `normal` (`up`, `down`, `+x`, `-x`, `+z`, `-z` or `[x, y, z]`, within `angle` degrees, default 30), `box` (`{min, max}`), `all: true`. Filters combine: `normal: "up"` with a `box` means the up-facing faces inside the box. |
+| `select` | which part, in the object's **own** (local) space — see [Selecting](#selecting) |
 | `ops` | up to 20 operations, run in order. Each one can have its own `select`. |
+| `summary` | `true`, with no `ops`: what the mesh is made of, as facts — see [Answers](#answers) |
+| `from`, `limit` | page through a preview's rows |
+| `name`, `how`, `rename`, `forget`, `parts` | [named parts](#named-parts) |
+| `session` | work in your own Edit Mesh, so you watch it — see [Working in your Edit Mesh](#working-in-your-edit-mesh) |
+| `play` | play the operations over time — see [Watch it play](#watch-it-play) |
 
-Face operations: `extrude {distance}`, `inset {amount 0-1}`, `move {distance}` along the normal,
-`bevel {width, segments, profile}`, `subdivide`, `delete`, `flip`.
+#### Selecting
 
-Vertex operations: `weld` (merge into their centre), `move {offset: [x, y, z]}`,
+`select.mode` is `faces` (the default), `edges` or `vertices`. Edges are the real edges of the mesh: a quad's
+diagonal is not one. A mode that does not exist is an error (*since 1.92*), and nothing changes.
+
+The filters come first and combine: `indices` (numbers from a preview), `normal` (`top`, `bottom`, `front`, `back`,
+`right`, `left`, or `[x, y, z]`, within `angle` degrees, default 30), `box` (`{min, max}`), `slot` (the faces of one
+material slot), `part` (a [named part](#named-parts)) and `all: true`. `normal: "top"` with a `box` means the
+up-facing faces inside the box. In edges mode, `normal` picks the edges of the faces facing that way.
+
+Then the select words, applied in this order: the filters, `linked`, `loop` / `ring`, `border`, `grow`, `shrink`,
+`invert`.
+
+| word | what it picks |
+|---|---|
+| `linked` | everything connected to the pick |
+| `loop` | the loop through the pick: `true`, the number of the face or edge it runs through, or in faces mode the axis it goes around (`"x"`, `"y"`, `"z"`) |
+| `ring` | edges: the parallel rungs |
+| `border` | `true` = the rim of the pick, or a direction word: the rim of the faces facing that way |
+| `grow`, `shrink` | a number of steps outward or inward |
+| `invert` | everything that is not picked |
+| `island` | a UV island, as `uv_islands` numbers them |
+| `world` | `{box: {min, max}}`, a box in **world** metres |
+| `like` | elements like element number n |
+| `newLoop` | a loop that the last `loop_cut` of this call made (0 first) |
+| `part` | the faces of a named part |
+
+#### Operations
+
+Face operations: `extrude {distance}`, `inset {distance, or amount 0-1}`, `move {distance}` along the normal,
+`bevel {width, segments, profile}`, `subdivide`, `subdivide_smooth {levels}`, `bisect`, `loop_cut`, `bridge`,
+`solidify`, `shear`, `delete`, `flip`.
+
+Edge operations (`select.mode: "edges"`):
+
+| op | what it does |
+|---|---|
+| `bevel {width, segments, profile}` | a real edge bevel: the edge becomes a strip and the mesh keeps its size. Edges that share vertices are bevelled as one run with mitered corners: the top of a box is `select {mode: "edges", normal: "top"}`, a cylinder's top rim is `select {mode: "edges", border: "top"}`. |
+| `dissolve` | remove an edge between two flat faces and merge them |
+| `slide {factor -1..1}` | move a loop along the edges either side |
+| `extrude {distance}` | a border edge grows a strip |
+| `subdivide` | a vertex at the middle of each edge |
+| `fill` | close the hole the picked border edges ring |
+| `delete` | remove the faces along the edges |
+
+Vertex operations: `weld` (merge into their centre), `move {offset: [x, y, z]}`, `shear`,
 `smooth {factor, iterations}`, `dissolve`, `bevel {width}`, `delete`, `connect` (2 vertices),
 `create_face` (3 or 4 vertices).
 
-An operation without its own `select` goes on with what the step before it left selected, as in Edit Mesh:
-after `extrude`, `move` or `flip` that is the same faces, and after `inset` it is the inner face. After
-`subdivide`, `bevel`, `delete` or a vertex operation, the top-level `select` is read again on the mesh as it
-is at that step, and so is any `select` you give the operation itself. Indices always refer to the mesh as
-it is at that step.
+Whole-mesh operations, with no `select` needed: `symmetrize`, `merge`, `recalc_normals`, `triangulate`, `quads`
+and `shading {smooth}` (`true` rounds it, `false` gives flat facets).
 
-**Preview first.** With `ops: []` the tool changes nothing and lists the selected faces or vertices (their
-index, normal and centre) plus the totals. Use the preview to check a selection or to pick indices. A
-preview leaves no line in the activity log.
+**In every mode:**
+
+- `transform` moves the picked elements' vertices: `scale` (a number or `[x, y, z]`), then `rotate`
+  (`{axis, angle}` in degrees), then the shifts: `offset [x, y, z]` or `along: "normals"` with a `distance`. The
+  `pivot` is `"center"` (of the picked vertices, the default), `"origin"` or `[x, y, z]`. "Pull the ring out" is a
+  scale of `[1, 1.5, 1.5]` on a loop around x.
+- Add `falloff` to make it a soft move: the vertices around the pick go part of the way. It is a radius in metres, or
+  `{radius, curve, connected}`, where `curve` is `smooth`, `linear`, `sharp`, `root`, `sphere` or `constant`, and
+  `connected: true` measures along the edges.
+- `loop_cut {cuts, amount}` cuts loops `around: "x" | "y" | "z"` (loops that go around that axis of the object),
+  `through: n` (loops that cross edge number n and its ring), or with neither, the way Edit Mesh's own Loop cut does.
+  The new band stays selected.
+- `shear {axis, along, amount, pivot}` leans the pick: `axis` moves by `amount` times the distance along `along`,
+  in the frame `orientation` names. It works on faces and vertices, like the toolbox's [Shear](../mesh-editing.md#shear).
+
+An operation without its own `select` goes on with what the step before it left selected, as in Edit Mesh:
+after `extrude`, `inset`, `move`, `flip` or `transform` that is the same faces, after a loop cut the new band, and
+after an edge extrude, slide or subdivide the new edges. Otherwise the `select` is read again on the mesh as it is
+at that step, and so is any `select` you give the operation itself. Indices always refer to the mesh as it is at
+that step.
 
 After an edit the object counts as hand-edited, so `set_geometry` needs `force: true` for it (see above).
-If one operation fails, the ones before it stay applied, and the reply says which step stopped and why.
+**One call is one undo step, all or nothing:** if one operation fails, the ones before it are taken back, the mesh is
+as it was, and the reply says which step stopped and why.
+
+#### Answers
+
+- **Preview first.** With `ops: []` the tool changes nothing. It answers the selected faces or vertices as a
+  `count`, a `summary` (faces by direction, the box) and `items`: 20 rows of index, normal and centre. `limit` (up to
+  100) and `from` page through the rows. The old `faces` / `vertices` arrays are gone (*since 1.92*). A preview leaves
+  no line in the activity log.
+- **`summary: true`** answers what the mesh is made of, as facts with no lists: counts, quads, triangles and n-gons,
+  size, area, faces by direction, closed edge loops and face rings, open borders, loose vertices, sharp edges,
+  pieces, symmetry, parts by name and shading. Read it before and after a cut, in place of a full preview or a
+  picture.
+- **`changed`.** Every edit answers what it changed: the faces, vertices and triangles and the world bounds, before
+  and after. Read that to check the result, and take a picture only when the look matters.
+
+#### Working in your Edit Mesh
+
+*New in 1.92*, in your own tab (the [Claude connector](claude-connector.md)). With `session`, the AI works in **your**
+Edit Mesh so you can watch:
+
+- `"open"` opens Edit Mesh on the object in the select's mode. You see the mode tab change, the pick of each step lit
+  as your own pick is lit, and then the change. What it made stays selected, and Edit Mesh stays open. `ops: []` just
+  opens it and shows the pick.
+- `"keep"` does the same. With no `select`, the operations start from what **you** have picked.
+- `"close"` does the same and then presses **Done**. The whole session is one undo step. `close` alone just presses
+  Done.
+
+`select {picked: true}` starts from your pick, and the other select words work on it, for example
+`{picked: true, grow: 1}`. The answer carries `session` with the object, the mode, the pick and the counts.
+
+It is refused, with nothing changed, while you play, wear a headset, drag something, select with a box, or have Edit
+Mesh open on another object. Without `session` (and for an agent on its own page) the edit is made without opening
+Edit Mesh.
+
+#### Watch it play
+
+*New in 1.92.* `play: true` (or `{seconds, speed, step}`) plays the operations in your view over time, one step per
+operation. `seconds` defaults to 2 and `speed` to 1; `step: true` waits for each **Step**. A bar shows while it plays,
+with **Pause**, **Slower**, **Faster**, **Step** and **Skip**. The AI steers it the same way with `play: "pause"`,
+`"resume"`, `"slower"`, `"faster"`, `"step"`, `"skip"`, `"replay"` or `"stop"` (with no `ops`).
+
+The mesh is the end shape at once: the play is only what you see, and it is one undo step. Your peers get the end
+shape. Up to 4 plays run at once, on meshes of up to 200,000 vertices.
+
+#### Named parts
+
+*New in 1.92.* A part is a selection saved on the mesh under a name, the same [Parts](../mesh-editing.md#parts) you
+see in the toolbox. It is not a material: a face can be in several parts. The vertices and edges of a part are those
+of its faces.
+
+| call | what it does |
+|---|---|
+| `{name, select}` | save the faces the select picks under that name; `how` is `"replace"` (the default), `"add"` or `"remove"` |
+| `{name, rename}` | rename a part |
+| `{forget: name}` | forget a part (the faces stay) |
+| `{parts: "suggest"}` | the app's own guess at the parts: the separate pieces, or else the regions the creases bound, left and right by the mirror. Nothing is saved. |
+| `select {part: name}` | the faces of a part, in any select (`edit_mesh`, or `set_material` faces) |
+
+Faces an operation makes from a part's faces join it (inset, extrude, subdivide, bevel, loop cut), deleted ones leave
+it, and an undo brings it back. An edit that cannot carry parts (a simplify, or an edit from an older app) leaves
+`partsLost`, and the preview says so. The preview with no select lists the parts with their faces, triangles, area
+and bounds. A named material slot is a part too (`select {slot}`).
+
+> "Call the front face the nose." Then: "Make the nose longer."
+
+```json
+edit_mesh {"object": "…", "name": "nose", "select": {"normal": "front"}}
+edit_mesh {"object": "…", "select": {"part": "nose"}, "ops": [{"op": "extrude", "distance": 0.3}]}
+```
+
+The second call extrudes the nose, and the new faces join the part, so "the nose" is still the whole nose next time.
+
+### create_vector: a flat shape
+
+`create_vector` adds a flat vector shape standing in the scene: a rect, ellipse, star or
+polygon, a `path` of your own (with `holes` cut out of a closed one), or an SVG. See
+[On a reference image](#on-a-reference-image) for drawing one on a picture.
+
+### On a reference image
+
+*New in 1.92.* `create_lathe`, `extrude_shape` and `create_vector` can draw on a
+[reference image](../reference-images.md#the-ai-and-your-references). Pass `on`, as `screenshot {reference}` answered
+it:
+
+- `create_vector {on: {reference, size}}` and `extrude_shape {on: {reference, size}}`: the points and the holes are
+  the picture's **pixels** (x to the right, y down). The flat shape, or the slab, lies on the picture in its frame and
+  at its scale, holes included. No `position` or `rotation`.
+- `create_lathe {on: {reference, axis, size}}`: the reference is a **side view**. The profile is picture pixels along
+  one side of the outline, and `axis` is the x pixel it turns about. The lathe stands on the picture at its real size.
+- `snap: true` (or a radius in picture pixels, default 10) on any of the three moves each point onto the nearest
+  strong edge of the picture.
+- `create_vector {kind: "trace", trace: {at}}` traces the shape around a pixel, as the
+  [Trace](../reference-images.md#trace) button does: `select` is `colour` (the default) or `figure`, and `minWidth`
+  leaves out thinner lines that touch it, such as door swings.
 
 ## Cookbook
 

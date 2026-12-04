@@ -36,6 +36,35 @@ the way of the objects you are placing.
 
 People on older versions see the plain image, without the flip, crop or grayscale.
 
+## Trace
+
+*New in 1.92.* Turn a shape on the picture into a flat shape in the scene:
+
+1. In **Tools ▸ Reference images…**, press **Trace** on the image.
+2. Click inside a shape on the picture. The app follows its edge, holes included, and makes a flat shape lying on the
+   picture.
+
+Tick **Leave out thin lines** to skip door swings, dimension lines and hatching that touch the shape. <kbd>Esc</kbd>
+or **Cancel** stops tracing.
+
+Trace works on flat art and plans. A photo has no clean edges to follow: draw over it by hand, or ask the AI.
+
+## The AI and your references
+
+*New in 1.92.* An AI working in your scene can use your reference images too.
+
+- **Where and how big.** It reads where each reference lies and its size without asking.
+- **The picture itself.** To look at the picture it asks first, once per image and once per AI app: **Yes**,
+  **Always for my references** or **No**. Another person's shared reference is theirs to allow, on their own screen.
+- **What it can do with one.** It can trace a shape on a reference, or draw on it (holes included, as a flat shape or
+  a slab). It can lathe a side view at its real size, and snap the points it draws to the picture's edges. It can
+  place, size, calibrate and level your own references, and add a picture from your Library as a new reference. It
+  never adds one from a web address, and a reference it adds stays unshared until you share it.
+- **What it cannot do.** It cannot change another person's reference, and it cannot unlock a reference you locked.
+
+**Settings ▸ Privacy ▸ What you allowed** lists which AI apps may see your reference images, each with **Revoke**.
+**Revoke all** takes back every answer at once; the app asks again next time.
+
 ## What it is not
 
 - **Hidden in Play**, and in Interact mode.

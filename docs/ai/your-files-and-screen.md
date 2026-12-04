@@ -88,6 +88,15 @@ Only your press answers: nothing an app sends can answer the question for you. Y
 asked for itself, and a **No** to one does not stop another. An app that theprototype cannot name (it shows as *an AI
 app*) is offered no **Always**, and an earlier **Always** does not count for it.
 
+*Since 1.92* two more questions are asked on their own:
+
+- **Your reference images.** Before an app looks at the picture of a [reference image](../reference-images.md#the-ai-and-your-references),
+  your tab asks once per image and once per app: **Yes**, **Always for my references** or **No**. Where a reference
+  lies and its size are read without asking. Another person's shared reference is theirs to allow, on their own screen.
+- **This device's preferences.** Before an app changes one of this device's own preferences (quality, controls, the
+  gizmo, a few layout rows), your tab asks once per app: *Change this device's preferences*, with **Always**, **This
+  time** or **No**. Privacy, safety, sign-in, your account, AI keys, the connection and sharing are never within reach.
+
 **Back** on the line undoes what `show` last did: the panel closes again, your view goes back. You can also say
 *"go back"*. It remembers the last 10 steps.
 
@@ -99,6 +108,8 @@ cover them). *Since 1.89* two more are asked on their own in the same way: **See
 your open panels** and **Give tasks to my Assistant** ([below](#reading-your-panels-and-pointing)). Below them, every
 other permission you gave (another app's, or a
 **This time**) has its own line with **Revoke**, and **Revoke all** takes everything back: every app asks again.
+*Since 1.92* the preferences question is listed there too, and so is each app that may see your reference images,
+each with **Revoke**; **Revoke all** also takes back the answers about reference images.
 
 ### When it waits
 

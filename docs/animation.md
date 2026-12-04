@@ -128,6 +128,14 @@ If **Auto-key** is on and the object has no clips at all, the first change you m
 
 **Door**, **Drawer**, **Elevator**, **Turntable**, **Pulse** and **Blink out** drop a finished clip onto the selected object — a starting point you then retime and re-ease. Door and Drawer expect a sensible **origin** (see the tip above).
 
+## Style sheets
+
+*New in 1.92.* A **style sheet** says how every move between two keys plays: timing, a wind-up, an overshoot, a
+settle, squash and an arc. Save one as a `.json` file in your Library, then pick it in the clip row's **Style** select.
+**None** takes it off, and the keys play as you wrote them. The keys you wrote are kept underneath, so nothing is lost.
+An AI can write a sheet, read one out of a clip you animated, and put it on another object. The format, three sheets to
+start from and every field are in [Style sheets and shot lists](timeline.md#style-sheets-and-shot-lists).
+
 ## Markers
 
 Name a moment inside a clip — *"footstep"*, *"latch"*, *"dust"* — and the [Animation Marker](nodes/animmarker.md) node fires as the playhead crosses it, on every peer. Add one at the playhead from the marker row; double-click to rename; ✕ removes it.
