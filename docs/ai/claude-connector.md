@@ -83,7 +83,7 @@ trees by the fire"*) — it never reads out ids or numbers. Good things to say:
 
 | Claude can | Claude cannot |
 |---|---|
-| Add shapes, lights and groups; move, resize, recolour, rename, hide and delete them | Open or import files from your computer, or change your settings |
+| Add shapes, lights and groups; move, resize, recolour, rename, hide and delete them | Open or import files from your computer, or change your settings (*since 1.92* it may change a few of this device's preferences, after asking: see below) |
 | Make things move and react with flow nodes (spin, bounce, follow a path, open on click) and look up how each node wires | Install modules, approve people who knock, or answer the app's questions for you |
 | Add physics and run the simulation in your tab at its full frame rate, whether you host or joined (your own assistant's **Physics tools** setting is not changed), and make things float or sink in water ([Worlds](agent-world.md#make-things-float-or-sink)) | See anything outside the theprototype tab, or move anyone else's view |
 | Animate a model's named parts, and see where everyone stands and looks, so *"put a tree in front of me"* lands in front of you, in VR too (a look-only connection sees only your own position) | |
@@ -96,6 +96,16 @@ trees by the fire"*) — it never reads out ids or numbers. Good things to say:
 | Read the ground and the water under a point (`probe`), and know which camera you look through ([Here, this and you](agent-spatial.md#the-camera-you-look-through)) | |
 | Work with the text files in your Explorer, rename and move any file, open, move and arrange your panels, select things, move your own view and open code for you (it asks first), and open your other scenes ([Your files, your screen and your scenes](your-files-and-screen.md)) | |
 | Read what your screen shows (your selection, the open panels, the Inspector, the Flow editor, the camera) and your Statistics and Profiler numbers, without changing anything | |
+
+**It checks its work** (*since 1.92*). Every edit answers what it changed (`changed`: the counts and the size before and
+after), so Claude can check a result as numbers, and it takes a picture only when the look matters. To check, it can
+ask `probe` how two things stand to each other (`relate`: on, above, in front of, overlapping, sunk into, and by how
+much) or how far apart they are (`measure`). `screenshot` has fallbacks for when the numbers leave a doubt: `shading:
+"wireframe"`, `projection: "ortho"`, `dims` (the size drawn on the box), `selection` (what is selected, outlined),
+`only` (just the subject), `compare: "undo"` (each object the last AI edit changed, before and now), `words` (the
+frame as rows, no picture) and `suggest` (the best viewpoints, as data). `list_scene` takes `near` (what is around a
+point or an object) and `since` (only what changed after its last read). `create_objects` can leave a measurement for
+you: the Measure tool's dimension lines and labels, seen by everyone.
 
 ### Joining a session from a link
 
@@ -170,7 +180,7 @@ exactly what the agent tools of the same job do, with the same limits:
 
 | family | actions | the agent tools behind them |
 |---|---|---|
-| `create_shape` | `lathe`, `tube`, `extrude`, `mesh`, `import`, `text`, `path`, `loft` | `create_lathe`, `create_tube`, `extrude_shape`, `create_mesh`, `import_shape`, `create_text` ([Shapes and modelling](agent-geometry.md)), `create_path` ([Paths](../paths.md#for-agents)), `create_loft` (*since 1.89*) |
+| `create_shape` | `lathe`, `tube`, `extrude`, `mesh`, `import`, `text`, `path`, `loft`, `from_image` | `create_lathe`, `create_tube`, `extrude_shape`, `create_mesh`, `import_shape`, `create_text` ([Shapes and modelling](agent-geometry.md)), `create_path` ([Paths](../paths.md#for-agents)), `create_loft` (*since 1.89*), `create_vector` with `kind: "trace"` (`from_image`, *since 1.92*: [Trace](../reference-images.md#trace)) |
 | `edit_shape` | `params`, `mesh`, `update`, `duplicate`, `pivot`, `pivot_group`, `simplify`, `align`, `boolean`, `convert`, `check`, `bones` | `set_geometry`, `edit_mesh`, `update_mesh`, `duplicate`, `set_pivot`, `create_pivot`, `simplify_mesh`, `align_objects`, `boolean_objects`, `convert_to_mesh`, `check_shapes` (*since 1.89*), `create_bones` (*since 1.91*) |
 | `set_look` | `material`, `list_materials`, `get_material`, `shader`, `edit_shader`, `assign_shader`, `shader_nodes`, `shader_preview`, `shader_code`, `shader_glsl`, `post`, `get_post`, `post_graph`, `unwrap`, `uv`, `uv_islands`, `uv_transform`, `quality`, `sky`, `light`, `environment` | `set_material` … `set_uv`, `set_quality` ([Materials and looks](agent-look.md)); `set_sky`, `set_light`, `get_environment` ([HUD, sky and play](agent-scene.md)); `preview_shader`, `shader_code`, `shader_glsl`, `uv_islands`, `transform_uv` (*since 1.89*) |
 | `hud` | `create`, `list`, `update`, `panel`, `select` | `create_hud`, `list_hud`, `edit_hud`, `hud_panel` ([HUD, sky and play](agent-scene.md)), `select_hud` (*since 1.88*) |
@@ -479,7 +489,7 @@ Worlds ([Worlds with an agent](agent-world.md)):
   recording is **at most 30 s**, there are **at most 6 in 10 minutes**, and it **never runs while the tab is in the
   background**. While it records, a line names the app, with **Stop**; it never starts over your own recording, and
   the recording stays on this device. `set_look` `quality` takes `high`, `medium`, `low`, `auto`, `hold`, `full` and
-  `restore`, each asked on your screen and with **Undo**. `status` `sceneBudget` also gives fps, memory and stalls.
+  `restore`, with **Undo** (*since 1.92* asked once per app, see below). `status` `sceneBudget` also gives fps, memory and stalls.
 - **Your Assistant**: `run` `assistant` hands a task to the [Assistant](assistant.md) built into theprototype ("give
   this to my Assistant: build a hut by the lake"). The Assistant does it in your tab on your own AI provider, so it may
   cost you credits. The first time, each app asks: **Always**, **This time** or **No**; an earlier "Allow everything"
@@ -500,6 +510,35 @@ Worlds ([Worlds with an agent](agent-world.md)):
   ([Let the AI fill it in](../publish-your-game.md#let-the-ai-fill-it-in)).
 - **A shorter list**: the tool list is about 14 % smaller (Claude reads field types and limits when it needs them, with
   `what_can_you_do`), and the tools no longer tell Claude to take a screenshot after every change.
+
+**New in 1.92** ("AI hands and eyes") — no new tool names, more in the families; agent contract 1.20.0:
+
+- **It checks its work**: see [above](#what-claude-can-and-cannot-do).
+- **Scene check**: `edit_shape` `check` with `rank: true` lists what looks wrong in the whole scene, worst first:
+  things that float, things sunk into another or into the floor, things that intersect, and things far off the
+  scene's scale. Each finding has its own `fix`, and the page has `fixAll`; each is one `update_objects` call and one
+  undo step. Claude checks again after a fix. With no uuids it checks the whole scene.
+- **Arrange**: `edit_shape` `align` takes `along` a wall (its uuid) or a line `{from, to}` at any angle, with `side`
+  (front, back, on, or toward a point), a `gap` off its face, `spread` over its length, and `drop` to rest each thing on
+  the surface below it. *"Put the lamps along the wall, half a metre out"* is one call. `create_objects` makes the
+  twelve architecture items of the Add menu by name (walls with a door or windows, doors, windows, stairs), `duplicate`
+  with `array` makes a live [array](../arrange.md#repeat-an-object-arrays), and `update_objects` takes `rotationDeg`
+  in degrees.
+- **Modelling**: `edit_shape` `mesh` works on edges too, has select words (loop, ring, border, grow…), soft moves,
+  shear and named parts, can work in your own Edit Mesh so you watch it, and can play its steps over time
+  ([Shapes and modelling](agent-geometry.md#edit_mesh-model-a-mesh)).
+- **Your reference images**: Claude reads where they lie, and asks before it looks at one; it can trace them and draw
+  on them ([The AI and your references](../reference-images.md#the-ai-and-your-references)).
+- **This device's preferences**: `show` `preference` changes a short list of this device's own settings, by group:
+  **quality** (the Quality preset), **controls** (mouse, trackpad, pen and gamepad rows such as Pinch zoom, Invert
+  look Y or Look sensitivity), **gizmo** (Gizmo style and Handle size) and a few **layout** rows (the sidebar handles,
+  the Panels and Undock buttons). It asks once per app: *Change this device's preferences*, with **Always**, **This
+  time** or **No**, and **Settings ▸ Privacy** lists it with **Revoke**. Privacy, safety, sign-in, your account, AI
+  keys, the connection and sharing are never within reach. `set_look` `quality` now asks the same question once per
+  app, in place of the Allow / Keep card.
+- **Style sheets, shot lists and tours** on the Timeline ([Style sheets and shot lists](../timeline.md#style-sheets-and-shot-lists),
+  [Tours by the AI](../timeline.md#tours-by-the-ai)).
+- **A smaller list**: the tool list fits a budget of 116,000 bytes.
 
 Claude reads its tool list when it connects, so it sees these after the connector reconnects.
 

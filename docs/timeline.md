@@ -63,7 +63,8 @@ it.
    one); audio takes the first sound in the Explorer. Select the item and finish it in **Properties ▸ Item**:
    time, length, camera(s), object + clip + speed, sound + gain + **caption**, event name.
    An audio clip's **Caption** (one line, up to 200 characters) shows at the bottom of the screen while the clip plays
-   for anyone with captions on ([Accessibility](accessibility.md#captions)).
+   for anyone with captions on ([Accessibility](accessibility.md#captions)). *Since 1.92* a caption with no sound is a
+   title that everyone watching sees.
 4. **Drag** an item to move it; drag its **right edge** to change its length. Items snap to other items' edges, the
    playhead and the frame grid (the magnet button turns snapping off; hold <kbd>Alt</kbd> to drag freely). Each drag is
    one undo step.
@@ -160,6 +161,128 @@ Every edit is one undo step (a whole drag included), and everyone in the session
 !!! tip "An intro cutscene"
     Turn **Autoplay** on for the intro sequence, then wire **On Sequence Event** with event `end` → **Set Game State**
     *playing*. The game starts the moment the cutscene ends.
+
+## Style sheets and shot lists
+
+*New in 1.92.* An AI can give your animation a **style**, and write a story as a **shot list** that one call turns
+into a sequence. Both are small JSON formats. The AI writes them; you can write, save and reuse them too.
+
+### Style sheets
+
+A style sheet says how every move between two keys plays: its timing, a wind-up before it, an overshoot past the end,
+a settle, a squash when it lands, and an arc. It plays on one object's clip or on every property track of a sequence.
+The keys you wrote are kept: take the style off and they play as written again.
+
+Three sheets to start from:
+
+**Snappy cartoon**
+
+```json
+{"format": "tp-anim-style", "version": 1, "name": "snappy cartoon",
+ "feel": "quick starts, a little overshoot, squashes when it lands",
+ "timing": {"scale": 0.8},
+ "phases": {"anticipation": {"amount": 0.2, "share": 0.15}, "overshoot": {"amount": 0.12},
+            "settle": {"share": 0.2, "bounces": 1}},
+ "squash": {"amount": 0.25},
+ "arc": {"lift": 0.1}}
+```
+
+**Heavy and slow**
+
+```json
+{"format": "tp-anim-style", "version": 1, "name": "heavy and slow",
+ "timing": {"scale": 1.4},
+ "phases": {"action": {"ease": "ease-in-out"}, "settle": {"share": 0.3, "bounces": 1, "ease": "ease-out"}},
+ "squash": {"amount": 0.05}}
+```
+
+**Stop motion**
+
+```json
+{"format": "tp-anim-style", "version": 1, "name": "stop motion",
+ "timing": {"fps": 12, "holdFrames": 2},
+ "phases": {"action": {"ease": "linear"}}}
+```
+
+Every field is optional: `{}` plays the keys as written.
+
+| field | default | range | what it does |
+|---|---|---|---|
+| `name`, `feel` | | | words for you and the AI |
+| `timing.scale` | 1 | 0.1 – 10 | stretches every move in time (below 1 is quicker) |
+| `timing.holdFrames` | 0 | 0 – 12, whole | holds each pose this many frames, stepped like stop motion |
+| `timing.fps` | none | 1 – 120 | the frame rate the held poses count in |
+| `timing.stagger` | 0 | 0 – 5 s | in a sequence, each next object starts this much later |
+| `timing.minMove` | 0.1 | 0 – 2 s | moves shorter than this are left as they are |
+| `phases.anticipation.amount`, `.share`, `.ease` | 0, 0.15, ease-out | 0 – 1, 0 – 0.4 | the wind-up: how far back, its part of the move's time |
+| `phases.action.ease` | the key's own | an ease | the main move |
+| `phases.overshoot.amount`, `.share`, `.ease` | 0, 0.15, ease-in-out | 0 – 1, 0 – 0.4 | how far past the end, and the swing back |
+| `phases.settle.share`, `.bounces`, `.ease` | 0, 0, ease-out | 0 – 0.4, 0 – 4 | smaller swings as it comes to rest |
+| `squash.amount` | 0 | 0 – 0.6 | squash and stretch |
+| `squash.along` | travel | travel, up, x, y, z | the direction it squashes in |
+| `squash.keepVolume` | true | true or false | stretch the other way to keep the volume |
+| `arc.lift` | 0 | 0 – 2 | lifts a straight move into an arc |
+| `overrides` | | up to 32 | a different sheet for some objects: `{match: {name, tag or uuid}, …fields}`, the first match wins |
+
+An ease is one of `linear`, `smooth`, `ease-in`, `ease-out`, `ease-in-out`, `overshoot`, `anticipate`, `stepped` and
+`bounce`, or four numbers like a CSS curve.
+
+**A sheet is forgiving.** A value of the wrong type uses the default, a number out of range is clamped, and a field the
+app does not know is kept in the file and ignored. The answer says what it corrected. Only something that is not a JSON
+object, or a sheet over 16 KB, is refused.
+
+**Use one yourself.** Save the sheet as a `.json` file in your Library (for example in a `Styles` folder). Then pick it
+in the Timeline's **Style** row (**Properties ▸ Sequence**) or in the [Animation](animation.md#style-sheets) window's
+**Style** select for a clip. **None** takes it off, and the keys play as written. It is one undo step, and everyone in
+the session sees it.
+
+### Shot lists
+
+A shot list tells a story as beats: where it happens, what happens, the camera in words, who does what, a caption and a
+sound. One call turns it into a sequence: a "Story camera", a shot per beat (labelled with the beat), the moves and the
+captions.
+
+**The brave mouse**
+
+```json
+{"format": "tp-shot-list", "version": 1, "title": "The brave mouse",
+ "cast": [{"id": "mouse", "from": "find: small grey mouse", "note": "quick, never still"},
+          {"id": "spiders", "from": "prefab: Spider", "count": 3}],
+ "places": [{"id": "gate", "at": "object: Wall"}, {"id": "yard", "at": [0, 0, 4]}],
+ "beats": [
+   {"id": "b1", "duration": 4, "place": "yard", "what": "The mouse creeps toward the gate.",
+    "camera": {"shot": "wide", "on": "mouse", "move": "slow push in"},
+    "action": [{"who": "mouse", "do": "move", "to": "gate", "pace": "slow"}],
+    "caption": "Nobody had crossed the gate in years."},
+   {"id": "b2", "duration": 3, "place": "gate", "what": "Three spiders drop from the wall.",
+    "camera": {"shot": "low", "on": "spiders"},
+    "action": [{"who": "spiders", "do": "drop", "from": "top of gate", "stagger": 0.2}],
+    "sound": "find: sting"}
+ ]}
+```
+
+- **Cast**: a uuid or a name, `find:` and some words, or `prefab:` and a prefab's name. Anything the app cannot find
+  becomes a labelled **stand-in** box, so the story still plays.
+- **Camera**: the shot in words (wide, medium, close, low, top, over the shoulder) and a move (push in, pull out, pan,
+  orbit). A beat with no camera gets a wide shot on its first cast member.
+- **Action**: move, drop or jump, with a pace and a stagger.
+- A beat with no duration gets 3 seconds.
+- A shot list can carry a `style` sheet for the whole sequence.
+
+Like a style sheet, a shot list corrects what it can and says so; only something that is not a JSON object, or a list
+over 32 KB, is refused. Writing a new shot list for the same sequence replaces only the tracks the last one made.
+
+## Tours by the AI
+
+*New in 1.92.* An AI can show you around a scene:
+
+- It ranks the best viewpoints of an object or the whole scene, as data, without taking pictures.
+- It builds a **tour** as a sequence: stops held on a view, glides between them, and captions at each stop.
+- It plays the tour on your screen, and can stop or pause it.
+- It can film a sequence to a video in your Library. In your own tab it asks you first; on an agent's own page it films
+  at 480p by default.
+
+This is not the editor's own [welcome tour](tours.md).
 
 ## On a phone
 

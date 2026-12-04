@@ -102,3 +102,14 @@ from other peers. It does **not** parse full scene syncs (large GLTF transfers),
 that existed before it joined show up as *stubs* in `list_scene` — enough to reference by
 uuid, but without full detail. For scene-building and editing from a prompt this is rarely a
 limitation.
+
+*Since 1.92* `status` also says, for each person in the session, what they have selected and where they last pinged:
+
+- `selection`: up to 20 of the objects they have selected (`selectionMore` says how many more).
+- `lastPing`: their newest ping of the last two minutes, with where it is, how long ago it was, and the object it is
+  on.
+
+So *"make these five red"* or *"put a tree where I pinged"* needs no guessing. It only reads: nothing new is sent.
+
+One limit: when the scene uses **Lock while selected**, a person's selection is also their lock, so the agent cannot
+edit the objects they have selected until they let go.

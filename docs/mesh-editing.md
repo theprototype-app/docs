@@ -91,6 +91,21 @@ In face mode, a **granularity** switch decides how much one click picks up:
 !!! tip
     **Quad** is what you want almost always. A model is made of triangles underneath, but you think in quads — and so do the loop tools.
 
+### Parts
+
+The faces tab has a **Parts** list: picks you save on the mesh under a name, so you can come back to them. Pick some faces, type a name in **Name the pick…** and press **Save** (or <kbd>Enter</kbd>).
+
+Each part in the list has:
+
+- **Select**: makes the part's faces your pick again.
+- **+** adds the faces you have picked to the part; **-** takes them out of it.
+- The name: type a new one and press <kbd>Enter</kbd> to rename it.
+- **✕** forgets the part. The faces stay where they are.
+
+A part is not a material: a face can be in several parts. Each change is one undo step, and your peers see it.
+
+Parts follow your edits. Faces made by an extrude, inset, bevel, loop cut or subdivide join the part they grew from, and a delete leaves the rest of the part. A part is lost only after an edit that cannot carry parts (a [Boolean](#boolean) or a simplify), or an edit from a peer on an older version. The list then says which parts were lost; pick the faces and save them again.
+
 ## Apply, then adjust
 
 Most operations run the moment you press them and then let you **tune the result**: the options pane becomes an *Adjusting* panel, and changing a value re-runs the operation from the original shape rather than piling a second one on top. Nudge the width until it looks right, then carry on — or press **✕** to take the whole thing back.
@@ -112,12 +127,13 @@ Icons are for tools; commands that act immediately read as words. Whichever tool
 | **Move** | <kbd>G</kbd> | Seat the transform gizmo on the selection (the default). |
 | **Subdivide** | <kbd>S</kbd> | Split the selection into a finer grid, 2×2 per quad. Tick **smooth** to round it off as well — see [Smooth subdivide](#smooth-subdivide). |
 | **Bridge** | <kbd>B</kbd> | Build a tunnel between two selected pieces. |
-| **Loop cut** | <kbd>C</kbd> | Insert edge loops across the ring your selection lies on (the **cuts** field sets how many). |
+| **Loop cut** | <kbd>C</kbd> | Insert edge loops across the ring your selection lies on (the **cuts** field sets how many). The loop closes all the way around the ring; when it cannot, a message says why. |
 | **Knife** | <kbd>K</kbd> | Cut across the mesh on screen, in a straight line or a polyline — see [below](#knife). |
 | **Bisect** | | Cut the selection, or the whole mesh, with a flat plane you place and adjust — see [below](#bisect). |
 | **Flip normals** | <kbd>F</kbd> | Reverse the winding, for a face that renders inside-out. |
 | **Duplicate** | | Copy the selected faces in place. They start exactly on top of the originals — drag them off with the gizmo. |
 | **Solidify** | | Give the selected surface thickness — see [below](#solidify). |
+| **Shear** | | Lean the selection — see [below](#shear). |
 | **Separate** | | Move the selected faces into a **new object** of their own, in the same place, with its own copy of the material. One <kbd>Ctrl</kbd>+<kbd>Z</kbd> puts them back. |
 | **Delete** | <kbd>X</kbd> | Remove the selection. |
 
@@ -136,6 +152,7 @@ Icons are for tools; commands that act immediately read as words. Whichever tool
 | **Subdivide** | *levels* — each one splits every quad 2×2 again; **smooth** (Catmull-Clark, levels 1-3) |
 | **Bisect** | **clear** none / inner / outer, and **fill** |
 | **Solidify** | *thickness*, in world units |
+| **Shear** | **move** X / Y / Z, **along** X / Y / Z, and the *amount* |
 
 ### Knife
 
@@ -231,6 +248,14 @@ A box made hollow with Solidify.
 
 Solidify uses averaged vertex normals, so sharp corners get slightly thinner walls.
 
+### Shear
+
+Shear leans the selection. Pick the axis the points **move** along (X, Y or Z) and the axis they are measured **along**, then set the **amount**: each point moves by the amount times its distance along the second axis. An amount of 1 is a 45 degree lean; a negative amount leans the other way.
+
+The axes are the gizmo's, and the lean turns about the gizmo's point. With the gizmo on **World** they are the world's axes; on **Local** they are the picked element's own frame.
+
+Shear works on faces, edges and vertices. Each press is one undo step, and your peers see it.
+
 ### Bridge
 
 Select **two** separate pieces and press Bridge. Their boundaries have to have the **same number of edges** — the toolbox prints both counts next to the selection so you can check. Bridging two faces of one solid punches a hole through it; bridging two separate shells builds a tube between them, and the walls are wound correctly either way.
@@ -253,11 +278,12 @@ The Edges tab with Slide armed and its factor option.
 | **Loop** | <kbd>L</kbd> | Select the whole edge loop through this edge. |
 | **Slide** | | Move the selected edges along the faces on either side, keeping the shape — see [below](#slide-edges). |
 | **Fill** | <kbd>F</kbd> | Close the hole the selected border edges go around with one new face — see [below](#fill-a-hole). |
-| **Bevel** | | Replace the edge with a chamfer strip (width, segments and profile below). |
+| **Bevel** | | Replace the edge with a chamfer strip (width, segments and profile below). A run of connected edges, such as the top of a box or the rim of a cylinder, is bevelled as one piece, with mitered corners where the edges meet. |
 | **Extrude** | | Pull a **border** edge out into a new strip of faces. A chain of edges extrudes as one piece; interior edges have nothing to extrude into, so they are refused. |
 | **Subdivide** | | Split every face along the selected edge at its midpoint — both sides split at the same point, so no crack appears. |
-| **Dissolve** | | Remove the edge and merge the two faces it joined. |
-| **Delete** | | Remove every face touching the selected edges. |
+| **Shear** | | Lean the selected edges in the gizmo's frame — see [Shear](#shear). |
+| **Dissolve** | | Remove the edge and merge the whole faces either side of it into one. Two selected edges on one face make one face. When it cannot dissolve an edge, a message says why. |
+| **Delete** | | Remove the whole faces that use the selected edges. |
 
 ### Slide edges
 
@@ -296,6 +322,7 @@ An octahedron edge bevelled in 4 segments.
 | **Bevel** | | Cut the corner off every selected vertex and cap it. Works on any number of vertices. Since 1.24 it has **segments** (1 – 8): more segments round the corner off, and **profile** sets how far it bulges (0 is a flat, subdivided cap). |
 | **Smooth** | | Relax the selected vertices toward their neighbours — *factor* sets how far each pass moves them, *iterations* how many passes. |
 | **Slide** | | Constrain the drag to one of this vertex's own edges. Adjusts a profile without pulling the vertex off the surface. A marker shows where it will land, and the clamp toggle decides whether it may run past the edge's end. |
+| **Shear** | | Lean the selected vertices in the gizmo's frame — see [Shear](#shear). |
 | **Delete** | | Remove every face touching the selected vertices. |
 | **Deselect** | | Clear the selection. |
 
