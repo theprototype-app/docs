@@ -64,7 +64,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Timeline (Cutscenes)", "url": "https://docs.theprototype.app/timeline/", "description": "Sequences are part of the scene: they are saved with it, shared live with everyone in the session (late joiners too), undoable, and they play in exported and published games.", "dateModified": "2026-11-26", "about": {"@type": "SoftwareApplication", "name": "ThePrototype", "softwareVersion": "1.71.0"}, "image": [{"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/timeline/tracks.webp", "caption": "The Timeline docked under the viewport."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/timeline/scrub-shot.webp", "caption": "Scrubbing at 1.15 s."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/timeline/property-track.webp", "caption": "A Film take on the Timeline: the field of view and the roll, keyed."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/timeline/phone-sheet.webp", "caption": "The Timeline as a tab of the bottom sheet on a folded phone."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/timeline/tracks-light.webp", "caption": "The Timeline in the light theme."}]}</script>
+        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Timeline (Cutscenes)", "url": "https://docs.theprototype.app/timeline/", "description": "Sequences are part of the scene: they are saved with it, shared live with everyone in the session (late joiners too), undoable, and they play in exported and published games.", "dateModified": "2026-12-04", "about": {"@type": "SoftwareApplication", "name": "ThePrototype", "softwareVersion": "1.71.0"}, "image": [{"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/timeline/tracks.webp", "caption": "The Timeline docked under the viewport."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/timeline/scrub-shot.webp", "caption": "Scrubbing at 1.15 s."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/timeline/property-track.webp", "caption": "A Film take on the Timeline: the field of view and the roll, keyed."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/timeline/phone-sheet.webp", "caption": "The Timeline as a tab of the bottom sheet on a folded phone."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/timeline/tracks-light.webp", "caption": "The Timeline in the light theme."}]}</script>
 </head>
   
   
@@ -1614,6 +1614,48 @@
   <a href="#playing-it-in-the-game" class="md-nav__link">
     <span class="md-ellipsis">
       Playing it in the game
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#style-sheets-and-shot-lists" class="md-nav__link">
+    <span class="md-ellipsis">
+      Style sheets and shot lists
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Style sheets and shot lists">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#style-sheets" class="md-nav__link">
+    <span class="md-ellipsis">
+      Style sheets
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#shot-lists" class="md-nav__link">
+    <span class="md-ellipsis">
+      Shot lists
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tours-by-the-ai" class="md-nav__link">
+    <span class="md-ellipsis">
+      Tours by the AI
     </span>
   </a>
   
@@ -7558,6 +7600,48 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#style-sheets-and-shot-lists" class="md-nav__link">
+    <span class="md-ellipsis">
+      Style sheets and shot lists
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Style sheets and shot lists">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#style-sheets" class="md-nav__link">
+    <span class="md-ellipsis">
+      Style sheets
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#shot-lists" class="md-nav__link">
+    <span class="md-ellipsis">
+      Shot lists
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tours-by-the-ai" class="md-nav__link">
+    <span class="md-ellipsis">
+      Tours by the AI
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#on-a-phone" class="md-nav__link">
     <span class="md-ellipsis">
       On a phone
@@ -7684,7 +7768,8 @@ it.</p>
    one); audio takes the first sound in the Explorer. Select the item and finish it in <strong>Properties ▸ Item</strong>:
    time, length, camera(s), object + clip + speed, sound + gain + <strong>caption</strong>, event name.
    An audio clip's <strong>Caption</strong> (one line, up to 200 characters) shows at the bottom of the screen while the clip plays
-   for anyone with captions on (<a href="../accessibility/#captions">Accessibility</a>).</li>
+   for anyone with captions on (<a href="../accessibility/#captions">Accessibility</a>). <em>Since 1.92</em> a caption with no sound is a
+   title that everyone watching sees.</li>
 <li><strong>Drag</strong> an item to move it; drag its <strong>right edge</strong> to change its length. Items snap to other items' edges, the
    playhead and the frame grid (the magnet button turns snapping off; hold <kbd>Alt</kbd> to drag freely). Each drag is
    one undo step.</li>
@@ -7848,6 +7933,187 @@ object's value at the playhead. <a href="../film/">Film</a> takes make property 
 <p>Turn <strong>Autoplay</strong> on for the intro sequence, then wire <strong>On Sequence Event</strong> with event <code>end</code> → <strong>Set Game State</strong>
 <em>playing</em>. The game starts the moment the cutscene ends.</p>
 </div>
+<h2 id="style-sheets-and-shot-lists">Style sheets and shot lists</h2>
+<p><em>New in 1.92.</em> An AI can give your animation a <strong>style</strong>, and write a story as a <strong>shot list</strong> that one call turns
+into a sequence. Both are small JSON formats. The AI writes them; you can write, save and reuse them too.</p>
+<h3 id="style-sheets">Style sheets</h3>
+<p>A style sheet says how every move between two keys plays: its timing, a wind-up before it, an overshoot past the end,
+a settle, a squash when it lands, and an arc. It plays on one object's clip or on every property track of a sequence.
+The keys you wrote are kept: take the style off and they play as written again.</p>
+<p>Three sheets to start from:</p>
+<p><strong>Snappy cartoon</strong></p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="nt">"format"</span><span class="p">:</span><span class="w"> </span><span class="s2">"tp-anim-style"</span><span class="p">,</span><span class="w"> </span><span class="nt">"version"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"snappy cartoon"</span><span class="p">,</span>
+<span class="w"> </span><span class="nt">"feel"</span><span class="p">:</span><span class="w"> </span><span class="s2">"quick starts, a little overshoot, squashes when it lands"</span><span class="p">,</span>
+<span class="w"> </span><span class="nt">"timing"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"scale"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.8</span><span class="p">},</span>
+<span class="w"> </span><span class="nt">"phases"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"anticipation"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"amount"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.2</span><span class="p">,</span><span class="w"> </span><span class="nt">"share"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.15</span><span class="p">},</span><span class="w"> </span><span class="nt">"overshoot"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"amount"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.12</span><span class="p">},</span>
+<span class="w">            </span><span class="nt">"settle"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"share"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.2</span><span class="p">,</span><span class="w"> </span><span class="nt">"bounces"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">}},</span>
+<span class="w"> </span><span class="nt">"squash"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"amount"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.25</span><span class="p">},</span>
+<span class="w"> </span><span class="nt">"arc"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"lift"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.1</span><span class="p">}}</span>
+</code></pre></div>
+<p><strong>Heavy and slow</strong></p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="nt">"format"</span><span class="p">:</span><span class="w"> </span><span class="s2">"tp-anim-style"</span><span class="p">,</span><span class="w"> </span><span class="nt">"version"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"heavy and slow"</span><span class="p">,</span>
+<span class="w"> </span><span class="nt">"timing"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"scale"</span><span class="p">:</span><span class="w"> </span><span class="mf">1.4</span><span class="p">},</span>
+<span class="w"> </span><span class="nt">"phases"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"action"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"ease"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ease-in-out"</span><span class="p">},</span><span class="w"> </span><span class="nt">"settle"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"share"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.3</span><span class="p">,</span><span class="w"> </span><span class="nt">"bounces"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nt">"ease"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ease-out"</span><span class="p">}},</span>
+<span class="w"> </span><span class="nt">"squash"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"amount"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.05</span><span class="p">}}</span>
+</code></pre></div>
+<p><strong>Stop motion</strong></p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="nt">"format"</span><span class="p">:</span><span class="w"> </span><span class="s2">"tp-anim-style"</span><span class="p">,</span><span class="w"> </span><span class="nt">"version"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"stop motion"</span><span class="p">,</span>
+<span class="w"> </span><span class="nt">"timing"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"fps"</span><span class="p">:</span><span class="w"> </span><span class="mi">12</span><span class="p">,</span><span class="w"> </span><span class="nt">"holdFrames"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">},</span>
+<span class="w"> </span><span class="nt">"phases"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"action"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"ease"</span><span class="p">:</span><span class="w"> </span><span class="s2">"linear"</span><span class="p">}}}</span>
+</code></pre></div>
+<p>Every field is optional: <code>{}</code> plays the keys as written.</p>
+<table>
+<thead>
+<tr>
+<th>field</th>
+<th>default</th>
+<th>range</th>
+<th>what it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code>, <code>feel</code></td>
+<td></td>
+<td></td>
+<td>words for you and the AI</td>
+</tr>
+<tr>
+<td><code>timing.scale</code></td>
+<td>1</td>
+<td>0.1 – 10</td>
+<td>stretches every move in time (below 1 is quicker)</td>
+</tr>
+<tr>
+<td><code>timing.holdFrames</code></td>
+<td>0</td>
+<td>0 – 12, whole</td>
+<td>holds each pose this many frames, stepped like stop motion</td>
+</tr>
+<tr>
+<td><code>timing.fps</code></td>
+<td>none</td>
+<td>1 – 120</td>
+<td>the frame rate the held poses count in</td>
+</tr>
+<tr>
+<td><code>timing.stagger</code></td>
+<td>0</td>
+<td>0 – 5 s</td>
+<td>in a sequence, each next object starts this much later</td>
+</tr>
+<tr>
+<td><code>timing.minMove</code></td>
+<td>0.1</td>
+<td>0 – 2 s</td>
+<td>moves shorter than this are left as they are</td>
+</tr>
+<tr>
+<td><code>phases.anticipation.amount</code>, <code>.share</code>, <code>.ease</code></td>
+<td>0, 0.15, ease-out</td>
+<td>0 – 1, 0 – 0.4</td>
+<td>the wind-up: how far back, its part of the move's time</td>
+</tr>
+<tr>
+<td><code>phases.action.ease</code></td>
+<td>the key's own</td>
+<td>an ease</td>
+<td>the main move</td>
+</tr>
+<tr>
+<td><code>phases.overshoot.amount</code>, <code>.share</code>, <code>.ease</code></td>
+<td>0, 0.15, ease-in-out</td>
+<td>0 – 1, 0 – 0.4</td>
+<td>how far past the end, and the swing back</td>
+</tr>
+<tr>
+<td><code>phases.settle.share</code>, <code>.bounces</code>, <code>.ease</code></td>
+<td>0, 0, ease-out</td>
+<td>0 – 0.4, 0 – 4</td>
+<td>smaller swings as it comes to rest</td>
+</tr>
+<tr>
+<td><code>squash.amount</code></td>
+<td>0</td>
+<td>0 – 0.6</td>
+<td>squash and stretch</td>
+</tr>
+<tr>
+<td><code>squash.along</code></td>
+<td>travel</td>
+<td>travel, up, x, y, z</td>
+<td>the direction it squashes in</td>
+</tr>
+<tr>
+<td><code>squash.keepVolume</code></td>
+<td>true</td>
+<td>true or false</td>
+<td>stretch the other way to keep the volume</td>
+</tr>
+<tr>
+<td><code>arc.lift</code></td>
+<td>0</td>
+<td>0 – 2</td>
+<td>lifts a straight move into an arc</td>
+</tr>
+<tr>
+<td><code>overrides</code></td>
+<td></td>
+<td>up to 32</td>
+<td>a different sheet for some objects: <code>{match: {name, tag or uuid}, …fields}</code>, the first match wins</td>
+</tr>
+</tbody>
+</table>
+<p>An ease is one of <code>linear</code>, <code>smooth</code>, <code>ease-in</code>, <code>ease-out</code>, <code>ease-in-out</code>, <code>overshoot</code>, <code>anticipate</code>, <code>stepped</code> and
+<code>bounce</code>, or four numbers like a CSS curve.</p>
+<p><strong>A sheet is forgiving.</strong> A value of the wrong type uses the default, a number out of range is clamped, and a field the
+app does not know is kept in the file and ignored. The answer says what it corrected. Only something that is not a JSON
+object, or a sheet over 16 KB, is refused.</p>
+<p><strong>Use one yourself.</strong> Save the sheet as a <code>.json</code> file in your Library (for example in a <code>Styles</code> folder). Then pick it
+in the Timeline's <strong>Style</strong> row (<strong>Properties ▸ Sequence</strong>) or in the <a href="../animation/#style-sheets">Animation</a> window's
+<strong>Style</strong> select for a clip. <strong>None</strong> takes it off, and the keys play as written. It is one undo step, and everyone in
+the session sees it.</p>
+<h3 id="shot-lists">Shot lists</h3>
+<p>A shot list tells a story as beats: where it happens, what happens, the camera in words, who does what, a caption and a
+sound. One call turns it into a sequence: a "Story camera", a shot per beat (labelled with the beat), the moves and the
+captions.</p>
+<p><strong>The brave mouse</strong></p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="nt">"format"</span><span class="p">:</span><span class="w"> </span><span class="s2">"tp-shot-list"</span><span class="p">,</span><span class="w"> </span><span class="nt">"version"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"The brave mouse"</span><span class="p">,</span>
+<span class="w"> </span><span class="nt">"cast"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"mouse"</span><span class="p">,</span><span class="w"> </span><span class="nt">"from"</span><span class="p">:</span><span class="w"> </span><span class="s2">"find: small grey mouse"</span><span class="p">,</span><span class="w"> </span><span class="nt">"note"</span><span class="p">:</span><span class="w"> </span><span class="s2">"quick, never still"</span><span class="p">},</span>
+<span class="w">          </span><span class="p">{</span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"spiders"</span><span class="p">,</span><span class="w"> </span><span class="nt">"from"</span><span class="p">:</span><span class="w"> </span><span class="s2">"prefab: Spider"</span><span class="p">,</span><span class="w"> </span><span class="nt">"count"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">}],</span>
+<span class="w"> </span><span class="nt">"places"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"gate"</span><span class="p">,</span><span class="w"> </span><span class="nt">"at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"object: Wall"</span><span class="p">},</span><span class="w"> </span><span class="p">{</span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"yard"</span><span class="p">,</span><span class="w"> </span><span class="nt">"at"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">]}],</span>
+<span class="w"> </span><span class="nt">"beats"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">   </span><span class="p">{</span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"b1"</span><span class="p">,</span><span class="w"> </span><span class="nt">"duration"</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="nt">"place"</span><span class="p">:</span><span class="w"> </span><span class="s2">"yard"</span><span class="p">,</span><span class="w"> </span><span class="nt">"what"</span><span class="p">:</span><span class="w"> </span><span class="s2">"The mouse creeps toward the gate."</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"camera"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"shot"</span><span class="p">:</span><span class="w"> </span><span class="s2">"wide"</span><span class="p">,</span><span class="w"> </span><span class="nt">"on"</span><span class="p">:</span><span class="w"> </span><span class="s2">"mouse"</span><span class="p">,</span><span class="w"> </span><span class="nt">"move"</span><span class="p">:</span><span class="w"> </span><span class="s2">"slow push in"</span><span class="p">},</span>
+<span class="w">    </span><span class="nt">"action"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="nt">"who"</span><span class="p">:</span><span class="w"> </span><span class="s2">"mouse"</span><span class="p">,</span><span class="w"> </span><span class="nt">"do"</span><span class="p">:</span><span class="w"> </span><span class="s2">"move"</span><span class="p">,</span><span class="w"> </span><span class="nt">"to"</span><span class="p">:</span><span class="w"> </span><span class="s2">"gate"</span><span class="p">,</span><span class="w"> </span><span class="nt">"pace"</span><span class="p">:</span><span class="w"> </span><span class="s2">"slow"</span><span class="p">}],</span>
+<span class="w">    </span><span class="nt">"caption"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Nobody had crossed the gate in years."</span><span class="p">},</span>
+<span class="w">   </span><span class="p">{</span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"b2"</span><span class="p">,</span><span class="w"> </span><span class="nt">"duration"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="nt">"place"</span><span class="p">:</span><span class="w"> </span><span class="s2">"gate"</span><span class="p">,</span><span class="w"> </span><span class="nt">"what"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Three spiders drop from the wall."</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"camera"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"shot"</span><span class="p">:</span><span class="w"> </span><span class="s2">"low"</span><span class="p">,</span><span class="w"> </span><span class="nt">"on"</span><span class="p">:</span><span class="w"> </span><span class="s2">"spiders"</span><span class="p">},</span>
+<span class="w">    </span><span class="nt">"action"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="nt">"who"</span><span class="p">:</span><span class="w"> </span><span class="s2">"spiders"</span><span class="p">,</span><span class="w"> </span><span class="nt">"do"</span><span class="p">:</span><span class="w"> </span><span class="s2">"drop"</span><span class="p">,</span><span class="w"> </span><span class="nt">"from"</span><span class="p">:</span><span class="w"> </span><span class="s2">"top of gate"</span><span class="p">,</span><span class="w"> </span><span class="nt">"stagger"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.2</span><span class="p">}],</span>
+<span class="w">    </span><span class="nt">"sound"</span><span class="p">:</span><span class="w"> </span><span class="s2">"find: sting"</span><span class="p">}</span>
+<span class="w"> </span><span class="p">]}</span>
+</code></pre></div>
+<ul>
+<li><strong>Cast</strong>: a uuid or a name, <code>find:</code> and some words, or <code>prefab:</code> and a prefab's name. Anything the app cannot find
+  becomes a labelled <strong>stand-in</strong> box, so the story still plays.</li>
+<li><strong>Camera</strong>: the shot in words (wide, medium, close, low, top, over the shoulder) and a move (push in, pull out, pan,
+  orbit). A beat with no camera gets a wide shot on its first cast member.</li>
+<li><strong>Action</strong>: move, drop or jump, with a pace and a stagger.</li>
+<li>A beat with no duration gets 3 seconds.</li>
+<li>A shot list can carry a <code>style</code> sheet for the whole sequence.</li>
+</ul>
+<p>Like a style sheet, a shot list corrects what it can and says so; only something that is not a JSON object, or a list
+over 32 KB, is refused. Writing a new shot list for the same sequence replaces only the tracks the last one made.</p>
+<h2 id="tours-by-the-ai">Tours by the AI</h2>
+<p><em>New in 1.92.</em> An AI can show you around a scene:</p>
+<ul>
+<li>It ranks the best viewpoints of an object or the whole scene, as data, without taking pictures.</li>
+<li>It builds a <strong>tour</strong> as a sequence: stops held on a view, glides between them, and captions at each stop.</li>
+<li>It plays the tour on your screen, and can stop or pause it.</li>
+<li>It can film a sequence to a video in your Library. In your own tab it asks you first; on an agent's own page it films
+  at 480p by default.</li>
+</ul>
+<p>This is not the editor's own <a href="../tours/">welcome tour</a>.</p>
 <h2 id="on-a-phone">On a phone</h2>
 <p>The Timeline is a tab of the bottom sheet (<strong>More ▸ Timeline</strong>). The controls wrap onto extra rows, and the tracks
 scroll under them. On a phone or a touch handheld (folded or unfolded), the Sequences and Properties panes start hidden
@@ -7902,7 +8168,7 @@ and the top bar keeps a sequence picker.</p>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    2026-11-26
+    2026-12-04
   </span>
 
     

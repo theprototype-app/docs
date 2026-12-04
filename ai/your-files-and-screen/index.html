@@ -64,7 +64,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Your files, screen and scenes", "url": "https://docs.theprototype.app/ai/your-files-and-screen/", "description": "These act for you, on your own screen, so only an assistant in your own tab gets them: an AI app through the connector, or the in-app assistant. An agent that joined your session with an invite…", "dateModified": "2026-11-30"}</script>
+        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Your files, screen and scenes", "url": "https://docs.theprototype.app/ai/your-files-and-screen/", "description": "These act for you, on your own screen, so only an assistant in your own tab gets them: an AI app through the connector, or the in-app assistant. An agent that joined your session with an invite…", "dateModified": "2026-12-04"}</script>
 </head>
   
   
@@ -7673,6 +7673,15 @@ settings, consent, publishing, connected apps or payment):</p>
 <p>Only your press answers: nothing an app sends can answer the question for you. Your answers are per app: each app is
 asked for itself, and a <strong>No</strong> to one does not stop another. An app that theprototype cannot name (it shows as <em>an AI
 app</em>) is offered no <strong>Always</strong>, and an earlier <strong>Always</strong> does not count for it.</p>
+<p><em>Since 1.92</em> two more questions are asked on their own:</p>
+<ul>
+<li><strong>Your reference images.</strong> Before an app looks at the picture of a <a href="../../reference-images/#the-ai-and-your-references">reference image</a>,
+  your tab asks once per image and once per app: <strong>Yes</strong>, <strong>Always for my references</strong> or <strong>No</strong>. Where a reference
+  lies and its size are read without asking. Another person's shared reference is theirs to allow, on their own screen.</li>
+<li><strong>This device's preferences.</strong> Before an app changes one of this device's own preferences (quality, controls, the
+  gizmo, a few layout rows), your tab asks once per app: <em>Change this device's preferences</em>, with <strong>Always</strong>, <strong>This
+  time</strong> or <strong>No</strong>. Privacy, safety, sign-in, your account, AI keys, the connection and sharing are never within reach.</li>
+</ul>
 <p><strong>Back</strong> on the line undoes what <code>show</code> last did: the panel closes again, your view goes back. You can also say
 <em>"go back"</em>. It remembers the last 10 steps.</p>
 <p><strong>Settings ▸ Privacy ▸ Assistant on your screen</strong> has one switch per kind for Claude: <strong>Open and close my panels</strong>,
@@ -7682,7 +7691,9 @@ start with, and they apply to this device only. <em>Since 1.88</em> two more are
 cover them). <em>Since 1.89</em> two more are asked on their own in the same way: <strong>See the names and values of controls in
 your open panels</strong> and <strong>Give tasks to my Assistant</strong> (<a href="#reading-your-panels-and-pointing">below</a>). Below them, every
 other permission you gave (another app's, or a
-<strong>This time</strong>) has its own line with <strong>Revoke</strong>, and <strong>Revoke all</strong> takes everything back: every app asks again.</p>
+<strong>This time</strong>) has its own line with <strong>Revoke</strong>, and <strong>Revoke all</strong> takes everything back: every app asks again.
+<em>Since 1.92</em> the preferences question is listed there too, and so is each app that may see your reference images,
+each with <strong>Revoke</strong>; <strong>Revoke all</strong> also takes back the answers about reference images.</p>
 <h3 id="when-it-waits">When it waits</h3>
 <ul>
 <li>It does nothing while you drag an object, draw a selection box or type somewhere else. It tries again a moment
@@ -7767,7 +7778,7 @@ cannot change it either. After a switch the AI app cannot undo its steps from be
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    2026-11-30
+    2026-12-04
   </span>
 
     

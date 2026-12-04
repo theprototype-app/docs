@@ -328,6 +328,22 @@ and the **XY**, **YZ**, **XZ** planes. Pick one and the puck moves, turns and re
 a line through the object. Pick it again to drag freely. *Since 1.91* dragging from the Move, Rotate or Resize
 button keeps to the picked axis too.
 
+*Since 1.92* the puck shows one compact pill with the orientation and the axis lock. Tap it for the full row of axis
+chips. **Settings ▸ Controls ▸ Gizmo ▸ Show axis and orientation chips** sets this for each gizmo style: **Off**,
+**Compact** or **Always open**. The Puck starts on Compact; the styles with axis handles start Off, because their
+handles are the locks.
+
+**An axis lock rules the puck** (*since 1.92*). The lift arrow and the ring follow the picked axis, and handles the
+lock rules out are dimmed and do nothing. While you drag, a readout says what really happens: above the bottom bar on
+a touch screen, under the gizmo with a mouse.
+
+### The gizmo menu
+
+*New in 1.92.* Hold the gizmo's centre for half a second without moving to open the gizmo menu: **Show chips**,
+**Orientation**, **Lock**, **Gizmo style**, **Handle size**, **Snap**, **Reset rotation**, **Reset scale** and
+**Gizmo settings…**. A hold on a handle further out stays a drag of that handle. The orientation pill's menu also ends
+with **Gizmo menu…**.
+
 ### Gizmo orientation
 
 *New in 1.90.* The orientation decides which axes the handles follow:
@@ -339,7 +355,8 @@ button keeps to the picked axis too.
 | **Face** | a face you click, on this object or another one |
 | **Custom** | a frame you turn yourself |
 
-Pick it in the Inspector, under **Gizmo orientation**, or on the chip beside the gizmo. It is yours for the session:
+Pick it in the Inspector, under **Gizmo orientation**, or on the chip beside the gizmo. *Since 1.92* **World** and
+**Local** are also in the menu of the Move, Rotate and Resize buttons. It is yours for the session:
 it is not saved and nobody else gets it. Typed values keep their meaning.
 
 Resize along a direction that is not the object's own is not offered. You get the even resize, and the line *Scale

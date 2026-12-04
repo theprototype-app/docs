@@ -64,7 +64,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Shapes and modelling with an agent", "url": "https://docs.theprototype.app/ai/agent-geometry/", "description": "An agent joined to your session (Build with an AI agent) can do more than place boxes and spheres. Nine tools let it change an object's shape in place, turn a profile into a vase, sweep a rail…", "dateModified": "2026-11-23"}</script>
+        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Shapes and modelling with an agent", "url": "https://docs.theprototype.app/ai/agent-geometry/", "description": "An agent joined to your session (Build with an AI agent) can do more than place boxes and spheres. Nine tools let it change an object's shape in place, turn a profile into a vase, sweep a rail…", "dateModified": "2026-12-04"}</script>
 </head>
   
   
@@ -7169,6 +7169,84 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="edit_mesh: model a mesh">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#selecting" class="md-nav__link">
+    <span class="md-ellipsis">
+      Selecting
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#operations" class="md-nav__link">
+    <span class="md-ellipsis">
+      Operations
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#answers" class="md-nav__link">
+    <span class="md-ellipsis">
+      Answers
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#working-in-your-edit-mesh" class="md-nav__link">
+    <span class="md-ellipsis">
+      Working in your Edit Mesh
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#watch-it-play" class="md-nav__link">
+    <span class="md-ellipsis">
+      Watch it play
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#named-parts" class="md-nav__link">
+    <span class="md-ellipsis">
+      Named parts
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#create_vector-a-flat-shape" class="md-nav__link">
+    <span class="md-ellipsis">
+      create_vector: a flat shape
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#on-a-reference-image" class="md-nav__link">
+    <span class="md-ellipsis">
+      On a reference image
+    </span>
+  </a>
+  
 </li>
         
       </ul>
@@ -7718,6 +7796,84 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="edit_mesh: model a mesh">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#selecting" class="md-nav__link">
+    <span class="md-ellipsis">
+      Selecting
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#operations" class="md-nav__link">
+    <span class="md-ellipsis">
+      Operations
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#answers" class="md-nav__link">
+    <span class="md-ellipsis">
+      Answers
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#working-in-your-edit-mesh" class="md-nav__link">
+    <span class="md-ellipsis">
+      Working in your Edit Mesh
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#watch-it-play" class="md-nav__link">
+    <span class="md-ellipsis">
+      Watch it play
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#named-parts" class="md-nav__link">
+    <span class="md-ellipsis">
+      Named parts
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#create_vector-a-flat-shape" class="md-nav__link">
+    <span class="md-ellipsis">
+      create_vector: a flat shape
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#on-a-reference-image" class="md-nav__link">
+    <span class="md-ellipsis">
+      On a reference image
+    </span>
+  </a>
+  
 </li>
         
       </ul>
@@ -7901,6 +8057,10 @@ columns, lamp shades.</p>
 <td>a partial turn, in radians (default a full turn)</td>
 </tr>
 <tr>
+<td><code>on</code></td>
+<td><em>since 1.92</em>: a side view on a reference image — see <a href="#on-a-reference-image">On a reference image</a></td>
+</tr>
+<tr>
 <td><code>name</code>, <code>position</code>, <code>rotation</code>, <code>scale</code>, <code>color</code>, <code>physics</code></td>
 <td>as in <code>create_objects</code> (physics defaults to static)</td>
 </tr>
@@ -7990,6 +8150,10 @@ columns, lamp shades.</p>
 <tr>
 <td><code>curveSegments</code></td>
 <td>1 to 32</td>
+</tr>
+<tr>
+<td><code>on</code></td>
+<td><em>since 1.92</em>: draw it on a reference image, in the picture's pixels — see <a href="#on-a-reference-image">On a reference image</a></td>
 </tr>
 <tr>
 <td><code>name</code>, <code>position</code>, <code>rotation</code>, <code>scale</code>, <code>color</code>, <code>physics</code></td>
@@ -8287,7 +8451,7 @@ at other files (an external buffer or texture), or at anything but an embedded P
 </table>
 <p>To change a text, call <code>set_geometry</code> (<code>edit_shape {action: "params"}</code>) with the same fields under <code>params</code>. <code>list_fonts</code> (<code>assets {action: "fonts"}</code>) lists the fonts you can use. Solid text holds up to 300 characters, or 80 on a phone or headset. A text is made one per call; <code>create_shapes</code> does not take text.</p>
 <h3 id="edit_mesh-model-a-mesh">edit_mesh: model a mesh</h3>
-<p>Runs <a href="../../mesh-editing/">Edit Mesh</a> operations on a selection of a mesh's faces or vertices.</p>
+<p>Runs <a href="../../mesh-editing/">Edit Mesh</a> operations on a selection of a mesh's faces, edges or vertices.</p>
 <table>
 <thead>
 <tr>
@@ -8302,29 +8466,269 @@ at other files (an external buffer or texture), or at anything but an embedded P
 </tr>
 <tr>
 <td><code>select</code></td>
-<td>which part, in the object's <strong>own</strong> (local) space. <code>mode</code> is <code>faces</code> (default) or <code>vertices</code>. Then any of: <code>indices</code> (numbers from a preview), <code>normal</code> (<code>up</code>, <code>down</code>, <code>+x</code>, <code>-x</code>, <code>+z</code>, <code>-z</code> or <code>[x, y, z]</code>, within <code>angle</code> degrees, default 30), <code>box</code> (<code>{min, max}</code>), <code>all: true</code>. Filters combine: <code>normal: "up"</code> with a <code>box</code> means the up-facing faces inside the box.</td>
+<td>which part, in the object's <strong>own</strong> (local) space — see <a href="#selecting">Selecting</a></td>
 </tr>
 <tr>
 <td><code>ops</code></td>
 <td>up to 20 operations, run in order. Each one can have its own <code>select</code>.</td>
 </tr>
+<tr>
+<td><code>summary</code></td>
+<td><code>true</code>, with no <code>ops</code>: what the mesh is made of, as facts — see <a href="#answers">Answers</a></td>
+</tr>
+<tr>
+<td><code>from</code>, <code>limit</code></td>
+<td>page through a preview's rows</td>
+</tr>
+<tr>
+<td><code>name</code>, <code>how</code>, <code>rename</code>, <code>forget</code>, <code>parts</code></td>
+<td><a href="#named-parts">named parts</a></td>
+</tr>
+<tr>
+<td><code>session</code></td>
+<td>work in your own Edit Mesh, so you watch it — see <a href="#working-in-your-edit-mesh">Working in your Edit Mesh</a></td>
+</tr>
+<tr>
+<td><code>play</code></td>
+<td>play the operations over time — see <a href="#watch-it-play">Watch it play</a></td>
+</tr>
 </tbody>
 </table>
-<p>Face operations: <code>extrude {distance}</code>, <code>inset {amount 0-1}</code>, <code>move {distance}</code> along the normal,
-<code>bevel {width, segments, profile}</code>, <code>subdivide</code>, <code>delete</code>, <code>flip</code>.</p>
-<p>Vertex operations: <code>weld</code> (merge into their centre), <code>move {offset: [x, y, z]}</code>,
+<h4 id="selecting">Selecting</h4>
+<p><code>select.mode</code> is <code>faces</code> (the default), <code>edges</code> or <code>vertices</code>. Edges are the real edges of the mesh: a quad's
+diagonal is not one. A mode that does not exist is an error (<em>since 1.92</em>), and nothing changes.</p>
+<p>The filters come first and combine: <code>indices</code> (numbers from a preview), <code>normal</code> (<code>top</code>, <code>bottom</code>, <code>front</code>, <code>back</code>,
+<code>right</code>, <code>left</code>, or <code>[x, y, z]</code>, within <code>angle</code> degrees, default 30), <code>box</code> (<code>{min, max}</code>), <code>slot</code> (the faces of one
+material slot), <code>part</code> (a <a href="#named-parts">named part</a>) and <code>all: true</code>. <code>normal: "top"</code> with a <code>box</code> means the
+up-facing faces inside the box. In edges mode, <code>normal</code> picks the edges of the faces facing that way.</p>
+<p>Then the select words, applied in this order: the filters, <code>linked</code>, <code>loop</code> / <code>ring</code>, <code>border</code>, <code>grow</code>, <code>shrink</code>,
+<code>invert</code>.</p>
+<table>
+<thead>
+<tr>
+<th>word</th>
+<th>what it picks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>linked</code></td>
+<td>everything connected to the pick</td>
+</tr>
+<tr>
+<td><code>loop</code></td>
+<td>the loop through the pick: <code>true</code>, the number of the face or edge it runs through, or in faces mode the axis it goes around (<code>"x"</code>, <code>"y"</code>, <code>"z"</code>)</td>
+</tr>
+<tr>
+<td><code>ring</code></td>
+<td>edges: the parallel rungs</td>
+</tr>
+<tr>
+<td><code>border</code></td>
+<td><code>true</code> = the rim of the pick, or a direction word: the rim of the faces facing that way</td>
+</tr>
+<tr>
+<td><code>grow</code>, <code>shrink</code></td>
+<td>a number of steps outward or inward</td>
+</tr>
+<tr>
+<td><code>invert</code></td>
+<td>everything that is not picked</td>
+</tr>
+<tr>
+<td><code>island</code></td>
+<td>a UV island, as <code>uv_islands</code> numbers them</td>
+</tr>
+<tr>
+<td><code>world</code></td>
+<td><code>{box: {min, max}}</code>, a box in <strong>world</strong> metres</td>
+</tr>
+<tr>
+<td><code>like</code></td>
+<td>elements like element number n</td>
+</tr>
+<tr>
+<td><code>newLoop</code></td>
+<td>a loop that the last <code>loop_cut</code> of this call made (0 first)</td>
+</tr>
+<tr>
+<td><code>part</code></td>
+<td>the faces of a named part</td>
+</tr>
+</tbody>
+</table>
+<h4 id="operations">Operations</h4>
+<p>Face operations: <code>extrude {distance}</code>, <code>inset {distance, or amount 0-1}</code>, <code>move {distance}</code> along the normal,
+<code>bevel {width, segments, profile}</code>, <code>subdivide</code>, <code>subdivide_smooth {levels}</code>, <code>bisect</code>, <code>loop_cut</code>, <code>bridge</code>,
+<code>solidify</code>, <code>shear</code>, <code>delete</code>, <code>flip</code>.</p>
+<p>Edge operations (<code>select.mode: "edges"</code>):</p>
+<table>
+<thead>
+<tr>
+<th>op</th>
+<th>what it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bevel {width, segments, profile}</code></td>
+<td>a real edge bevel: the edge becomes a strip and the mesh keeps its size. Edges that share vertices are bevelled as one run with mitered corners: the top of a box is <code>select {mode: "edges", normal: "top"}</code>, a cylinder's top rim is <code>select {mode: "edges", border: "top"}</code>.</td>
+</tr>
+<tr>
+<td><code>dissolve</code></td>
+<td>remove an edge between two flat faces and merge them</td>
+</tr>
+<tr>
+<td><code>slide {factor -1..1}</code></td>
+<td>move a loop along the edges either side</td>
+</tr>
+<tr>
+<td><code>extrude {distance}</code></td>
+<td>a border edge grows a strip</td>
+</tr>
+<tr>
+<td><code>subdivide</code></td>
+<td>a vertex at the middle of each edge</td>
+</tr>
+<tr>
+<td><code>fill</code></td>
+<td>close the hole the picked border edges ring</td>
+</tr>
+<tr>
+<td><code>delete</code></td>
+<td>remove the faces along the edges</td>
+</tr>
+</tbody>
+</table>
+<p>Vertex operations: <code>weld</code> (merge into their centre), <code>move {offset: [x, y, z]}</code>, <code>shear</code>,
 <code>smooth {factor, iterations}</code>, <code>dissolve</code>, <code>bevel {width}</code>, <code>delete</code>, <code>connect</code> (2 vertices),
 <code>create_face</code> (3 or 4 vertices).</p>
+<p>Whole-mesh operations, with no <code>select</code> needed: <code>symmetrize</code>, <code>merge</code>, <code>recalc_normals</code>, <code>triangulate</code>, <code>quads</code>
+and <code>shading {smooth}</code> (<code>true</code> rounds it, <code>false</code> gives flat facets).</p>
+<p><strong>In every mode:</strong></p>
+<ul>
+<li><code>transform</code> moves the picked elements' vertices: <code>scale</code> (a number or <code>[x, y, z]</code>), then <code>rotate</code>
+  (<code>{axis, angle}</code> in degrees), then the shifts: <code>offset [x, y, z]</code> or <code>along: "normals"</code> with a <code>distance</code>. The
+  <code>pivot</code> is <code>"center"</code> (of the picked vertices, the default), <code>"origin"</code> or <code>[x, y, z]</code>. "Pull the ring out" is a
+  scale of <code>[1, 1.5, 1.5]</code> on a loop around x.</li>
+<li>Add <code>falloff</code> to make it a soft move: the vertices around the pick go part of the way. It is a radius in metres, or
+  <code>{radius, curve, connected}</code>, where <code>curve</code> is <code>smooth</code>, <code>linear</code>, <code>sharp</code>, <code>root</code>, <code>sphere</code> or <code>constant</code>, and
+  <code>connected: true</code> measures along the edges.</li>
+<li><code>loop_cut {cuts, amount}</code> cuts loops <code>around: "x" | "y" | "z"</code> (loops that go around that axis of the object),
+  <code>through: n</code> (loops that cross edge number n and its ring), or with neither, the way Edit Mesh's own Loop cut does.
+  The new band stays selected.</li>
+<li><code>shear {axis, along, amount, pivot}</code> leans the pick: <code>axis</code> moves by <code>amount</code> times the distance along <code>along</code>,
+  in the frame <code>orientation</code> names. It works on faces and vertices, like the toolbox's <a href="../../mesh-editing/#shear">Shear</a>.</li>
+</ul>
 <p>An operation without its own <code>select</code> goes on with what the step before it left selected, as in Edit Mesh:
-after <code>extrude</code>, <code>move</code> or <code>flip</code> that is the same faces, and after <code>inset</code> it is the inner face. After
-<code>subdivide</code>, <code>bevel</code>, <code>delete</code> or a vertex operation, the top-level <code>select</code> is read again on the mesh as it
-is at that step, and so is any <code>select</code> you give the operation itself. Indices always refer to the mesh as
-it is at that step.</p>
-<p><strong>Preview first.</strong> With <code>ops: []</code> the tool changes nothing and lists the selected faces or vertices (their
-index, normal and centre) plus the totals. Use the preview to check a selection or to pick indices. A
-preview leaves no line in the activity log.</p>
+after <code>extrude</code>, <code>inset</code>, <code>move</code>, <code>flip</code> or <code>transform</code> that is the same faces, after a loop cut the new band, and
+after an edge extrude, slide or subdivide the new edges. Otherwise the <code>select</code> is read again on the mesh as it is
+at that step, and so is any <code>select</code> you give the operation itself. Indices always refer to the mesh as it is at
+that step.</p>
 <p>After an edit the object counts as hand-edited, so <code>set_geometry</code> needs <code>force: true</code> for it (see above).
-If one operation fails, the ones before it stay applied, and the reply says which step stopped and why.</p>
+<strong>One call is one undo step, all or nothing:</strong> if one operation fails, the ones before it are taken back, the mesh is
+as it was, and the reply says which step stopped and why.</p>
+<h4 id="answers">Answers</h4>
+<ul>
+<li><strong>Preview first.</strong> With <code>ops: []</code> the tool changes nothing. It answers the selected faces or vertices as a
+  <code>count</code>, a <code>summary</code> (faces by direction, the box) and <code>items</code>: 20 rows of index, normal and centre. <code>limit</code> (up to
+  100) and <code>from</code> page through the rows. The old <code>faces</code> / <code>vertices</code> arrays are gone (<em>since 1.92</em>). A preview leaves
+  no line in the activity log.</li>
+<li><strong><code>summary: true</code></strong> answers what the mesh is made of, as facts with no lists: counts, quads, triangles and n-gons,
+  size, area, faces by direction, closed edge loops and face rings, open borders, loose vertices, sharp edges,
+  pieces, symmetry, parts by name and shading. Read it before and after a cut, in place of a full preview or a
+  picture.</li>
+<li><strong><code>changed</code>.</strong> Every edit answers what it changed: the faces, vertices and triangles and the world bounds, before
+  and after. Read that to check the result, and take a picture only when the look matters.</li>
+</ul>
+<h4 id="working-in-your-edit-mesh">Working in your Edit Mesh</h4>
+<p><em>New in 1.92</em>, in your own tab (the <a href="../claude-connector/">Claude connector</a>). With <code>session</code>, the AI works in <strong>your</strong>
+Edit Mesh so you can watch:</p>
+<ul>
+<li><code>"open"</code> opens Edit Mesh on the object in the select's mode. You see the mode tab change, the pick of each step lit
+  as your own pick is lit, and then the change. What it made stays selected, and Edit Mesh stays open. <code>ops: []</code> just
+  opens it and shows the pick.</li>
+<li><code>"keep"</code> does the same. With no <code>select</code>, the operations start from what <strong>you</strong> have picked.</li>
+<li><code>"close"</code> does the same and then presses <strong>Done</strong>. The whole session is one undo step. <code>close</code> alone just presses
+  Done.</li>
+</ul>
+<p><code>select {picked: true}</code> starts from your pick, and the other select words work on it, for example
+<code>{picked: true, grow: 1}</code>. The answer carries <code>session</code> with the object, the mode, the pick and the counts.</p>
+<p>It is refused, with nothing changed, while you play, wear a headset, drag something, select with a box, or have Edit
+Mesh open on another object. Without <code>session</code> (and for an agent on its own page) the edit is made without opening
+Edit Mesh.</p>
+<h4 id="watch-it-play">Watch it play</h4>
+<p><em>New in 1.92.</em> <code>play: true</code> (or <code>{seconds, speed, step}</code>) plays the operations in your view over time, one step per
+operation. <code>seconds</code> defaults to 2 and <code>speed</code> to 1; <code>step: true</code> waits for each <strong>Step</strong>. A bar shows while it plays,
+with <strong>Pause</strong>, <strong>Slower</strong>, <strong>Faster</strong>, <strong>Step</strong> and <strong>Skip</strong>. The AI steers it the same way with <code>play: "pause"</code>,
+<code>"resume"</code>, <code>"slower"</code>, <code>"faster"</code>, <code>"step"</code>, <code>"skip"</code>, <code>"replay"</code> or <code>"stop"</code> (with no <code>ops</code>).</p>
+<p>The mesh is the end shape at once: the play is only what you see, and it is one undo step. Your peers get the end
+shape. Up to 4 plays run at once, on meshes of up to 200,000 vertices.</p>
+<h4 id="named-parts">Named parts</h4>
+<p><em>New in 1.92.</em> A part is a selection saved on the mesh under a name, the same <a href="../../mesh-editing/#parts">Parts</a> you
+see in the toolbox. It is not a material: a face can be in several parts. The vertices and edges of a part are those
+of its faces.</p>
+<table>
+<thead>
+<tr>
+<th>call</th>
+<th>what it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>{name, select}</code></td>
+<td>save the faces the select picks under that name; <code>how</code> is <code>"replace"</code> (the default), <code>"add"</code> or <code>"remove"</code></td>
+</tr>
+<tr>
+<td><code>{name, rename}</code></td>
+<td>rename a part</td>
+</tr>
+<tr>
+<td><code>{forget: name}</code></td>
+<td>forget a part (the faces stay)</td>
+</tr>
+<tr>
+<td><code>{parts: "suggest"}</code></td>
+<td>the app's own guess at the parts: the separate pieces, or else the regions the creases bound, left and right by the mirror. Nothing is saved.</td>
+</tr>
+<tr>
+<td><code>select {part: name}</code></td>
+<td>the faces of a part, in any select (<code>edit_mesh</code>, or <code>set_material</code> faces)</td>
+</tr>
+</tbody>
+</table>
+<p>Faces an operation makes from a part's faces join it (inset, extrude, subdivide, bevel, loop cut), deleted ones leave
+it, and an undo brings it back. An edit that cannot carry parts (a simplify, or an edit from an older app) leaves
+<code>partsLost</code>, and the preview says so. The preview with no select lists the parts with their faces, triangles, area
+and bounds. A named material slot is a part too (<code>select {slot}</code>).</p>
+<blockquote>
+<p>"Call the front face the nose." Then: "Make the nose longer."</p>
+</blockquote>
+<div class="highlight"><pre><span></span><code><span class="err">edi</span><span class="kc">t</span><span class="err">_mesh</span><span class="w"> </span><span class="p">{</span><span class="nt">"object"</span><span class="p">:</span><span class="w"> </span><span class="s2">"…"</span><span class="p">,</span><span class="w"> </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"nose"</span><span class="p">,</span><span class="w"> </span><span class="nt">"select"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"normal"</span><span class="p">:</span><span class="w"> </span><span class="s2">"front"</span><span class="p">}}</span>
+<span class="err">edi</span><span class="kc">t</span><span class="err">_mesh</span><span class="w"> </span><span class="p">{</span><span class="nt">"object"</span><span class="p">:</span><span class="w"> </span><span class="s2">"…"</span><span class="p">,</span><span class="w"> </span><span class="nt">"select"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"part"</span><span class="p">:</span><span class="w"> </span><span class="s2">"nose"</span><span class="p">},</span><span class="w"> </span><span class="nt">"ops"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="nt">"op"</span><span class="p">:</span><span class="w"> </span><span class="s2">"extrude"</span><span class="p">,</span><span class="w"> </span><span class="nt">"distance"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.3</span><span class="p">}]}</span>
+</code></pre></div>
+<p>The second call extrudes the nose, and the new faces join the part, so "the nose" is still the whole nose next time.</p>
+<h3 id="create_vector-a-flat-shape">create_vector: a flat shape</h3>
+<p><code>create_vector</code> adds a flat vector shape standing in the scene: a rect, ellipse, star or
+polygon, a <code>path</code> of your own (with <code>holes</code> cut out of a closed one), or an SVG. See
+<a href="#on-a-reference-image">On a reference image</a> for drawing one on a picture.</p>
+<h3 id="on-a-reference-image">On a reference image</h3>
+<p><em>New in 1.92.</em> <code>create_lathe</code>, <code>extrude_shape</code> and <code>create_vector</code> can draw on a
+<a href="../../reference-images/#the-ai-and-your-references">reference image</a>. Pass <code>on</code>, as <code>screenshot {reference}</code> answered
+it:</p>
+<ul>
+<li><code>create_vector {on: {reference, size}}</code> and <code>extrude_shape {on: {reference, size}}</code>: the points and the holes are
+  the picture's <strong>pixels</strong> (x to the right, y down). The flat shape, or the slab, lies on the picture in its frame and
+  at its scale, holes included. No <code>position</code> or <code>rotation</code>.</li>
+<li><code>create_lathe {on: {reference, axis, size}}</code>: the reference is a <strong>side view</strong>. The profile is picture pixels along
+  one side of the outline, and <code>axis</code> is the x pixel it turns about. The lathe stands on the picture at its real size.</li>
+<li><code>snap: true</code> (or a radius in picture pixels, default 10) on any of the three moves each point onto the nearest
+  strong edge of the picture.</li>
+<li><code>create_vector {kind: "trace", trace: {at}}</code> traces the shape around a pixel, as the
+  <a href="../../reference-images/#trace">Trace</a> button does: <code>select</code> is <code>colour</code> (the default) or <code>figure</code>, and <code>minWidth</code>
+  leaves out thinner lines that touch it, such as door swings.</li>
+</ul>
 <h2 id="cookbook">Cookbook</h2>
 <h3 id="a-vase-on-a-lathe">A vase on a lathe</h3>
 <blockquote>
@@ -8426,7 +8830,7 @@ is in the group's own space, so the lamp is right however the group is placed or
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    2026-11-23
+    2026-12-04
   </span>
 
     

@@ -48,6 +48,20 @@ with a contributing guide and an `llms.txt` for coding agents.
 
 ## What's new
 
+**1.92 — AI hands and eyes.** The connected AI can [model a mesh in words](https://docs.theprototype.app/ai/agent-geometry.md#edit_mesh-model-a-mesh)
+(edges, select words, soft moves, shear), work in [your own Edit Mesh](https://docs.theprototype.app/ai/agent-geometry.md#working-in-your-edit-mesh)
+while you watch, and play an edit slowly with Pause, Slower, Faster, Step and Skip. Edit Mesh has
+[Parts](https://docs.theprototype.app/mesh-editing.md#parts), named picks saved on the mesh, and [Shear](https://docs.theprototype.app/mesh-editing.md#shear). The puck gizmo shows
+one compact pill, an axis lock rules its handles, and holding the gizmo's centre opens the
+[gizmo menu](https://docs.theprototype.app/controls.md#the-gizmo-menu). [Trace](https://docs.theprototype.app/reference-images.md#trace) turns a shape on a reference image into
+a flat shape, and the AI can [see and draw on your references](https://docs.theprototype.app/reference-images.md#the-ai-and-your-references) after
+asking. The AI checks its work in numbers, [checks a whole scene](https://docs.theprototype.app/ai/claude-connector.md#tool-families)
+for things that float, sink or intersect, lines things up along a wall, writes
+[style sheets and shot lists](https://docs.theprototype.app/timeline.md#style-sheets-and-shot-lists), builds [tours](https://docs.theprototype.app/timeline.md#tours-by-the-ai),
+and can change this device's preferences after asking once. Fixes: an edge bevel bevels a whole run of edges, Loop cut
+closes around the ring, Delete and Dissolve on edges work on whole faces, and **A new version is ready – Reload** now
+stays until you press Reload or close it.
+
 **1.91 — Bones and fixes.** A model you built in the app can
 [get bones](https://docs.theprototype.app/characters-and-motion.md#bones-for-things-you-build) from the connected AI, then bend with clips,
 constraints and [Script nodes that move bones](https://docs.theprototype.app/nodes/script.md#bones). Clips play in

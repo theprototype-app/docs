@@ -57,6 +57,20 @@ with a contributing guide and an `llms.txt` for coding agents.
 
 ## What's new
 
+**1.92 — AI hands and eyes.** The connected AI can [model a mesh in words](https://docs.theprototype.app/ai/agent-geometry.md#edit_mesh-model-a-mesh)
+(edges, select words, soft moves, shear), work in [your own Edit Mesh](https://docs.theprototype.app/ai/agent-geometry.md#working-in-your-edit-mesh)
+while you watch, and play an edit slowly with Pause, Slower, Faster, Step and Skip. Edit Mesh has
+[Parts](https://docs.theprototype.app/mesh-editing.md#parts), named picks saved on the mesh, and [Shear](https://docs.theprototype.app/mesh-editing.md#shear). The puck gizmo shows
+one compact pill, an axis lock rules its handles, and holding the gizmo's centre opens the
+[gizmo menu](https://docs.theprototype.app/controls.md#the-gizmo-menu). [Trace](https://docs.theprototype.app/reference-images.md#trace) turns a shape on a reference image into
+a flat shape, and the AI can [see and draw on your references](https://docs.theprototype.app/reference-images.md#the-ai-and-your-references) after
+asking. The AI checks its work in numbers, [checks a whole scene](https://docs.theprototype.app/ai/claude-connector.md#tool-families)
+for things that float, sink or intersect, lines things up along a wall, writes
+[style sheets and shot lists](https://docs.theprototype.app/timeline.md#style-sheets-and-shot-lists), builds [tours](https://docs.theprototype.app/timeline.md#tours-by-the-ai),
+and can change this device's preferences after asking once. Fixes: an edge bevel bevels a whole run of edges, Loop cut
+closes around the ring, Delete and Dissolve on edges work on whole faces, and **A new version is ready – Reload** now
+stays until you press Reload or close it.
+
 **1.91 — Bones and fixes.** A model you built in the app can
 [get bones](https://docs.theprototype.app/characters-and-motion.md#bones-for-things-you-build) from the connected AI, then bend with clips,
 constraints and [Script nodes that move bones](https://docs.theprototype.app/nodes/script.md#bones). Clips play in
@@ -1336,6 +1350,22 @@ and the **XY**, **YZ**, **XZ** planes. Pick one and the puck moves, turns and re
 a line through the object. Pick it again to drag freely. *Since 1.91* dragging from the Move, Rotate or Resize
 button keeps to the picked axis too.
 
+*Since 1.92* the puck shows one compact pill with the orientation and the axis lock. Tap it for the full row of axis
+chips. **Settings ▸ Controls ▸ Gizmo ▸ Show axis and orientation chips** sets this for each gizmo style: **Off**,
+**Compact** or **Always open**. The Puck starts on Compact; the styles with axis handles start Off, because their
+handles are the locks.
+
+**An axis lock rules the puck** (*since 1.92*). The lift arrow and the ring follow the picked axis, and handles the
+lock rules out are dimmed and do nothing. While you drag, a readout says what really happens: above the bottom bar on
+a touch screen, under the gizmo with a mouse.
+
+### The gizmo menu
+
+*New in 1.92.* Hold the gizmo's centre for half a second without moving to open the gizmo menu: **Show chips**,
+**Orientation**, **Lock**, **Gizmo style**, **Handle size**, **Snap**, **Reset rotation**, **Reset scale** and
+**Gizmo settings…**. A hold on a handle further out stays a drag of that handle. The orientation pill's menu also ends
+with **Gizmo menu…**.
+
 ### Gizmo orientation
 
 *New in 1.90.* The orientation decides which axes the handles follow:
@@ -1347,7 +1377,8 @@ button keeps to the picked axis too.
 | **Face** | a face you click, on this object or another one |
 | **Custom** | a frame you turn yourself |
 
-Pick it in the Inspector, under **Gizmo orientation**, or on the chip beside the gizmo. It is yours for the session:
+Pick it in the Inspector, under **Gizmo orientation**, or on the chip beside the gizmo. *Since 1.92* **World** and
+**Local** are also in the menu of the Move, Rotate and Resize buttons. It is yours for the session:
 it is not saved and nobody else gets it. Typed values keep their meaning.
 
 Resize along a direction that is not the object's own is not offered. You get the even resize, and the line *Scale
@@ -3710,6 +3741,7 @@ cache uses the older Cache Storage, and where neither exists everything download
 | New sign-in alerts · Your data | new in 1.76 | **Account ▸ Email ▸ New sign-in alerts** and **Account ▸ Your data**, on theprototype.app; see [Your account and data](https://docs.theprototype.app/account-and-data.md) |
 | Keymap preset · Fly with WASD · Fly direction | new in 1.79 | **Shortcuts ▸ Keymap** — **ThePrototype** (the default) / **Blender style** / **Unity / Maya style**, and the two fly rows, this device only; see [Keymap presets](https://docs.theprototype.app/controls.md#keymap-presets) |
 | Gizmo style · Handle size · Show | new in 1.79, in **Scene ▸ Gizmo** (until 1.89) | **Controls ▸ Gizmo** — **All in one** (the default on every device) / **Puck** / **Separate** / **Box**, this device only; see [Gizmo styles](https://docs.theprototype.app/controls.md#gizmo-styles) |
+| Show axis and orientation chips | new in 1.92 | **Controls ▸ Gizmo ▸ Show axis and orientation chips** — **Off** / **Compact** / **Always open**, for each gizmo style, this device only; also in the [gizmo menu](https://docs.theprototype.app/controls.md#the-gizmo-menu). See [Gizmo styles](https://docs.theprototype.app/controls.md#gizmo-styles) |
 | Play starts from | new in 1.90 | **Scene ▸ Play ▸ Play starts from** — **Start point** / **Where I am** / **Where I look**, this device only; see [Play starts from](https://docs.theprototype.app/play-here.md#play-starts-from) |
 | Haptic tick | Touch controls (until 1.78) | **Touch controls ▸ Touch feedback** — **Off** / **Light** / **Medium** / **Strong** and four switches, this device only; your old choice carries over. See [Touch feedback](https://docs.theprototype.app/touch-controls.md#touch-feedback) |
 | Pen only draws | new in 1.79 | **Controls ▸ Pen and touch** — on by default, this device only; also in the UV editor's Brush panel. See [Touch](https://docs.theprototype.app/uv-editor.md#touch) |
@@ -6743,6 +6775,21 @@ In face mode, a **granularity** switch decides how much one click picks up:
 !!! tip
     **Quad** is what you want almost always. A model is made of triangles underneath, but you think in quads — and so do the loop tools.
 
+### Parts
+
+The faces tab has a **Parts** list: picks you save on the mesh under a name, so you can come back to them. Pick some faces, type a name in **Name the pick…** and press **Save** (or <kbd>Enter</kbd>).
+
+Each part in the list has:
+
+- **Select**: makes the part's faces your pick again.
+- **+** adds the faces you have picked to the part; **-** takes them out of it.
+- The name: type a new one and press <kbd>Enter</kbd> to rename it.
+- **✕** forgets the part. The faces stay where they are.
+
+A part is not a material: a face can be in several parts. Each change is one undo step, and your peers see it.
+
+Parts follow your edits. Faces made by an extrude, inset, bevel, loop cut or subdivide join the part they grew from, and a delete leaves the rest of the part. A part is lost only after an edit that cannot carry parts (a [Boolean](#boolean) or a simplify), or an edit from a peer on an older version. The list then says which parts were lost; pick the faces and save them again.
+
 ## Apply, then adjust
 
 Most operations run the moment you press them and then let you **tune the result**: the options pane becomes an *Adjusting* panel, and changing a value re-runs the operation from the original shape rather than piling a second one on top. Nudge the width until it looks right, then carry on — or press **✕** to take the whole thing back.
@@ -6764,12 +6811,13 @@ Icons are for tools; commands that act immediately read as words. Whichever tool
 | **Move** | <kbd>G</kbd> | Seat the transform gizmo on the selection (the default). |
 | **Subdivide** | <kbd>S</kbd> | Split the selection into a finer grid, 2×2 per quad. Tick **smooth** to round it off as well — see [Smooth subdivide](#smooth-subdivide). |
 | **Bridge** | <kbd>B</kbd> | Build a tunnel between two selected pieces. |
-| **Loop cut** | <kbd>C</kbd> | Insert edge loops across the ring your selection lies on (the **cuts** field sets how many). |
+| **Loop cut** | <kbd>C</kbd> | Insert edge loops across the ring your selection lies on (the **cuts** field sets how many). The loop closes all the way around the ring; when it cannot, a message says why. |
 | **Knife** | <kbd>K</kbd> | Cut across the mesh on screen, in a straight line or a polyline — see [below](#knife). |
 | **Bisect** | | Cut the selection, or the whole mesh, with a flat plane you place and adjust — see [below](#bisect). |
 | **Flip normals** | <kbd>F</kbd> | Reverse the winding, for a face that renders inside-out. |
 | **Duplicate** | | Copy the selected faces in place. They start exactly on top of the originals — drag them off with the gizmo. |
 | **Solidify** | | Give the selected surface thickness — see [below](#solidify). |
+| **Shear** | | Lean the selection — see [below](#shear). |
 | **Separate** | | Move the selected faces into a **new object** of their own, in the same place, with its own copy of the material. One <kbd>Ctrl</kbd>+<kbd>Z</kbd> puts them back. |
 | **Delete** | <kbd>X</kbd> | Remove the selection. |
 
@@ -6788,6 +6836,7 @@ Icons are for tools; commands that act immediately read as words. Whichever tool
 | **Subdivide** | *levels* — each one splits every quad 2×2 again; **smooth** (Catmull-Clark, levels 1-3) |
 | **Bisect** | **clear** none / inner / outer, and **fill** |
 | **Solidify** | *thickness*, in world units |
+| **Shear** | **move** X / Y / Z, **along** X / Y / Z, and the *amount* |
 
 ### Knife
 
@@ -6875,6 +6924,14 @@ becomes hollow. A patch of a closed mesh is refused: select the whole piece (**S
 
 Solidify uses averaged vertex normals, so sharp corners get slightly thinner walls.
 
+### Shear
+
+Shear leans the selection. Pick the axis the points **move** along (X, Y or Z) and the axis they are measured **along**, then set the **amount**: each point moves by the amount times its distance along the second axis. An amount of 1 is a 45 degree lean; a negative amount leans the other way.
+
+The axes are the gizmo's, and the lean turns about the gizmo's point. With the gizmo on **World** they are the world's axes; on **Local** they are the picked element's own frame.
+
+Shear works on faces, edges and vertices. Each press is one undo step, and your peers see it.
+
 ### Bridge
 
 Select **two** separate pieces and press Bridge. Their boundaries have to have the **same number of edges** — the toolbox prints both counts next to the selection so you can check. Bridging two faces of one solid punches a hole through it; bridging two separate shells builds a tube between them, and the walls are wound correctly either way.
@@ -6893,11 +6950,12 @@ Select **two** separate pieces and press Bridge. Their boundaries have to have t
 | **Loop** | <kbd>L</kbd> | Select the whole edge loop through this edge. |
 | **Slide** | | Move the selected edges along the faces on either side, keeping the shape — see [below](#slide-edges). |
 | **Fill** | <kbd>F</kbd> | Close the hole the selected border edges go around with one new face — see [below](#fill-a-hole). |
-| **Bevel** | | Replace the edge with a chamfer strip (width, segments and profile below). |
+| **Bevel** | | Replace the edge with a chamfer strip (width, segments and profile below). A run of connected edges, such as the top of a box or the rim of a cylinder, is bevelled as one piece, with mitered corners where the edges meet. |
 | **Extrude** | | Pull a **border** edge out into a new strip of faces. A chain of edges extrudes as one piece; interior edges have nothing to extrude into, so they are refused. |
 | **Subdivide** | | Split every face along the selected edge at its midpoint — both sides split at the same point, so no crack appears. |
-| **Dissolve** | | Remove the edge and merge the two faces it joined. |
-| **Delete** | | Remove every face touching the selected edges. |
+| **Shear** | | Lean the selected edges in the gizmo's frame — see [Shear](#shear). |
+| **Dissolve** | | Remove the edge and merge the whole faces either side of it into one. Two selected edges on one face make one face. When it cannot dissolve an edge, a message says why. |
+| **Delete** | | Remove the whole faces that use the selected edges. |
 
 ### Slide edges
 
@@ -6932,6 +6990,7 @@ chamfer to every face there — instead of being refused. (Before, each end need
 | **Bevel** | | Cut the corner off every selected vertex and cap it. Works on any number of vertices. Since 1.24 it has **segments** (1 – 8): more segments round the corner off, and **profile** sets how far it bulges (0 is a flat, subdivided cap). |
 | **Smooth** | | Relax the selected vertices toward their neighbours — *factor* sets how far each pass moves them, *iterations* how many passes. |
 | **Slide** | | Constrain the drag to one of this vertex's own edges. Adjusts a profile without pulling the vertex off the surface. A marker shows where it will land, and the clamp toggle decides whether it may run past the edge's end. |
+| **Shear** | | Lean the selected vertices in the gizmo's frame — see [Shear](#shear). |
 | **Delete** | | Remove every face touching the selected vertices. |
 | **Deselect** | | Clear the selection. |
 
@@ -8087,6 +8146,35 @@ the way of the objects you are placing.
 - **Reset** puts the image back as it was when you opened the window. Reference images are not in Undo.
 
 People on older versions see the plain image, without the flip, crop or grayscale.
+
+## Trace
+
+*New in 1.92.* Turn a shape on the picture into a flat shape in the scene:
+
+1. In **Tools ▸ Reference images…**, press **Trace** on the image.
+2. Click inside a shape on the picture. The app follows its edge, holes included, and makes a flat shape lying on the
+   picture.
+
+Tick **Leave out thin lines** to skip door swings, dimension lines and hatching that touch the shape. <kbd>Esc</kbd>
+or **Cancel** stops tracing.
+
+Trace works on flat art and plans. A photo has no clean edges to follow: draw over it by hand, or ask the AI.
+
+## The AI and your references
+
+*New in 1.92.* An AI working in your scene can use your reference images too.
+
+- **Where and how big.** It reads where each reference lies and its size without asking.
+- **The picture itself.** To look at the picture it asks first, once per image and once per AI app: **Yes**,
+  **Always for my references** or **No**. Another person's shared reference is theirs to allow, on their own screen.
+- **What it can do with one.** It can trace a shape on a reference, or draw on it (holes included, as a flat shape or
+  a slab). It can lathe a side view at its real size, and snap the points it draws to the picture's edges. It can
+  place, size, calibrate and level your own references, and add a picture from your Library as a new reference. It
+  never adds one from a web address, and a reference it adds stays unshared until you share it.
+- **What it cannot do.** It cannot change another person's reference, and it cannot unlock a reference you locked.
+
+**Settings ▸ Privacy ▸ What you allowed** lists which AI apps may see your reference images, each with **Revoke**.
+**Revoke all** takes back every answer at once; the app asks again next time.
 
 ## What it is not
 
@@ -9764,6 +9852,14 @@ If **Auto-key** is on and the object has no clips at all, the first change you m
 
 **Door**, **Drawer**, **Elevator**, **Turntable**, **Pulse** and **Blink out** drop a finished clip onto the selected object — a starting point you then retime and re-ease. Door and Drawer expect a sensible **origin** (see the tip above).
 
+## Style sheets
+
+*New in 1.92.* A **style sheet** says how every move between two keys plays: timing, a wind-up, an overshoot, a
+settle, squash and an arc. Save one as a `.json` file in your Library, then pick it in the clip row's **Style** select.
+**None** takes it off, and the keys play as you wrote them. The keys you wrote are kept underneath, so nothing is lost.
+An AI can write a sheet, read one out of a clip you animated, and put it on another object. The format, three sheets to
+start from and every field are in [Style sheets and shot lists](https://docs.theprototype.app/timeline.md#style-sheets-and-shot-lists).
+
 ## Markers
 
 Name a moment inside a clip — *"footstep"*, *"latch"*, *"dust"* — and the [Animation Marker](https://docs.theprototype.app/nodes/animmarker.md) node fires as the playhead crosses it, on every peer. Add one at the playhead from the marker row; double-click to rename; ✕ removes it.
@@ -10324,7 +10420,8 @@ it.
    one); audio takes the first sound in the Explorer. Select the item and finish it in **Properties ▸ Item**:
    time, length, camera(s), object + clip + speed, sound + gain + **caption**, event name.
    An audio clip's **Caption** (one line, up to 200 characters) shows at the bottom of the screen while the clip plays
-   for anyone with captions on ([Accessibility](https://docs.theprototype.app/accessibility.md#captions)).
+   for anyone with captions on ([Accessibility](https://docs.theprototype.app/accessibility.md#captions)). *Since 1.92* a caption with no sound is a
+   title that everyone watching sees.
 4. **Drag** an item to move it; drag its **right edge** to change its length. Items snap to other items' edges, the
    playhead and the frame grid (the magnet button turns snapping off; hold <kbd>Alt</kbd> to drag freely). Each drag is
    one undo step.
@@ -10413,6 +10510,128 @@ Every edit is one undo step (a whole drag included), and everyone in the session
 !!! tip "An intro cutscene"
     Turn **Autoplay** on for the intro sequence, then wire **On Sequence Event** with event `end` → **Set Game State**
     *playing*. The game starts the moment the cutscene ends.
+
+## Style sheets and shot lists
+
+*New in 1.92.* An AI can give your animation a **style**, and write a story as a **shot list** that one call turns
+into a sequence. Both are small JSON formats. The AI writes them; you can write, save and reuse them too.
+
+### Style sheets
+
+A style sheet says how every move between two keys plays: its timing, a wind-up before it, an overshoot past the end,
+a settle, a squash when it lands, and an arc. It plays on one object's clip or on every property track of a sequence.
+The keys you wrote are kept: take the style off and they play as written again.
+
+Three sheets to start from:
+
+**Snappy cartoon**
+
+```json
+{"format": "tp-anim-style", "version": 1, "name": "snappy cartoon",
+ "feel": "quick starts, a little overshoot, squashes when it lands",
+ "timing": {"scale": 0.8},
+ "phases": {"anticipation": {"amount": 0.2, "share": 0.15}, "overshoot": {"amount": 0.12},
+            "settle": {"share": 0.2, "bounces": 1}},
+ "squash": {"amount": 0.25},
+ "arc": {"lift": 0.1}}
+```
+
+**Heavy and slow**
+
+```json
+{"format": "tp-anim-style", "version": 1, "name": "heavy and slow",
+ "timing": {"scale": 1.4},
+ "phases": {"action": {"ease": "ease-in-out"}, "settle": {"share": 0.3, "bounces": 1, "ease": "ease-out"}},
+ "squash": {"amount": 0.05}}
+```
+
+**Stop motion**
+
+```json
+{"format": "tp-anim-style", "version": 1, "name": "stop motion",
+ "timing": {"fps": 12, "holdFrames": 2},
+ "phases": {"action": {"ease": "linear"}}}
+```
+
+Every field is optional: `{}` plays the keys as written.
+
+| field | default | range | what it does |
+|---|---|---|---|
+| `name`, `feel` | | | words for you and the AI |
+| `timing.scale` | 1 | 0.1 – 10 | stretches every move in time (below 1 is quicker) |
+| `timing.holdFrames` | 0 | 0 – 12, whole | holds each pose this many frames, stepped like stop motion |
+| `timing.fps` | none | 1 – 120 | the frame rate the held poses count in |
+| `timing.stagger` | 0 | 0 – 5 s | in a sequence, each next object starts this much later |
+| `timing.minMove` | 0.1 | 0 – 2 s | moves shorter than this are left as they are |
+| `phases.anticipation.amount`, `.share`, `.ease` | 0, 0.15, ease-out | 0 – 1, 0 – 0.4 | the wind-up: how far back, its part of the move's time |
+| `phases.action.ease` | the key's own | an ease | the main move |
+| `phases.overshoot.amount`, `.share`, `.ease` | 0, 0.15, ease-in-out | 0 – 1, 0 – 0.4 | how far past the end, and the swing back |
+| `phases.settle.share`, `.bounces`, `.ease` | 0, 0, ease-out | 0 – 0.4, 0 – 4 | smaller swings as it comes to rest |
+| `squash.amount` | 0 | 0 – 0.6 | squash and stretch |
+| `squash.along` | travel | travel, up, x, y, z | the direction it squashes in |
+| `squash.keepVolume` | true | true or false | stretch the other way to keep the volume |
+| `arc.lift` | 0 | 0 – 2 | lifts a straight move into an arc |
+| `overrides` | | up to 32 | a different sheet for some objects: `{match: {name, tag or uuid}, …fields}`, the first match wins |
+
+An ease is one of `linear`, `smooth`, `ease-in`, `ease-out`, `ease-in-out`, `overshoot`, `anticipate`, `stepped` and
+`bounce`, or four numbers like a CSS curve.
+
+**A sheet is forgiving.** A value of the wrong type uses the default, a number out of range is clamped, and a field the
+app does not know is kept in the file and ignored. The answer says what it corrected. Only something that is not a JSON
+object, or a sheet over 16 KB, is refused.
+
+**Use one yourself.** Save the sheet as a `.json` file in your Library (for example in a `Styles` folder). Then pick it
+in the Timeline's **Style** row (**Properties ▸ Sequence**) or in the [Animation](https://docs.theprototype.app/animation.md#style-sheets) window's
+**Style** select for a clip. **None** takes it off, and the keys play as written. It is one undo step, and everyone in
+the session sees it.
+
+### Shot lists
+
+A shot list tells a story as beats: where it happens, what happens, the camera in words, who does what, a caption and a
+sound. One call turns it into a sequence: a "Story camera", a shot per beat (labelled with the beat), the moves and the
+captions.
+
+**The brave mouse**
+
+```json
+{"format": "tp-shot-list", "version": 1, "title": "The brave mouse",
+ "cast": [{"id": "mouse", "from": "find: small grey mouse", "note": "quick, never still"},
+          {"id": "spiders", "from": "prefab: Spider", "count": 3}],
+ "places": [{"id": "gate", "at": "object: Wall"}, {"id": "yard", "at": [0, 0, 4]}],
+ "beats": [
+   {"id": "b1", "duration": 4, "place": "yard", "what": "The mouse creeps toward the gate.",
+    "camera": {"shot": "wide", "on": "mouse", "move": "slow push in"},
+    "action": [{"who": "mouse", "do": "move", "to": "gate", "pace": "slow"}],
+    "caption": "Nobody had crossed the gate in years."},
+   {"id": "b2", "duration": 3, "place": "gate", "what": "Three spiders drop from the wall.",
+    "camera": {"shot": "low", "on": "spiders"},
+    "action": [{"who": "spiders", "do": "drop", "from": "top of gate", "stagger": 0.2}],
+    "sound": "find: sting"}
+ ]}
+```
+
+- **Cast**: a uuid or a name, `find:` and some words, or `prefab:` and a prefab's name. Anything the app cannot find
+  becomes a labelled **stand-in** box, so the story still plays.
+- **Camera**: the shot in words (wide, medium, close, low, top, over the shoulder) and a move (push in, pull out, pan,
+  orbit). A beat with no camera gets a wide shot on its first cast member.
+- **Action**: move, drop or jump, with a pace and a stagger.
+- A beat with no duration gets 3 seconds.
+- A shot list can carry a `style` sheet for the whole sequence.
+
+Like a style sheet, a shot list corrects what it can and says so; only something that is not a JSON object, or a list
+over 32 KB, is refused. Writing a new shot list for the same sequence replaces only the tracks the last one made.
+
+## Tours by the AI
+
+*New in 1.92.* An AI can show you around a scene:
+
+- It ranks the best viewpoints of an object or the whole scene, as data, without taking pictures.
+- It builds a **tour** as a sequence: stops held on a view, glides between them, and captions at each stop.
+- It plays the tour on your screen, and can stop or pause it.
+- It can film a sequence to a video in your Library. In your own tab it asks you first; on an agent's own page it films
+  at 480p by default.
+
+This is not the editor's own [welcome tour](https://docs.theprototype.app/tours.md).
 
 ## On a phone
 
@@ -28491,6 +28710,7 @@ columns, lamp shades.
 | `profile` | `[[radius, height], …]` from bottom to top, 2 to 200 points, in metres. Start and end at radius 0 to close the bottom and the top. |
 | `segments` | steps around the axis, 3 to 128 (default 12; 32 or more looks round) |
 | `phiStart`, `phiLength` | a partial turn, in radians (default a full turn) |
+| `on` | *since 1.92*: a side view on a reference image — see [On a reference image](#on-a-reference-image) |
 | `name`, `position`, `rotation`, `scale`, `color`, `physics` | as in `create_objects` (physics defaults to static) |
 | `parentUuid` | a group to make it in: the position, rotation, scale and the profile are then in the group's own space |
 | `castShadow`, `receiveShadow` | shadows, on by default |
@@ -28525,6 +28745,7 @@ A flat outline pushed out into a solid: signs, letters, logos, floor plans, gear
 | `depth` | thickness along +Z, in metres (default 0.2). The solid is centred on it, so it stands upright facing +Z. To lay it flat, rotate it by `[-1.5708, 0, 0]`. |
 | `bevel` | `true`, or `{thickness, size, segments}`, to round the edges |
 | `curveSegments` | 1 to 32 |
+| `on` | *since 1.92*: draw it on a reference image, in the picture's pixels — see [On a reference image](#on-a-reference-image) |
 | `name`, `position`, `rotation`, `scale`, `color`, `physics` | as in `create_objects` |
 | `parentUuid` | a group to make it in: the position, rotation, scale and the outline are then in the group's own space |
 | `castShadow`, `receiveShadow` | shadows, on by default |
@@ -28657,33 +28878,188 @@ To change a text, call `set_geometry` (`edit_shape {action: "params"}`) with the
 
 ### edit_mesh: model a mesh
 
-Runs [Edit Mesh](https://docs.theprototype.app/mesh-editing.md) operations on a selection of a mesh's faces or vertices.
+Runs [Edit Mesh](https://docs.theprototype.app/mesh-editing.md) operations on a selection of a mesh's faces, edges or vertices.
 
 | field | what it does |
 |---|---|
 | `object` | the mesh's uuid |
-| `select` | which part, in the object's **own** (local) space. `mode` is `faces` (default) or `vertices`. Then any of: `indices` (numbers from a preview), `normal` (`up`, `down`, `+x`, `-x`, `+z`, `-z` or `[x, y, z]`, within `angle` degrees, default 30), `box` (`{min, max}`), `all: true`. Filters combine: `normal: "up"` with a `box` means the up-facing faces inside the box. |
+| `select` | which part, in the object's **own** (local) space — see [Selecting](#selecting) |
 | `ops` | up to 20 operations, run in order. Each one can have its own `select`. |
+| `summary` | `true`, with no `ops`: what the mesh is made of, as facts — see [Answers](#answers) |
+| `from`, `limit` | page through a preview's rows |
+| `name`, `how`, `rename`, `forget`, `parts` | [named parts](#named-parts) |
+| `session` | work in your own Edit Mesh, so you watch it — see [Working in your Edit Mesh](#working-in-your-edit-mesh) |
+| `play` | play the operations over time — see [Watch it play](#watch-it-play) |
 
-Face operations: `extrude {distance}`, `inset {amount 0-1}`, `move {distance}` along the normal,
-`bevel {width, segments, profile}`, `subdivide`, `delete`, `flip`.
+#### Selecting
 
-Vertex operations: `weld` (merge into their centre), `move {offset: [x, y, z]}`,
+`select.mode` is `faces` (the default), `edges` or `vertices`. Edges are the real edges of the mesh: a quad's
+diagonal is not one. A mode that does not exist is an error (*since 1.92*), and nothing changes.
+
+The filters come first and combine: `indices` (numbers from a preview), `normal` (`top`, `bottom`, `front`, `back`,
+`right`, `left`, or `[x, y, z]`, within `angle` degrees, default 30), `box` (`{min, max}`), `slot` (the faces of one
+material slot), `part` (a [named part](#named-parts)) and `all: true`. `normal: "top"` with a `box` means the
+up-facing faces inside the box. In edges mode, `normal` picks the edges of the faces facing that way.
+
+Then the select words, applied in this order: the filters, `linked`, `loop` / `ring`, `border`, `grow`, `shrink`,
+`invert`.
+
+| word | what it picks |
+|---|---|
+| `linked` | everything connected to the pick |
+| `loop` | the loop through the pick: `true`, the number of the face or edge it runs through, or in faces mode the axis it goes around (`"x"`, `"y"`, `"z"`) |
+| `ring` | edges: the parallel rungs |
+| `border` | `true` = the rim of the pick, or a direction word: the rim of the faces facing that way |
+| `grow`, `shrink` | a number of steps outward or inward |
+| `invert` | everything that is not picked |
+| `island` | a UV island, as `uv_islands` numbers them |
+| `world` | `{box: {min, max}}`, a box in **world** metres |
+| `like` | elements like element number n |
+| `newLoop` | a loop that the last `loop_cut` of this call made (0 first) |
+| `part` | the faces of a named part |
+
+#### Operations
+
+Face operations: `extrude {distance}`, `inset {distance, or amount 0-1}`, `move {distance}` along the normal,
+`bevel {width, segments, profile}`, `subdivide`, `subdivide_smooth {levels}`, `bisect`, `loop_cut`, `bridge`,
+`solidify`, `shear`, `delete`, `flip`.
+
+Edge operations (`select.mode: "edges"`):
+
+| op | what it does |
+|---|---|
+| `bevel {width, segments, profile}` | a real edge bevel: the edge becomes a strip and the mesh keeps its size. Edges that share vertices are bevelled as one run with mitered corners: the top of a box is `select {mode: "edges", normal: "top"}`, a cylinder's top rim is `select {mode: "edges", border: "top"}`. |
+| `dissolve` | remove an edge between two flat faces and merge them |
+| `slide {factor -1..1}` | move a loop along the edges either side |
+| `extrude {distance}` | a border edge grows a strip |
+| `subdivide` | a vertex at the middle of each edge |
+| `fill` | close the hole the picked border edges ring |
+| `delete` | remove the faces along the edges |
+
+Vertex operations: `weld` (merge into their centre), `move {offset: [x, y, z]}`, `shear`,
 `smooth {factor, iterations}`, `dissolve`, `bevel {width}`, `delete`, `connect` (2 vertices),
 `create_face` (3 or 4 vertices).
 
-An operation without its own `select` goes on with what the step before it left selected, as in Edit Mesh:
-after `extrude`, `move` or `flip` that is the same faces, and after `inset` it is the inner face. After
-`subdivide`, `bevel`, `delete` or a vertex operation, the top-level `select` is read again on the mesh as it
-is at that step, and so is any `select` you give the operation itself. Indices always refer to the mesh as
-it is at that step.
+Whole-mesh operations, with no `select` needed: `symmetrize`, `merge`, `recalc_normals`, `triangulate`, `quads`
+and `shading {smooth}` (`true` rounds it, `false` gives flat facets).
 
-**Preview first.** With `ops: []` the tool changes nothing and lists the selected faces or vertices (their
-index, normal and centre) plus the totals. Use the preview to check a selection or to pick indices. A
-preview leaves no line in the activity log.
+**In every mode:**
+
+- `transform` moves the picked elements' vertices: `scale` (a number or `[x, y, z]`), then `rotate`
+  (`{axis, angle}` in degrees), then the shifts: `offset [x, y, z]` or `along: "normals"` with a `distance`. The
+  `pivot` is `"center"` (of the picked vertices, the default), `"origin"` or `[x, y, z]`. "Pull the ring out" is a
+  scale of `[1, 1.5, 1.5]` on a loop around x.
+- Add `falloff` to make it a soft move: the vertices around the pick go part of the way. It is a radius in metres, or
+  `{radius, curve, connected}`, where `curve` is `smooth`, `linear`, `sharp`, `root`, `sphere` or `constant`, and
+  `connected: true` measures along the edges.
+- `loop_cut {cuts, amount}` cuts loops `around: "x" | "y" | "z"` (loops that go around that axis of the object),
+  `through: n` (loops that cross edge number n and its ring), or with neither, the way Edit Mesh's own Loop cut does.
+  The new band stays selected.
+- `shear {axis, along, amount, pivot}` leans the pick: `axis` moves by `amount` times the distance along `along`,
+  in the frame `orientation` names. It works on faces and vertices, like the toolbox's [Shear](https://docs.theprototype.app/mesh-editing.md#shear).
+
+An operation without its own `select` goes on with what the step before it left selected, as in Edit Mesh:
+after `extrude`, `inset`, `move`, `flip` or `transform` that is the same faces, after a loop cut the new band, and
+after an edge extrude, slide or subdivide the new edges. Otherwise the `select` is read again on the mesh as it is
+at that step, and so is any `select` you give the operation itself. Indices always refer to the mesh as it is at
+that step.
 
 After an edit the object counts as hand-edited, so `set_geometry` needs `force: true` for it (see above).
-If one operation fails, the ones before it stay applied, and the reply says which step stopped and why.
+**One call is one undo step, all or nothing:** if one operation fails, the ones before it are taken back, the mesh is
+as it was, and the reply says which step stopped and why.
+
+#### Answers
+
+- **Preview first.** With `ops: []` the tool changes nothing. It answers the selected faces or vertices as a
+  `count`, a `summary` (faces by direction, the box) and `items`: 20 rows of index, normal and centre. `limit` (up to
+  100) and `from` page through the rows. The old `faces` / `vertices` arrays are gone (*since 1.92*). A preview leaves
+  no line in the activity log.
+- **`summary: true`** answers what the mesh is made of, as facts with no lists: counts, quads, triangles and n-gons,
+  size, area, faces by direction, closed edge loops and face rings, open borders, loose vertices, sharp edges,
+  pieces, symmetry, parts by name and shading. Read it before and after a cut, in place of a full preview or a
+  picture.
+- **`changed`.** Every edit answers what it changed: the faces, vertices and triangles and the world bounds, before
+  and after. Read that to check the result, and take a picture only when the look matters.
+
+#### Working in your Edit Mesh
+
+*New in 1.92*, in your own tab (the [Claude connector](https://docs.theprototype.app/ai/claude-connector.md)). With `session`, the AI works in **your**
+Edit Mesh so you can watch:
+
+- `"open"` opens Edit Mesh on the object in the select's mode. You see the mode tab change, the pick of each step lit
+  as your own pick is lit, and then the change. What it made stays selected, and Edit Mesh stays open. `ops: []` just
+  opens it and shows the pick.
+- `"keep"` does the same. With no `select`, the operations start from what **you** have picked.
+- `"close"` does the same and then presses **Done**. The whole session is one undo step. `close` alone just presses
+  Done.
+
+`select {picked: true}` starts from your pick, and the other select words work on it, for example
+`{picked: true, grow: 1}`. The answer carries `session` with the object, the mode, the pick and the counts.
+
+It is refused, with nothing changed, while you play, wear a headset, drag something, select with a box, or have Edit
+Mesh open on another object. Without `session` (and for an agent on its own page) the edit is made without opening
+Edit Mesh.
+
+#### Watch it play
+
+*New in 1.92.* `play: true` (or `{seconds, speed, step}`) plays the operations in your view over time, one step per
+operation. `seconds` defaults to 2 and `speed` to 1; `step: true` waits for each **Step**. A bar shows while it plays,
+with **Pause**, **Slower**, **Faster**, **Step** and **Skip**. The AI steers it the same way with `play: "pause"`,
+`"resume"`, `"slower"`, `"faster"`, `"step"`, `"skip"`, `"replay"` or `"stop"` (with no `ops`).
+
+The mesh is the end shape at once: the play is only what you see, and it is one undo step. Your peers get the end
+shape. Up to 4 plays run at once, on meshes of up to 200,000 vertices.
+
+#### Named parts
+
+*New in 1.92.* A part is a selection saved on the mesh under a name, the same [Parts](https://docs.theprototype.app/mesh-editing.md#parts) you
+see in the toolbox. It is not a material: a face can be in several parts. The vertices and edges of a part are those
+of its faces.
+
+| call | what it does |
+|---|---|
+| `{name, select}` | save the faces the select picks under that name; `how` is `"replace"` (the default), `"add"` or `"remove"` |
+| `{name, rename}` | rename a part |
+| `{forget: name}` | forget a part (the faces stay) |
+| `{parts: "suggest"}` | the app's own guess at the parts: the separate pieces, or else the regions the creases bound, left and right by the mirror. Nothing is saved. |
+| `select {part: name}` | the faces of a part, in any select (`edit_mesh`, or `set_material` faces) |
+
+Faces an operation makes from a part's faces join it (inset, extrude, subdivide, bevel, loop cut), deleted ones leave
+it, and an undo brings it back. An edit that cannot carry parts (a simplify, or an edit from an older app) leaves
+`partsLost`, and the preview says so. The preview with no select lists the parts with their faces, triangles, area
+and bounds. A named material slot is a part too (`select {slot}`).
+
+> "Call the front face the nose." Then: "Make the nose longer."
+
+```json
+edit_mesh {"object": "…", "name": "nose", "select": {"normal": "front"}}
+edit_mesh {"object": "…", "select": {"part": "nose"}, "ops": [{"op": "extrude", "distance": 0.3}]}
+```
+
+The second call extrudes the nose, and the new faces join the part, so "the nose" is still the whole nose next time.
+
+### create_vector: a flat shape
+
+`create_vector` adds a flat vector shape standing in the scene: a rect, ellipse, star or
+polygon, a `path` of your own (with `holes` cut out of a closed one), or an SVG. See
+[On a reference image](#on-a-reference-image) for drawing one on a picture.
+
+### On a reference image
+
+*New in 1.92.* `create_lathe`, `extrude_shape` and `create_vector` can draw on a
+[reference image](https://docs.theprototype.app/reference-images.md#the-ai-and-your-references). Pass `on`, as `screenshot {reference}` answered
+it:
+
+- `create_vector {on: {reference, size}}` and `extrude_shape {on: {reference, size}}`: the points and the holes are
+  the picture's **pixels** (x to the right, y down). The flat shape, or the slab, lies on the picture in its frame and
+  at its scale, holes included. No `position` or `rotation`.
+- `create_lathe {on: {reference, axis, size}}`: the reference is a **side view**. The profile is picture pixels along
+  one side of the outline, and `axis` is the x pixel it turns about. The lathe stands on the picture at its real size.
+- `snap: true` (or a radius in picture pixels, default 10) on any of the three moves each point onto the nearest
+  strong edge of the picture.
+- `create_vector {kind: "trace", trace: {at}}` traces the shape around a pixel, as the
+  [Trace](https://docs.theprototype.app/reference-images.md#trace) button does: `select` is `colour` (the default) or `figure`, and `minWidth`
+  leaves out thinner lines that touch it, such as door swings.
 
 ## Cookbook
 
@@ -29343,7 +29719,7 @@ trees by the fire"*) — it never reads out ids or numbers. Good things to say:
 
 | Claude can | Claude cannot |
 |---|---|
-| Add shapes, lights and groups; move, resize, recolour, rename, hide and delete them | Open or import files from your computer, or change your settings |
+| Add shapes, lights and groups; move, resize, recolour, rename, hide and delete them | Open or import files from your computer, or change your settings (*since 1.92* it may change a few of this device's preferences, after asking: see below) |
 | Make things move and react with flow nodes (spin, bounce, follow a path, open on click) and look up how each node wires | Install modules, approve people who knock, or answer the app's questions for you |
 | Add physics and run the simulation in your tab at its full frame rate, whether you host or joined (your own assistant's **Physics tools** setting is not changed), and make things float or sink in water ([Worlds](https://docs.theprototype.app/ai/agent-world.md#make-things-float-or-sink)) | See anything outside the theprototype tab, or move anyone else's view |
 | Animate a model's named parts, and see where everyone stands and looks, so *"put a tree in front of me"* lands in front of you, in VR too (a look-only connection sees only your own position) | |
@@ -29356,6 +29732,16 @@ trees by the fire"*) — it never reads out ids or numbers. Good things to say:
 | Read the ground and the water under a point (`probe`), and know which camera you look through ([Here, this and you](https://docs.theprototype.app/ai/agent-spatial.md#the-camera-you-look-through)) | |
 | Work with the text files in your Explorer, rename and move any file, open, move and arrange your panels, select things, move your own view and open code for you (it asks first), and open your other scenes ([Your files, your screen and your scenes](https://docs.theprototype.app/ai/your-files-and-screen.md)) | |
 | Read what your screen shows (your selection, the open panels, the Inspector, the Flow editor, the camera) and your Statistics and Profiler numbers, without changing anything | |
+
+**It checks its work** (*since 1.92*). Every edit answers what it changed (`changed`: the counts and the size before and
+after), so Claude can check a result as numbers, and it takes a picture only when the look matters. To check, it can
+ask `probe` how two things stand to each other (`relate`: on, above, in front of, overlapping, sunk into, and by how
+much) or how far apart they are (`measure`). `screenshot` has fallbacks for when the numbers leave a doubt: `shading:
+"wireframe"`, `projection: "ortho"`, `dims` (the size drawn on the box), `selection` (what is selected, outlined),
+`only` (just the subject), `compare: "undo"` (each object the last AI edit changed, before and now), `words` (the
+frame as rows, no picture) and `suggest` (the best viewpoints, as data). `list_scene` takes `near` (what is around a
+point or an object) and `since` (only what changed after its last read). `create_objects` can leave a measurement for
+you: the Measure tool's dimension lines and labels, seen by everyone.
 
 ### Joining a session from a link
 
@@ -29430,7 +29816,7 @@ exactly what the agent tools of the same job do, with the same limits:
 
 | family | actions | the agent tools behind them |
 |---|---|---|
-| `create_shape` | `lathe`, `tube`, `extrude`, `mesh`, `import`, `text`, `path`, `loft` | `create_lathe`, `create_tube`, `extrude_shape`, `create_mesh`, `import_shape`, `create_text` ([Shapes and modelling](https://docs.theprototype.app/ai/agent-geometry.md)), `create_path` ([Paths](https://docs.theprototype.app/paths.md#for-agents)), `create_loft` (*since 1.89*) |
+| `create_shape` | `lathe`, `tube`, `extrude`, `mesh`, `import`, `text`, `path`, `loft`, `from_image` | `create_lathe`, `create_tube`, `extrude_shape`, `create_mesh`, `import_shape`, `create_text` ([Shapes and modelling](https://docs.theprototype.app/ai/agent-geometry.md)), `create_path` ([Paths](https://docs.theprototype.app/paths.md#for-agents)), `create_loft` (*since 1.89*), `create_vector` with `kind: "trace"` (`from_image`, *since 1.92*: [Trace](https://docs.theprototype.app/reference-images.md#trace)) |
 | `edit_shape` | `params`, `mesh`, `update`, `duplicate`, `pivot`, `pivot_group`, `simplify`, `align`, `boolean`, `convert`, `check`, `bones` | `set_geometry`, `edit_mesh`, `update_mesh`, `duplicate`, `set_pivot`, `create_pivot`, `simplify_mesh`, `align_objects`, `boolean_objects`, `convert_to_mesh`, `check_shapes` (*since 1.89*), `create_bones` (*since 1.91*) |
 | `set_look` | `material`, `list_materials`, `get_material`, `shader`, `edit_shader`, `assign_shader`, `shader_nodes`, `shader_preview`, `shader_code`, `shader_glsl`, `post`, `get_post`, `post_graph`, `unwrap`, `uv`, `uv_islands`, `uv_transform`, `quality`, `sky`, `light`, `environment` | `set_material` … `set_uv`, `set_quality` ([Materials and looks](https://docs.theprototype.app/ai/agent-look.md)); `set_sky`, `set_light`, `get_environment` ([HUD, sky and play](https://docs.theprototype.app/ai/agent-scene.md)); `preview_shader`, `shader_code`, `shader_glsl`, `uv_islands`, `transform_uv` (*since 1.89*) |
 | `hud` | `create`, `list`, `update`, `panel`, `select` | `create_hud`, `list_hud`, `edit_hud`, `hud_panel` ([HUD, sky and play](https://docs.theprototype.app/ai/agent-scene.md)), `select_hud` (*since 1.88*) |
@@ -29739,7 +30125,7 @@ Worlds ([Worlds with an agent](https://docs.theprototype.app/ai/agent-world.md))
   recording is **at most 30 s**, there are **at most 6 in 10 minutes**, and it **never runs while the tab is in the
   background**. While it records, a line names the app, with **Stop**; it never starts over your own recording, and
   the recording stays on this device. `set_look` `quality` takes `high`, `medium`, `low`, `auto`, `hold`, `full` and
-  `restore`, each asked on your screen and with **Undo**. `status` `sceneBudget` also gives fps, memory and stalls.
+  `restore`, with **Undo** (*since 1.92* asked once per app, see below). `status` `sceneBudget` also gives fps, memory and stalls.
 - **Your Assistant**: `run` `assistant` hands a task to the [Assistant](https://docs.theprototype.app/ai/assistant.md) built into theprototype ("give
   this to my Assistant: build a hut by the lake"). The Assistant does it in your tab on your own AI provider, so it may
   cost you credits. The first time, each app asks: **Always**, **This time** or **No**; an earlier "Allow everything"
@@ -29760,6 +30146,35 @@ Worlds ([Worlds with an agent](https://docs.theprototype.app/ai/agent-world.md))
   ([Let the AI fill it in](https://docs.theprototype.app/publish-your-game.md#let-the-ai-fill-it-in)).
 - **A shorter list**: the tool list is about 14 % smaller (Claude reads field types and limits when it needs them, with
   `what_can_you_do`), and the tools no longer tell Claude to take a screenshot after every change.
+
+**New in 1.92** ("AI hands and eyes") — no new tool names, more in the families; agent contract 1.20.0:
+
+- **It checks its work**: see [above](#what-claude-can-and-cannot-do).
+- **Scene check**: `edit_shape` `check` with `rank: true` lists what looks wrong in the whole scene, worst first:
+  things that float, things sunk into another or into the floor, things that intersect, and things far off the
+  scene's scale. Each finding has its own `fix`, and the page has `fixAll`; each is one `update_objects` call and one
+  undo step. Claude checks again after a fix. With no uuids it checks the whole scene.
+- **Arrange**: `edit_shape` `align` takes `along` a wall (its uuid) or a line `{from, to}` at any angle, with `side`
+  (front, back, on, or toward a point), a `gap` off its face, `spread` over its length, and `drop` to rest each thing on
+  the surface below it. *"Put the lamps along the wall, half a metre out"* is one call. `create_objects` makes the
+  twelve architecture items of the Add menu by name (walls with a door or windows, doors, windows, stairs), `duplicate`
+  with `array` makes a live [array](https://docs.theprototype.app/arrange.md#repeat-an-object-arrays), and `update_objects` takes `rotationDeg`
+  in degrees.
+- **Modelling**: `edit_shape` `mesh` works on edges too, has select words (loop, ring, border, grow…), soft moves,
+  shear and named parts, can work in your own Edit Mesh so you watch it, and can play its steps over time
+  ([Shapes and modelling](https://docs.theprototype.app/ai/agent-geometry.md#edit_mesh-model-a-mesh)).
+- **Your reference images**: Claude reads where they lie, and asks before it looks at one; it can trace them and draw
+  on them ([The AI and your references](https://docs.theprototype.app/reference-images.md#the-ai-and-your-references)).
+- **This device's preferences**: `show` `preference` changes a short list of this device's own settings, by group:
+  **quality** (the Quality preset), **controls** (mouse, trackpad, pen and gamepad rows such as Pinch zoom, Invert
+  look Y or Look sensitivity), **gizmo** (Gizmo style and Handle size) and a few **layout** rows (the sidebar handles,
+  the Panels and Undock buttons). It asks once per app: *Change this device's preferences*, with **Always**, **This
+  time** or **No**, and **Settings ▸ Privacy** lists it with **Revoke**. Privacy, safety, sign-in, your account, AI
+  keys, the connection and sharing are never within reach. `set_look` `quality` now asks the same question once per
+  app, in place of the Allow / Keep card.
+- **Style sheets, shot lists and tours** on the Timeline ([Style sheets and shot lists](https://docs.theprototype.app/timeline.md#style-sheets-and-shot-lists),
+  [Tours by the AI](https://docs.theprototype.app/timeline.md#tours-by-the-ai)).
+- **A smaller list**: the tool list fits a budget of 116,000 bytes.
 
 Claude reads its tool list when it connects, so it sees these after the connector reconnects.
 
@@ -29882,6 +30297,15 @@ Only your press answers: nothing an app sends can answer the question for you. Y
 asked for itself, and a **No** to one does not stop another. An app that theprototype cannot name (it shows as *an AI
 app*) is offered no **Always**, and an earlier **Always** does not count for it.
 
+*Since 1.92* two more questions are asked on their own:
+
+- **Your reference images.** Before an app looks at the picture of a [reference image](https://docs.theprototype.app/reference-images.md#the-ai-and-your-references),
+  your tab asks once per image and once per app: **Yes**, **Always for my references** or **No**. Where a reference
+  lies and its size are read without asking. Another person's shared reference is theirs to allow, on their own screen.
+- **This device's preferences.** Before an app changes one of this device's own preferences (quality, controls, the
+  gizmo, a few layout rows), your tab asks once per app: *Change this device's preferences*, with **Always**, **This
+  time** or **No**. Privacy, safety, sign-in, your account, AI keys, the connection and sharing are never within reach.
+
 **Back** on the line undoes what `show` last did: the panel closes again, your view goes back. You can also say
 *"go back"*. It remembers the last 10 steps.
 
@@ -29893,6 +30317,8 @@ cover them). *Since 1.89* two more are asked on their own in the same way: **See
 your open panels** and **Give tasks to my Assistant** ([below](#reading-your-panels-and-pointing)). Below them, every
 other permission you gave (another app's, or a
 **This time**) has its own line with **Revoke**, and **Revoke all** takes everything back: every app asks again.
+*Since 1.92* the preferences question is listed there too, and so is each app that may see your reference images,
+each with **Revoke**; **Revoke all** also takes back the answers about reference images.
 
 ### When it waits
 
@@ -30606,6 +31032,17 @@ from other peers. It does **not** parse full scene syncs (large GLTF transfers),
 that existed before it joined show up as *stubs* in `list_scene` — enough to reference by
 uuid, but without full detail. For scene-building and editing from a prompt this is rarely a
 limitation.
+
+*Since 1.92* `status` also says, for each person in the session, what they have selected and where they last pinged:
+
+- `selection`: up to 20 of the objects they have selected (`selectionMore` says how many more).
+- `lastPing`: their newest ping of the last two minutes, with where it is, how long ago it was, and the object it is
+  on.
+
+So *"make these five red"* or *"put a tree where I pinged"* needs no guessing. It only reads: nothing new is sent.
+
+One limit: when the scene uses **Lock while selected**, a person's selection is also their lock, so the agent cannot
+edit the objects they have selected until they let go.
 
 
 ---
