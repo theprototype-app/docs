@@ -48,6 +48,11 @@ with a contributing guide and an `llms.txt` for coding agents.
 
 ## What's new
 
+**1.92.1 — Agent fixes and the Connect row.** The refresh rate reads the same everywhere, auto quality comes back on
+an emptied scene, a blocked close names the unsaved files, an AI's questions stay listed until they are answered, Join
+on the Connect row is always reachable on phones, the agent pills are compact, and letting someone in from a failed
+invite's Review gives them the invite's role.
+
 **1.92 — AI hands and eyes.** The connected AI can [model a mesh in words](https://docs.theprototype.app/ai/agent-geometry.md#edit_mesh-model-a-mesh)
 (edges, select words, soft moves, shear), work in [your own Edit Mesh](https://docs.theprototype.app/ai/agent-geometry.md#working-in-your-edit-mesh)
 while you watch, and play an edit slowly with Pause, Slower, Faster, Step and Skip. Edit Mesh has
