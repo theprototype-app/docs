@@ -31,6 +31,11 @@ LINK_MD = re.compile(r"(?<!!)\[(?P<t>[^\]]*)\]\((?P<href>[^)\s]+)\)(?:\{[^}]*\})
 CAPTION_BLOCK = re.compile(r"^/// caption\s*\n(?P<t>.*?)\n///\s*$", re.S | re.M)
 VIDEO = re.compile(r"<figure[^>]*>\s*<video\b(?P<a>[^>]*)>.*?</video>\s*(?:<figcaption>(?P<cap>.*?)</figcaption>)?\s*</figure>", re.S)
 HTML_LINE = re.compile(r"^\s*</?(div|figure|span)\b[^>]*>\s*$", re.M)
+# a form marked data-readable (self-host.md's interest form) reads as one line: what it is for, filled in on the web page
+FORM = re.compile(r"^<form\b(?P<a>[^>]*\bdata-readable=[^>]*)>.*?</form>", re.S | re.M)
+BUTTON_LINE = re.compile(r"^<button class=\"md-button\b.*?</button>$", re.M)
+NOSCRIPT = re.compile(r"^<noscript>.*?</noscript>$", re.S | re.M)
+P_LINE = re.compile(r"^<p class=\"kit-[^\"]*\"[^>]*>(?P<t>.*?)</p>$", re.M)
 
 
 def _abs(base, src, page_src):
@@ -56,6 +61,10 @@ def clean(md, page_src, base):
     md = IMG_MD.sub(lambda m: f"![{m.group('alt')}]({_abs(base, m.group('src'), page_src)})", md)
     md = LINK_MD.sub(lambda m: f"[{m.group('t')}]({_abs(base, m.group('href'), page_src)})", md)
     md = CAPTION_BLOCK.sub(lambda m: f"*Figure: {m.group('t').strip()}*", md)
+    md = FORM.sub(lambda m: f"*Form (on the web page): {(lambda a: a.get('data-readable') or a.get('aria-label') or 'a form')(figures.attrs(m.group('a')))}.*", md)
+    md = BUTTON_LINE.sub("", md)
+    md = NOSCRIPT.sub("", md)
+    md = P_LINE.sub(lambda m: m.group("t"), md)
     md = HTML_LINE.sub("", md)
     return re.sub(r"\n{3,}", "\n\n", md).strip() + "\n"
 
