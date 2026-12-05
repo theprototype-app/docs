@@ -304,6 +304,7 @@ nav:
     - Use any AI: ai/use-any-ai.md
     - Use theprototype from claude.ai and voice: ai/claude-connector.md
     - Your files, screen and scenes: ai/your-files-and-screen.md
+    - What an AI can do: ai/what-an-ai-can-do.md
     - Providers: ai/providers.md
     - Local & Small Models: ai/local-models.md
     - 3D Generation: ai/generation.md
