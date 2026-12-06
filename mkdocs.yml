@@ -16,6 +16,7 @@ nav:
     - Privacy & Error Reports: privacy.md
     - Your Account & Data: account-and-data.md
     - Security & Self-hosting: security.md
+    - Run Your Own Cloud: self-host.md
     - Your Character: avatars.md
     - Connection: connection.md
     - Locks and Drafts: locks-and-drafts.md
@@ -400,8 +401,10 @@ plugins:
 # roadmap 83: screenshot frames + cut-side fades, loops that respect reduced motion
 extra_css:
   - stylesheets/shots.css
+  - stylesheets/kit-interest.css
 extra_javascript:
   - javascripts/loops.js
+  - javascripts/kit-interest.js
 
 # roadmap 83 V8: every "Try it" link must name a check in tools/shots/tryit.yml (the build fails
 # otherwise); tools/shots/tryit-check.cjs opens each link and asserts the controls exist
