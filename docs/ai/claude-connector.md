@@ -168,6 +168,16 @@ names the app ("Claude Code opened Objects · Back"). An AI can also open a fold
 *Since 1.93* AI apps can answer your app's **Save changes?** question, close a code tab (never one with unsaved
 changes) and lock what they work on, each after asking you once. You can unlock anything, and a lock ends when the agent
 leaves. **Agent activity** has an **Undo** for one agent's steps at once.
+An AI app sees only the title of another open dialog, except the app's own **Save changes?** question.
+An AI app that turns on **Speak replies** is told, and tells you, that replies are read aloud by your chosen voice engine.
+
+### AI lines in the session Chat
+
+*Since 1.93* an AI app can post in the session Chat for you. The person who invited an agent answers first. A line your
+AI app posts shows your name next to its own, so everyone can tell whose AI wrote it; it is as trusted as a line from
+the person whose tab or agent sent it. If you say **No** when an invited agent asks to post, it is not asked again in
+that session; a question you leave unanswered goes away after 10 minutes. The host or an admin can hide a person's AI
+lines (**Users ▸ person ▸ Moderation ▸ Mute AI lines**); this only hides them on screen, and **Unmute** shows them again.
 
 ## See and undo what it did
 
