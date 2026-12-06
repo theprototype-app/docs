@@ -52,6 +52,12 @@ with a contributing guide and an `llms.txt` for coding agents.
 
 ## What's new
 
+**1.92.2 — Security update.** The agent package `@theprototype/agent` is stricter about the files, sites and
+links it uses: update it to 1.92.2 ([setup](ai/build-with-an-agent.md#for-the-agent-setup)). Files an agent imports
+stay on its own device unless it is started with `--share-imports`. Invite links are checked more strictly, a guest's
+first mesh generation with the host's provider asks the host first (**Settings ▸ AI ▸ Meshes guests may generate,
+per session**, default 5), and mesh edits from peers are checked before they apply.
+
 **1.92.1 — Agent fixes and the Connect row.** The refresh rate reads the same everywhere, auto quality comes back on
 an emptied scene, a blocked close names the unsaved files, an AI's questions stay listed until they are answered, Join
 on the Connect row is always reachable on phones, the agent pills are compact, and letting someone in from a failed
