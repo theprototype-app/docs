@@ -119,6 +119,15 @@ default. It is the same choice as the one-time *Get product updates by email?* c
 [profile menu](interface.md#the-profile-menu); switching it either way counts as your answer. Signed out, the switch is
 greyed out with a hint to sign in.
 
+## AI rows
+
+*Since 1.93* Every Settings row has one tier for a connected AI: **ask once** (the AI asks, you answer Always / This
+time / No), **prepare** (the AI fills the change and a card asks you to press Apply), **never** (the AI is told no, with
+the reason) or **read** (it may look). Sign-in, account, privacy, payment, sharing and the VR comfort rows are never. The
+**Pace** and **Camera moves** rows under **AI ▸ Showing you things** are yours alone, and **AI ▸ Voice** holds the voice
+typing and spoken replies settings. See [AI Assistant](ai/assistant.md#spoken-replies) and
+[Pace](ai/claude-connector.md#pace-how-fast-an-ai-may-show-you-things).
+
 ## Saving and resetting
 
 Changes save as you make them — there is no Save button; **Done** closes the window.

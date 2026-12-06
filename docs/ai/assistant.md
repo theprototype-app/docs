@@ -90,6 +90,21 @@ The assistant window with the mic button next to Send.
   working.
 - Voice needs a browser that can record audio and microphone permission. A recording stops itself after 60 seconds.
 
+## Spoken replies
+
+*Since 1.93* The assistant can read its replies aloud. Press the **speaker** button in the AI window (or in the VR AI
+panel), or switch **Speak replies** on in **Settings ▸ AI ▸ Voice**. It starts at the first complete sentence of a
+reply, so you do not wait for the end. **Esc**, the mic, **Stop**, a new message, the switch or a hidden tab cuts it
+off at once.
+
+- **Engine.** You choose: the browser's own voice (default), OpenAI, or your own OpenAI-style speech server.
+  A browser voice may be backed by a cloud service; that is your browser's choice, not the app's.
+- **Voice per language.** English and Russian each have their own voice. A language with no voice stays silent and shows
+  a hint, never the wrong voice.
+- **What is spoken.** The assistant's replies, and a connected agent's reply or question addressed to you.
+- A connected AI app can switch **Speak replies** on or off for this device once you have said **Always / This time**;
+  the engine, address and key are yours alone.
+
 ## What you can ask for
 
 The assistant works with the building blocks the app already has:

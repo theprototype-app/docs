@@ -147,6 +147,28 @@ into the tab yourself; then ask Claude to place or change them.
 - **Particles** on a rotated parent: in world space, an emitter can follow the object (*a rocket's exhaust*) or
   keep world axes (*a fire that burns straight up*). Gravity is acceleration along world Y in m/s²: negative falls, positive rises.
 
+## Pace: how fast an AI may show you things
+
+*Since 1.93* When an AI opens panels, moves your view or opens code, it works at a pace you choose in
+**Settings ▸ AI ▸ Showing you things**:
+
+| Pace | What the AI gets |
+|---|---|
+| **Calm** | One action every 10 seconds |
+| **Normal** (default) | A burst of 8, then one every 4 seconds |
+| **Tour** | A burst of 8, then one a second |
+
+**Camera moves** can be Slow, Normal or Instant (your system's reduce-motion setting always means Instant). Closing,
+collapsing, **Back** and reading what is open are never counted. An AI can only slow itself down; only you raise the pace.
+An AI can ask for **Tour** on screen (10 minutes, no "always"), and a chip shows the time left and **Stop**.
+
+Several steps can go in one call and come back with **one Back**. **Back** undoes only that app's own step, and the line
+names the app ("Claude Code opened Objects · Back"). An AI can also open a folder in your Explorer and pick a file there.
+
+*Since 1.93* AI apps can answer your app's **Save changes?** question, close a code tab (never one with unsaved
+changes) and lock what they work on, each after asking you once. You can unlock anything, and a lock ends when the agent
+leaves. **Agent activity** has an **Undo** for one agent's steps at once.
+
 ## See and undo what it did
 
 Every step Claude takes is a line labelled with the app's name, **Claude (connector)** (or **ChatGPT
