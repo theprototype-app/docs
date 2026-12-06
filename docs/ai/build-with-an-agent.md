@@ -51,6 +51,17 @@ installed. The bridge opens the link in that browser — it *is* the app, at the
 A good first exchange is three calls: **status** (am I in, can I edit?), the tool list, and one
 batched **create_objects**. Then **screenshot** to check the result.
 
+**Keep an invite link off the command line.** A link given as an argument sits in the process list and in
+the MCP client's saved config. Pass it in the environment or in a file only you can read:
+
+```sh
+claude mcp add theprototype -e TP_AGENT_LINK='https://theprototype.app/#F0FD3&invite=…' -- npx -y @theprototype/agent mcp
+npx -y @theprototype/agent mcp --link-file ~/.theprototype-link    # the file must be chmod 600
+```
+
+Files the agent imports stay on its own device by default. Start the bridge with `--share-imports` to share
+them with the session (Explorer ▸ Generated, for everyone). Use version 1.92.2 or newer of the agent package.
+
 ### Join from a running session
 
 A Claude Code that is already running can add the bridge with no restart. Start it over HTTP:
@@ -232,6 +243,9 @@ Agent activity in the AI assistant window.
   your live approval check. The risk is a link forwarded on, which single use, expiry, the "used
   by" line and **Revoke** in Users limit.
 - More in [Invite people and agents ▸ Security notes](../invites.md#security-notes).
+- Someone who joins with an agent invite is always treated as an agent. A guest's first request to
+  generate a mesh with your provider asks you first (**Allow** for this session); **Settings ▸ AI ▸
+  Meshes guests may generate, per session** sets how many (default 5).
 - An agent is a peer with your session's normal permissions — nothing more. Its edits go
   through the same replicated paths as yours.
 
