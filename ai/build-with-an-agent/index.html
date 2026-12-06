@@ -66,7 +66,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Build with an AI agent", "url": "https://docs.theprototype.app/ai/build-with-an-agent/", "description": "You can invite an AI agent — Claude Code, Claude Desktop, or any tool that speaks MCP — into your session and build with it. Hand it a link, it joins like any other peer, and you watch the scene…", "dateModified": "2026-11-26", "about": {"@type": "SoftwareApplication", "name": "ThePrototype", "softwareVersion": "1.65.0"}, "image": [{"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/ai-build-with-an-agent/agent-activity.webp", "caption": "Agent activity in the AI assistant window."}]}</script>
+        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Build with an AI agent", "url": "https://docs.theprototype.app/ai/build-with-an-agent/", "description": "You can invite an AI agent — Claude Code, Claude Desktop, or any tool that speaks MCP — into your session and build with it. Hand it a link, it joins like any other peer, and you watch the scene…", "dateModified": "2026-12-06", "about": {"@type": "SoftwareApplication", "name": "ThePrototype", "softwareVersion": "1.65.0"}, "image": [{"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/ai-build-with-an-agent/agent-activity.webp", "caption": "Agent activity in the AI assistant window."}]}</script>
 </head>
   
   
@@ -7671,6 +7671,13 @@ installed. The bridge opens the link in that browser — it <em>is</em> the app,
 — joins, and turns the app's tools into MCP tools.</p>
 <p>A good first exchange is three calls: <strong>status</strong> (am I in, can I edit?), the tool list, and one
 batched <strong>create_objects</strong>. Then <strong>screenshot</strong> to check the result.</p>
+<p><strong>Keep an invite link off the command line.</strong> A link given as an argument sits in the process list and in
+the MCP client's saved config. Pass it in the environment or in a file only you can read:</p>
+<div class="highlight"><pre><span></span><code>claude<span class="w"> </span>mcp<span class="w"> </span>add<span class="w"> </span>theprototype<span class="w"> </span>-e<span class="w"> </span><span class="nv">TP_AGENT_LINK</span><span class="o">=</span><span class="s1">'https://theprototype.app/#F0FD3&amp;invite=…'</span><span class="w"> </span>--<span class="w"> </span>npx<span class="w"> </span>-y<span class="w"> </span>@theprototype/agent<span class="w"> </span>mcp
+npx<span class="w"> </span>-y<span class="w"> </span>@theprototype/agent<span class="w"> </span>mcp<span class="w"> </span>--link-file<span class="w"> </span>~/.theprototype-link<span class="w">    </span><span class="c1"># the file must be chmod 600</span>
+</code></pre></div>
+<p>Files the agent imports stay on its own device by default. Start the bridge with <code>--share-imports</code> to share
+them with the session (Explorer ▸ Generated, for everyone). Use version 1.92.2 or newer of the agent package.</p>
 <h3 id="join-from-a-running-session">Join from a running session</h3>
 <p>A Claude Code that is already running can add the bridge with no restart. Start it over HTTP:</p>
 <div class="highlight"><pre><span></span><code>npx<span class="w"> </span>-y<span class="w"> </span>@theprototype/agent<span class="w"> </span>serve<span class="w"> </span>--port<span class="w"> </span><span class="m">8765</span>
@@ -7914,6 +7921,9 @@ Latch and Once, Who on On Enter / On Exit, To on Proximity were silently dropped
   your live approval check. The risk is a link forwarded on, which single use, expiry, the "used
   by" line and <strong>Revoke</strong> in Users limit.</li>
 <li>More in <a href="../../invites/#security-notes">Invite people and agents ▸ Security notes</a>.</li>
+<li>Someone who joins with an agent invite is always treated as an agent. A guest's first request to
+  generate a mesh with your provider asks you first (<strong>Allow</strong> for this session); <strong>Settings ▸ AI ▸
+  Meshes guests may generate, per session</strong> sets how many (default 5).</li>
 <li>An agent is a peer with your session's normal permissions — nothing more. Its edits go
   through the same replicated paths as yours.</li>
 </ul>
@@ -7963,7 +7973,7 @@ recipes above, and <code>--replay &lt;run dir&gt;</code> re-scores a past run's 
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    2026-11-26
+    2026-12-06
   </span>
 
     
