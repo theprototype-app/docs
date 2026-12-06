@@ -3661,6 +3661,15 @@ default. It is the same choice as the one-time *Get product updates by email?* c
 [profile menu](https://docs.theprototype.app/interface.md#the-profile-menu); switching it either way counts as your answer. Signed out, the switch is
 greyed out with a hint to sign in.
 
+## AI rows
+
+*Since 1.93* Every Settings row has one tier for a connected AI: **ask once** (the AI asks, you answer Always / This
+time / No), **prepare** (the AI fills the change and a card asks you to press Apply), **never** (the AI is told no, with
+the reason) or **read** (it may look). Sign-in, account, privacy, payment, sharing and the VR comfort rows are never. The
+**Pace** and **Camera moves** rows under **AI ▸ Showing you things** are yours alone, and **AI ▸ Voice** holds the voice
+typing and spoken replies settings. See [AI Assistant](https://docs.theprototype.app/ai/assistant.md#spoken-replies) and
+[Pace](https://docs.theprototype.app/ai/claude-connector.md#pace-how-fast-an-ai-may-show-you-things).
+
 ## Saving and resetting
 
 Changes save as you make them — there is no Save button; **Done** closes the window.
@@ -27378,6 +27387,21 @@ the input, so you can fix them before sending. (In VR they are sent as soon as y
   working.
 - Voice needs a browser that can record audio and microphone permission. A recording stops itself after 60 seconds.
 
+## Spoken replies
+
+*Since 1.93* The assistant can read its replies aloud. Press the **speaker** button in the AI window (or in the VR AI
+panel), or switch **Speak replies** on in **Settings ▸ AI ▸ Voice**. It starts at the first complete sentence of a
+reply, so you do not wait for the end. **Esc**, the mic, **Stop**, a new message, the switch or a hidden tab cuts it
+off at once.
+
+- **Engine.** You choose: the browser's own voice (default), OpenAI, or your own OpenAI-style speech server.
+  A browser voice may be backed by a cloud service; that is your browser's choice, not the app's.
+- **Voice per language.** English and Russian each have their own voice. A language with no voice stays silent and shows
+  a hint, never the wrong voice.
+- **What is spoken.** The assistant's replies, and a connected agent's reply or question addressed to you.
+- A connected AI app can switch **Speak replies** on or off for this device once you have said **Always / This time**;
+  the engine, address and key are yours alone.
+
 ## What you can ask for
 
 The assistant works with the building blocks the app already has:
@@ -28472,6 +28496,18 @@ app: the **AI assistant** window lists the agents in the session next to your ow
 speak — and everyone in the session sees the conversation, the replies as they stream in, and every step the agent
 takes in between. The agent's terminal stays a second window onto the same conversation.
 
+## Agents talking to each other
+
+*Since 1.93* Two agents in one session can message each other without a shared file: a reply or question addressed to an
+agent's id (or to **agents**, which means every agent here) reaches it in about a second. A message to one agent goes to
+that agent only. An agent that sets its own label, task and model name shows them in the peer list.
+
+Agents that share a notes file keep every line: appending adds to the end in one step, and a write made from an older
+read is refused with the current text rather than overwriting it. An agent can also wait for a file to change.
+
+With the local agent package, `theprototype-agent watch inbox` and `watch file <Library path>` print one line per event
+for Claude Code's Monitor. A line is only a notice; the agent still reads the message or file itself.
+
 ## Pick the agent
 
 Open the Chat window's **Assistant** tab (the AI button) and choose the agent in the target list at the top, for example
@@ -28555,7 +28591,7 @@ autosave, a cloud room's save — so a reload or someone joining later has it.
 ## In VR
 
 The VR AI panel talks to the same agent: type on the VR keyboard, or hold the talk button and speak (the app's voice
-typing). Replies come back as text.
+typing). Replies come back as text, or aloud if you switch on [spoken replies](https://docs.theprototype.app/ai/assistant.md#spoken-replies).
 
 
 ---
@@ -29835,6 +29871,38 @@ into the tab yourself; then ask Claude to place or change them.
   inside a group, Claude is told so and can move it out, or set physics on the group itself.
 - **Particles** on a rotated parent: in world space, an emitter can follow the object (*a rocket's exhaust*) or
   keep world axes (*a fire that burns straight up*). Gravity is acceleration along world Y in m/s²: negative falls, positive rises.
+
+## Pace: how fast an AI may show you things
+
+*Since 1.93* When an AI opens panels, moves your view or opens code, it works at a pace you choose in
+**Settings ▸ AI ▸ Showing you things**:
+
+| Pace | What the AI gets |
+|---|---|
+| **Calm** | One action every 10 seconds |
+| **Normal** (default) | A burst of 8, then one every 4 seconds |
+| **Tour** | A burst of 8, then one a second |
+
+**Camera moves** can be Slow, Normal or Instant (your system's reduce-motion setting always means Instant). Closing,
+collapsing, **Back** and reading what is open are never counted. An AI can only slow itself down; only you raise the pace.
+An AI can ask for **Tour** on screen (10 minutes, no "always"), and a chip shows the time left and **Stop**.
+
+Several steps can go in one call and come back with **one Back**. **Back** undoes only that app's own step, and the line
+names the app ("Claude Code opened Objects · Back"). An AI can also open a folder in your Explorer and pick a file there.
+
+*Since 1.93* AI apps can answer your app's **Save changes?** question, close a code tab (never one with unsaved
+changes) and lock what they work on, each after asking you once. You can unlock anything, and a lock ends when the agent
+leaves. **Agent activity** has an **Undo** for one agent's steps at once.
+An AI app sees only the title of another open dialog, except the app's own **Save changes?** question.
+An AI app that turns on **Speak replies** is told, and tells you, that replies are read aloud by your chosen voice engine.
+
+### AI lines in the session Chat
+
+*Since 1.93* an AI app can post in the session Chat for you. The person who invited an agent answers first. A line your
+AI app posts shows your name next to its own, so everyone can tell whose AI wrote it; it is as trusted as a line from
+the person whose tab or agent sent it. If you say **No** when an invited agent asks to post, it is not asked again in
+that session; a question you leave unanswered goes away after 10 minutes. The host or an admin can hide a person's AI
+lines (**Users ▸ person ▸ Moderation ▸ Mute AI lines**); this only hides them on screen, and **Unmute** shows them again.
 
 ## See and undo what it did
 

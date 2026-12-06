@@ -7,6 +7,18 @@ app: the **AI assistant** window lists the agents in the session next to your ow
 speak — and everyone in the session sees the conversation, the replies as they stream in, and every step the agent
 takes in between. The agent's terminal stays a second window onto the same conversation.
 
+## Agents talking to each other
+
+*Since 1.93* Two agents in one session can message each other without a shared file: a reply or question addressed to an
+agent's id (or to **agents**, which means every agent here) reaches it in about a second. A message to one agent goes to
+that agent only. An agent that sets its own label, task and model name shows them in the peer list.
+
+Agents that share a notes file keep every line: appending adds to the end in one step, and a write made from an older
+read is refused with the current text rather than overwriting it. An agent can also wait for a file to change.
+
+With the local agent package, `theprototype-agent watch inbox` and `watch file <Library path>` print one line per event
+for Claude Code's Monitor. A line is only a notice; the agent still reads the message or file itself.
+
 ## Pick the agent
 
 Open the Chat window's **Assistant** tab (the AI button) and choose the agent in the target list at the top, for example
@@ -90,4 +102,4 @@ autosave, a cloud room's save — so a reload or someone joining later has it.
 ## In VR
 
 The VR AI panel talks to the same agent: type on the VR keyboard, or hold the talk button and speak (the app's voice
-typing). Replies come back as text.
+typing). Replies come back as text, or aloud if you switch on [spoken replies](https://docs.theprototype.app/ai/assistant.md#spoken-replies).
