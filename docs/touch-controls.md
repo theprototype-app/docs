@@ -36,6 +36,17 @@ For the phone layout itself — the bottom bar, the selection toolbar, the dock 
   anywhere to bring them back.
 - **Hidden** — off everywhere.
 
+![Settings ▸ Touch controls, On-screen controls. 1: Show touch controls with Shown, Auto-hide and Hidden. 2: Show the exit button. 3: Show the centre dot.](img/touch-controls/settings-rows.webp){ .shot width="688" height="400" loading=lazy }
+/// caption
+Settings ▸ Touch controls: when the controls show, the exit button and the centre dot.
+///
+
+<div class="shot-key" markdown>
+1. **Show touch controls**: **Shown**, **Auto-hide** or **Hidden**.
+2. **Show the exit button**: the X that ends Play.
+3. **Show the centre dot**, on every device.
+</div>
+
 Two more switches sit under it, both for this device:
 
 - **Show the exit button** — the X that ends Play on a touch screen. Turn it off if you leave with Esc or Back instead.

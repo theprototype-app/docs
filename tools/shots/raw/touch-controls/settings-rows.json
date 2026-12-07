@@ -1,0 +1,60 @@
+{
+ "id": "settings-rows",
+ "spec": "2d330110c682",
+ "dpr": 2,
+ "shotAt": "2026-12-07T09:24:27.212Z",
+ "app": {
+  "version": "1.94.1",
+  "sha": "7b04326ae"
+ },
+ "uiHits": [
+  "div#settings-main.settings-main",
+  "div.ss-page",
+  "div.sec-card-head",
+  "div#row-touch-visibility.tp-ui",
+  "div#row-touch-exit.tp-ui",
+  "div#row-play-dot.tp-ui",
+  "div#row-touch-in-edit.tp-ui",
+  "div#row-touch-look.tp-ui",
+  "p#row-touch-visibility-desc.sr-desc",
+  "span.sr-name",
+  "p#row-touch-exit-desc.sr-desc",
+  "p#row-play-dot-desc.sr-desc"
+ ],
+ "width": 1376,
+ "height": 800,
+ "crop": {
+  "x": 466,
+  "y": 236,
+  "w": 688,
+  "h": 400
+ },
+ "cut": [
+  "l",
+  "r",
+  "t",
+  "b"
+ ],
+ "fade": [],
+ "anchors": {
+  "1": {
+   "x": 850.59375,
+   "y": 129.5625,
+   "w": 477.40625,
+   "h": 76
+  },
+  "2": {
+   "x": 84,
+   "y": 294.15625,
+   "w": 265.25,
+   "h": 37.78125
+  },
+  "3": {
+   "x": 84,
+   "y": 443.625,
+   "w": 257.375,
+   "h": 37.78125
+  }
+ },
+ "kind": "ui"
+}

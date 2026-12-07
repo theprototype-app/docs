@@ -3007,6 +3007,17 @@
    "app": "1.65.0",
    "shotAt": "2026-11-11T14:09:57.347Z"
   },
+  "img/touch-controls/settings-rows.webp": {
+   "page": "touch-controls",
+   "kind": "ui",
+   "dpr": 2,
+   "width": 688,
+   "height": 400,
+   "badges": 3,
+   "labels": [],
+   "app": "1.94.1",
+   "shotAt": "2026-12-07T09:24:27.212Z"
+  },
   "img/touch-controls/sky-run-phone.webp": {
    "page": "touch-controls",
    "kind": "ui",

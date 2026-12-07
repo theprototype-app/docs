@@ -42,3 +42,21 @@ shots:
     annotate:
       - {n: 1, at: {selector: '#touch-layout-scope-game'}, shape: box, label: which games, badge: b, labelSide: l, key: '**This game** or **All games**: **which games** the layout is saved for.'}
       - {n: 2, at: {text: Jump, within: '#touch-layout-editor', up: 1}, shape: circle, label: selected, badge: t, labelSide: l, key: 'The **selected** button (Jump); its Size and Opacity are the sliders above.'}
+  # 1.95: the HUD rows of Settings ▸ Touch controls (shot on a desktop window, no game needed)
+  - id: settings-rows
+    kind: ui
+    device: desktop
+    scene: []
+    caption: 'Settings ▸ Touch controls: when the controls show, the exit button and the centre dot.'
+    alt: >-
+      Settings ▸ Touch controls, On-screen controls. 1: Show touch controls with Shown, Auto-hide and Hidden. 2: Show
+      the exit button. 3: Show the centre dot.
+    setup:
+      - {eval: "const s=window.__stores; s.settingsSection.set('touch'); s.settingsOpen.set(true)"}
+      - {wait: 2500}
+    crop: {rect: [466, 236, 688, 400]}
+    fade: []
+    annotate:
+      - {n: 1, at: {selector: '#touch-visibility'}, shape: box, pad: 3, badge: l, key: '**Show touch controls**: **Shown**, **Auto-hide** or **Hidden**.'}
+      - {n: 2, at: {text: Show the exit button, find: 'span,label,div'}, shape: box, pad: 3, badge: l, key: '**Show the exit button**: the X that ends Play.'}
+      - {n: 3, at: {text: Show the centre dot, find: 'span,label,div'}, shape: box, pad: 3, badge: l, key: '**Show the centre dot**, on every device.'}
