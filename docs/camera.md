@@ -163,6 +163,17 @@ Below the presets, the **Camera FOV** slider gives fine control (15°–120°).
 - **Pull time (s)** is how long the focus takes to travel when it changes to a new target or distance (a *focus pull*).
 - **Letterbox** draws black bars to a wide frame: **1.85:1**, **2:1**, **2.39:1**, **2.76:1**, **4:3** or **1:1**. **Off** removes them.
 
+![The Inspector's Film look section for a camera. 1: the depth of field switch. 2: Focus on, the choice of what stays sharp. 3: the Letterbox presets.](img/camera/film-look.webp){ .shot .fade-r width="351" height="495" loading=lazy }
+/// caption
+A camera's Film look: depth of field, what stays in focus, and the letterbox.
+///
+
+<div class="shot-key" markdown>
+1. The **Depth of field** switch.
+2. **Focus on**: a distance or a target.
+3. **Letterbox** presets.
+</div>
+
 Aperture and focus can also be keyed over time on a Timeline **Property** track.
 
 ## Clip planes

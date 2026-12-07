@@ -279,6 +279,17 @@
    "app": "1.63.0",
    "shotAt": "2026-11-10T04:13:18.323Z"
   },
+  "img/camera/film-look.webp": {
+   "page": "camera",
+   "kind": "ui",
+   "dpr": 2,
+   "width": 351,
+   "height": 495,
+   "badges": 3,
+   "labels": [],
+   "app": "1.94.1",
+   "shotAt": "2026-12-07T09:12:42.443Z"
+  },
   "img/camera/grid-and-lights.webp": {
    "page": "camera",
    "kind": "view",
