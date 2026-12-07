@@ -270,7 +270,7 @@ Three shortcuts fill marks in for you:
 - **seams from UVs** marks a seam wherever two UV islands meet.
 - **crease sharp** gives every sharp edge a full crease.
 
-Marks are saved with the mesh and follow it through edits. The crease shows when Subdivision is on.
+A crease shows when Subdivision is on.
 
 ### Unwrap from seams
 
