@@ -3766,6 +3766,7 @@ cache uses the older Cache Storage, and where neither exists everything download
 | Haptic tick | Touch controls (until 1.78) | **Touch controls ▸ Touch feedback** — **Off** / **Light** / **Medium** / **Strong** and four switches, this device only; your old choice carries over. See [Touch feedback](https://docs.theprototype.app/touch-controls.md#touch-feedback) |
 | Pen only draws | new in 1.79 | **Controls ▸ Pen and touch** — on by default, this device only; also in the UV editor's Brush panel. See [Touch](https://docs.theprototype.app/uv-editor.md#touch) |
 | Shadow quality · Scene shadow quality | the Shadow quality row, now with a second | **Scene ▸ Performance ▸ Shadow quality** caps what this device draws; **Scene shadow quality** opens **Configure Scene ▸ Lights**, where the scene's own level is set for everyone. See [Shadow quality](https://docs.theprototype.app/camera.md#shadow-quality) |
+| Vertex dot size · Show triangulation | new in 1.94 | **Scene ▸ Colours** — how big vertex dots draw in [mesh editing](https://docs.theprototype.app/mesh-editing.md), and whether faces show their triangles; the AI can set them too (it asks once per app) |
 
 
 ---
@@ -6914,6 +6915,9 @@ Since 1.28 the knife cuts along a **polyline**, not only a straight line:
 A point within a few pixels of a corner of the face under it snaps onto that corner, and one within a pixel or two of an
 edge snaps onto the edge, so a cut does not leave needle-thin triangles. The whole polyline is **one undo step**, and
 your peers see the cut as it is committed.
+
+*Since 1.94* **Knife options ▸ only picked faces** cuts only the faces you have picked; the rest of the mesh is left
+whole. An agent asks for the same with `edit_mesh` knife `only_selected`.
 
 !!! note "Changed in 1.28"
     A two-click cut that ends **inside** the mesh now ends exactly where you clicked. Before, it ran on to the far corner
@@ -27402,6 +27406,18 @@ off at once.
 - A connected AI app can switch **Speak replies** on or off for this device once you have said **Always / This time**;
   the engine, address and key are yours alone.
 
+### Hands-free
+
+*Since 1.94* Press **Hands-free** in the AI window: it listens, answers aloud and listens again. While the assistant
+speaks the microphone is ignored; **Esc**, a click on the *Speaking* line or **Stop** cuts the voice. With headphones
+you can interrupt by talking (**Settings ▸ AI ▸ Voice ▸ I am wearing headphones**); the app turns that off itself if
+the assistant starts hearing its own voice.
+
+- Needs [voice typing](#voice-typing) and a speech server (OpenAI or your own).
+- It turns itself off after 5 minutes of silence, when the tab is hidden or the AI window closes, and never starts by
+  itself. A connected AI app cannot switch hands-free or the headphones setting.
+- Not yet: hands-free in the VR AI panel, interrupting by voice on speakers.
+
 ## What you can ask for
 
 The assistant works with the building blocks the app already has:
@@ -27548,6 +27564,15 @@ npx -y @theprototype/agent mcp --link-file ~/.theprototype-link    # the file mu
 
 Files the agent imports stay on its own device by default. Start the bridge with `--share-imports` to share
 them with the session (Explorer ▸ Generated, for everyone). Use version 1.92.2 or newer of the agent package.
+
+*Since 1.94* `--tools full | compact | basic` sets how many tools the bridge lists. **full** is every tool;
+**compact** is the connector's short family list from 1.93 (about 49.6k tokens instead of 106.5k); **basic** lists 16 tools for
+small local models without hiding what they can do, and a wrong tool name answers with the right one.
+
+*Since 1.94* **Agent tool panels.** An agent connected through the bridge (or a declared local tool) can open a small
+tool window for you, with sliders, choices, buttons and an image preview. Every change and press goes to the agent as
+a message; every effect is the agent's own tool call. Panels save as `.tppanel`, are shared with editors when the
+owner presses **Share**, are never sent to viewers, and show as a board in a headset.
 
 ### Join from a running session
 
@@ -27711,6 +27736,12 @@ Latch and Once, Who on On Enter / On Exit, To on Proximity were silently dropped
 - **If the host leaves**, the agent carries on with the person who takes over. If everybody leaves, it **pauses**:
   it can still read the scene but builds nothing, and waits for its host (10 minutes by default). When the host is
   back, the agent asks to come in again — the ordinary approval card — and carries on.
+- *Since 1.94* When another agent or an AI app asks an agent to delete, clear, undo or overwrite, the session host is
+  asked first: **Allow once** / **No**. Allow once covers that one action; No means it is not done and that request
+  ends. A viewer's agent cannot ask for this at all. An Allow once on the owner's card is the press for that call; the
+  card says how many objects go. A person's own request is never held.
+- *Since 1.94* The AI removes at most 10 objects on its own; past that you are asked. Removing means deleting, hiding,
+  shrinking to nothing or moving far away, and a group counts with what is inside it.
 - To stop it, revoke its invite or use **Remove from session** on its row ([Users and moderation](https://docs.theprototype.app/people.md)).
 
 ![The AI assistant window with Agent activity open: under the agent's name, Claude, two timed lines — created 3 objects (Rock1, Rock2 +1) and created 1 object (Flame) — each with Undo. 1: the number of steps so far. 2: Undo for one step.](https://docs.theprototype.app/img/ai-build-with-an-agent/agent-activity.webp)
@@ -28536,6 +28567,8 @@ app messages go straight in.
 
 ## Stop, mute, who may talk
 
+- *Since 1.94* **Activity tab**: what each agent is doing; **Stop** on a row, or **Stop all**. A stopped agent changes
+  nothing until a person sends it a message. On a phone **Stop all** stays in reach however many agents are listed.
 - **Stop** (in the window while the agent works) ends its current request: its next scene change is refused as
   *cancelled*, and the next message starts fresh.
 - **Editors and admins** can ask the agent to build. **Viewers** can ask questions; the agent will not change the scene

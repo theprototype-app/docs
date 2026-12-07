@@ -183,6 +183,9 @@ A point within a few pixels of a corner of the face under it snaps onto that cor
 edge snaps onto the edge, so a cut does not leave needle-thin triangles. The whole polyline is **one undo step**, and
 your peers see the cut as it is committed.
 
+*Since 1.94* **Knife options ▸ only picked faces** cuts only the faces you have picked; the rest of the mesh is left
+whole. An agent asks for the same with `edit_mesh` knife `only_selected`.
+
 !!! note "Changed in 1.28"
     A two-click cut that ends **inside** the mesh now ends exactly where you clicked. Before, it ran on to the far corner
     of that triangle.

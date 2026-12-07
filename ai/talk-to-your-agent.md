@@ -47,6 +47,8 @@ app messages go straight in.
 
 ## Stop, mute, who may talk
 
+- *Since 1.94* **Activity tab**: what each agent is doing; **Stop** on a row, or **Stop all**. A stopped agent changes
+  nothing until a person sends it a message. On a phone **Stop all** stays in reach however many agents are listed.
 - **Stop** (in the window while the agent works) ends its current request: its next scene change is refused as
   *cancelled*, and the next message starts fresh.
 - **Editors and admins** can ask the agent to build. **Viewers** can ask questions; the agent will not change the scene
