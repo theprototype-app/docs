@@ -1,0 +1,59 @@
+{
+ "id": "film-lanes",
+ "spec": "cf6544643f49",
+ "dpr": 2,
+ "shotAt": "2026-12-07T09:26:53.351Z",
+ "app": {
+  "version": "1.94.1",
+  "sha": "7b04326ae"
+ },
+ "uiHits": [
+  "div.tl-bar",
+  "span.ph-tab",
+  "svg.lucide",
+  "div.tl-main",
+  "button#timeline-home.tp-ui",
+  "path",
+  "button#timeline-add-track.tp-ui",
+  "div.tl-corner",
+  "div.tl-track-head",
+  "div.tl-grid",
+  "button#timeline-play.tp-ui",
+  "span.tl-track-name"
+ ],
+ "width": 1320,
+ "height": 430,
+ "crop": {
+  "x": 10,
+  "y": 530,
+  "w": 660,
+  "h": 215
+ },
+ "cut": [
+  "l",
+  "r",
+  "t"
+ ],
+ "fade": [],
+ "anchors": {
+  "1": {
+   "x": 759.46875,
+   "y": 204,
+   "w": 472.53125,
+   "h": 50
+  },
+  "2": {
+   "x": 405.0625,
+   "y": 272,
+   "w": 354.40625,
+   "h": 50
+  },
+  "3": {
+   "x": 818.53125,
+   "y": 340,
+   "w": 295.3125,
+   "h": 50
+  }
+ },
+ "kind": "ui"
+}

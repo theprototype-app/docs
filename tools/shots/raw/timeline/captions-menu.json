@@ -1,0 +1,50 @@
+{
+ "id": "captions-menu",
+ "spec": "063188d00ff6",
+ "dpr": 2,
+ "shotAt": "2026-12-07T09:31:20.775Z",
+ "app": {
+  "version": "1.94.1",
+  "sha": "7b04326ae"
+ },
+ "uiHits": [
+  "div.fixed",
+  "div.cursor-pointer",
+  "svg.lucide",
+  "span.flex",
+  "div.ctx-disabled",
+  "div.relative",
+  "div.ctx-scroll",
+  "span.flex-1",
+  "span.ctx-chev"
+ ],
+ "width": 1040,
+ "height": 452,
+ "crop": {
+  "x": 160,
+  "y": 612,
+  "w": 520,
+  "h": 226
+ },
+ "cut": [
+  "l",
+  "r",
+  "t"
+ ],
+ "fade": [],
+ "anchors": {
+  "1": {
+   "x": 462,
+   "y": 234.5,
+   "w": 383.34375,
+   "h": 39
+  },
+  "2": {
+   "x": 462,
+   "y": 384.5,
+   "w": 383.34375,
+   "h": 39
+  }
+ },
+ "kind": "ui"
+}

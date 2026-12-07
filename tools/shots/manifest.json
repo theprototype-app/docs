@@ -2929,6 +2929,28 @@
    "app": "1.71.0",
    "shotAt": "2026-11-21T16:25:38.606Z"
   },
+  "img/timeline/captions-menu.webp": {
+   "page": "timeline",
+   "kind": "ui",
+   "dpr": 2,
+   "width": 520,
+   "height": 226,
+   "badges": 2,
+   "labels": [],
+   "app": "1.94.1",
+   "shotAt": "2026-12-07T09:31:20.775Z"
+  },
+  "img/timeline/film-lanes.webp": {
+   "page": "timeline",
+   "kind": "ui",
+   "dpr": 2,
+   "width": 660,
+   "height": 215,
+   "badges": 3,
+   "labels": [],
+   "app": "1.94.1",
+   "shotAt": "2026-12-07T09:26:53.351Z"
+  },
   "img/timeline/phone-sheet.webp": {
    "page": "timeline",
    "kind": "ui",

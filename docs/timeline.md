@@ -162,6 +162,17 @@ Every edit is one undo step (a whole drag included), and everyone in the session
 - **In** is where in the clip the item starts. Hold <kbd>Alt</kbd>+<kbd>Shift</kbd> and drag the item to slip the clip under it.
 - **Sound** sets how loud the clip's own sound is.
 
+![The Timeline with three lanes. 1: the Video lane, two clips overlapping where the second one crosses in. 2: the Title lane, a title that fades in. 3: the Captions lane with one subtitle cue.](img/timeline/film-lanes.webp){ .shot width="660" height="215" loading=lazy }
+/// caption
+A short film: a video lane with a crossfade into the second clip, a title lane and a captions lane.
+///
+
+<div class="shot-key" markdown>
+1. A **Video** lane: the second clip **crossfades** in over the first.
+2. A **Title** lane: the title fades in.
+3. A **Captions** lane: one subtitle cue.
+</div>
+
 ### Transitions
 
 A transition belongs to the item that **comes in**. Pick it under **How this item comes in**, then set **Over**, its length in seconds.
@@ -187,6 +198,16 @@ A **Captions** track holds subtitle cues: text, an optional speaker, a start and
 anyone who has [Captions](accessibility.md#captions) on.
 
 In the track's **Captions** menu:
+
+![The track menu of a Captions lane, with the Captions submenu open. 1: Export .vtt, with Export .srt and Import .srt / .vtt beside it. 2: Caption the speech in audio clips.](img/timeline/captions-menu.webp){ .shot width="520" height="226" loading=lazy }
+/// caption
+A captions track's menu: Captions has import, export and speech captioning.
+///
+
+<div class="shot-key" markdown>
+1. **Export .vtt** and **Export .srt** write the track out as a subtitle file; above them, **Import .srt / .vtt** reads one in.
+2. **Caption the speech in audio clips** writes the words onto a new captions track.
+</div>
 
 - **Import .srt / .vtt** reads a subtitle file into the track. **Export .vtt** and **Export .srt** write one out.
 - **Caption the speech in audio clips** listens to the audio clips (the selected ones, or all) and writes the words
