@@ -7681,6 +7681,13 @@ them with the session (Explorer ▸ Generated, for everyone). Use version 1.92.2
 <p><em>Since 1.94</em> <code>--tools full | compact | basic</code> sets how many tools the bridge lists. <strong>full</strong> is every tool;
 <strong>compact</strong> is the connector's short family list from 1.93 (about 49.6k tokens instead of 106.5k); <strong>basic</strong> lists 16 tools for
 small local models without hiding what they can do, and a wrong tool name answers with the right one.</p>
+<p><em>Since 1.95</em> In <strong>basic</strong> and <strong>compact</strong>, the agent only reads names of tools that are in its list. The tool
+descriptions, the instructions and the hints inside answers (a refusal that used to say "call <code>where_are_users</code>" or
+"look at a screenshot") name the listed tool that does the same job, such as <code>status</code> for the people in the session. A
+tool with no listed stand-in is written as "a tool that is not in this profile", and the answer adds
+<em>not in this profile: ask the person to connect with <code>--tools full</code></em> once. This also holds for answers built on the host
+(<code>control_simulation</code>): a refused start names only tools the caller can use. <code>--tools full</code> and the connector are
+unchanged. In basic, the "More tools, not listed" line of <code>what_can_you_do</code> is still the one place that lists the rest.</p>
 <p><em>Since 1.94</em> <strong>Agent tool panels.</strong> An agent connected through the bridge (or a declared local tool) can open a small
 tool window for you, with sliders, choices, buttons and an image preview. Every change and press goes to the agent as
 a message; every effect is the agent's own tool call. Panels save as <code>.tppanel</code>, are shared with editors when the
@@ -7765,6 +7772,22 @@ before a join, scene tools answer <em>not connected — join first</em>. Then ca
   <code>create_objects</code> and <code>update_objects</code>. A field that does not apply comes back in that object's <code>errors</code>.</li>
 <li>A wire in <code>create_flow_nodes</code> must name a socket the node really has: a wrong <code>toHandle</code> (or a wrong <code>fromHandle</code>
   on a node with several outputs) is refused, and the error lists the node's real socket names.</li>
+<li><em>Since 1.95</em> A graph text may be sent on <strong>one line</strong> with the two characters <code>\n</code> between its lines. When the text has
+  no real line break at all, each <code>\n</code> outside a "string" is read as a line break, and the answer's <code>warning</code> says so.
+  Inside a string <code>\n</code> stays what it is (a script's code, a label). A text with real line breaks <em>and</em> a written <code>\n</code> is
+  refused with the fix: end each line with a real line break.</li>
+<li><em>Since 1.95</em> An edge can end on <code>"&lt;id&gt;.&lt;handle&gt;"</code>, in the text (<code>k -&gt; &lt;id&gt;.hit</code>) and in the edge list
+  (<code>{from, to: "&lt;id&gt;.hit"}</code>). An exact node ref or id is never split, and an explicit <code>toHandle</code> / <code>fromHandle</code> wins.</li>
+<li><em>Since 1.95</em> <code>graph</code> (on <code>create_flow_nodes</code> and <code>update_flow_nodes</code>) and <code>list_scene {flow}</code> also take an <strong>object's
+  name</strong>, such as <code>"box called button"</code>. A name that matches one object is used (exact case first, then any case). With
+  no match or several, the refusal lists up to five candidates as name and uuid, so the next call succeeds. A uuid and
+  <code>"scene"</code> work as before; <code>set_physics</code> and <code>create_joints</code> still take uuids.</li>
+<li><em>Since 1.95</em> A <code>create_behaviour</code> refusal now names the next call. A lint refusal gives the first issue's line, rule,
+  the offending text and a fix (<code>this.rand()</code> for <code>Math.random</code>); a source without <code>export default behaviour(...)</code> or an
+  empty one gets a minimal valid source to copy. If the <strong>name already exists</strong>, the answer gives that behaviour's id and
+  its first 12 lines: send <code>edit_behaviour</code> with the name, or <code>create_behaviour</code> again with <code>replace: true</code> to
+  overwrite it. The tool is also listed from the first <code>tools/list</code> after the join (it used to be missing while code
+  behaviours were still loading, and <code>status</code> now says <em>loading</em> rather than <em>not available in this build</em>).</li>
 <li>Code behaviours (<code>create_behaviour</code>) explain their own format with a working example. The checker refuses code that
   would silently do nothing: a <code>this.</code> member that does not exist (a behaviour drives effect nodes through its
   outputs; it does not move objects itself) or a per-frame hook such as <code>onTick</code> (repeat with <code>this.after</code>).</li>

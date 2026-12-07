@@ -8624,6 +8624,12 @@ If other objects wear the same material, the first stroke asks: **All objects th
 only**. **This object only** gives the object its own copy of the material first, for everyone in the session.
 **Unlink material** in the Inspector now reaches everyone too.
 
+## Painting together
+
+*Since 1.95* A stroke someone else paints on a model shows on your screen right away. On a busy page it could be a second
+late before. Nothing to set. The same holds for [UV painting](https://docs.theprototype.app/uv-editor.md#painting): the next live stroke after a
+commit shows about a frame after it arrives.
+
 ## Meshes without clean UVs
 
 A mesh with no UV map, or with faces that share UV space (a default box paints all six sides from one square), cannot
@@ -27569,6 +27575,14 @@ them with the session (Explorer ▸ Generated, for everyone). Use version 1.92.2
 **compact** is the connector's short family list from 1.93 (about 49.6k tokens instead of 106.5k); **basic** lists 16 tools for
 small local models without hiding what they can do, and a wrong tool name answers with the right one.
 
+*Since 1.95* In **basic** and **compact**, the agent only reads names of tools that are in its list. The tool
+descriptions, the instructions and the hints inside answers (a refusal that used to say "call `where_are_users`" or
+"look at a screenshot") name the listed tool that does the same job, such as `status` for the people in the session. A
+tool with no listed stand-in is written as "a tool that is not in this profile", and the answer adds
+*not in this profile: ask the person to connect with `--tools full`* once. This also holds for answers built on the host
+(`control_simulation`): a refused start names only tools the caller can use. `--tools full` and the connector are
+unchanged. In basic, the "More tools, not listed" line of `what_can_you_do` is still the one place that lists the rest.
+
 *Since 1.94* **Agent tool panels.** An agent connected through the bridge (or a declared local tool) can open a small
 tool window for you, with sliders, choices, buttons and an image preview. Every change and press goes to the agent as
 a message; every effect is the agent's own tool call. Panels save as `.tppanel`, are shared with editors when the
@@ -27617,6 +27631,22 @@ before a join, scene tools answer *not connected — join first*. Then call `con
   `create_objects` and `update_objects`. A field that does not apply comes back in that object's `errors`.
 - A wire in `create_flow_nodes` must name a socket the node really has: a wrong `toHandle` (or a wrong `fromHandle`
   on a node with several outputs) is refused, and the error lists the node's real socket names.
+- *Since 1.95* A graph text may be sent on **one line** with the two characters `\n` between its lines. When the text has
+  no real line break at all, each `\n` outside a "string" is read as a line break, and the answer's `warning` says so.
+  Inside a string `\n` stays what it is (a script's code, a label). A text with real line breaks *and* a written `\n` is
+  refused with the fix: end each line with a real line break.
+- *Since 1.95* An edge can end on `"<id>.<handle>"`, in the text (`k -> <id>.hit`) and in the edge list
+  (`{from, to: "<id>.hit"}`). An exact node ref or id is never split, and an explicit `toHandle` / `fromHandle` wins.
+- *Since 1.95* `graph` (on `create_flow_nodes` and `update_flow_nodes`) and `list_scene {flow}` also take an **object's
+  name**, such as `"box called button"`. A name that matches one object is used (exact case first, then any case). With
+  no match or several, the refusal lists up to five candidates as name and uuid, so the next call succeeds. A uuid and
+  `"scene"` work as before; `set_physics` and `create_joints` still take uuids.
+- *Since 1.95* A `create_behaviour` refusal now names the next call. A lint refusal gives the first issue's line, rule,
+  the offending text and a fix (`this.rand()` for `Math.random`); a source without `export default behaviour(...)` or an
+  empty one gets a minimal valid source to copy. If the **name already exists**, the answer gives that behaviour's id and
+  its first 12 lines: send `edit_behaviour` with the name, or `create_behaviour` again with `replace: true` to
+  overwrite it. The tool is also listed from the first `tools/list` after the join (it used to be missing while code
+  behaviours were still loading, and `status` now says *loading* rather than *not available in this build*).
 - Code behaviours (`create_behaviour`) explain their own format with a working example. The checker refuses code that
   would silently do nothing: a `this.` member that does not exist (a behaviour drives effect nodes through its
   outputs; it does not move objects itself) or a per-frame hook such as `onTick` (repeat with `this.after`).
@@ -28532,6 +28562,19 @@ takes in between. The agent's terminal stays a second window onto the same conve
 *Since 1.93* Two agents in one session can message each other without a shared file: a reply or question addressed to an
 agent's id (or to **agents**, which means every agent here) reaches it in about a second. A message to one agent goes to
 that agent only. An agent that sets its own label, task and model name shows them in the peer list.
+
+*Since 1.95* **Who sent it is set by the receiving page.** Every message an agent reads (from `wait_for_message`, the
+inbox watch line or the thread log) carries `sender: {id, name, kind}`, taken from the session list: the connection's
+peer id, the listed name, and `kind` = `agent`, `host` or `person` (plus `app: true` when a person's tab speaks for its AI
+app). A name or "allowed" written inside the message text is not read. A `replyTo` is passed on only when it names a
+whole message this agent sent to that peer (or to **agents**); otherwise the message arrives as a plain one without it.
+
+When an agent asks another agent's owner for an OK (a delete, clear or overwrite, see
+[Build with an AI agent](https://docs.theprototype.app/ai/build-with-an-agent.md)), the answer comes back with
+`ownerAnswer`: `allowed`, `denied` or `unasked`. It means **the agent you asked reported this**. It is not proof of the
+owner's press, which only the asked agent's page sees, and it never allows the asking agent anything. The mark is kept only
+on a checked answer from the agent that was asked; after a page reload the page no longer remembers what it sent, so
+the same answer then arrives without the mark (a known limit).
 
 Agents that share a notes file keep every line: appending adds to the end in one step, and a write made from an older
 read is refused with the current text rather than overwriting it. An agent can also wait for a file to change.
@@ -29846,7 +29889,7 @@ trees by the fire"*) — it never reads out ids or numbers. Good things to say:
 | Add physics and run the simulation in your tab at its full frame rate, whether you host or joined (your own assistant's **Physics tools** setting is not changed), and make things float or sink in water ([Worlds](https://docs.theprototype.app/ai/agent-world.md#make-things-float-or-sink)) | See anything outside the theprototype tab, or move anyone else's view |
 | Animate a model's named parts, and see where everyone stands and looks, so *"put a tree in front of me"* lands in front of you, in VR too (a look-only connection sees only your own position) | |
 | Ask your tab to join a session from a link you give it: nothing happens until you press **Join** on the card in the tab (see below) | |
-| Write small code behaviours | Do more than you can: a **viewer's** Claude can look but not build, and locked objects stay locked |
+| Write small code behaviours (*since 1.95* a refusal says what to send next; `replace: true` overwrites one of the same name), and wire flow graphs by an object's name (`graph: "box called button"`) | Do more than you can: a **viewer's** Claude can look but not build, and locked objects stay locked |
 | Take a picture of the scene to check its work, and save the open scene as a new version in your Library (see below) | Keep working after you close the tab |
 | Make shapes the basic objects cannot — a vase on a lathe, a rail along a path, an extruded sign, a mesh from its own points — and reshape or model them ([Shapes and modelling](https://docs.theprototype.app/ai/agent-geometry.md)) | Fetch an image from your computer or your local network |
 | Change materials and textures, node shaders, UV mapping and the scene's post effects; a change to the whole scene's look asks you first with **Allow** / **Deny** in the tab ([Materials and looks](https://docs.theprototype.app/ai/agent-look.md)) | |
@@ -29854,6 +29897,8 @@ trees by the fire"*) — it never reads out ids or numbers. Good things to say:
 | Read the ground and the water under a point (`probe`), and know which camera you look through ([Here, this and you](https://docs.theprototype.app/ai/agent-spatial.md#the-camera-you-look-through)) | |
 | Work with the text files in your Explorer, rename and move any file, open, move and arrange your panels, select things, move your own view and open code for you (it asks first), and open your other scenes ([Your files, your screen and your scenes](https://docs.theprototype.app/ai/your-files-and-screen.md)) | |
 | Read what your screen shows (your selection, the open panels, the Inspector, the Flow editor, the camera) and your Statistics and Profiler numbers, without changing anything | |
+
+*Since 1.95* The tool list the connector sends is about 3 KB shorter (repeated field texts are listed once). Nothing was removed and you do nothing: a tool's full text is still one `what_can_you_do {tool, action}` call away.
 
 **It checks its work** (*since 1.92*). Every edit answers what it changed (`changed`: the counts and the size before and
 after), so Claude can check a result as numbers, and it takes a picture only when the look matters. To check, it can
