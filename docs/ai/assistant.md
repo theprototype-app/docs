@@ -105,6 +105,18 @@ off at once.
 - A connected AI app can switch **Speak replies** on or off for this device once you have said **Always / This time**;
   the engine, address and key are yours alone.
 
+### Hands-free
+
+*Since 1.94* Press **Hands-free** in the AI window: it listens, answers aloud and listens again. While the assistant
+speaks the microphone is ignored; **Esc**, a click on the *Speaking* line or **Stop** cuts the voice. With headphones
+you can interrupt by talking (**Settings ▸ AI ▸ Voice ▸ I am wearing headphones**); the app turns that off itself if
+the assistant starts hearing its own voice.
+
+- Needs [voice typing](#voice-typing) and a speech server (OpenAI or your own).
+- It turns itself off after 5 minutes of silence, when the tab is hidden or the AI window closes, and never starts by
+  itself. A connected AI app cannot switch hands-free or the headphones setting.
+- Not yet: hands-free in the VR AI panel, interrupting by voice on speakers.
+
 ## What you can ask for
 
 The assistant works with the building blocks the app already has:

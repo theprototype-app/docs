@@ -62,6 +62,15 @@ npx -y @theprototype/agent mcp --link-file ~/.theprototype-link    # the file mu
 Files the agent imports stay on its own device by default. Start the bridge with `--share-imports` to share
 them with the session (Explorer ▸ Generated, for everyone). Use version 1.92.2 or newer of the agent package.
 
+*Since 1.94* `--tools full | compact | basic` sets how many tools the bridge lists. **full** is every tool;
+**compact** is the connector's short family list from 1.93 (about 49.6k tokens instead of 106.5k); **basic** lists 16 tools for
+small local models without hiding what they can do, and a wrong tool name answers with the right one.
+
+*Since 1.94* **Agent tool panels.** An agent connected through the bridge (or a declared local tool) can open a small
+tool window for you, with sliders, choices, buttons and an image preview. Every change and press goes to the agent as
+a message; every effect is the agent's own tool call. Panels save as `.tppanel`, are shared with editors when the
+owner presses **Share**, are never sent to viewers, and show as a board in a headset.
+
 ### Join from a running session
 
 A Claude Code that is already running can add the bridge with no restart. Start it over HTTP:
@@ -224,6 +233,12 @@ Latch and Once, Who on On Enter / On Exit, To on Proximity were silently dropped
 - **If the host leaves**, the agent carries on with the person who takes over. If everybody leaves, it **pauses**:
   it can still read the scene but builds nothing, and waits for its host (10 minutes by default). When the host is
   back, the agent asks to come in again — the ordinary approval card — and carries on.
+- *Since 1.94* When another agent or an AI app asks an agent to delete, clear, undo or overwrite, the session host is
+  asked first: **Allow once** / **No**. Allow once covers that one action; No means it is not done and that request
+  ends. A viewer's agent cannot ask for this at all. An Allow once on the owner's card is the press for that call; the
+  card says how many objects go. A person's own request is never held.
+- *Since 1.94* The AI removes at most 10 objects on its own; past that you are asked. Removing means deleting, hiding,
+  shrinking to nothing or moving far away, and a group counts with what is inside it.
 - To stop it, revoke its invite or use **Remove from session** on its row ([Users and moderation](../people.md)).
 
 ![The AI assistant window with Agent activity open: under the agent's name, Claude, two timed lines — created 3 objects (Rock1, Rock2 +1) and created 1 object (Flame) — each with Undo. 1: the number of steps so far. 2: Undo for one step.](../img/ai-build-with-an-agent/agent-activity.webp){ .shot .fade-b width="498" height="214" loading=lazy }
