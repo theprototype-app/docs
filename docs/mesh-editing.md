@@ -611,6 +611,9 @@ Mesh editing works in VR too: the radial menu's **Selected ▸ Edit mesh** cover
 - Live gestures stream a preview to peers several times a second; the final shape is committed when you let go.
 - **Separate** keeps the new object's face grouping (quads and n-gons) for everyone in the session, but a peer who joins
   *later* re-derives it — the same rule as for every edited mesh.
+- *Since 1.95* two people editing one mesh at the same moment end up with the same mesh: the edit of the person holding the
+  edit lock is kept, and the other person is told. An undo of a mesh that a peer has touched since is refused, with a
+  message saying why, rather than undoing their work.
 - A topology change travels as a full geometry snapshot. That has a ceiling, but a generous one — roughly half a million vertices, which is about thirty times what earlier versions allowed.
 
 ### How big a model can you edit?
