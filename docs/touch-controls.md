@@ -32,7 +32,7 @@ For the phone layout itself — the bottom bar, the selection toolbar, the dock 
 
 - **Shown** (default) — on a touch screen, or as soon as you touch the screen (a touchscreen laptop, say). An older
   **Always** setting reads as Shown.
-- **Auto-hide** — the controls fade out 3 seconds after your last touch, so they stop covering the game. Touch
+- **Auto-hide** — the controls fade out 4 seconds after your last touch, so they stop covering the game. Touch
   anywhere to bring them back.
 - **Hidden** — off everywhere.
 
