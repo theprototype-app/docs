@@ -62,6 +62,15 @@ Besides taking back its last call, `undo_last` can keep **named checkpoints** of
   **Agent activity**. When other people are in the session the host is asked first (**Allow** / **Deny**), the way a
   whole-scene change is; if someone has changed the same objects since, it refuses and says who.
 
+### The undo budget
+
+*New in 1.95.* Undo remembers a limited number of steps, and a limited amount of memory (256 MB), because a big mesh
+edit can be large. When that runs out, the oldest steps go first, and the budget is **shared fairly**: you and each
+connected AI app have your own steps, and whoever holds the most loses its oldest one, so one busy agent cannot push
+your own undo history out. The newest step is always kept.
+
+If an agent's own steps were dropped, the answer to its `undo_last` says so, so it does not wait for a step that is gone.
+
 ## Also new for agents
 
 - **`list_scene`** takes `bounds: {min, max}` (objects inside a box) and pages with `limit` and `cursor` (the reply's

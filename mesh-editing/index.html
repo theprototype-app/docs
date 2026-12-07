@@ -66,7 +66,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Mesh Editing", "url": "https://docs.theprototype.app/mesh-editing/", "description": "Reshape any mesh by hand: drag its vertices, slide its edges, extrude and bevel its faces, fill holes, give a surface thickness, cut it with a knife, mirror one half onto the other — or combine…", "dateModified": "2026-12-07", "about": {"@type": "SoftwareApplication", "name": "ThePrototype", "softwareVersion": "1.71.0"}, "image": [{"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/mesh-editing/knife-polyline.webp", "caption": "A polyline knife cut across a cube."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/mesh-editing/solidify.webp", "caption": "A box made hollow with Solidify."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/mesh-editing/edge-tools-slide.webp", "caption": "The Edges tab with Slide armed and its factor option."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/mesh-editing/mitered-bevel.webp", "caption": "An octahedron edge bevelled in 4 segments."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/mesh-editing/vertex-tools-bevel.webp", "caption": "The Vertices tab with Bevel armed."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/mesh-editing/boolean-subtract.webp", "caption": "A cylinder subtracted from a box."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/mesh-editing/live-symmetry.webp", "caption": "Live symmetry on across X."}]}</script>
+        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Mesh Editing", "url": "https://docs.theprototype.app/mesh-editing/", "description": "Reshape any mesh by hand: drag its vertices, slide its edges, extrude and bevel its faces, fill holes, give a surface thickness, cut it with a knife, mirror one half onto the other — or combine…", "dateModified": "2026-12-07", "about": {"@type": "SoftwareApplication", "name": "ThePrototype", "softwareVersion": "1.94.1"}, "image": [{"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/mesh-editing/knife-polyline.webp", "caption": "A polyline knife cut across a cube."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/mesh-editing/subdivision-pills.webp", "caption": "Subdivision is a property of the object; the level pills smooth it live, and Apply makes it real."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/mesh-editing/edge-marks-row.webp", "caption": "The Marks row on the Edges tab."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/mesh-editing/uv-from-seams.webp", "caption": "Unwrap, From seams."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/mesh-editing/solidify.webp", "caption": "A box made hollow with Solidify."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/mesh-editing/edge-tools-slide.webp", "caption": "The Edges tab with Slide armed and its factor option."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/mesh-editing/mitered-bevel.webp", "caption": "An octahedron edge bevelled in 4 segments."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/mesh-editing/vertex-tools-bevel.webp", "caption": "The Vertices tab with Bevel armed."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/mesh-editing/boolean-subtract.webp", "caption": "A cylinder subtracted from a box."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/mesh-editing/live-symmetry.webp", "caption": "Live symmetry on across X."}]}</script>
 </head>
   
   
@@ -1024,6 +1024,27 @@
   
   
     <li class="md-nav__item">
+      <a href="../material-variants/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Material Variants
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../architecture/" class="md-nav__link">
         
   
@@ -1230,6 +1251,33 @@
   <a href="#smooth-subdivide" class="md-nav__link">
     <span class="md-ellipsis">
       Smooth subdivide
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#subdivision-level-a-live-smooth-surface" class="md-nav__link">
+    <span class="md-ellipsis">
+      Subdivision level (a live smooth surface)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#edge-marks-crease-sharp-and-seam" class="md-nav__link">
+    <span class="md-ellipsis">
+      Edge marks: crease, sharp and seam
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#unwrap-from-seams" class="md-nav__link">
+    <span class="md-ellipsis">
+      Unwrap from seams
     </span>
   </a>
   
@@ -3213,6 +3261,27 @@
   
   
     <li class="md-nav__item">
+      <a href="../nodes/setvariant/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Set Variant
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../nodes/camerarig/" class="md-nav__link">
         
   
@@ -3407,6 +3476,48 @@
   
   <span class="md-ellipsis">
     Store Value
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../nodes/onpageevent/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    On Page Event
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../nodes/sendtopage/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Send to Page
   </span>
   
 
@@ -7010,6 +7121,27 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../embed-api/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Embed API
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -7945,6 +8077,33 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#subdivision-level-a-live-smooth-surface" class="md-nav__link">
+    <span class="md-ellipsis">
+      Subdivision level (a live smooth surface)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#edge-marks-crease-sharp-and-seam" class="md-nav__link">
+    <span class="md-ellipsis">
+      Edge marks: crease, sharp and seam
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#unwrap-from-seams" class="md-nav__link">
+    <span class="md-ellipsis">
+      Unwrap from seams
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#solidify" class="md-nav__link">
     <span class="md-ellipsis">
       Solidify
@@ -8618,6 +8777,107 @@ times it runs; each level has four times the faces of the last, so start at 1.</
 </ul>
 <p>AI agents smooth with the same code: an agent's <code>create_shape</code> with subdivide, and its <code>edit_mesh</code> smooth subdivide.
 Agents can bisect too (<code>edit_mesh</code> bisect, with a point and a direction).</p>
+<h3 id="subdivision-level-a-live-smooth-surface">Subdivision level (a live smooth surface)</h3>
+<p>Smooth subdivide above changes the mesh for good. <strong>Subdivision</strong> is the other way to get a smooth shape: it is a
+setting on the object, so the mesh you edit stays the simple <strong>cage</strong> and the app draws the smooth surface over it.</p>
+<p>Select the object and open <strong>Subdivision</strong> in the Inspector.</p>
+<ul>
+<li><strong>Levels</strong>: Off, 1, 2 or 3. Each level is one more round of smoothing, and each has four times the faces of the last.</li>
+<li><strong>Smooth UVs</strong>: ticked, texture coordinates round off with the surface; unticked, they follow the cage in straight lines.</li>
+<li><strong>Cage only while editing</strong>: while you are in Edit Mesh, draw the cage instead of the smooth surface. This is a
+  preference of this device and is not saved with the scene.</li>
+<li><strong>Apply</strong> turns the smooth surface into real geometry, as one undo step. Until then the cage is what is stored.</li>
+</ul>
+<figure>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../img/mesh-editing/subdivision-pills.webp" data-desc-position="bottom"><img alt="The Inspector's Subdivision section on a box. 1: the level pills, Off and the levels, with one chosen. 2: Apply, which makes the smoothed surface real geometry." class="shot" height="281" loading="lazy" src="../img/mesh-editing/subdivision-pills.webp" width="345"></a></p>
+<figcaption>
+<p>Subdivision is a property of the object; the level pills smooth it live, and Apply makes it real.</p>
+</figcaption>
+</figure>
+<div class="shot-key">
+<ol>
+<li>The <strong>level pills</strong>: <strong>Off</strong>, or how many times the surface is smoothed.</li>
+<li><strong>Apply</strong> turns the smoothed surface into real geometry.</li>
+</ol>
+</div>
+<p>A weak device may draw a lower level than the one you set, and a warning line under the pills says so and why. The
+level you set is kept, and a stronger device draws all of it. If frames get slow, the preview lowers itself and the
+auto-quality notice tells you.</p>
+<h3 id="edge-marks-crease-sharp-and-seam">Edge marks: crease, sharp and seam</h3>
+<p>On the <strong>Edges</strong> tab, the <strong>Marks</strong> row puts a note on the selected edges. Three kinds, each with its own colour in the
+viewport:</p>
+<table>
+<thead>
+<tr>
+<th>Mark</th>
+<th>What it does</th>
+<th>Buttons</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Crease</strong></td>
+<td>Holds the edge when the surface is subdivided. 0 is smooth, 1 is a sharp corner.</td>
+<td><strong>crease</strong> (uses the amount slider next to it), <strong>uncrease</strong></td>
+</tr>
+<tr>
+<td><strong>Sharp</strong></td>
+<td>Splits the shading along the edge, so a hard edge stays hard at any subdivision level.</td>
+<td><strong>sharp</strong>, <strong>unsharp</strong></td>
+</tr>
+<tr>
+<td><strong>Seam</strong></td>
+<td>Where an unwrap cuts the UVs.</td>
+<td><strong>seam</strong>, <strong>unseam</strong></td>
+</tr>
+</tbody>
+</table>
+<p>To find marks again, <strong>creased</strong>, <strong>sharp</strong> and <strong>seam</strong> under <em>Select</em> pick every edge that carries that mark.</p>
+<p>Three shortcuts fill marks in for you:</p>
+<ul>
+<li><strong>sharp by angle</strong> marks sharp where two faces meet at more than 30 degrees. It works on the selected edges, or on
+  the whole mesh when none are picked.</li>
+<li><strong>seams from UVs</strong> marks a seam wherever two UV islands meet.</li>
+<li><strong>crease sharp</strong> gives every sharp edge a full crease.</li>
+</ul>
+<p>A crease shows when Subdivision is on.</p>
+<figure>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../img/mesh-editing/edge-marks-row.webp" data-desc-position="bottom"><img alt="The Edit Mesh toolbox on its Edges tab, showing the Marks row. 1: the crease amount. 2: the mark commands for crease, sharp and seam, and the ones that derive marks, sharp by angle, seams from UVs and crease sharp." class="shot fade-b" height="520" loading="lazy" src="../img/mesh-editing/edge-marks-row.webp" width="322"></a></p>
+<figcaption>
+<p>The Marks row on the Edges tab.</p>
+</figcaption>
+</figure>
+<div class="shot-key">
+<ol>
+<li>The <strong>crease</strong> amount: 0 is smooth, 1 a sharp corner.</li>
+<li><strong>sharp by angle</strong> marks edges where faces meet at more than 30 degrees; <strong>seams from UVs</strong> and <strong>crease sharp</strong> derive marks the same way.</li>
+</ol>
+</div>
+<h3 id="unwrap-from-seams">Unwrap from seams</h3>
+<p>In the <a href="../uv-editor/">UV editor</a>, the <strong>Unwrap</strong> menu has <strong>From seams</strong>. It cuts the mesh at the edges you marked as
+seams and flattens each piece (an island) on its own, so the texture lands where you planned it.</p>
+<figure>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../img/mesh-editing/uv-from-seams.webp" data-desc-position="bottom"><img alt="The UV editor with the Unwrap menu open. 1: the Unwrap menu. 2: From seams, which cuts at the edges marked as seams in Edit Mesh." class="shot" height="270" loading="lazy" src="../img/mesh-editing/uv-from-seams.webp" width="380"></a></p>
+<figcaption>
+<p>Unwrap, From seams.</p>
+</figcaption>
+</figure>
+<div class="shot-key">
+<ol>
+<li>The <strong>Unwrap</strong> menu.</li>
+<li><strong>From seams</strong> cuts at the edges marked as seams in Edit Mesh.</li>
+</ol>
+</div>
+<ul>
+<li>With faces picked in Edit Mesh, only those unwrap, and the result is packed into the texture area they had before.</li>
+<li>A bar shows "Unwrapping island 3 of 12" with a <strong>Cancel</strong> button. The work runs in the background, so you can keep
+  looking around.</li>
+<li>An island that cannot flatten (a closed piece with no cut, a tube, or one that is too big) keeps its old
+  coordinates, and a message says which and why. Add a seam to open it and run the unwrap again.</li>
+</ul>
+<p>AI agents reach all of this through <code>edit_mesh</code>: the <code>subdivision</code> operation sets the level, <code>crease</code> and <code>mark</code> put
+marks on edges, <code>derive_marks</code> fills them in, and a <code>select</code> with <code>marked</code> ("crease", "sharp" or "seam") picks the
+marked edges.</p>
 <h3 id="solidify">Solidify</h3>
 <p><strong>Solidify</strong> gives the selected surface thickness: a copy behind it plus a rim joining the two. A positive <strong>thickness</strong>
 goes <em>into</em> the surface, a negative one grows outward. It works on an <strong>open</strong> surface or on a whole piece — a closed box
@@ -9156,6 +9416,9 @@ its own row. <strong>Bisect</strong> and the <strong>Path</strong> toggle have r
 <li>Live gestures stream a preview to peers several times a second; the final shape is committed when you let go.</li>
 <li><strong>Separate</strong> keeps the new object's face grouping (quads and n-gons) for everyone in the session, but a peer who joins
   <em>later</em> re-derives it — the same rule as for every edited mesh.</li>
+<li><em>Since 1.95</em> two people editing one mesh at the same moment end up with the same mesh: the edit of the person holding the
+  edit lock is kept, and the other person is told. An undo of a mesh that a peer has touched since is refused, with a
+  message saying why, rather than undoing their work.</li>
 <li>A topology change travels as a full geometry snapshot. That has a ceiling, but a generous one — roughly half a million vertices, which is about thirty times what earlier versions allowed.</li>
 </ul>
 <h3 id="how-big-a-model-can-you-edit">How big a model can you edit?</h3>

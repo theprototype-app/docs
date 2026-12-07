@@ -2979,11 +2979,26 @@ For the phone layout itself — the bottom bar, the selection toolbar, the dock 
 
 ## When they show
 
-**Settings ▸ Touch controls ▸ Show touch controls**:
+**Settings ▸ Touch controls ▸ Show touch controls** (*since 1.95*, three choices):
 
-- **Auto** (default) — on a touch screen, or as soon as you touch the screen (a touchscreen laptop, say).
-- **Always** — on, even with a mouse.
-- **Never** — hidden everywhere.
+- **Shown** (default) — on a touch screen, or as soon as you touch the screen (a touchscreen laptop, say). An older
+  **Always** setting reads as Shown.
+- **Auto-hide** — the controls fade out 4 seconds after your last touch, so they stop covering the game. Touch
+  anywhere to bring them back.
+- **Hidden** — off everywhere.
+
+![Settings ▸ Touch controls, On-screen controls. 1: Show touch controls with Shown, Auto-hide and Hidden. 2: Show the exit button. 3: Show the centre dot.](https://docs.theprototype.app/img/touch-controls/settings-rows.webp)
+*Figure: Settings ▸ Touch controls: when the controls show, the exit button and the centre dot.*
+
+1. **Show touch controls**: **Shown**, **Auto-hide** or **Hidden**.
+2. **Show the exit button**: the X that ends Play.
+3. **Show the centre dot**, on every device.
+
+Two more switches sit under it, both for this device:
+
+- **Show the exit button** — the X that ends Play on a touch screen. Turn it off if you leave with Esc or Back instead.
+  The row says which of those your device has: Esc on a keyboard for an iPhone or iPad, Esc or Back otherwise.
+- **Show the centre dot** — the dot in the middle of the view in Play. It works on every device, not only phones.
 
 **Show in edit** also draws the action buttons while you edit (they press their keys there too); the stick and the look
 drag only exist in Play. Touch controls are screen controls, so they never show in VR.
@@ -6599,6 +6614,44 @@ material, so saving on a headset and opening on a desktop shows the full look ag
 
 ---
 
+Source: https://docs.theprototype.app/material-variants/ (Markdown: https://docs.theprototype.app/material-variants.md)
+
+# Material variants
+
+An object, or a group, can keep several named looks: the same chair in red, teal and graphite. Switch them in the
+editor, from a flow in Play, from the web page around an embed, or with your connected AI.
+
+## Save looks
+
+1. Select the object (or the group) and set up its first look: colours, presets, maps.
+2. In the Inspector, **Variants**: type a name (for example `Red`) and press **Enter** or **Save**.
+3. Change the look and save again under another name. Saving under a name that exists replaces that look.
+
+A group keeps one look for every mesh inside it, so a two-tone product switches as one.
+
+## Switch
+
+- **Inspector**: press a variant's chip. It is one Undo step, and everyone in the session sees it.
+- **Remove** a variant with the x on its chip; the look the object wears stays.
+- **Flow**: the **Set Variant** node shows a variant when triggered (wire the object in through an Object Selector).
+  It changes what this player sees, in Play or in an embed, and is not saved.
+- **Embed**: see [Embed API](https://docs.theprototype.app/embed-api.md#switch-a-material-variant-from-the-page).
+
+The **Product shot** starter scene has a knot with three variants to try.
+
+## glTF
+
+Exported glTF and GLB files carry the variants as `KHR_materials_variants`, which product viewers read. Importing a
+file with that extension gives the object its variants.
+
+## AI
+
+Your connected AI can read the variant names, switch (`update_objects` with `variants`), save the current look
+(`variants.save`) and remove one (`variants.remove`). No confirmation is needed: it is scene editing, and Undo takes it back.
+
+
+---
+
 Source: https://docs.theprototype.app/architecture/ (Markdown: https://docs.theprototype.app/architecture.md)
 
 # Architecture
@@ -6962,6 +7015,78 @@ times it runs; each level has four times the faces of the last, so start at 1.
 AI agents smooth with the same code: an agent's `create_shape` with subdivide, and its `edit_mesh` smooth subdivide.
 Agents can bisect too (`edit_mesh` bisect, with a point and a direction).
 
+### Subdivision level (a live smooth surface)
+
+Smooth subdivide above changes the mesh for good. **Subdivision** is the other way to get a smooth shape: it is a
+setting on the object, so the mesh you edit stays the simple **cage** and the app draws the smooth surface over it.
+
+Select the object and open **Subdivision** in the Inspector.
+
+- **Levels**: Off, 1, 2 or 3. Each level is one more round of smoothing, and each has four times the faces of the last.
+- **Smooth UVs**: ticked, texture coordinates round off with the surface; unticked, they follow the cage in straight lines.
+- **Cage only while editing**: while you are in Edit Mesh, draw the cage instead of the smooth surface. This is a
+  preference of this device and is not saved with the scene.
+- **Apply** turns the smooth surface into real geometry, as one undo step. Until then the cage is what is stored.
+
+![The Inspector's Subdivision section on a box. 1: the level pills, Off and the levels, with one chosen. 2: Apply, which makes the smoothed surface real geometry.](https://docs.theprototype.app/img/mesh-editing/subdivision-pills.webp)
+*Figure: Subdivision is a property of the object; the level pills smooth it live, and Apply makes it real.*
+
+1. The **level pills**: **Off**, or how many times the surface is smoothed.
+2. **Apply** turns the smoothed surface into real geometry.
+
+A weak device may draw a lower level than the one you set, and a warning line under the pills says so and why. The
+level you set is kept, and a stronger device draws all of it. If frames get slow, the preview lowers itself and the
+auto-quality notice tells you.
+
+### Edge marks: crease, sharp and seam
+
+On the **Edges** tab, the **Marks** row puts a note on the selected edges. Three kinds, each with its own colour in the
+viewport:
+
+| Mark | What it does | Buttons |
+|---|---|---|
+| **Crease** | Holds the edge when the surface is subdivided. 0 is smooth, 1 is a sharp corner. | **crease** (uses the amount slider next to it), **uncrease** |
+| **Sharp** | Splits the shading along the edge, so a hard edge stays hard at any subdivision level. | **sharp**, **unsharp** |
+| **Seam** | Where an unwrap cuts the UVs. | **seam**, **unseam** |
+
+To find marks again, **creased**, **sharp** and **seam** under *Select* pick every edge that carries that mark.
+
+Three shortcuts fill marks in for you:
+
+- **sharp by angle** marks sharp where two faces meet at more than 30 degrees. It works on the selected edges, or on
+  the whole mesh when none are picked.
+- **seams from UVs** marks a seam wherever two UV islands meet.
+- **crease sharp** gives every sharp edge a full crease.
+
+A crease shows when Subdivision is on.
+
+![The Edit Mesh toolbox on its Edges tab, showing the Marks row. 1: the crease amount. 2: the mark commands for crease, sharp and seam, and the ones that derive marks, sharp by angle, seams from UVs and crease sharp.](https://docs.theprototype.app/img/mesh-editing/edge-marks-row.webp)
+*Figure: The Marks row on the Edges tab.*
+
+1. The **crease** amount: 0 is smooth, 1 a sharp corner.
+2. **sharp by angle** marks edges where faces meet at more than 30 degrees; **seams from UVs** and **crease sharp** derive marks the same way.
+
+### Unwrap from seams
+
+In the [UV editor](https://docs.theprototype.app/uv-editor.md), the **Unwrap** menu has **From seams**. It cuts the mesh at the edges you marked as
+seams and flattens each piece (an island) on its own, so the texture lands where you planned it.
+
+![The UV editor with the Unwrap menu open. 1: the Unwrap menu. 2: From seams, which cuts at the edges marked as seams in Edit Mesh.](https://docs.theprototype.app/img/mesh-editing/uv-from-seams.webp)
+*Figure: Unwrap, From seams.*
+
+1. The **Unwrap** menu.
+2. **From seams** cuts at the edges marked as seams in Edit Mesh.
+
+- With faces picked in Edit Mesh, only those unwrap, and the result is packed into the texture area they had before.
+- A bar shows "Unwrapping island 3 of 12" with a **Cancel** button. The work runs in the background, so you can keep
+  looking around.
+- An island that cannot flatten (a closed piece with no cut, a tube, or one that is too big) keeps its old
+  coordinates, and a message says which and why. Add a seam to open it and run the unwrap again.
+
+AI agents reach all of this through `edit_mesh`: the `subdivision` operation sets the level, `crease` and `mark` put
+marks on edges, `derive_marks` fills them in, and a `select` with `marked` ("crease", "sharp" or "seam") picks the
+marked edges.
+
 ### Solidify
 
 **Solidify** gives the selected surface thickness: a copy behind it plus a rim joining the two. A positive **thickness**
@@ -7262,6 +7387,9 @@ Mesh editing works in VR too: the radial menu's **Selected ▸ Edit mesh** cover
 - Live gestures stream a preview to peers several times a second; the final shape is committed when you let go.
 - **Separate** keeps the new object's face grouping (quads and n-gons) for everyone in the session, but a peer who joins
   *later* re-derives it — the same rule as for every edited mesh.
+- *Since 1.95* two people editing one mesh at the same moment end up with the same mesh: the edit of the person holding the
+  edit lock is kept, and the other person is told. An undo of a mesh that a peer has touched since is refused, with a
+  message saying why, rather than undoing their work.
 - A topology change travels as a full geometry snapshot. That has a ceiling, but a generous one — roughly half a million vertices, which is about thirty times what earlier versions allowed.
 
 ### How big a model can you edit?
@@ -10467,6 +10595,9 @@ it.
 | **Camera** | A *shot*: everyone watching looks through a [camera object](https://docs.theprototype.app/camera.md#camera-objects) for the item's length. Pick a second camera in **→ glide to** and the view moves from the first camera to the second over the shot — a dolly or pan between two marks, *smooth* or *linear*. A camera driven by a [Camera Rig](https://docs.theprototype.app/nodes/camerarig.md) node follows its target during the shot. |
 | **Animation** | Starts one of an object's clips — one you authored in the [Animation](https://docs.theprototype.app/animation.md) editor, or one the model was imported with. |
 | **Audio** | Plays a sound from the Explorer, cut at the item's end. |
+| **Video** | *New in 1.95.* A video clip or a still picture, shown full-screen for the item's length. See [Cutting video](#cutting-video-titles-and-captions). |
+| **Title** | *New in 1.95.* Text drawn over the picture: a title, a lower third, an end card. |
+| **Captions** | *New in 1.95.* Subtitle cues, one item per line, shown to everyone with captions on. |
 | **Event** | Fires a named event into the node graph — the [On Sequence Event](https://docs.theprototype.app/nodes/onseqevent.md) node pulses. |
 | **Property** | *New in 1.58.* Keys one value over time — a camera's zoom, roll, focus or aperture. A [Film](https://docs.theprototype.app/film.md) take records these; each key shows as a diamond. *Since 1.82* it can key an object's position, rotation, scale or visibility too, and opens as a [curve](#curves). |
 
@@ -10554,6 +10685,78 @@ Every edit is one undo step (a whole drag included), and everyone in the session
 - On a screen under 600 px wide the curve is view-only.
 - Clip files (.tpanim) keep the curves of imported animations (cubic glTF clips); the
   [Animation](https://docs.theprototype.app/animation.md) window's own clips still export as samples at 30 frames per second.
+
+## Cutting video, titles and captions
+
+*New in 1.95.* The Timeline can edit a short film as well as a cutscene. Add a **Video**, **Title** or **Captions** track from **+ Track**, and the same sequence mixes camera shots, clips, titles and sound.
+
+### Video clips
+
+- Double-click an empty video lane, or drop a video or picture on it. **Import clip...** in the item's fields brings in an MP4, WebM or MOV (up to 200 MB) or an image and puts it in the Explorer.
+- **Fill** crops the clip to cover the screen; **Fit** shows all of it with bars. **Opacity** fades it into what is below.
+- **In** is where in the clip the item starts. Hold <kbd>Alt</kbd>+<kbd>Shift</kbd> and drag the item to slip the clip under it.
+- **Sound** sets how loud the clip's own sound is.
+
+![The Timeline with three lanes. 1: the Video lane, two clips overlapping where the second one crosses in. 2: the Title lane, a title that fades in. 3: the Captions lane with one subtitle cue.](https://docs.theprototype.app/img/timeline/film-lanes.webp)
+*Figure: A short film: a video lane with a crossfade into the second clip, a title lane and a captions lane.*
+
+1. A **Video** lane: the second clip **crossfades** in over the first.
+2. A **Title** lane: the title fades in.
+3. A **Captions** lane: one subtitle cue.
+
+### Transitions
+
+A transition belongs to the item that **comes in**. Pick it under **How this item comes in**, then set **Over**, its length in seconds.
+
+| Transition | What you see |
+|---|---|
+| **Cut** | No transition. |
+| **Crossfade** | The new clip fades in over the one before it. Clips only, not titles. |
+| **Wipe** | The new clip is revealed from one side. |
+| **Fade** | The picture comes up from black. For a title, the title fades in. |
+| **Dip** | Centred on the cut: the picture dips to black, then comes back with the new item. |
+
+**Fade out** dims the picture, or a title, to black over the item's last seconds.
+
+### Titles
+
+A title has a first line, an optional second line, a colour and a size. A preset sets where it sits and how it looks:
+**Title** (centre, large), **Lower third**, **Caption line**, **Corner tag** and **End card**.
+
+### Captions
+
+A **Captions** track holds subtitle cues: text, an optional speaker, a start and a length. Captions show on screen for
+anyone who has [Captions](https://docs.theprototype.app/accessibility.md#captions) on.
+
+In the track's **Captions** menu:
+
+![The track menu of a Captions lane, with the Captions submenu open. 1: Export .vtt, with Export .srt and Import .srt / .vtt beside it. 2: Caption the speech in audio clips.](https://docs.theprototype.app/img/timeline/captions-menu.webp)
+*Figure: A captions track's menu: Captions has import, export and speech captioning.*
+
+1. **Export .vtt** and **Export .srt** write the track out as a subtitle file; above them, **Import .srt / .vtt** reads one in.
+2. **Caption the speech in audio clips** writes the words onto a new captions track.
+
+- **Import .srt / .vtt** reads a subtitle file into the track. **Export .vtt** and **Export .srt** write one out.
+- **Caption the speech in audio clips** listens to the audio clips (the selected ones, or all) and writes the words
+  onto a new caption track.
+- Voice chat can also be subtitled live. The app asks for consent first.
+
+A recording or export can **burn in captions**, so the words are part of the picture. Without that, the **.vtt** file is
+offered beside the video.
+
+### Sound mix
+
+- **Fade in** and **Fade out** (seconds) soften the start and end of a sound or clip.
+- **Volume here** sets the level at the playhead and adds a volume key there. Add several and the sound follows the
+  curve between them. **Clear volume** removes them.
+- In a track's **...** menu, **Mark as dialogue** makes that track the voice. Other tracks can then **Duck under
+  dialogue** by **Light (50%)**, **Medium (30%)** or **Deep (10%)**, or **Off**, so music drops while someone talks and
+  comes back after.
+- Tick **sound** in the recording dialog and the export carries the mix: the scene's music and effects, never a
+  microphone.
+
+Two people can edit one cut at the same time. Undone timeline edits end up the same for both. The connected AI reaches
+the cut, captions and mix through the `timeline` tool.
 
 ## Playing it in the game
 
@@ -13176,6 +13379,27 @@ Below the presets, the **Camera FOV** slider gives fine control (15°–120°).
 !!! note
     Your FOV is broadcast, but a peer only *sees through* it while they're spectating your view — during normal editing everyone keeps their own camera.
 
+## Film look
+
+*New in 1.95.* Select a **camera object** and open **Film look** in the Inspector for the two things a film camera does: blur what is not in focus, and cut the picture to a wide frame. The setting is **shared**, so everyone who looks through that camera sees it.
+
+- **Depth of field** turns the blur on. Things at the focus distance stay sharp; nearer and farther things soften.
+- **Focus on** picks what stays sharp: a distance, or a **target** (an object, so the focus follows it as it moves). While it follows a target, the panel says "Following a target".
+- **Tap to focus**: press the pick button, then click or tap the picture. The point you touched stays sharp, even as it moves. Hold <kbd>Alt</kbd> to take just the distance and not follow. <kbd>Esc</kbd> or the button again cancels. This is the way to pull focus on a phone.
+- **Distance (m)** is the focus distance when there is no target.
+- **Aperture (f/)** is how much blur: a small f number blurs more.
+- **Pull time (s)** is how long the focus takes to travel when it changes to a new target or distance (a *focus pull*).
+- **Letterbox** draws black bars to a wide frame: **1.85:1**, **2:1**, **2.39:1**, **2.76:1**, **4:3** or **1:1**. **Off** removes them.
+
+![The Inspector's Film look section for a camera. 1: the depth of field switch. 2: Focus on, the choice of what stays sharp. 3: the Letterbox presets.](https://docs.theprototype.app/img/camera/film-look.webp)
+*Figure: A camera's Film look: depth of field, what stays in focus, and the letterbox.*
+
+1. The **Depth of field** switch.
+2. **Focus on**: a distance or a target.
+3. **Letterbox** presets.
+
+Aperture and focus can also be keyed over time on a Timeline **Property** track.
+
 ## Clip planes
 
 In the **Camera** section, the near/far clip planes control the depth range the camera renders (per-device):
@@ -13724,8 +13948,11 @@ Source: https://docs.theprototype.app/share-a-moment/ (Markdown: https://docs.th
 showing happens — the jump you finally made, the tower falling over — press **F8** and turn those seconds into a
 **GIF** or an **MP4** you can download, share or keep.
 
-Nothing has to be started beforehand, and nothing is sent anywhere: the moment stays in your browser tab until you
-make a file of it.
+Nothing is sent anywhere: the moment stays in your browser tab until you make a file of it.
+
+*Since 1.95* the app no longer keeps the last 10 seconds unless you ask it to. By default you start and stop a clip
+yourself, as a [take](#record-a-take). To get the last-10-seconds behaviour back, turn on **Recording the last 10 s**
+(see [What is recorded, and when](#what-is-recorded-and-when)).
 
 ## Share a moment
 
@@ -13759,9 +13986,49 @@ When the file is ready:
 
 In the editor the file is also kept in **Explorer ▸ Recordings**, like a [video export](https://docs.theprototype.app/recording.md).
 
-The file is 15 frames per second at up to 640 pixels on its long side (480 on a phone): small enough to send, and
-exactly as long as the part you picked. Moments use the same encoders as
+The file is as long as the part you picked. How sharp it is comes from **Quality** (see [Quality, logo and
+sound](#quality-logo-and-sound)); the default is 15 frames per second at up to 640 pixels on its long side (480 on a
+phone), small enough to send. Moments use the same encoders as
 [Export a Video or GIF](https://docs.theprototype.app/recording.md); for a longer or sharper clip of a scene, use that instead.
+
+## Record a take
+
+*New in 1.95.* A **take** is a clip you start and stop yourself, for when 10 seconds is too short or you want to begin
+on purpose.
+
+- Press **Shift+F8**, or the **record** button in the Play bar (a red dot). While it runs the button shows the time so
+  far, for example `0:12`. Press it again, or **Shift+F8**, to stop.
+- A take lasts **60 seconds at most**. If it hits the time or size limit it ends by itself and
+  the preview tells you why.
+- When it stops, the same preview opens. The take is trimmed to the part you want, anywhere up to all of it.
+- It needs no **Recording the last 10 s** setting. The record button is a person's button: the connected AI cannot
+  press it.
+
+![The Play bar while a take is recording. 1: the record button, a red square with the time so far, beside the stop button.](https://docs.theprototype.app/img/share-a-moment/record-button.webp)
+*Figure: A take running: the record button in the Play bar shows the time so far.*
+
+1. The **record** button: press it to start a take, again to stop; it shows the time so far.
+
+## Quality, logo and sound
+
+In the preview:
+
+- **Quality**: **Small** (480 pixels, 10 frames per second), **Standard** (640, 15, the default) or **High** (960, 30).
+  A line under it says what the file will be. The file is never larger than what was captured, and a phone caps the
+  size lower.
+- **Logo**: **Small logo** puts the logo in the bottom-right corner. **Big label** adds the name of the scene's share
+  link beside the logo, so people who see the clip know where it came from: the name it was published under, an
+  exported game's title, or the game you opened from its share page. When the scene has no name yet it says
+  theprototype.app. **Remove logo** takes it off.
+- **Scene sound**: on by default for MP4; a GIF has none.
+- A GIF is **20 seconds** at most: for a longer clip, shorten the trim or pick MP4.
+
+![The preview's lower part after a take. 1: Quality, with Small, Standard and High. 2: the line saying what the file will be. 3: Logo, with Small logo, Big label and Remove logo.](https://docs.theprototype.app/img/share-a-moment/preview-rows.webp)
+*Figure: The preview after a take: Quality and Logo, with what the file will be.*
+
+1. **Quality**: **Small**, **Standard** or **High**.
+2. A line says what the file will be: its size and frame rate.
+3. **Logo**: **Small logo**, **Big label** or **Remove logo**.
 
 ## What is recorded, and when
 
@@ -13775,8 +14042,9 @@ exactly as long as the part you picked. Moments use the same encoders as
 - **Not in VR**, and not on a device with little memory (under 4 GB). If keeping the last 10 seconds would slow a
   game down on your device, it switches itself off for the visit.
 
-**Settings ▸ Privacy ▸ Share a moment ▸ Recording the last 10 s** turns it off on this device. With it off, nothing
-is kept and **F8** does nothing.
+**Settings ▸ Privacy ▸ Share a moment ▸ Recording the last 10 s** is **off by default** (*since 1.95*) and is a
+choice of this device. With it off, nothing is captured until you start a take, so there is no cost while you play.
+Turn it on and the app keeps the last 10 seconds as before, for **F8** and the clapperboard button.
 
 ## Published games
 
@@ -16715,6 +16983,38 @@ Wire an **On Enter** trigger volume at a doorway into **Set Active Camera** with
 
 ---
 
+Source: https://docs.theprototype.app/nodes/setvariant/ (Markdown: https://docs.theprototype.app/nodes/setvariant.md)
+
+# Set Variant
+
+Shows one of an object's saved material variants (Inspector > Variants) when a pulse arrives.
+
+**Output:** effect
+
+## Inputs
+
+| Input | Type | Meaning |
+|---|---|---|
+| trigger | event | the pulse that switches the look |
+| object | object | the object holding the variants (wire an Object Selector) |
+| variant | any | the variant name (else the node's `variant` parameter) |
+
+## Parameters
+
+| Parameter | Default | Where |
+|---|---|---|
+| variant | (empty) | a variant name, as listed in Inspector > Variants |
+
+Only this player's view changes and nothing is saved: every player runs the same flow and sees the same trigger.
+
+## Practical example
+
+Three **On Click** buttons, each wired into its own **Set Variant** (`Red`, `Teal`, `Graphite`) with the product's
+Object Selector: a colour picker for a product page.
+
+
+---
+
 Source: https://docs.theprototype.app/nodes/camerarig/ (Markdown: https://docs.theprototype.app/nodes/camerarig.md)
 
 # Camera Rig
@@ -17161,6 +17461,58 @@ on every device; a per-player trigger saves only for the player who earned it.
     every hit.
 
 The HUD editor's **Actions → Save best score** builds this chain for a button in one step.
+
+
+---
+
+Source: https://docs.theprototype.app/nodes/onpageevent/ (Markdown: https://docs.theprototype.app/nodes/onpageevent.md)
+
+# On Page Event
+
+Pulses when the web page around an embedded copy of this scene fires this event (see [Embed API](https://docs.theprototype.app/embed-api.md)).
+
+**Output:** event, plus `value` (what the page sent: a number or text)
+
+## Parameters
+
+| Parameter | Default | Where |
+|---|---|---|
+| name | buy | the event name; it must be listed as public in Publish > Settings > Embed |
+
+Does nothing in the editor, or in an embed whose page is not on the allowed list.
+
+## Practical example
+
+Wire it into **Set Variant** with its value into `variant`: the page's colour buttons switch the product.
+
+
+---
+
+Source: https://docs.theprototype.app/nodes/sendtopage/ (Markdown: https://docs.theprototype.app/nodes/sendtopage.md)
+
+# Send to Page
+
+Tells the web page around an embedded copy of this scene: sends this event name and the value when a pulse arrives
+(see [Embed API](https://docs.theprototype.app/embed-api.md)).
+
+**Output:** effect
+
+## Inputs
+
+| Input | Type | Meaning |
+|---|---|---|
+| trigger | event | the pulse that sends |
+| value | any | a number or words for the page |
+
+## Parameters
+
+| Parameter | Default | Where |
+|---|---|---|
+| name | added | the event name; it must be listed as public in Publish > Settings > Embed |
+
+## Practical example
+
+When the player puts the product in the basket (an **On Click**), **Send to Page** `added` lets the shop page update its cart.
 
 
 ---
@@ -26456,6 +26808,60 @@ The invite works like every invite: it is checked by your app, it can be **revok
 
 ---
 
+Source: https://docs.theprototype.app/embed-api/ (Markdown: https://docs.theprototype.app/embed-api.md)
+
+# Talk to an embedded scene (Embed API)
+
+The web page around an embedded scene can set its public values, fire its public events and hear both.
+
+1. In the editor: Publish / Export > Settings > Embed. Add your page's address (for example
+   `https://shop.example`, no path), then list the public events and values (comma separated).
+   With no page listed, the embed only reports (the `tp-play` notices), as before.
+2. In the flow: **On Page Event** (name) fires when the page sends that event; **Send to Page** (name)
+   tells the page. A **Store Value** whose key is public is heard by the page whenever it changes.
+
+Messages are `{ type: 'tp-embed', v: 1, op, ... }`. The page sends `hello`, `set-value` and `fire-event`;
+the scene answers `ready`, `value`, `event` and `refused` (at most once a second). The scene accepts only
+messages from a listed page, at most 20 at once then 10 a second, with a public name and a number or up to 200 characters of text.
+
+```html
+<iframe id="scene" src="https://theprototype.app/play?scene=YOUR_SCENE_URL" width="800" height="500"></iframe>
+<button id="red">Red</button> <button id="buy">Buy</button> <span id="said"></span>
+<script>
+  const frame = document.getElementById('scene');
+  const send = (msg) => frame.contentWindow.postMessage({ type: 'tp-embed', v: 1, ...msg }, 'https://theprototype.app');
+  addEventListener('message', (e) => {
+    if (e.origin !== 'https://theprototype.app' || e.data?.type !== 'tp-embed') return;
+    if (e.data.op === 'ready') console.log('public:', e.data.events, e.data.values);
+    if (e.data.op === 'value') document.getElementById('said').textContent = e.data.name + ' = ' + e.data.value;
+    if (e.data.op === 'event') document.getElementById('said').textContent = 'scene says ' + e.data.name;
+  });
+  addEventListener('message', function onLoaded(e) {
+    if (e.data?.type === 'tp-play' && e.data.event === 'loaded') { send({ op: 'hello' }); removeEventListener('message', onLoaded); }
+  });
+  document.getElementById('red').onclick = () => send({ op: 'set-value', name: 'colour', value: 'red' });
+  document.getElementById('buy').onclick = () => send({ op: 'fire-event', name: 'buy', value: 1 });
+</script>
+```
+
+AI: your connected AI can list the public events and values (update_objects on "scene", `embed.events` /
+`embed.values`) and can PREPARE pages (`embed.prepareOrigins`); a page is allowed only after you press
+Confirm in Publish > Settings.
+
+## Switch a material variant from the page
+
+Wire **On Page Event** (`colour`) into **Set Variant**, with the event's value into its `variant` input and an
+Object Selector on the product into `object`. List `colour` as a public event. The page then picks the look:
+
+```js
+send({ op: 'fire-event', name: 'colour', value: 'Teal' });
+```
+
+See [Material variants](https://docs.theprototype.app/material-variants.md).
+
+
+---
+
 Source: https://docs.theprototype.app/vr/ (Markdown: https://docs.theprototype.app/vr.md)
 
 # VR Guide
@@ -28451,6 +28857,15 @@ Besides taking back its last call, `undo_last` can keep **named checkpoints** of
 - `restore: "before the doors"` takes back everything the agent did since, as **one** step on the agent's line in
   **Agent activity**. When other people are in the session the host is asked first (**Allow** / **Deny**), the way a
   whole-scene change is; if someone has changed the same objects since, it refuses and says who.
+
+### The undo budget
+
+*New in 1.95.* Undo remembers a limited number of steps, and a limited amount of memory (256 MB), because a big mesh
+edit can be large. When that runs out, the oldest steps go first, and the budget is **shared fairly**: you and each
+connected AI app have your own steps, and whoever holds the most loses its oldest one, so one busy agent cannot push
+your own undo history out. The newest step is always kept.
+
+If an agent's own steps were dropped, the answer to its `undo_last` says so, so it does not wait for a step that is gone.
 
 ## Also new for agents
 

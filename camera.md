@@ -141,6 +141,27 @@ Below the presets, the **Camera FOV** slider gives fine control (15°–120°).
 !!! note
     Your FOV is broadcast, but a peer only *sees through* it while they're spectating your view — during normal editing everyone keeps their own camera.
 
+## Film look
+
+*New in 1.95.* Select a **camera object** and open **Film look** in the Inspector for the two things a film camera does: blur what is not in focus, and cut the picture to a wide frame. The setting is **shared**, so everyone who looks through that camera sees it.
+
+- **Depth of field** turns the blur on. Things at the focus distance stay sharp; nearer and farther things soften.
+- **Focus on** picks what stays sharp: a distance, or a **target** (an object, so the focus follows it as it moves). While it follows a target, the panel says "Following a target".
+- **Tap to focus**: press the pick button, then click or tap the picture. The point you touched stays sharp, even as it moves. Hold <kbd>Alt</kbd> to take just the distance and not follow. <kbd>Esc</kbd> or the button again cancels. This is the way to pull focus on a phone.
+- **Distance (m)** is the focus distance when there is no target.
+- **Aperture (f/)** is how much blur: a small f number blurs more.
+- **Pull time (s)** is how long the focus takes to travel when it changes to a new target or distance (a *focus pull*).
+- **Letterbox** draws black bars to a wide frame: **1.85:1**, **2:1**, **2.39:1**, **2.76:1**, **4:3** or **1:1**. **Off** removes them.
+
+![The Inspector's Film look section for a camera. 1: the depth of field switch. 2: Focus on, the choice of what stays sharp. 3: the Letterbox presets.](https://docs.theprototype.app/img/camera/film-look.webp)
+*Figure: A camera's Film look: depth of field, what stays in focus, and the letterbox.*
+
+1. The **Depth of field** switch.
+2. **Focus on**: a distance or a target.
+3. **Letterbox** presets.
+
+Aperture and focus can also be keyed over time on a Timeline **Property** track.
+
 ## Clip planes
 
 In the **Camera** section, the near/far clip planes control the depth range the camera renders (per-device):

@@ -66,7 +66,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Touch Controls", "url": "https://docs.theprototype.app/touch-controls/", "description": "On a phone or tablet, Play shows a move stick on the left, a look drag on the right and the game's own action buttons — Jump, Throw, Grab, Use… — exactly the actions the game needs. Every control…", "dateModified": "2026-11-24", "about": {"@type": "SoftwareApplication", "name": "ThePrototype", "softwareVersion": "1.71.0"}, "image": [{"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/touch-controls/sky-run-phone.webp", "caption": "Sky Run on a folded phone."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/touch-controls/layout-editor.webp", "caption": "The touch controls layout editor, Jump selected."}]}</script>
+        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Touch Controls", "url": "https://docs.theprototype.app/touch-controls/", "description": "On a phone or tablet, Play shows a move stick on the left, a look drag on the right and the game's own action buttons — Jump, Throw, Grab, Use… — exactly the actions the game needs. Every control…", "dateModified": "2026-12-07", "about": {"@type": "SoftwareApplication", "name": "ThePrototype", "softwareVersion": "1.94.1"}, "image": [{"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/touch-controls/sky-run-phone.webp", "caption": "Sky Run on a folded phone."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/touch-controls/layout-editor.webp", "caption": "The touch controls layout editor, Jump selected."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/touch-controls/settings-rows.webp", "caption": "Settings ▸ Touch controls: when the controls show, the exit button and the centre dot."}]}</script>
 </head>
   
   
@@ -1150,6 +1150,27 @@
   
   <span class="md-ellipsis">
     Material Presets
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../material-variants/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Material Variants
   </span>
   
 
@@ -2940,6 +2961,27 @@
   
   
     <li class="md-nav__item">
+      <a href="../nodes/setvariant/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Set Variant
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../nodes/camerarig/" class="md-nav__link">
         
   
@@ -3134,6 +3176,48 @@
   
   <span class="md-ellipsis">
     Store Value
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../nodes/onpageevent/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    On Page Event
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../nodes/sendtopage/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Send to Page
   </span>
   
 
@@ -6737,6 +6821,27 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../embed-api/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Embed API
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -7679,11 +7784,32 @@ hidden behind the app's buttons (<em>since 1.57</em>).</p>
 <p>For the phone layout itself — the bottom bar, the selection toolbar, the dock and its tabs, and the sheets — see
 <a href="../interface/#on-a-phone">The Interface: On a phone</a>.</p>
 <h2 id="when-they-show">When they show</h2>
-<p><strong>Settings ▸ Touch controls ▸ Show touch controls</strong>:</p>
+<p><strong>Settings ▸ Touch controls ▸ Show touch controls</strong> (<em>since 1.95</em>, three choices):</p>
 <ul>
-<li><strong>Auto</strong> (default) — on a touch screen, or as soon as you touch the screen (a touchscreen laptop, say).</li>
-<li><strong>Always</strong> — on, even with a mouse.</li>
-<li><strong>Never</strong> — hidden everywhere.</li>
+<li><strong>Shown</strong> (default) — on a touch screen, or as soon as you touch the screen (a touchscreen laptop, say). An older
+  <strong>Always</strong> setting reads as Shown.</li>
+<li><strong>Auto-hide</strong> — the controls fade out 4 seconds after your last touch, so they stop covering the game. Touch
+  anywhere to bring them back.</li>
+<li><strong>Hidden</strong> — off everywhere.</li>
+</ul>
+<figure>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../img/touch-controls/settings-rows.webp" data-desc-position="bottom"><img alt="Settings ▸ Touch controls, On-screen controls. 1: Show touch controls with Shown, Auto-hide and Hidden. 2: Show the exit button. 3: Show the centre dot." class="shot" height="400" loading="lazy" src="../img/touch-controls/settings-rows.webp" width="688"></a></p>
+<figcaption>
+<p>Settings ▸ Touch controls: when the controls show, the exit button and the centre dot.</p>
+</figcaption>
+</figure>
+<div class="shot-key">
+<ol>
+<li><strong>Show touch controls</strong>: <strong>Shown</strong>, <strong>Auto-hide</strong> or <strong>Hidden</strong>.</li>
+<li><strong>Show the exit button</strong>: the X that ends Play.</li>
+<li><strong>Show the centre dot</strong>, on every device.</li>
+</ol>
+</div>
+<p>Two more switches sit under it, both for this device:</p>
+<ul>
+<li><strong>Show the exit button</strong> — the X that ends Play on a touch screen. Turn it off if you leave with Esc or Back instead.
+  The row says which of those your device has: Esc on a keyboard for an iPhone or iPad, Esc or Back otherwise.</li>
+<li><strong>Show the centre dot</strong> — the dot in the middle of the view in Play. It works on every device, not only phones.</li>
 </ul>
 <p><strong>Show in edit</strong> also draws the action buttons while you edit (they press their keys there too); the stick and the look
 drag only exist in Play. Touch controls are screen controls, so they never show in VR.</p>
@@ -7906,7 +8032,7 @@ Mac included — while a mouse wheel keeps zooming as before. <strong>Settings �
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    2026-11-24
+    2026-12-07
   </span>
 
     

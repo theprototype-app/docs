@@ -4,8 +4,11 @@
 showing happens — the jump you finally made, the tower falling over — press **F8** and turn those seconds into a
 **GIF** or an **MP4** you can download, share or keep.
 
-Nothing has to be started beforehand, and nothing is sent anywhere: the moment stays in your browser tab until you
-make a file of it.
+Nothing is sent anywhere: the moment stays in your browser tab until you make a file of it.
+
+*Since 1.95* the app no longer keeps the last 10 seconds unless you ask it to. By default you start and stop a clip
+yourself, as a [take](#record-a-take). To get the last-10-seconds behaviour back, turn on **Recording the last 10 s**
+(see [What is recorded, and when](#what-is-recorded-and-when)).
 
 ## Share a moment
 
@@ -39,9 +42,49 @@ When the file is ready:
 
 In the editor the file is also kept in **Explorer ▸ Recordings**, like a [video export](https://docs.theprototype.app/recording.md).
 
-The file is 15 frames per second at up to 640 pixels on its long side (480 on a phone): small enough to send, and
-exactly as long as the part you picked. Moments use the same encoders as
+The file is as long as the part you picked. How sharp it is comes from **Quality** (see [Quality, logo and
+sound](#quality-logo-and-sound)); the default is 15 frames per second at up to 640 pixels on its long side (480 on a
+phone), small enough to send. Moments use the same encoders as
 [Export a Video or GIF](https://docs.theprototype.app/recording.md); for a longer or sharper clip of a scene, use that instead.
+
+## Record a take
+
+*New in 1.95.* A **take** is a clip you start and stop yourself, for when 10 seconds is too short or you want to begin
+on purpose.
+
+- Press **Shift+F8**, or the **record** button in the Play bar (a red dot). While it runs the button shows the time so
+  far, for example `0:12`. Press it again, or **Shift+F8**, to stop.
+- A take lasts **60 seconds at most**. If it hits the time or size limit it ends by itself and
+  the preview tells you why.
+- When it stops, the same preview opens. The take is trimmed to the part you want, anywhere up to all of it.
+- It needs no **Recording the last 10 s** setting. The record button is a person's button: the connected AI cannot
+  press it.
+
+![The Play bar while a take is recording. 1: the record button, a red square with the time so far, beside the stop button.](https://docs.theprototype.app/img/share-a-moment/record-button.webp)
+*Figure: A take running: the record button in the Play bar shows the time so far.*
+
+1. The **record** button: press it to start a take, again to stop; it shows the time so far.
+
+## Quality, logo and sound
+
+In the preview:
+
+- **Quality**: **Small** (480 pixels, 10 frames per second), **Standard** (640, 15, the default) or **High** (960, 30).
+  A line under it says what the file will be. The file is never larger than what was captured, and a phone caps the
+  size lower.
+- **Logo**: **Small logo** puts the logo in the bottom-right corner. **Big label** adds the name of the scene's share
+  link beside the logo, so people who see the clip know where it came from: the name it was published under, an
+  exported game's title, or the game you opened from its share page. When the scene has no name yet it says
+  theprototype.app. **Remove logo** takes it off.
+- **Scene sound**: on by default for MP4; a GIF has none.
+- A GIF is **20 seconds** at most: for a longer clip, shorten the trim or pick MP4.
+
+![The preview's lower part after a take. 1: Quality, with Small, Standard and High. 2: the line saying what the file will be. 3: Logo, with Small logo, Big label and Remove logo.](https://docs.theprototype.app/img/share-a-moment/preview-rows.webp)
+*Figure: The preview after a take: Quality and Logo, with what the file will be.*
+
+1. **Quality**: **Small**, **Standard** or **High**.
+2. A line says what the file will be: its size and frame rate.
+3. **Logo**: **Small logo**, **Big label** or **Remove logo**.
 
 ## What is recorded, and when
 
@@ -55,8 +98,9 @@ exactly as long as the part you picked. Moments use the same encoders as
 - **Not in VR**, and not on a device with little memory (under 4 GB). If keeping the last 10 seconds would slow a
   game down on your device, it switches itself off for the visit.
 
-**Settings ▸ Privacy ▸ Share a moment ▸ Recording the last 10 s** turns it off on this device. With it off, nothing
-is kept and **F8** does nothing.
+**Settings ▸ Privacy ▸ Share a moment ▸ Recording the last 10 s** is **off by default** (*since 1.95*) and is a
+choice of this device. With it off, nothing is captured until you start a take, so there is no cost while you play.
+Turn it on and the app keeps the last 10 seconds as before, for **F8** and the clapperboard button.
 
 ## Published games
 

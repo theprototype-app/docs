@@ -21,11 +21,26 @@ For the phone layout itself — the bottom bar, the selection toolbar, the dock 
 
 ## When they show
 
-**Settings ▸ Touch controls ▸ Show touch controls**:
+**Settings ▸ Touch controls ▸ Show touch controls** (*since 1.95*, three choices):
 
-- **Auto** (default) — on a touch screen, or as soon as you touch the screen (a touchscreen laptop, say).
-- **Always** — on, even with a mouse.
-- **Never** — hidden everywhere.
+- **Shown** (default) — on a touch screen, or as soon as you touch the screen (a touchscreen laptop, say). An older
+  **Always** setting reads as Shown.
+- **Auto-hide** — the controls fade out 4 seconds after your last touch, so they stop covering the game. Touch
+  anywhere to bring them back.
+- **Hidden** — off everywhere.
+
+![Settings ▸ Touch controls, On-screen controls. 1: Show touch controls with Shown, Auto-hide and Hidden. 2: Show the exit button. 3: Show the centre dot.](https://docs.theprototype.app/img/touch-controls/settings-rows.webp)
+*Figure: Settings ▸ Touch controls: when the controls show, the exit button and the centre dot.*
+
+1. **Show touch controls**: **Shown**, **Auto-hide** or **Hidden**.
+2. **Show the exit button**: the X that ends Play.
+3. **Show the centre dot**, on every device.
+
+Two more switches sit under it, both for this device:
+
+- **Show the exit button** — the X that ends Play on a touch screen. Turn it off if you leave with Esc or Back instead.
+  The row says which of those your device has: Esc on a keyboard for an iPhone or iPad, Esc or Back otherwise.
+- **Show the centre dot** — the dot in the middle of the view in Play. It works on every device, not only phones.
 
 **Show in edit** also draws the action buttons while you edit (they press their keys there too); the stick and the look
 drag only exist in Play. Touch controls are screen controls, so they never show in VR.

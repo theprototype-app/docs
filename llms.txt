@@ -41,6 +41,7 @@ Every page in one file: https://docs.theprototype.app/llms-full.txt
 - [Levels of Detail](https://docs.theprototype.app/lod.md): A level of detail is a simpler version of a model that draws instead of the full one when the model is small on screen. Far-away objects then cost a fraction of their triangles — which is what…
 - [Prefabs](https://docs.theprototype.app/prefabs.md): Prefabs are objects (or whole groups) you save once and reuse anywhere — your personal building blocks.
 - [Material Presets](https://docs.theprototype.app/materials.md): A material preset is a named look for an object's surface — colour, roughness, metalness, glow, transparency and its image maps (a colour texture and the maps below) — that you apply with one…
+- [Material Variants](https://docs.theprototype.app/material-variants.md): An object, or a group, can keep several named looks: the same chair in red, teal and graphite. Switch them in the editor, from a flow in Play, from the web page around an embed, or with your…
 - [Architecture](https://docs.theprototype.app/architecture.md): Since 1.27 you can build rooms and houses from parametric pieces: walls with doorways and window openings, doors and windows that open, and four kinds of stairs. Every piece is a set of numbers…
 - [Mesh Editing](https://docs.theprototype.app/mesh-editing.md): Reshape any mesh by hand: drag its vertices, slide its edges, extrude and bevel its faces, fill holes, give a surface thickness, cut it with a knife, mirror one half onto the other — or combine…
 - [Splines](https://docs.theprototype.app/splines.md): Click out a path and get a solid tube that follows it — a road, a pipe, a cable, a river bed, a handrail. Splines stay editable forever: every one carries the points you placed, so you (or any…
@@ -85,7 +86,7 @@ Every page in one file: https://docs.theprototype.app/llms-full.txt
 - [Camera & View](https://docs.theprototype.app/camera.md): Everything about how the scene looks on your screen — the camera lens, render mode, shadows, the grid and the environment — lives in one place: Configure Scene.
 - [Cinematic View](https://docs.theprototype.app/cinematic-view.md): The standard view (top) and the Cinematic view at Standard quality (bottom).
 - [Export a Video or GIF](https://docs.theprototype.app/recording.md): Turn a Timeline, a turntable round your model or a flythrough of your saved views into a file: an MP4 or WebM video, a GIF or animated WebP loop, or a PNG sequence with a transparent background.…
-- [Share a Moment](https://docs.theprototype.app/share-a-moment.md): Nothing has to be started beforehand, and nothing is sent anywhere: the moment stays in your browser tab until you make a file of it.
+- [Share a Moment](https://docs.theprototype.app/share-a-moment.md): Nothing is sent anywhere: the moment stays in your browser tab until you make a file of it.
 - [Notifications & Notes](https://docs.theprototype.app/notifications.md): The top-right cluster next to your avatar holds two history surfaces — the notification center and the scene-notes drawer — plus the tools for leaving notes on objects, chatting and pinging things…
 - [Performance & Budgets](https://docs.theprototype.app/performance.md): How big a scene can get, how to see where it stands, and what the app does on its own when a scene is more than your machine can draw.
 - [Profiler & Recordings](https://docs.theprototype.app/profiler.md): The Statistics window tells you where a scene stands right now. The Profiler tells you what happened: it records frame time, draw calls, triangles and the quality level over time, and — in a…
@@ -118,6 +119,7 @@ Every page in one file: https://docs.theprototype.app/llms-full.txt
 - [Nodes › Game › Set Game State](https://docs.theprototype.app/nodes/setgamestate.md): Switches the shared game state — menu, playing, paused or over — when a pulse arrives. Every player follows the same state: it is the one switch a Start, Pause or Game Over button writes to.
 - [Nodes › Game › On Game State](https://docs.theprototype.app/nodes/ongamestate.md): Fires a pulse when the shared game state becomes the one you pick — the hook for "when the round starts" or "when the game is over". With edge exit it fires when the game leaves that state instead.
 - [Nodes › Game › Set Active Camera](https://docs.theprototype.app/nodes/setcamera.md): Makes a camera object the active view for every player when a pulse arrives.
+- [Nodes › Game › Set Variant](https://docs.theprototype.app/nodes/setvariant.md): Shows one of an object's saved material variants (Inspector > Variants) when a pulse arrives.
 - [Nodes › Game › Camera Rig](https://docs.theprototype.app/nodes/camerarig.md): Moves a scene camera object so it follows a target, looks at it, or both — a chase camera behind a car, a camera that keeps a player in frame. New in 1.27; find it in the palette under Game.
 - [Nodes › Game › Set Look](https://docs.theprototype.app/nodes/setlook.md): Switches a camera's look — its post-processing — on or off when a pulse arrives, and by default also looks through that camera.
 - [Nodes › Game › Start camera](https://docs.theprototype.app/nodes/gamestart.md): The camera every player looks through when the game state becomes playing — a late joiner too. A setting, not an event: it never pulses.
@@ -128,6 +130,8 @@ Every page in one file: https://docs.theprototype.app/llms-full.txt
 - [Nodes › Game › Set Variable](https://docs.theprototype.app/nodes/setvariable.md): Writes a named number when a pulse arrives — a score, lives, a difficulty. With scope shared it is one number the whole game shares, with no object needed to hold it; with scope player it is your…
 - [Nodes › Game › Get Variable](https://docs.theprototype.app/nodes/getvariable.md): Reads a named shared variable as a number, or as text — the read side of Set Variable, live on every player's screen.
 - [Nodes › Game › Store Value](https://docs.theprototype.app/nodes/storevalue.md): Saves a value on this device when a pulse arrives — a best score, the tallest tower, the level a player reached — so it survives a reload. It is never sent to other players and never written into…
+- [Nodes › Game › On Page Event](https://docs.theprototype.app/nodes/onpageevent.md): Pulses when the web page around an embedded copy of this scene fires this event (see Embed API).
+- [Nodes › Game › Send to Page](https://docs.theprototype.app/nodes/sendtopage.md): Tells the web page around an embedded copy of this scene: sends this event name and the value when a pulse arrives (see Embed API).
 - [Nodes › Game › Stored Value](https://docs.theprototype.app/nodes/storedvalue.md): Reads what a Store Value node saved on this device — the read side of a best score. Each player sees their own number.
 - [Nodes › Game › Announce](https://docs.theprototype.app/nodes/announce.md): A big centred banner for a moment worth celebrating — "GOAL!", "Floor 3", "Ring 2 reached". On a desktop it sits over the game; in a headset it floats in front of the player.
 - [Nodes › Game › Game Sound](https://docs.theprototype.app/nodes/gamesound.md): Plays one of the built-in game sounds when a pulse arrives — no audio files needed. Placed at a wired object (it pans and fades with distance), or everywhere when nothing is wired.
@@ -285,6 +289,7 @@ Every page in one file: https://docs.theprototype.app/llms-full.txt
 - [Publish & Export](https://docs.theprototype.app/publish-export.md): Publishing works as before — sign in, title, tags, license, visibility, contest (see Community). When it is done you get two links:
 - [Publish your game](https://docs.theprototype.app/publish-your-game.md): A game you made here can go three places, and this page walks through each one:
 - [Share a Game](https://docs.theprototype.app/share-a-game.md): Publish a scene (Menu ▸ Publish / Export ▸ Publish, see Publish & Export) and you get its play link, https://theprototype.app/p/‹id›, with a QR code for a phone or a headset. The community page's…
+- [Embed API](https://docs.theprototype.app/embed-api.md): The web page around an embedded scene can set its public values, fire its public events and hear both.
 
 ## VR
 

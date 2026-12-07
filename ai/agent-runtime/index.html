@@ -66,7 +66,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Test and fix a game with an agent", "url": "https://docs.theprototype.app/ai/agent-runtime/", "description": "An agent joined to your session (Build with an AI agent) and Claude on claude.ai (Use theprototype from claude.ai and voice) can now see what a game does, not only what is in the scene: why a node…", "dateModified": "2026-11-10"}</script>
+        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Test and fix a game with an agent", "url": "https://docs.theprototype.app/ai/agent-runtime/", "description": "An agent joined to your session (Build with an AI agent) and Claude on claude.ai (Use theprototype from claude.ai and voice) can now see what a game does, not only what is in the scene: why a node…", "dateModified": "2026-12-07"}</script>
 </head>
   
   
@@ -1006,6 +1006,27 @@
   
   <span class="md-ellipsis">
     Material Presets
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../material-variants/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Material Variants
   </span>
   
 
@@ -2796,6 +2817,27 @@
   
   
     <li class="md-nav__item">
+      <a href="../../nodes/setvariant/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Set Variant
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../nodes/camerarig/" class="md-nav__link">
         
   
@@ -2990,6 +3032,48 @@
   
   <span class="md-ellipsis">
     Store Value
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../nodes/onpageevent/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    On Page Event
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../nodes/sendtopage/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Send to Page
   </span>
   
 
@@ -6593,6 +6677,27 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../embed-api/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Embed API
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -6983,6 +7088,21 @@
       Checkpoints (undo_last)
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Checkpoints (undo_last)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-undo-budget" class="md-nav__link">
+    <span class="md-ellipsis">
+      The undo budget
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -7530,6 +7650,21 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Checkpoints (undo_last)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-undo-budget" class="md-nav__link">
+    <span class="md-ellipsis">
+      The undo budget
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -7660,6 +7795,12 @@ downstream runs exactly as in a real game. Firing an action node by itself does 
   <strong>Agent activity</strong>. When other people are in the session the host is asked first (<strong>Allow</strong> / <strong>Deny</strong>), the way a
   whole-scene change is; if someone has changed the same objects since, it refuses and says who.</li>
 </ul>
+<h3 id="the-undo-budget">The undo budget</h3>
+<p><em>New in 1.95.</em> Undo remembers a limited number of steps, and a limited amount of memory (256 MB), because a big mesh
+edit can be large. When that runs out, the oldest steps go first, and the budget is <strong>shared fairly</strong>: you and each
+connected AI app have your own steps, and whoever holds the most loses its oldest one, so one busy agent cannot push
+your own undo history out. The newest step is always kept.</p>
+<p>If an agent's own steps were dropped, the answer to its <code>undo_last</code> says so, so it does not wait for a step that is gone.</p>
 <h2 id="also-new-for-agents">Also new for agents</h2>
 <ul>
 <li><strong><code>list_scene</code></strong> takes <code>bounds: {min, max}</code> (objects inside a box) and pages with <code>limit</code> and <code>cursor</code> (the reply's
@@ -7695,7 +7836,7 @@ downstream runs exactly as in a real game. Firing an action node by itself does 
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    2026-11-10
+    2026-12-07
   </span>
 
     

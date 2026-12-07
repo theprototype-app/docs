@@ -48,6 +48,9 @@ it.
 | **Camera** | A *shot*: everyone watching looks through a [camera object](https://docs.theprototype.app/camera.md#camera-objects) for the item's length. Pick a second camera in **→ glide to** and the view moves from the first camera to the second over the shot — a dolly or pan between two marks, *smooth* or *linear*. A camera driven by a [Camera Rig](https://docs.theprototype.app/nodes/camerarig.md) node follows its target during the shot. |
 | **Animation** | Starts one of an object's clips — one you authored in the [Animation](https://docs.theprototype.app/animation.md) editor, or one the model was imported with. |
 | **Audio** | Plays a sound from the Explorer, cut at the item's end. |
+| **Video** | *New in 1.95.* A video clip or a still picture, shown full-screen for the item's length. See [Cutting video](#cutting-video-titles-and-captions). |
+| **Title** | *New in 1.95.* Text drawn over the picture: a title, a lower third, an end card. |
+| **Captions** | *New in 1.95.* Subtitle cues, one item per line, shown to everyone with captions on. |
 | **Event** | Fires a named event into the node graph — the [On Sequence Event](https://docs.theprototype.app/nodes/onseqevent.md) node pulses. |
 | **Property** | *New in 1.58.* Keys one value over time — a camera's zoom, roll, focus or aperture. A [Film](https://docs.theprototype.app/film.md) take records these; each key shows as a diamond. *Since 1.82* it can key an object's position, rotation, scale or visibility too, and opens as a [curve](#curves). |
 
@@ -135,6 +138,78 @@ Every edit is one undo step (a whole drag included), and everyone in the session
 - On a screen under 600 px wide the curve is view-only.
 - Clip files (.tpanim) keep the curves of imported animations (cubic glTF clips); the
   [Animation](https://docs.theprototype.app/animation.md) window's own clips still export as samples at 30 frames per second.
+
+## Cutting video, titles and captions
+
+*New in 1.95.* The Timeline can edit a short film as well as a cutscene. Add a **Video**, **Title** or **Captions** track from **+ Track**, and the same sequence mixes camera shots, clips, titles and sound.
+
+### Video clips
+
+- Double-click an empty video lane, or drop a video or picture on it. **Import clip...** in the item's fields brings in an MP4, WebM or MOV (up to 200 MB) or an image and puts it in the Explorer.
+- **Fill** crops the clip to cover the screen; **Fit** shows all of it with bars. **Opacity** fades it into what is below.
+- **In** is where in the clip the item starts. Hold <kbd>Alt</kbd>+<kbd>Shift</kbd> and drag the item to slip the clip under it.
+- **Sound** sets how loud the clip's own sound is.
+
+![The Timeline with three lanes. 1: the Video lane, two clips overlapping where the second one crosses in. 2: the Title lane, a title that fades in. 3: the Captions lane with one subtitle cue.](https://docs.theprototype.app/img/timeline/film-lanes.webp)
+*Figure: A short film: a video lane with a crossfade into the second clip, a title lane and a captions lane.*
+
+1. A **Video** lane: the second clip **crossfades** in over the first.
+2. A **Title** lane: the title fades in.
+3. A **Captions** lane: one subtitle cue.
+
+### Transitions
+
+A transition belongs to the item that **comes in**. Pick it under **How this item comes in**, then set **Over**, its length in seconds.
+
+| Transition | What you see |
+|---|---|
+| **Cut** | No transition. |
+| **Crossfade** | The new clip fades in over the one before it. Clips only, not titles. |
+| **Wipe** | The new clip is revealed from one side. |
+| **Fade** | The picture comes up from black. For a title, the title fades in. |
+| **Dip** | Centred on the cut: the picture dips to black, then comes back with the new item. |
+
+**Fade out** dims the picture, or a title, to black over the item's last seconds.
+
+### Titles
+
+A title has a first line, an optional second line, a colour and a size. A preset sets where it sits and how it looks:
+**Title** (centre, large), **Lower third**, **Caption line**, **Corner tag** and **End card**.
+
+### Captions
+
+A **Captions** track holds subtitle cues: text, an optional speaker, a start and a length. Captions show on screen for
+anyone who has [Captions](https://docs.theprototype.app/accessibility.md#captions) on.
+
+In the track's **Captions** menu:
+
+![The track menu of a Captions lane, with the Captions submenu open. 1: Export .vtt, with Export .srt and Import .srt / .vtt beside it. 2: Caption the speech in audio clips.](https://docs.theprototype.app/img/timeline/captions-menu.webp)
+*Figure: A captions track's menu: Captions has import, export and speech captioning.*
+
+1. **Export .vtt** and **Export .srt** write the track out as a subtitle file; above them, **Import .srt / .vtt** reads one in.
+2. **Caption the speech in audio clips** writes the words onto a new captions track.
+
+- **Import .srt / .vtt** reads a subtitle file into the track. **Export .vtt** and **Export .srt** write one out.
+- **Caption the speech in audio clips** listens to the audio clips (the selected ones, or all) and writes the words
+  onto a new caption track.
+- Voice chat can also be subtitled live. The app asks for consent first.
+
+A recording or export can **burn in captions**, so the words are part of the picture. Without that, the **.vtt** file is
+offered beside the video.
+
+### Sound mix
+
+- **Fade in** and **Fade out** (seconds) soften the start and end of a sound or clip.
+- **Volume here** sets the level at the playhead and adds a volume key there. Add several and the sound follows the
+  curve between them. **Clear volume** removes them.
+- In a track's **...** menu, **Mark as dialogue** makes that track the voice. Other tracks can then **Duck under
+  dialogue** by **Light (50%)**, **Medium (30%)** or **Deep (10%)**, or **Off**, so music drops while someone talks and
+  comes back after.
+- Tick **sound** in the recording dialog and the export carries the mix: the scene's music and effects, never a
+  microphone.
+
+Two people can edit one cut at the same time. Undone timeline edits end up the same for both. The connected AI reaches
+the cut, captions and mix through the `timeline` tool.
 
 ## Playing it in the game
 
