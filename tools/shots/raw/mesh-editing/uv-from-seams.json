@@ -1,0 +1,53 @@
+{
+ "id": "uv-from-seams",
+ "spec": "a7de010c828a",
+ "dpr": 2,
+ "shotAt": "2026-12-07T09:21:59.914Z",
+ "app": {
+  "version": "1.94.1",
+  "sha": "7b04326ae"
+ },
+ "uiHits": [
+  "div.resize-cue",
+  "div#uv-toolbar.tp-ui",
+  "svg.lucide",
+  "canvas#uv-canvas.absolute",
+  "button#uv-op-flip-u.uv-tool",
+  "path",
+  "button#uv-op-flip-v.uv-tool",
+  "div.shrink-0",
+  "button#uv-unwrap.ui-button-quiet",
+  "button#uv-unwrap-smart.block",
+  "button#uv-unwrap-box.block",
+  "button#uv-unwrap-planar.block"
+ ],
+ "width": 760,
+ "height": 540,
+ "crop": {
+  "x": 540,
+  "y": 580,
+  "w": 380,
+  "h": 270
+ },
+ "cut": [
+  "l",
+  "r",
+  "t"
+ ],
+ "fade": [],
+ "anchors": {
+  "1": {
+   "x": 189.59375,
+   "y": 34,
+   "w": 143.3125,
+   "h": 56
+  },
+  "2": {
+   "x": 191.59375,
+   "y": 361,
+   "w": 348,
+   "h": 49
+  }
+ },
+ "kind": "ui"
+}

@@ -215,3 +215,64 @@ shots:
   annotate:
     - {n: 1, at: {object: Cube, point: center, offset: [-40, 0]}, shape: circle, label: mirrored edits, badge: b, key: '**Mirrored edits**: an edit to this face shows on the other side as you make it.'}
     - {n: 2, at: {selector: '#mesh-sym-live'}, shape: box, pad: 3, badge: b, key: 'The **live symmetry** switch; X / Y / Z pick the axis.'}
+# 1.95 shots (docs-195-shots): Subdivision pills, the Marks row, the UV Unwrap menu
+- id: subdivision-pills
+  kind: ui
+  setup:
+    - {create: 'Box 2 2 2', name: Cube, at: [0, 1, 0], keepSelected: true}
+    - {eval: "window.__stores.inspectorKind.set('selection'); window.__stores.inspectorClose.set(false)"}
+    - {eval: "(async()=>{for(let i=0;i<60&&!document.querySelector('#subdiv-levels');i++){await new Promise(r=>setTimeout(r,250));}document.querySelector('#subdiv-level-2')?.click();await new Promise(r=>setTimeout(r,800));document.querySelector('#subdiv-levels').scrollIntoView({block:'center'})})()"}
+    - {wait: 3000}
+    - {eval: "document.querySelector('#subdiv-level-2')?.click()"}
+    - {wait: 1500}
+    - {deselect: true}
+    - {select: Cube}
+    - {eval: "window.__stores.inspectorKind.set('selection'); window.__stores.inspectorClose.set(false)"}
+    - {wait: 2500}
+    - {eval: "document.querySelector('#subdiv-levels')?.scrollIntoView({block:'center'})"}
+    - {wait: 800}
+  crop: {selector: 'section:has(#subdiv-levels)', pad: 40}
+  fade: []
+  alt: >-
+    The Inspector's Subdivision section on a box. 1: the level pills, Off and the levels, with one chosen. 2: Apply,
+    which makes the smoothed surface real geometry.
+  caption: Subdivision is a property of the object; the level pills smooth it live, and Apply makes it real.
+  annotate:
+    - {n: 1, at: {selector: '#subdiv-levels'}, shape: box, pad: 4, badge: l, key: 'The **level pills**: **Off**, or how many times the surface is smoothed.'}
+    - {n: 2, at: {selector: '#subdiv-apply'}, shape: box, pad: 4, badge: l, key: '**Apply** turns the smoothed surface into real geometry.'}
+- id: edge-marks-row
+  kind: ui
+  setup:
+    - {create: Cylinder, name: Can, at: [0, 1, 0], keepSelected: true}
+    - {closePanels: true}
+    - eval: >-
+        const s = window.__stores, fe = s.faceEdit, o = window.__docs.byName('Can');
+        fe.enterFaceEdit(o.uuid); fe.setFaceSubmode('edges');
+    - {wait: 1500}
+  crop: {union: [{selector: '#mesh-edit-popup'}, {selector: '#mesh-edit-popup', offset: [110, 0]}], maxHeight: 520}
+  fade: [b]
+  alt: >-
+    The Edit Mesh toolbox on its Edges tab, showing the Marks row. 1: the crease amount. 2: the mark commands for
+    crease, sharp and seam, and the ones that derive marks, sharp by angle, seams from UVs and crease sharp.
+  caption: The Marks row on the Edges tab.
+  annotate:
+    - {n: 1, at: {selector: '#edge-crease-amount'}, shape: box, pad: 3, badge: r, key: 'The **crease** amount: 0 is smooth, 1 a sharp corner.'}
+    - {n: 2, at: {selector: '#edge-sharp-angle'}, shape: box, pad: 3, badge: r, key: '**sharp by angle** marks edges where faces meet at more than 30 degrees; **seams from UVs** and **crease sharp** derive marks the same way.'}
+- id: uv-from-seams
+  kind: ui
+  setup:
+    - {create: 'Box 2 2 2', name: Cube, at: [0, 1, 0], keepSelected: true}
+    - {closePanels: true}
+    - {eval: "window.__stores.uvEditorClose.set(false)"}
+    - {wait: 2000}
+    - {click: '#uv-unwrap'}
+    - {wait: 800}
+  crop: {rect: [540, 580, 380, 270]}
+  fade: []
+  alt: >-
+    The UV editor with the Unwrap menu open. 1: the Unwrap menu. 2: From seams, which cuts at the edges marked as
+    seams in Edit Mesh.
+  caption: Unwrap, From seams.
+  annotate:
+    - {n: 1, at: {selector: '#uv-unwrap'}, shape: box, pad: 3, badge: l, key: 'The **Unwrap** menu.'}
+    - {n: 2, at: {selector: '#uv-unwrap-seams'}, shape: box, pad: 3, badge: r, key: '**From seams** cuts at the edges marked as seams in Edit Mesh.'}

@@ -1765,6 +1765,17 @@
    "app": "1.54.3",
    "shotAt": "2026-11-03T13:15:21.026Z"
   },
+  "img/mesh-editing/edge-marks-row.webp": {
+   "page": "mesh-editing",
+   "kind": "ui",
+   "dpr": 2,
+   "width": 322,
+   "height": 520,
+   "badges": 2,
+   "labels": [],
+   "app": "1.94.1",
+   "shotAt": "2026-12-07T09:14:46.220Z"
+  },
   "img/mesh-editing/edge-tools-slide.webp": {
    "page": "mesh-editing",
    "kind": "ui",
@@ -1829,6 +1840,28 @@
    ],
    "app": "1.65.0",
    "shotAt": "2026-11-11T13:39:50.697Z"
+  },
+  "img/mesh-editing/subdivision-pills.webp": {
+   "page": "mesh-editing",
+   "kind": "ui",
+   "dpr": 2,
+   "width": 345,
+   "height": 281,
+   "badges": 2,
+   "labels": [],
+   "app": "1.94.1",
+   "shotAt": "2026-12-07T09:21:21.956Z"
+  },
+  "img/mesh-editing/uv-from-seams.webp": {
+   "page": "mesh-editing",
+   "kind": "ui",
+   "dpr": 2,
+   "width": 380,
+   "height": 270,
+   "badges": 2,
+   "labels": [],
+   "app": "1.94.1",
+   "shotAt": "2026-12-07T09:21:59.914Z"
   },
   "img/mesh-editing/vertex-tools-bevel.webp": {
    "page": "mesh-editing",

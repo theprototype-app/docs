@@ -1,0 +1,51 @@
+{
+ "id": "subdivision-pills",
+ "spec": "caaf9abe1aa0",
+ "dpr": 2,
+ "shotAt": "2026-12-07T09:21:21.956Z",
+ "app": {
+  "version": "1.94.1",
+  "sha": "7b04326ae"
+ },
+ "uiHits": [
+  "div#inspector.tp-ui",
+  "label.pr-label",
+  "div.tp-ui",
+  "div.flex",
+  "svg.lucide",
+  "button.sec-panel-head",
+  "span.w-20",
+  "div.ui-row",
+  "label#subdiv-uv-smooth-label.it-label",
+  "label#subdiv-cage-only-label.it-label",
+  "button#subdiv-apply.tp-ui",
+  "span.sec-title"
+ ],
+ "width": 690,
+ "height": 562,
+ "crop": {
+  "x": 1095,
+  "y": 404,
+  "w": 345,
+  "h": 281
+ },
+ "cut": [
+  "r"
+ ],
+ "fade": [],
+ "anchors": {
+  "1": {
+   "x": 264,
+   "y": 159.625,
+   "w": 276.625,
+   "h": 52
+  },
+  "2": {
+   "x": 80,
+   "y": 399.625,
+   "w": 582,
+   "h": 64
+  }
+ },
+ "kind": "ui"
+}

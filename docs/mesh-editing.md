@@ -246,6 +246,16 @@ Select the object and open **Subdivision** in the Inspector.
   preference of this device and is not saved with the scene.
 - **Apply** turns the smooth surface into real geometry, as one undo step. Until then the cage is what is stored.
 
+![The Inspector's Subdivision section on a box. 1: the level pills, Off and the levels, with one chosen. 2: Apply, which makes the smoothed surface real geometry.](img/mesh-editing/subdivision-pills.webp){ .shot width="345" height="281" loading=lazy }
+/// caption
+Subdivision is a property of the object; the level pills smooth it live, and Apply makes it real.
+///
+
+<div class="shot-key" markdown>
+1. The **level pills**: **Off**, or how many times the surface is smoothed.
+2. **Apply** turns the smoothed surface into real geometry.
+</div>
+
 A weak device may draw a lower level than the one you set, and a warning line under the pills says so and why. The
 level you set is kept, and a stronger device draws all of it. If frames get slow, the preview lowers itself and the
 auto-quality notice tells you.
@@ -272,10 +282,30 @@ Three shortcuts fill marks in for you:
 
 A crease shows when Subdivision is on.
 
+![The Edit Mesh toolbox on its Edges tab, showing the Marks row. 1: the crease amount. 2: the mark commands for crease, sharp and seam, and the ones that derive marks, sharp by angle, seams from UVs and crease sharp.](img/mesh-editing/edge-marks-row.webp){ .shot .fade-b width="322" height="520" loading=lazy }
+/// caption
+The Marks row on the Edges tab.
+///
+
+<div class="shot-key" markdown>
+1. The **crease** amount: 0 is smooth, 1 a sharp corner.
+2. **sharp by angle** marks edges where faces meet at more than 30 degrees; **seams from UVs** and **crease sharp** derive marks the same way.
+</div>
+
 ### Unwrap from seams
 
 In the [UV editor](uv-editor.md), the **Unwrap** menu has **From seams**. It cuts the mesh at the edges you marked as
 seams and flattens each piece (an island) on its own, so the texture lands where you planned it.
+
+![The UV editor with the Unwrap menu open. 1: the Unwrap menu. 2: From seams, which cuts at the edges marked as seams in Edit Mesh.](img/mesh-editing/uv-from-seams.webp){ .shot width="380" height="270" loading=lazy }
+/// caption
+Unwrap, From seams.
+///
+
+<div class="shot-key" markdown>
+1. The **Unwrap** menu.
+2. **From seams** cuts at the edges marked as seams in Edit Mesh.
+</div>
 
 - With faces picked in Edit Mesh, only those unwrap, and the result is packed into the texture area they had before.
 - A bar shows "Unwrapping island 3 of 12" with a **Cancel** button. The work runs in the background, so you can keep
