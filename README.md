@@ -50,6 +50,17 @@ Builds the site and force-pushes it to `gh-pages`; GitHub Pages serves it within
 or so. Commit your Markdown changes to `docs` as well — `gh-deploy` only touches the built
 output.
 
+## What's new (every app release)
+
+`docs/whats-new.md` and the "What's new" lines on the home page come from the app's `CHANGELOG.md`. After a release:
+
+```
+python tools/whats_new.py ../core/CHANGELOG.md          # write, then commit both pages
+python tools/whats_new.py ../core/CHANGELOG.md --check  # exit 1 if a release is missing
+```
+
+Releases up to 1.92.2 were written by hand and are not regenerated. The deploy runs `--check` and warns.
+
 ## Writing
 
 - One page per feature; the left-hand nav is defined explicitly in `mkdocs.yml`, so a new

@@ -63,6 +63,16 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
+      # What's new is generated from the app's changelog. A release newer than the page is a warning
+      # on the run, never a stopped deploy: the app and the docs release at different moments.
+      - name: Is What's new current?
+        run: |
+          if ! curl -fsSL https://raw.githubusercontent.com/theprototype-app/core/main/CHANGELOG.md -o "$RUNNER_TEMP/CHANGELOG.md"; then
+            echo "::warning::could not fetch the app's CHANGELOG.md; What's new was not checked"
+          elif ! python tools/whats_new.py "$RUNNER_TEMP/CHANGELOG.md" --check; then
+            echo "::warning::What's new is behind: run python tools/whats_new.py <core>/CHANGELOG.md and commit"
+          fi
+
       - name: Configure git identity
         run: |
           git config user.name "github-actions[bot]"
