@@ -35,6 +35,7 @@ nav:
     - Levels of Detail: lod.md
     - Prefabs: prefabs.md
     - Material Presets: materials.md
+    - Material Variants: material-variants.md
     - Architecture: architecture.md
     - Mesh Editing: mesh-editing.md
     - Splines: splines.md
@@ -113,6 +114,7 @@ nav:
         - Set Game State: nodes/setgamestate.md
         - On Game State: nodes/ongamestate.md
         - Set Active Camera: nodes/setcamera.md
+        - Set Variant: nodes/setvariant.md
         - Camera Rig: nodes/camerarig.md
         - Set Look: nodes/setlook.md
         - Start camera: nodes/gamestart.md
@@ -123,6 +125,8 @@ nav:
         - Set Variable: nodes/setvariable.md
         - Get Variable: nodes/getvariable.md
         - Store Value: nodes/storevalue.md
+        - On Page Event: nodes/onpageevent.md
+        - Send to Page: nodes/sendtopage.md
         - Stored Value: nodes/storedvalue.md
         - Announce: nodes/announce.md
         - Game Sound: nodes/gamesound.md
@@ -282,6 +286,7 @@ nav:
     - Publish & Export: publish-export.md
     - Publish your game: publish-your-game.md
     - Share a Game: share-a-game.md
+    - Embed API: embed-api.md
   - VR:
     - VR Guide: vr.md
     - Building in VR: building-in-vr.md
