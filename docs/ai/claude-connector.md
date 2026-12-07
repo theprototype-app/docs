@@ -88,7 +88,7 @@ trees by the fire"*) — it never reads out ids or numbers. Good things to say:
 | Add physics and run the simulation in your tab at its full frame rate, whether you host or joined (your own assistant's **Physics tools** setting is not changed), and make things float or sink in water ([Worlds](agent-world.md#make-things-float-or-sink)) | See anything outside the theprototype tab, or move anyone else's view |
 | Animate a model's named parts, and see where everyone stands and looks, so *"put a tree in front of me"* lands in front of you, in VR too (a look-only connection sees only your own position) | |
 | Ask your tab to join a session from a link you give it: nothing happens until you press **Join** on the card in the tab (see below) | |
-| Write small code behaviours | Do more than you can: a **viewer's** Claude can look but not build, and locked objects stay locked |
+| Write small code behaviours (*since 1.95* a refusal says what to send next; `replace: true` overwrites one of the same name), and wire flow graphs by an object's name (`graph: "box called button"`) | Do more than you can: a **viewer's** Claude can look but not build, and locked objects stay locked |
 | Take a picture of the scene to check its work, and save the open scene as a new version in your Library (see below) | Keep working after you close the tab |
 | Make shapes the basic objects cannot — a vase on a lathe, a rail along a path, an extruded sign, a mesh from its own points — and reshape or model them ([Shapes and modelling](agent-geometry.md)) | Fetch an image from your computer or your local network |
 | Change materials and textures, node shaders, UV mapping and the scene's post effects; a change to the whole scene's look asks you first with **Allow** / **Deny** in the tab ([Materials and looks](agent-look.md)) | |
@@ -96,6 +96,8 @@ trees by the fire"*) — it never reads out ids or numbers. Good things to say:
 | Read the ground and the water under a point (`probe`), and know which camera you look through ([Here, this and you](agent-spatial.md#the-camera-you-look-through)) | |
 | Work with the text files in your Explorer, rename and move any file, open, move and arrange your panels, select things, move your own view and open code for you (it asks first), and open your other scenes ([Your files, your screen and your scenes](your-files-and-screen.md)) | |
 | Read what your screen shows (your selection, the open panels, the Inspector, the Flow editor, the camera) and your Statistics and Profiler numbers, without changing anything | |
+
+*Since 1.95* The tool list the connector sends is about 3 KB shorter (repeated field texts are listed once). Nothing was removed and you do nothing: a tool's full text is still one `what_can_you_do {tool, action}` call away.
 
 **It checks its work** (*since 1.92*). Every edit answers what it changed (`changed`: the counts and the size before and
 after), so Claude can check a result as numbers, and it takes a picture only when the look matters. To check, it can

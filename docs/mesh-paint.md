@@ -53,6 +53,12 @@ If other objects wear the same material, the first stroke asks: **All objects th
 only**. **This object only** gives the object its own copy of the material first, for everyone in the session.
 **Unlink material** in the Inspector now reaches everyone too.
 
+## Painting together
+
+*Since 1.95* A stroke someone else paints on a model shows on your screen right away. On a busy page it could be a second
+late before. Nothing to set. The same holds for [UV painting](uv-editor.md#painting): the next live stroke after a
+commit shows about a frame after it arrives.
+
 ## Meshes without clean UVs
 
 A mesh with no UV map, or with faces that share UV space (a default box paints all six sides from one square), cannot

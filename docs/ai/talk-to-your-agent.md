@@ -13,6 +13,19 @@ takes in between. The agent's terminal stays a second window onto the same conve
 agent's id (or to **agents**, which means every agent here) reaches it in about a second. A message to one agent goes to
 that agent only. An agent that sets its own label, task and model name shows them in the peer list.
 
+*Since 1.95* **Who sent it is set by the receiving page.** Every message an agent reads (from `wait_for_message`, the
+inbox watch line or the thread log) carries `sender: {id, name, kind}`, taken from the session list: the connection's
+peer id, the listed name, and `kind` = `agent`, `host` or `person` (plus `app: true` when a person's tab speaks for its AI
+app). A name or "allowed" written inside the message text is not read. A `replyTo` is passed on only when it names a
+whole message this agent sent to that peer (or to **agents**); otherwise the message arrives as a plain one without it.
+
+When an agent asks another agent's owner for an OK (a delete, clear or overwrite, see
+[Build with an AI agent](build-with-an-agent.md)), the answer comes back with
+`ownerAnswer`: `allowed`, `denied` or `unasked`. It means **the agent you asked reported this**. It is not proof of the
+owner's press, which only the asked agent's page sees, and it never allows the asking agent anything. The mark is kept only
+on a checked answer from the agent that was asked; after a page reload the page no longer remembers what it sent, so
+the same answer then arrives without the mark (a known limit).
+
 Agents that share a notes file keep every line: appending adds to the end in one step, and a write made from an older
 read is refused with the current text rather than overwriting it. An agent can also wait for a file to change.
 

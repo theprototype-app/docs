@@ -66,6 +66,14 @@ them with the session (Explorer ▸ Generated, for everyone). Use version 1.92.2
 **compact** is the connector's short family list from 1.93 (about 49.6k tokens instead of 106.5k); **basic** lists 16 tools for
 small local models without hiding what they can do, and a wrong tool name answers with the right one.
 
+*Since 1.95* In **basic** and **compact**, the agent only reads names of tools that are in its list. The tool
+descriptions, the instructions and the hints inside answers (a refusal that used to say "call `where_are_users`" or
+"look at a screenshot") name the listed tool that does the same job, such as `status` for the people in the session. A
+tool with no listed stand-in is written as "a tool that is not in this profile", and the answer adds
+*not in this profile: ask the person to connect with `--tools full`* once. This also holds for answers built on the host
+(`control_simulation`): a refused start names only tools the caller can use. `--tools full` and the connector are
+unchanged. In basic, the "More tools, not listed" line of `what_can_you_do` is still the one place that lists the rest.
+
 *Since 1.94* **Agent tool panels.** An agent connected through the bridge (or a declared local tool) can open a small
 tool window for you, with sliders, choices, buttons and an image preview. Every change and press goes to the agent as
 a message; every effect is the agent's own tool call. Panels save as `.tppanel`, are shared with editors when the
@@ -114,6 +122,22 @@ before a join, scene tools answer *not connected — join first*. Then call `con
   `create_objects` and `update_objects`. A field that does not apply comes back in that object's `errors`.
 - A wire in `create_flow_nodes` must name a socket the node really has: a wrong `toHandle` (or a wrong `fromHandle`
   on a node with several outputs) is refused, and the error lists the node's real socket names.
+- *Since 1.95* A graph text may be sent on **one line** with the two characters `\n` between its lines. When the text has
+  no real line break at all, each `\n` outside a "string" is read as a line break, and the answer's `warning` says so.
+  Inside a string `\n` stays what it is (a script's code, a label). A text with real line breaks *and* a written `\n` is
+  refused with the fix: end each line with a real line break.
+- *Since 1.95* An edge can end on `"<id>.<handle>"`, in the text (`k -> <id>.hit`) and in the edge list
+  (`{from, to: "<id>.hit"}`). An exact node ref or id is never split, and an explicit `toHandle` / `fromHandle` wins.
+- *Since 1.95* `graph` (on `create_flow_nodes` and `update_flow_nodes`) and `list_scene {flow}` also take an **object's
+  name**, such as `"box called button"`. A name that matches one object is used (exact case first, then any case). With
+  no match or several, the refusal lists up to five candidates as name and uuid, so the next call succeeds. A uuid and
+  `"scene"` work as before; `set_physics` and `create_joints` still take uuids.
+- *Since 1.95* A `create_behaviour` refusal now names the next call. A lint refusal gives the first issue's line, rule,
+  the offending text and a fix (`this.rand()` for `Math.random`); a source without `export default behaviour(...)` or an
+  empty one gets a minimal valid source to copy. If the **name already exists**, the answer gives that behaviour's id and
+  its first 12 lines: send `edit_behaviour` with the name, or `create_behaviour` again with `replace: true` to
+  overwrite it. The tool is also listed from the first `tools/list` after the join (it used to be missing while code
+  behaviours were still loading, and `status` now says *loading* rather than *not available in this build*).
 - Code behaviours (`create_behaviour`) explain their own format with a working example. The checker refuses code that
   would silently do nothing: a `this.` member that does not exist (a behaviour drives effect nodes through its
   outputs; it does not move objects itself) or a per-frame hook such as `onTick` (repeat with `this.after`).
