@@ -233,6 +233,60 @@ times it runs; each level has four times the faces of the last, so start at 1.
 AI agents smooth with the same code: an agent's `create_shape` with subdivide, and its `edit_mesh` smooth subdivide.
 Agents can bisect too (`edit_mesh` bisect, with a point and a direction).
 
+### Subdivision level (a live smooth surface)
+
+Smooth subdivide above changes the mesh for good. **Subdivision** is the other way to get a smooth shape: it is a
+setting on the object, so the mesh you edit stays the simple **cage** and the app draws the smooth surface over it.
+
+Select the object and open **Subdivision** in the Inspector.
+
+- **Levels**: Off, 1, 2 or 3. Each level is one more round of smoothing, and each has four times the faces of the last.
+- **Smooth UVs**: ticked, texture coordinates round off with the surface; unticked, they follow the cage in straight lines.
+- **Cage only while editing**: while you are in Edit Mesh, draw the cage instead of the smooth surface. This is a
+  preference of this device and is not saved with the scene.
+- **Apply** turns the smooth surface into real geometry, as one undo step. Until then the cage is what is stored.
+
+A weak device may draw a lower level than the one you set, and a warning line under the pills says so and why. The
+level you set is kept, and a stronger device draws all of it. If frames get slow, the preview lowers itself and the
+auto-quality notice tells you.
+
+### Edge marks: crease, sharp and seam
+
+On the **Edges** tab, the **Marks** row puts a note on the selected edges. Three kinds, each with its own colour in the
+viewport:
+
+| Mark | What it does | Buttons |
+|---|---|---|
+| **Crease** | Holds the edge when the surface is subdivided. 0 is smooth, 1 is a sharp corner. | **crease** (uses the amount slider next to it), **uncrease** |
+| **Sharp** | Splits the shading along the edge, so a hard edge stays hard at any subdivision level. | **sharp**, **unsharp** |
+| **Seam** | Where an unwrap cuts the UVs. | **seam**, **unseam** |
+
+To find marks again, **creased**, **sharp** and **seam** under *Select* pick every edge that carries that mark.
+
+Three shortcuts fill marks in for you:
+
+- **sharp by angle** marks sharp where two faces meet at more than 30 degrees. It works on the selected edges, or on
+  the whole mesh when none are picked.
+- **seams from UVs** marks a seam wherever two UV islands meet.
+- **crease sharp** gives every sharp edge a full crease.
+
+Marks are saved with the mesh and follow it through edits. The crease shows when Subdivision is on.
+
+### Unwrap from seams
+
+In the [UV editor](uv-editor.md), the **Unwrap** menu has **From seams**. It cuts the mesh at the edges you marked as
+seams and flattens each piece (an island) on its own, so the texture lands where you planned it.
+
+- With faces picked in Edit Mesh, only those unwrap, and the result is packed into the texture area they had before.
+- A bar shows "Unwrapping island 3 of 12" with a **Cancel** button. The work runs in the background, so you can keep
+  looking around.
+- An island that cannot flatten (a closed piece with no cut, a tube, or one that is too big) keeps its old
+  coordinates, and a message says which and why. Add a seam to open it and run the unwrap again.
+
+AI agents reach all of this through `edit_mesh`: the `subdivision` operation sets the level, `crease` and `mark` put
+marks on edges, `derive_marks` fills them in, and a `select` with `marked` ("crease", "sharp" or "seam") picks the
+marked edges.
+
 ### Solidify
 
 **Solidify** gives the selected surface thickness: a copy behind it plus a rim joining the two. A positive **thickness**
