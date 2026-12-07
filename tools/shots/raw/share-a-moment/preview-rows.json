@@ -1,0 +1,60 @@
+{
+ "id": "preview-rows",
+ "spec": "06071e72b4f7",
+ "dpr": 2,
+ "shotAt": "2026-12-07T09:36:35.352Z",
+ "app": {
+  "version": "1.94.1",
+  "sha": "7b04326ae"
+ },
+ "uiHits": [
+  "div.md-body",
+  "div#moment-dialog.mo-wrap",
+  "div.mo-row",
+  "span.svelte-nghfhh",
+  "div#moment-quality-line.mo-dim",
+  "div#moment-logo-advice.mo-dim",
+  "button#moment-format-gif.seg-opt",
+  "button#moment-quality-small.seg-opt",
+  "button#moment-logo-small.tp-ui",
+  "span.svelte-1nmob83",
+  "button#moment-format-mp4.seg-opt",
+  "button#moment-quality-standard.seg-opt"
+ ],
+ "width": 1376,
+ "height": 392,
+ "crop": {
+  "x": 130,
+  "y": 622,
+  "w": 688,
+  "h": 196
+ },
+ "cut": [
+  "l",
+  "r",
+  "t",
+  "b"
+ ],
+ "fade": [],
+ "anchors": {
+  "1": {
+   "x": 150,
+   "y": 111,
+   "w": 423.28125,
+   "h": 76
+  },
+  "2": {
+   "x": 22,
+   "y": 208,
+   "w": 236,
+   "h": 40
+  },
+  "3": {
+   "x": 150,
+   "y": 266,
+   "w": 578.65625,
+   "h": 64
+  }
+ },
+ "kind": "ui"
+}

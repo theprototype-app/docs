@@ -60,6 +60,15 @@ on purpose.
 - It needs no **Recording the last 10 s** setting. The record button is a person's button: the connected AI cannot
   press it.
 
+![The Play bar while a take is recording. 1: the record button, a red square with the time so far, beside the stop button.](img/share-a-moment/record-button.webp){ .shot width="440" height="90" loading=lazy }
+/// caption
+A take running: the record button in the Play bar shows the time so far.
+///
+
+<div class="shot-key" markdown>
+1. The **record** button: press it to start a take, again to stop; it shows the time so far.
+</div>
+
 ## Quality, logo and sound
 
 In the preview:
@@ -73,6 +82,17 @@ In the preview:
   theprototype.app. **Remove logo** takes it off.
 - **Scene sound**: on by default for MP4; a GIF has none.
 - A GIF is **20 seconds** at most: for a longer clip, shorten the trim or pick MP4.
+
+![The preview's lower part after a take. 1: Quality, with Small, Standard and High. 2: the line saying what the file will be. 3: Logo, with Small logo, Big label and Remove logo.](img/share-a-moment/preview-rows.webp){ .shot width="688" height="196" loading=lazy }
+/// caption
+The preview after a take: Quality and Logo, with what the file will be.
+///
+
+<div class="shot-key" markdown>
+1. **Quality**: **Small**, **Standard** or **High**.
+2. A line says what the file will be: its size and frame rate.
+3. **Logo**: **Small logo**, **Big label** or **Remove logo**.
+</div>
 
 ## What is recorded, and when
 
