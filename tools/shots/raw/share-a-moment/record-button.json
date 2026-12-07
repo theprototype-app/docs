@@ -1,0 +1,41 @@
+{
+ "id": "record-button",
+ "spec": "570f34392179",
+ "dpr": 2,
+ "shotAt": "2026-12-07T09:33:31.359Z",
+ "app": {
+  "version": "1.94.1",
+  "sha": "7b04326ae"
+ },
+ "uiHits": [
+  "button#moment-share-record.moment-btn",
+  "span.rec-mark",
+  "span.moment-wrap",
+  "span#moment-share-record-time.rec-time",
+  "button#play-banner-stop.pb-stop",
+  "svg.lucide"
+ ],
+ "width": 880,
+ "height": 180,
+ "crop": {
+  "x": 500,
+  "y": 0,
+  "w": 440,
+  "h": 90
+ },
+ "cut": [
+  "l",
+  "r",
+  "b"
+ ],
+ "fade": [],
+ "anchors": {
+  "1": {
+   "x": 529.25,
+   "y": 34,
+   "w": 134.40625,
+   "h": 68
+  }
+ },
+ "kind": "ui"
+}

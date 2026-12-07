@@ -129,3 +129,70 @@ shots:
     annotate:
       - {n: 1, at: {selector: '.tl-lane[data-track-id="tr-zoom"] .tl-key:nth-child(6)'}, shape: circle, label: key, badge: t, key: 'A **key**: the value the take recorded at that moment.'}
       - {n: 2, at: {selector: '[data-track-menu="tr-zoom"]'}, shape: box, badge: r, key: 'The track menu (**…**) has **Smooth keys**.'}
+  # 1.95 shots (docs-195-shots): video, title and caption lanes; the Captions menu. The sequence is built through the
+  # sequences API with named clips (no media), so the lanes show what the Cut tracks look like.
+  - id: film-lanes
+    kind: ui
+    scene:
+      - eval: >-
+          (async () => { const S = window.__stores; S.objectActions.applySelectionSet([], false);
+          const Q = S.sequences; const id = Q.createSequence('Short film'); Q.updateSequence(id, {duration: 8});
+          const v = Q.addTrack(id, 'video'), ti = Q.addTrack(id, 'title'), ca = Q.addTrack(id, 'caption');
+          Q.addItem(id, v, {t: 0, dur: 4, name: 'Beach.mp4', media: 'video', srcDur: 6, fit: 'fill'});
+          Q.addItem(id, v, {t: 3.5, dur: 4, name: 'Dunes.mp4', media: 'video', srcDur: 6, fit: 'fill', trans: {kind: 'crossfade', dur: 0.5}});
+          Q.addItem(id, ti, {t: 0.5, dur: 3, text: 'The Long Way Home', sub: 'A short film', preset: 'title', trans: {kind: 'fade', dur: 0.6}});
+          Q.addItem(id, ca, {t: 4, dur: 2.5, text: 'We walked until dark.'}); })()
+      - {wait: 800}
+      - {eval: "window.__stores.dockMenu.setDockViewShown('timeline', true)"}
+      - {wait: 1500}
+      - {click: '#timeline-fit'}
+      - {wait: 800}
+      - {eval: "document.querySelectorAll('.tl-root .ws-root > [data-ws-primary-toggle][aria-expanded=\"true\"], .tl-root .ws-root > [data-ws-secondary-toggle][aria-expanded=\"true\"]').forEach((b) => b.click())"}
+      - {wait: 600}
+      - {click: '#timeline-fit'}
+      - {wait: 600}
+    caption: 'A short film: a video lane with a crossfade into the second clip, a title lane and a captions lane.'
+    alt: >-
+      The Timeline with three lanes. 1: the Video lane, two clips overlapping where the second one crosses in. 2: the
+      Title lane, a title that fades in. 3: the Captions lane with one subtitle cue.
+    setup: []
+    crop: {rect: [10, 530, 660, 215]}
+    fade: []
+    annotate:
+      - {n: 1, at: {selector: '.tl-item[title^="Dunes"]'}, shape: box, pad: 2, badge: t, key: 'A **Video** lane: the second clip **crossfades** in over the first.'}
+      - {n: 2, at: {selector: '.tl-item[title^="The Long"]'}, shape: box, pad: 2, badge: l, key: 'A **Title** lane: the title fades in.'}
+      - {n: 3, at: {selector: '.tl-item[title^="We walked"]'}, shape: box, pad: 2, badge: r, key: 'A **Captions** lane: one subtitle cue.'}
+  - id: captions-menu
+    kind: ui
+    scene:
+      - eval: >-
+          (async () => { const S = window.__stores; S.objectActions.applySelectionSet([], false);
+          const Q = S.sequences; const id = Q.createSequence('Short film'); Q.updateSequence(id, {duration: 8});
+          const v = Q.addTrack(id, 'video'), ti = Q.addTrack(id, 'title'), ca = Q.addTrack(id, 'caption');
+          Q.addItem(id, v, {t: 0, dur: 4, name: 'Beach.mp4', media: 'video', srcDur: 6, fit: 'fill'});
+          Q.addItem(id, v, {t: 3.5, dur: 4, name: 'Dunes.mp4', media: 'video', srcDur: 6, fit: 'fill', trans: {kind: 'crossfade', dur: 0.5}});
+          Q.addItem(id, ti, {t: 0.5, dur: 3, text: 'The Long Way Home', sub: 'A short film', preset: 'title', trans: {kind: 'fade', dur: 0.6}});
+          Q.addItem(id, ca, {t: 4, dur: 2.5, text: 'We walked until dark.'}); })()
+      - {wait: 800}
+      - {eval: "window.__stores.dockMenu.setDockViewShown('timeline', true)"}
+      - {wait: 1500}
+      - {click: '#timeline-fit'}
+      - {wait: 800}
+      - {eval: "document.querySelectorAll('.tl-root .ws-root > [data-ws-primary-toggle][aria-expanded=\"true\"], .tl-root .ws-root > [data-ws-secondary-toggle][aria-expanded=\"true\"]').forEach((b) => b.click())"}
+      - {wait: 600}
+      - {click: '#timeline-fit'}
+      - {wait: 600}
+    caption: 'A captions track''s menu: Captions has import, export and speech captioning.'
+    alt: >-
+      The track menu of a Captions lane, with the Captions submenu open. 1: Export .vtt, with Export .srt and Import .srt / .vtt beside it. 2: Caption the speech in
+      audio clips.
+    setup:
+      - {click: 'button[title="Track menu"] >> nth=2'}
+      - {wait: 600}
+      - {click: 'div.cursor-pointer:has-text("Captions")'}
+      - {wait: 800}
+    crop: {rect: [160, 612, 520, 226]}
+    fade: []
+    annotate:
+      - {n: 1, at: {text: Export .vtt}, shape: box, pad: 3, badge: r, key: '**Export .vtt** and **Export .srt** write the track out as a subtitle file; above them, **Import .srt / .vtt** reads one in.'}
+      - {n: 2, at: {text: Caption the speech in audio clips}, shape: box, pad: 3, badge: r, key: '**Caption the speech in audio clips** writes the words onto a new captions track.'}

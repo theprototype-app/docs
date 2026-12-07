@@ -1,0 +1,49 @@
+# docs/share-a-moment.md (1.95): the take record button in Play, and the preview's Quality and Logo rows.
+# Shoot: node tools/shots/shoot.cjs share-a-moment        Re-annotate: node tools/shots/annotate.cjs share-a-moment
+page: share-a-moment
+defaults:
+  device: desktop
+  theme: dark
+  dpr: 2
+  format: webp
+  storage: {'moment:record': '0'}
+  scene:
+    - {create: Box, name: Crate, at: [0, 0.8, 0], scale: 1.6, color: '#c9a26b'}
+    - {create: Sphere, name: Ball, at: [-2.3, 0.8, 0.9], scale: 0.8, color: '#6c8cd5'}
+    - {camera: {pos: [7.4, 4.6, 9], target: [0.1, 0.9, 0]}}
+shots:
+  - id: record-button
+    kind: ui
+    caption: 'A take running: the record button in the Play bar shows the time so far.'
+    alt: >-
+      The Play bar while a take is recording. 1: the record button, a red square with the time so far, beside
+      the stop button.
+    setup:
+      - {eval: "window.__stores.playMode.requestPlay()"}
+      - {wait: 5000}
+      - {click: '#moment-share-record'}
+      - {wait: 5500}
+    crop: {rect: [500, 0, 440, 90]}
+    fade: []
+    annotate:
+      - {n: 1, at: {selector: '#moment-share-record'}, shape: box, pad: 4, badge: b, key: 'The **record** button: press it to start a take, again to stop; it shows the time so far.'}
+  - id: preview-rows
+    kind: ui
+    caption: 'The preview after a take: Quality and Logo, with what the file will be.'
+    alt: >-
+      The preview's lower part after a take. 1: Quality, with Small, Standard and High. 2: the line saying what the file
+      will be. 3: Logo, with Small logo, Big label and Remove logo.
+    setup:
+      - {eval: "window.__stores.playMode.requestPlay()"}
+      - {wait: 5000}
+      - {click: '#moment-share-record'}
+      - {wait: 5500}
+      - {key: 'Shift+F8'}
+      - {eval: "(async()=>{for(let i=0;i<80&&!document.querySelector('#moment-quality');i++)await new Promise(r=>setTimeout(r,250))})()"}
+      - {wait: 4000}
+    crop: {rect: [130, 622, 688, 196]}
+    fade: []
+    annotate:
+      - {n: 1, at: {selector: '#moment-quality'}, shape: box, pad: 3, badge: r, key: '**Quality**: **Small**, **Standard** or **High**.'}
+      - {n: 2, at: {rect: [141, 726, 118, 20]}, shape: box, pad: 3, badge: r, key: 'A line says what the file will be: its size and frame rate.'}
+      - {n: 3, at: {selector: '#moment-logo'}, shape: box, pad: 3, badge: r, key: '**Logo**: **Small logo**, **Big label** or **Remove logo**.'}

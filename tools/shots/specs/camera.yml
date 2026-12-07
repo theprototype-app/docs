@@ -131,3 +131,23 @@ shots:
     - wait: 800
     crop: {selector: '#env-hdri', pad: 10}
     fade: []
+
+  # 1.95: Film look on a selected camera (depth of field, focus, letterbox)
+  - id: film-look
+    kind: ui
+    caption: 'A camera''s Film look: depth of field, what stays in focus, and the letterbox.'
+    alt: >-
+      The Inspector's Film look section for a camera. 1: the depth of field switch. 2: Focus on, the choice of what
+      stays sharp. 3: the Letterbox presets.
+    setup:
+      - {create: Camera, name: Cam, at: [-2, 2, 6], keepSelected: true}
+      - {eval: "window.__stores.inspectorKind.set('selection'); window.__stores.inspectorClose.set(false)"}
+      - {eval: "(async()=>{for(let i=0;i<60&&!document.querySelector('#film-dof');i++){document.querySelector('.sec-panel-head')?.scrollIntoView();document.querySelector('#film-look')?.scrollIntoView({block:'center'});await new Promise(r=>setTimeout(r,250));}document.querySelector('#film-dof').click()})()"}
+      - {wait: 800}
+      - {eval: "document.querySelector('#film-look')?.scrollIntoView({block: 'center'})"}
+      - {wait: 600}
+    crop: {selector: 'section.tp-ui:has(#film-look)', pad: 46}
+    annotate:
+      - {n: 1, at: {text: Depth of field, find: 'span,label,div'}, shape: box, pad: 4, badge: l, key: 'The **Depth of field** switch.'}
+      - {n: 2, at: {selector: '#film-focus-label'}, shape: box, pad: 4, badge: l, key: '**Focus on**: a distance or a target.'}
+      - {n: 3, at: {selector: '#film-matte-label'}, shape: box, pad: 4, badge: l, key: '**Letterbox** presets.'}

@@ -279,6 +279,17 @@
    "app": "1.63.0",
    "shotAt": "2026-11-10T04:13:18.323Z"
   },
+  "img/camera/film-look.webp": {
+   "page": "camera",
+   "kind": "ui",
+   "dpr": 2,
+   "width": 351,
+   "height": 495,
+   "badges": 3,
+   "labels": [],
+   "app": "1.94.1",
+   "shotAt": "2026-12-07T09:12:42.443Z"
+  },
   "img/camera/grid-and-lights.webp": {
    "page": "camera",
    "kind": "view",
@@ -1754,6 +1765,17 @@
    "app": "1.54.3",
    "shotAt": "2026-11-03T13:15:21.026Z"
   },
+  "img/mesh-editing/edge-marks-row.webp": {
+   "page": "mesh-editing",
+   "kind": "ui",
+   "dpr": 2,
+   "width": 322,
+   "height": 520,
+   "badges": 2,
+   "labels": [],
+   "app": "1.94.1",
+   "shotAt": "2026-12-07T09:14:46.220Z"
+  },
   "img/mesh-editing/edge-tools-slide.webp": {
    "page": "mesh-editing",
    "kind": "ui",
@@ -1818,6 +1840,28 @@
    ],
    "app": "1.65.0",
    "shotAt": "2026-11-11T13:39:50.697Z"
+  },
+  "img/mesh-editing/subdivision-pills.webp": {
+   "page": "mesh-editing",
+   "kind": "ui",
+   "dpr": 2,
+   "width": 345,
+   "height": 281,
+   "badges": 2,
+   "labels": [],
+   "app": "1.94.1",
+   "shotAt": "2026-12-07T09:21:21.956Z"
+  },
+  "img/mesh-editing/uv-from-seams.webp": {
+   "page": "mesh-editing",
+   "kind": "ui",
+   "dpr": 2,
+   "width": 380,
+   "height": 270,
+   "badges": 2,
+   "labels": [],
+   "app": "1.94.1",
+   "shotAt": "2026-12-07T09:21:59.914Z"
   },
   "img/mesh-editing/vertex-tools-bevel.webp": {
    "page": "mesh-editing",
@@ -2738,6 +2782,28 @@
    "app": "1.63.0",
    "shotAt": "2026-11-10T14:44:42.761Z"
   },
+  "img/share-a-moment/preview-rows.webp": {
+   "page": "share-a-moment",
+   "kind": "ui",
+   "dpr": 2,
+   "width": 688,
+   "height": 196,
+   "badges": 3,
+   "labels": [],
+   "app": "1.94.1",
+   "shotAt": "2026-12-07T09:36:35.352Z"
+  },
+  "img/share-a-moment/record-button.webp": {
+   "page": "share-a-moment",
+   "kind": "ui",
+   "dpr": 2,
+   "width": 440,
+   "height": 90,
+   "badges": 1,
+   "labels": [],
+   "app": "1.94.1",
+   "shotAt": "2026-12-07T09:33:31.359Z"
+  },
   "img/simulation/fluid-tank-drops.webp": {
    "page": "simulation",
    "kind": "view",
@@ -2885,6 +2951,28 @@
    "app": "1.71.0",
    "shotAt": "2026-11-21T16:25:38.606Z"
   },
+  "img/timeline/captions-menu.webp": {
+   "page": "timeline",
+   "kind": "ui",
+   "dpr": 2,
+   "width": 520,
+   "height": 226,
+   "badges": 2,
+   "labels": [],
+   "app": "1.94.1",
+   "shotAt": "2026-12-07T09:31:20.775Z"
+  },
+  "img/timeline/film-lanes.webp": {
+   "page": "timeline",
+   "kind": "ui",
+   "dpr": 2,
+   "width": 660,
+   "height": 215,
+   "badges": 3,
+   "labels": [],
+   "app": "1.94.1",
+   "shotAt": "2026-12-07T09:26:53.351Z"
+  },
   "img/timeline/phone-sheet.webp": {
    "page": "timeline",
    "kind": "ui",
@@ -2962,6 +3050,17 @@
    ],
    "app": "1.65.0",
    "shotAt": "2026-11-11T14:09:57.347Z"
+  },
+  "img/touch-controls/settings-rows.webp": {
+   "page": "touch-controls",
+   "kind": "ui",
+   "dpr": 2,
+   "width": 688,
+   "height": 400,
+   "badges": 3,
+   "labels": [],
+   "app": "1.94.1",
+   "shotAt": "2026-12-07T09:24:27.212Z"
   },
   "img/touch-controls/sky-run-phone.webp": {
    "page": "touch-controls",

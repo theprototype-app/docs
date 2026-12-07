@@ -1,0 +1,53 @@
+{
+ "id": "edge-marks-row",
+ "spec": "c741446dde19",
+ "dpr": 2,
+ "shotAt": "2026-12-07T09:14:46.220Z",
+ "app": {
+  "version": "1.94.1",
+  "sha": "7b04326ae"
+ },
+ "uiHits": [
+  "div.toolbox-header",
+  "div.tbx-tabs",
+  "div.toolbox-body",
+  "button#mesh-mode-vertices.tbx-tab",
+  "button#mesh-sel-eloop.tbx-cmd",
+  "button#mesh-sel-einvert.tbx-cmd",
+  "button#edge-move.tbx-btn",
+  "button#mesh-op-shear.tbx-btn",
+  "button#edge-delete.tbx-btn",
+  "span.tbx-label",
+  "button#edge-crease.tbx-cmd",
+  "button#edge-sharp.tbx-cmd"
+ ],
+ "width": 644,
+ "height": 1040,
+ "crop": {
+  "x": 12,
+  "y": 60,
+  "w": 322,
+  "h": 520
+ },
+ "cut": [
+  "b"
+ ],
+ "fade": [
+  "b"
+ ],
+ "anchors": {
+  "1": {
+   "x": 119.0625,
+   "y": 598,
+   "w": 196.9375,
+   "h": 40.8125
+  },
+  "2": {
+   "x": 18,
+   "y": 877.375,
+   "w": 182.34375,
+   "h": 37.3125
+  }
+ },
+ "kind": "ui"
+}
