@@ -3936,7 +3936,7 @@ get an email when a new device signs in, block people, and delete the account wh
 
 !!! info "On theprototype.app"
     Everything on this page is part of the hosted theprototype.app, where you can sign in. The open-source build has
-    no accounts, so it has none of it. The site's [privacy page](https://theprototype.app/privacy) says what is kept
+    no accounts, so it has none of it, except [your settings](#back-up-and-move-your-settings). The site's [privacy page](https://theprototype.app/privacy) says what is kept
     and for how long.
 
 !!! info "New in 1.76"
@@ -4051,6 +4051,51 @@ block** for that session instead, and see [Blocking a guest](https://docs.thepro
 Someone signed out joins under your room's guest rules.
 
 Only you can see your list. Unblocking deletes the entry, and deleting either account deletes it too.
+
+## Back up and move your settings
+
+**Settings ▸ Account ▸ Your settings** saves every setting of the app to one `.json` file, and loads it again: to keep
+a backup, or to set up another computer, browser or headset the way you like it. This works in every build, the
+open-source one too, and needs no account.
+
+!!! info "New in 1.96"
+    Export settings, Import settings and Undo import.
+
+### Export settings
+
+Press **Export…**, then **Export**. The file (`theprototype-settings-<date>.json`) holds the app version, the date and
+each part of Settings: interface, accessibility, controls, touch controls, shortcuts, scene and editing, Explorer,
+import and export defaults, VR, AI, connection, and this device's graphics quality, audio devices and window places.
+
+**Your keys are left out** unless you add them. The file only notes that a key existed, so you know to enter it again.
+To take them along, turn on **Include keys** and choose:
+
+- **Protect with a password** (recommended). The keys are encrypted in the file; the password is not stored anywhere,
+  so without it they cannot be read. Use at least 8 characters.
+- **Plain text**. Anyone with this file can use your keys and spend your credits. Keep such a file private.
+
+Some things are never in the file, whatever you choose: your sign-in, invite links, session and guest ids, AI apps you
+connected and what you allowed them, and your privacy answers (error reports, Hide my IP). Each device asks for those
+itself. Scenes, files and checkpoints are not settings either; [save or export the project](https://docs.theprototype.app/saving.md) for those.
+
+### Import settings
+
+Press **Import…** and pick a settings file. Before anything changes you see each part of the file: how many settings it
+has, how many would change, the AI and 3D providers in it, and whether it carries keys (never the keys themselves).
+
+- Tick the parts you want. The parts that belong to one device (graphics quality, microphone and headphones, window
+  places) start unticked, because another device usually needs its own.
+- **Merge** (the default) changes what the file has and keeps the rest. **Replace** puts every setting of a ticked part
+  that the file lacks back to its default.
+- If the keys in the file are protected, type the password. A wrong password says so and changes nothing.
+- A file from a newer version of the app imports what this version knows and tells you what it skipped.
+
+Press **Import and reload**. The app reloads with the new settings.
+
+### Undo import
+
+Your settings from before the import are kept on this device. **Undo import** on the notice after the reload, or in
+**Settings ▸ Account ▸ Your settings**, puts them back in one click.
 
 
 ---
