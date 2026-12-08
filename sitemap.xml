@@ -117,6 +117,10 @@
          <lastmod>2026-12-08</lastmod>
     </url>
     <url>
+         <loc>https://docs.theprototype.app/deform/</loc>
+         <lastmod>2026-12-08</lastmod>
+    </url>
+    <url>
          <loc>https://docs.theprototype.app/edit-in-blender/</loc>
          <lastmod>2026-12-08</lastmod>
     </url>
@@ -489,6 +493,10 @@
          <lastmod>2026-12-08</lastmod>
     </url>
     <url>
+         <loc>https://docs.theprototype.app/walking/</loc>
+         <lastmod>2026-12-08</lastmod>
+    </url>
+    <url>
          <loc>https://docs.theprototype.app/water/</loc>
          <lastmod>2026-12-08</lastmod>
     </url>
@@ -534,6 +542,10 @@
     </url>
     <url>
          <loc>https://docs.theprototype.app/ai/build-with-an-agent/</loc>
+         <lastmod>2026-12-08</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.theprototype.app/ai/chat/</loc>
          <lastmod>2026-12-08</lastmod>
     </url>
     <url>
@@ -1074,6 +1086,10 @@
     </url>
     <url>
          <loc>https://docs.theprototype.app/nodes/setcolor/</loc>
+         <lastmod>2026-12-08</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.theprototype.app/nodes/setform/</loc>
          <lastmod>2026-12-08</lastmod>
     </url>
     <url>

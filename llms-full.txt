@@ -7812,6 +7812,76 @@ Edit Mesh may ask you to try again in a moment while the mesh tools finish loadi
 
 ---
 
+Source: https://docs.theprototype.app/deform/ (Markdown: https://docs.theprototype.app/deform.md)
+
+# Deform
+
+*Since 1.97.* Deform bends, squashes or twists an object **without editing its mesh**. A box of control points (a
+*lattice*) sits around the object; moving a point pulls the surface near it. It works on a shape, a group, and an
+imported or animated model.
+
+The wireframe view, the selection outline, shadows, clicking on the object, **Frame** and array copies all follow the
+bent shape, also on a subdivided object. Physics colliders keep the undeformed shape until you apply it.
+
+## Add a deform
+
+1. Select one object.
+2. In the [Inspector](https://docs.theprototype.app/interface.md), open **Deform** and press **Add deform**. The object gets a lattice of
+   3 × 3 × 3 points. Nothing moves yet.
+
+Lights, decals and splats have no Deform section. For anything else that cannot be bent, the section says why.
+
+![The Inspector's Deform section: points per axis, Smooth, the preset shapes with Twist chosen, amount and axis, the Edit points, Reset, Apply and Remove buttons, and the Forms list.](https://docs.theprototype.app/img/deform/deform-section.webp)
+*Figure: Inspector ▸ Deform on a box twisted with the Twist preset.*
+| Control | What it does |
+|---|---|
+| **Points X / Y / Z** | 2 to 5 control points along each axis. More points give finer control; the shape is kept. |
+| **Smooth** | On: one smooth curve through the points. Off: straight between neighbours. |
+| **Preset shape** | **Squash**, **Stretch**, **Bend**, **Twist**, **Taper** or **Skew** |
+| **Amount** | How strong the preset is: 0.3 is 30 % of the size; for bend and twist, 1 is a quarter turn |
+| **Axis** | The axis the preset works along |
+| **Edit points** | Shows the control points. Click or tap a dot, then drag the gizmo. One drag is one undo step. **Done** closes it. |
+| **Reset** | Every point back to rest. Saved forms are kept. |
+| **Apply** | Turns the bent shape into the mesh and removes the lattice, as one undo step, for everyone in the session |
+| **Remove** | Takes the lattice off; the mesh is as it was |
+
+An animated model cannot be applied, because the scene keeps its original file. Its deform stays live.
+
+## Forms
+
+A **form** is a shape saved under a name, such as *squashed* or *open*. Every lattice has the form **rest**, the
+undeformed shape.
+
+1. Shape the object, type a name under **Forms** and press **Save form**. Saving under an existing name replaces it.
+2. Press a form's name to blend to it. **Blend** sets the seconds (0 is at once) and **Easing** how the blend speeds up
+   and slows down.
+3. The pencil renames a form, the bin deletes it.
+
+Timeline keys that use a form's old name stop moving it after a rename.
+
+## Forms on the timeline
+
+The [timeline](https://docs.theprototype.app/timeline.md) of a deformed object offers a row for each saved form (how strongly the form is on) and
+X / Y / Z rows for control points you have moved or picked. With **REC** on, letting go of a control point writes a key.
+
+In a flow graph, the [Set form](https://docs.theprototype.app/nodes/setform.md) node blends an object to a form when a pulse arrives.
+
+## With an AI
+
+A [connected AI](https://docs.theprototype.app/ai/build-with-an-agent.md) can add a deform, shape it, save and blend forms, and key them on the timeline. It can
+give position keys as places in the scene (the default) or as offsets from where the object stands.
+
+## Older versions
+
+- **In a session:** someone on 1.96 or older joins and works as usual, but sees the plain mesh and does not see your
+  lattice edits. Their copy keeps the lattice and saves it back untouched. While they are connected the section says so,
+  and **Apply** waits until everyone is on 1.97.
+- **In files:** 1.96 and older open a scene with a deformed object, draw the plain mesh and save the lattice back
+  untouched.
+
+
+---
+
 Source: https://docs.theprototype.app/splines/ (Markdown: https://docs.theprototype.app/splines.md)
 
 # Splines
@@ -10341,6 +10411,7 @@ A **clip** owns a length, a loop mode (*once*, *loop* or *ping-pong*) and any nu
 | **Look** | `opacity`, `color.r/g/b`, `metalness`, `roughness`, `Emission` |
 | **Lights** | `light.intensity` |
 | **Camera** | **Field of view** (`camera.fov`, in degrees) — on a perspective [camera object](https://docs.theprototype.app/camera.md#camera-objects); *new in 1.59* |
+| **Deform** | a row per saved [form](https://docs.theprototype.app/deform.md#forms) (how strongly it is on) and X / Y / Z rows for control points you picked or moved, on a deformed object; *since 1.97* |
 
 A **key** is a value at a time. Click a channel row at the playhead to add one; drag it to move it; <kbd>Del</kbd> removes the selection. Whatever you change — adding a channel, typing a value, retiming, moving a marker — the object re-poses straight away, so you see the result without touching the timeline.
 
@@ -10430,6 +10501,8 @@ menu on a desktop). Tool rows that do not fit scroll sideways.
 ## Auto-key
 
 Switch **Auto-key** on and posing the object records it: drag the gizmo or type a number in the properties panel and a key lands at the playhead, creating the channel if it does not exist yet. Switch it off and the object goes back to being just an object.
+
+On a [deformed](https://docs.theprototype.app/deform.md) object, letting go of a control point writes its keys too (*since 1.97*).
 
 Material edits count as posing. Pick a colour, drag Roughness or Metalness, change Emission — the key lands as you make the change, so you can work entirely in the properties panel and watch the channels appear.
 
@@ -11690,6 +11763,8 @@ Only dynamic objects can be picked up, objects another peer has locked are refus
 | Players of the published game can share moments | off by default; when on, players of the published game (play link, embed, export) can [share a moment](https://docs.theprototype.app/share-a-moment.md) — the last 10 s as a GIF or MP4. In the editor everyone can. Since 1.68 |
 | Playing banner | while you play, a small bar at the top says *Playing · Press Esc to stop* (with a Stop button). **Show** (default), **Hide** (also on a phone), or **Custom** — your own words, up to 80 characters. In a game it says *Press Esc for the menu* and the game's **Menu · Esc** button stays. Since 1.30 |
 | Spawn point | where desktop play starts. **Set to the view's focus** stores the point the view orbits around, facing the way the camera looks at it; **Clear** removes it |
+
+For gravity, jumps and what blocks you, see [walking in Play](https://docs.theprototype.app/walking.md).
 
 A module can override these for its own world by publishing them on its scene group.
 
@@ -16259,6 +16334,7 @@ node with code (Script, Behaviour, a module's node) opens that code — see
 | [**Camera Rig**](https://docs.theprototype.app/nodes/camerarig.md) | Moves a camera object: it follows the target at an offset and/or turns to look at it, with damping (seconds of lag). Wire it into an Object Selector that picks a camera. It never moves the editor view or another player's view - look through the camera (Set Active Camera) to see it. |
 | **Camera Follow 2D** | The 2D camera: moves a camera object in x and y after the target, with a dead zone (the target moves freely inside it), damping (seconds of lag), an offset and optional bounds that keep the view inside the level; its depth (z) never changes. Wire it into an Object Selector that picks a camera, and look through that camera (Set Active Camera). Each player's view follows on its own. |
 | [**Set Look**](https://docs.theprototype.app/nodes/setlook.md) | Switches a camera's look (its post-processing) on or off when a pulse arrives, and by default looks through that camera too. |
+| [**Set form**](https://docs.theprototype.app/nodes/setform.md) | Blends a [deformed](https://docs.theprototype.app/deform.md) object to one of its saved forms when a pulse arrives. Since 1.97. |
 | [**Start camera**](https://docs.theprototype.app/nodes/gamestart.md) | Start camera: the camera every player looks through when the game state becomes playing (a late joiner too). A setting, not an event - it never pulses; use On Play start or On Game State to react. |
 | [**On Play start**](https://docs.theprototype.app/nodes/onplaystart.md) | Fires once when Play begins - by default when the first player presses Play (every peer pulses), or with who: me when you press Play. The place to reset the score, spawn the gems and arm timers. |
 | [**On Play stop**](https://docs.theprototype.app/nodes/onplaystop.md) | Fires once when Play ends - by default when the last player leaves Play (every peer pulses), or with who: me when you leave. |
@@ -17511,6 +17587,38 @@ once, and suggests a [Set Active Camera](https://docs.theprototype.app/nodes/set
 A dream sequence: an [On Play start](https://docs.theprototype.app/nodes/onplaystart.md) pulse into **Set Look** with the *Dream cam* wired into `camera` — every player cuts
 to that camera with its soft-focus look. A second Set Look with **on** false on the round's end turns it off again.
 See [Switching looks from a node graph](https://docs.theprototype.app/post-processing.md#switching-looks-from-a-node-graph).
+
+
+---
+
+Source: https://docs.theprototype.app/nodes/setform/ (Markdown: https://docs.theprototype.app/nodes/setform.md)
+
+# Set form
+
+*Since 1.97.* Blends a [deformed](https://docs.theprototype.app/deform.md) object to one of its saved forms when a pulse arrives.
+
+## Inputs
+
+| Handle | Type | Meaning |
+|---|---|---|
+| trigger | event | the pulse that starts the blend |
+| object | object | which object; without it, the object whose graph this is |
+
+## Parameters
+
+| Parameter | Default | Meaning |
+|---|---|---|
+| form | rest | a picker of the object's saved forms; **rest** is the undeformed shape |
+| seconds | 0.4 | how long the blend takes, 0 to 10 |
+| ease | inout | `linear`, `in`, `out`, `inout` or `spring` |
+
+The blend is part of playing: every player sees it, and leaving Play puts the object back to the shape the scene has.
+A game cannot leave a squashed crate in your saved scene.
+
+## Practical example
+
+A button that squashes: save a form named *pressed* on the button, wire [On Click](https://docs.theprototype.app/nodes/onclick.md) into **Set form** with
+that form, then a [Timer](https://docs.theprototype.app/nodes/timer.md) into a second **Set form** set to **rest**.
 
 
 ---
@@ -24498,6 +24606,36 @@ The behaviour format grew the sockets these games use, and a module can lend its
 
 ---
 
+Source: https://docs.theprototype.app/walking/ (Markdown: https://docs.theprototype.app/walking.md)
+
+# Walking in Play
+
+A new scene walks with gravity out of the box. Press **Play** and your character stands on the ground, takes steps and
+slopes, jumps, falls off edges and is stopped by walls. You do not need a Character Controller node.
+
+The switch is **Configure Scene ▸ Play ▸ Walk with gravity, jumps and steps (no Character Controller needed)**. Older scenes that
+never turned it on keep walking as before. To tune speed, jump height or eye height, add a
+[Character Controller](https://docs.theprototype.app/build-a-game.md#3-a-character-that-walks).
+
+![Configure Scene ▸ Play, with the switch Walk with gravity, jumps and steps (no Character Controller needed) turned on.](https://docs.theprototype.app/img/walking/walker-switch.webp)
+*Figure: Configure Scene ▸ Play in a new scene, where walking with gravity is on.*
+## Hidden objects are not in your way
+
+*Since 1.97, a change in behaviour.* Something hidden no longer blocks the walker: a collected pickup, a gate opened by
+hiding it, or an object someone deleted lets you walk through, and blocks you again when it is shown.
+
+If a game of yours used an invisible object as a wall, make the wall visible again, for example with a see-through
+material (opacity close to 0).
+
+## Eye height
+
+*Since 1.97.* In a **new** scene your feet stand exactly on the ground. A scene you saved earlier keeps the eye height
+it had, about 2 cm higher on a flat floor and more on a slope. The next save writes that choice into the file, so the
+scene looks the same wherever it is opened.
+
+
+---
+
 Source: https://docs.theprototype.app/build-a-game/ (Markdown: https://docs.theprototype.app/build-a-game.md)
 
 # Example: build a game loop
@@ -24566,8 +24704,8 @@ menu gives way to your in-game HUD.
 
 ## 3. A character that walks
 
-By default play mode keeps you on the ground at eye height (since 1.26 flying is
-[opt-in](https://docs.theprototype.app/physics.md#flying)). For a character that walks, jumps and falls:
+A new scene already walks with gravity ([walking in Play](https://docs.theprototype.app/walking.md)). To tune the character, or for a scene saved
+before 1.96:
 
 1. In the node editor, add **Character ▸ Character Controller**.
 2. Set **mode** to `walk`. Adjust jump height and eye height to taste.
@@ -28161,6 +28299,8 @@ The clock button opens **History**: your own provider's chats kept on this devic
 scene, next to the session chats. Your own provider's chats stay on this device (they are never sent to the session)
 and come back after a reload. See [Chat and the AI assistant](https://docs.theprototype.app/menus-and-panels.md#chat-and-the-ai-assistant).
 
+While it works, and when something goes wrong, see [the assistant chat](https://docs.theprototype.app/ai/chat.md).
+
 ### The bottom-left button
 
 Once the assistant is enabled and a provider is set, a round **AI assistant** button (a sparkles icon) appears at the
@@ -28230,6 +28370,17 @@ the assistant starts hearing its own voice.
 - It turns itself off after 5 minutes of silence, when the tab is hidden or the AI window closes, and never starts by
   itself. A connected AI app cannot switch hands-free or the headphones setting.
 - Not yet: hands-free in the VR AI panel, interrupting by voice on speakers.
+
+**On your home network** (*1.97*). A voice or AI server on your local network works in the installed app on Android:
+the browser asks for permission to reach devices on your network, where before it failed with *Could not reach*. Allow
+it. The server still has to be reachable from the phone and allow the site
+([self-hosted endpoints](https://docs.theprototype.app/ai/providers.md#self-hosted-vllm-endpoints)).
+
+Also since 1.97:
+
+- With no assistant to talk to (the assistant off, no provider and no connected agent), Hands-free does not start and
+  says what is missing.
+- A spoken message that could not be sent shows **Not sent** with the reason.
 
 ## What you can ask for
 
@@ -28308,6 +28459,81 @@ reset it first, then one undo reverts the whole prompt.
 | "Invalid API key" | Re-check the key in **Settings ▸ AI**, **Set up**. |
 | "Network or CORS error" | A self-hosted endpoint must allow browser origins — see [Providers](https://docs.theprototype.app/ai/providers.md). |
 | Objects look wrong / oversized | Ask a follow-up ("half the size", "move it to the origin") — it edits in place. |
+
+
+---
+
+Source: https://docs.theprototype.app/ai/chat/ (Markdown: https://docs.theprototype.app/ai/chat.md)
+
+# The assistant chat
+
+*Since 1.97.* What the **Assistant** tab shows while the model works, when something fails, and what you can do with a
+message. To set the assistant up, see [AI Assistant](https://docs.theprototype.app/ai/assistant.md) and [Providers](https://docs.theprototype.app/ai/providers.md).
+
+## While it waits
+
+A running clock shows what the assistant is waiting for: the request is sent, the model is thinking, a tool is running,
+or it is waiting to try again after a rate limit. It also says up front when it would give up.
+
+A limit never cuts a model off mid-thought: it counts **silence** only, 3 minutes by default. Change it per provider in
+**Settings ▸ AI ▸** your provider **▸ Stop after silence** (0 waits for ever).
+
+After 30 seconds with nothing at all you can press **Keep waiting**, **Stop** or **Switch model**.
+
+**Stop keeps what arrived:** the part of the reply you already have and the finished tool calls stay, with a line saying
+what was kept.
+
+## Errors in plain words
+
+A provider's error reads as a sentence. For example:
+
+- *Too large for Groq on_demand tier: this request is 8,421 tokens, your limit is 7,000 tokens/min*
+- a rate limit, with how long to wait and how many tries were made
+- a retired model, with **Choose a model**
+- a busy provider, or an empty reply
+
+If a request is too large for a free tier, check the [tool list](https://docs.theprototype.app/ai/providers.md#tool-list-short-or-full) setting.
+
+## Actions on a message
+
+Hover a message (or tap it) for a small row of buttons.
+
+| On | Buttons |
+|---|---|
+| Every message | **Copy**, **Details**, **Raw** |
+| A message you sent | **Resend**, **Edit & resend**: your words go back into the box, and Send replaces that message and everything after it |
+| A reply | **Retry**, **Retry with another model** |
+
+![The assistant window with a message and its reply, and under the reply a small row of buttons: Copy, Details, Raw, Retry and Retry with another model.](https://docs.theprototype.app/img/ai-chat/message-actions.webp)
+*Figure: Click or hover a reply for its actions.*
+## Details
+
+For a **message you sent**: its words and characters, the tokens sent with an estimate by part (system, tools, history,
+scene, your message, pictures), the model, the server address and the thinking setting.
+
+For a **reply**: tokens out and thinking tokens, time to the first token, total time, tokens per second, each tool call
+with its result and time, retries, why it stopped, and the cost when the provider reports one.
+
+**Copy details** is inside the panel.
+
+## Raw
+
+**Raw** shows the request as plain JSON, with keys removed, pictures reduced to their size and the tool descriptions
+folded. On a reply it shows the provider's raw answer or error. **Copy raw** copies it. Raw JSON is kept for this
+session only; it is never part of a saved chat.
+
+## A summary line under each exchange
+
+Turn on **Settings ▸ AI ▸ Always show details line** to print a short line under each exchange, for example
+*78.4k in / 312 out · 12 s · 3 tools*.
+
+## Thinking level
+
+Each chat provider has a **Thinking** setting: **Default**, **Off**, **Low**, **Medium** or **High** (Gemini also takes a
+token budget). More thinking is slower and uses more tokens. **Default** sends nothing; a model without the setting may
+refuse another value. For Claude models see [Anthropic (Claude)](https://docs.theprototype.app/ai/providers.md#anthropic-claude).
+
+A connected AI can change the thinking level and the details line for you, after asking you first.
 
 
 ---
@@ -31440,8 +31666,8 @@ Source: https://docs.theprototype.app/ai/providers/ (Markdown: https://docs.thep
 The assistant needs a model to talk to. You supply one — a hosted provider like Grok or
 Gemini, or your own self-hosted endpoint. Configure it once in **Settings ▸ AI**.
 
-Every supported provider speaks the same **OpenAI chat-completions** dialect, so the app
-uses one client for all of them.
+Most providers speak the **OpenAI chat-completions** dialect. **Anthropic (Claude)** has its own preset, which
+talks to the Anthropic API (*since 1.97*).
 
 ## Adding a provider
 
@@ -31452,6 +31678,7 @@ uses one client for all of them.
     |---|---|---|
     | **Grok (x.ai)** | `https://api.x.ai/v1` | Needs an x.ai API key. |
     | **Gemini (Google)** | `https://generativelanguage.googleapis.com/v1beta/openai` | Google AI Studio key; OpenAI-compatibility layer. |
+    | **Anthropic (Claude)** | `https://api.anthropic.com/v1` | A key from the Anthropic console. *Since 1.97*, [see below](#anthropic-claude). |
     | **Custom** | *(you fill it in)* | Any OpenAI-compatible / self-hosted server (vLLM, Ollama, LM Studio, llama.cpp, …). |
 
 3. Paste your **API key / bearer token**, adjust the **model id** if needed, and **Save**.
@@ -31465,6 +31692,37 @@ always stays the selected one; the hosted row sits beside it for you to switch t
 
 You can keep several providers side by side — for example Grok plus two self-hosted boxes —
 and switch the active one from the assistant window or Settings.
+
+## Anthropic (Claude)
+
+*Since 1.97.* Pick **Anthropic (Claude)**, paste a key from the Anthropic console and choose a model. The list comes
+from your account; Claude Opus 5.5, Sonnet 5.5, Haiku 5.5 and Fable 5.2 are offered before it loads. Replies stream,
+the model's thinking shows in the status row, scene tools work, and errors read in plain words (a rejected key, no
+access to a model, a retired model, a rate limit with its wait, a busy service that is tried again, a request that is
+too large). There is no Temperature field for this provider.
+
+!!! warning "The key is used from your browser"
+    The app has no server of its own in between: your browser calls the Anthropic API directly, which Anthropic allows
+    only with an explicit browser-access setting that the app sends. Anyone who can use this browser profile can read
+    and use the key ([where keys are stored](#where-keys-are-stored)), so use a key of its own with a spending limit.
+
+![The Add chat provider form with the preset Anthropic (Claude): name, base URL, API key and model fields.](https://docs.theprototype.app/img/ai-providers/anthropic-form.webp)
+*Figure: Settings ▸ AI ▸ Add chat provider, with the Anthropic (Claude) preset.*
+**Thinking.** The provider's **Thinking** setting maps to each model's own control:
+
+| Setting | What the model does |
+|---|---|
+| **Default** | Thinks as much as the model does on its own |
+| **Off** | No thinking where the model allows it; on a model that always thinks, the lowest effort |
+| **Low / Medium / High** | That effort. On an older model without effort levels, a thinking budget of about 2,000, 8,000 or 16,000 tokens |
+
+## Tool list: short or full
+
+*Since 1.97.* The assistant tells the model which tools it can use, and that list takes tokens on every turn. To free
+tiers, small providers and self-hosted servers it now sends a **short** list (about a tenth of the size) and looks up
+any other tool when it needs it, so a first message fits a free tier. Anthropic, OpenAI, x.ai and Google get the
+**full** list. Change it per provider in **Settings ▸ AI ▸** your provider **▸ Tool list**: **Automatic**, **Short**
+or **Full**.
 
 ## Self-hosted / vLLM endpoints
 

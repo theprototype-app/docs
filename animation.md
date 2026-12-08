@@ -30,6 +30,7 @@ A **clip** owns a length, a loop mode (*once*, *loop* or *ping-pong*) and any nu
 | **Look** | `opacity`, `color.r/g/b`, `metalness`, `roughness`, `Emission` |
 | **Lights** | `light.intensity` |
 | **Camera** | **Field of view** (`camera.fov`, in degrees) — on a perspective [camera object](https://docs.theprototype.app/camera.md#camera-objects); *new in 1.59* |
+| **Deform** | a row per saved [form](https://docs.theprototype.app/deform.md#forms) (how strongly it is on) and X / Y / Z rows for control points you picked or moved, on a deformed object; *since 1.97* |
 
 A **key** is a value at a time. Click a channel row at the playhead to add one; drag it to move it; <kbd>Del</kbd> removes the selection. Whatever you change — adding a channel, typing a value, retiming, moving a marker — the object re-poses straight away, so you see the result without touching the timeline.
 
@@ -119,6 +120,8 @@ menu on a desktop). Tool rows that do not fit scroll sideways.
 ## Auto-key
 
 Switch **Auto-key** on and posing the object records it: drag the gizmo or type a number in the properties panel and a key lands at the playhead, creating the channel if it does not exist yet. Switch it off and the object goes back to being just an object.
+
+On a [deformed](https://docs.theprototype.app/deform.md) object, letting go of a control point writes its keys too (*since 1.97*).
 
 Material edits count as posing. Pick a colour, drag Roughness or Metalness, change Emission — the key lands as you make the change, so you can work entirely in the properties panel and watch the channels appear.
 

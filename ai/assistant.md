@@ -39,6 +39,8 @@ The clock button opens **History**: your own provider's chats kept on this devic
 scene, next to the session chats. Your own provider's chats stay on this device (they are never sent to the session)
 and come back after a reload. See [Chat and the AI assistant](https://docs.theprototype.app/menus-and-panels.md#chat-and-the-ai-assistant).
 
+While it works, and when something goes wrong, see [the assistant chat](https://docs.theprototype.app/ai/chat.md).
+
 ### The bottom-left button
 
 Once the assistant is enabled and a provider is set, a round **AI assistant** button (a sparkles icon) appears at the
@@ -108,6 +110,17 @@ the assistant starts hearing its own voice.
 - It turns itself off after 5 minutes of silence, when the tab is hidden or the AI window closes, and never starts by
   itself. A connected AI app cannot switch hands-free or the headphones setting.
 - Not yet: hands-free in the VR AI panel, interrupting by voice on speakers.
+
+**On your home network** (*1.97*). A voice or AI server on your local network works in the installed app on Android:
+the browser asks for permission to reach devices on your network, where before it failed with *Could not reach*. Allow
+it. The server still has to be reachable from the phone and allow the site
+([self-hosted endpoints](https://docs.theprototype.app/ai/providers.md#self-hosted-vllm-endpoints)).
+
+Also since 1.97:
+
+- With no assistant to talk to (the assistant off, no provider and no connected agent), Hands-free does not start and
+  says what is missing.
+- A spoken message that could not be sent shows **Not sent** with the reason.
 
 ## What you can ask for
 
