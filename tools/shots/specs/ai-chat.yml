@@ -1,0 +1,23 @@
+page: ai-chat
+defaults: {device: desktop, theme: dark, dpr: 2, format: webp}
+shots:
+  - id: message-actions
+    setup:
+      - eval: >-
+          (() => { const S = window.__stores; S.aiProviders.addAiProvider({ preset: 'custom', label: 'My server', baseUrl: 'https://example.invalid/v1', apiKey: 'k', model: 'my-model' });
+          S.aiProviders.setAiEnabled(true);
+          S.aiAssistant.aiMessages.set([{ role: 'user', content: 'make a campfire ring with six rocks', stats: { rawRequest: '{}' } },
+          { role: 'assistant', content: 'Done: six grey rocks in a ring with an orange cone flame in the middle.', stats: { raw: '{}' } }]); })()
+      - {eval: "window.__stores.aiAssistantHidden.set('')"}
+      - {wait: 1500}
+      - {click: 'text=Done: six grey rocks'}
+      - {wait: 800}
+    crop: {selector: '#ai-assistant-window'}
+    fade: []
+    kind: ui
+    alt: >-
+      The assistant window with a message and its reply, and under the reply a small row of buttons: Copy, Details, Raw,
+      Retry and Retry with another model.
+    caption: Click or hover a reply for its actions.
+    annotate: []
+md: ai/chat.md

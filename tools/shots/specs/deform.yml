@@ -1,0 +1,32 @@
+page: deform
+defaults: {device: desktop, theme: dark, dpr: 2, format: webp}
+shots:
+  - id: deform-section
+    setup:
+      - {create: 'Box 1 2 1', name: Post, at: [0, 1, 0], keepSelected: true}
+      - {eval: "window.__stores.inspectorClose.set(false)"}
+      - {wait: 1500}
+      - {eval: "if (!document.querySelector('#deform-start')) [...document.querySelectorAll('section.sec-panel button, section.sec-panel [role=button]')].find((b) => b.textContent.trim().toLowerCase() === 'deform')?.click()"}
+      - {wait: 1500}
+      - {eval: "document.querySelector('#deform-start')?.scrollIntoView({block: 'center'})"}
+      - {wait: 500}
+      - {click: '#deform-start'}
+      - {wait: 1200}
+      - {click: '#deform-preset-twist'}
+      - {wait: 1000}
+      - {eval: "document.querySelector('#deform-edit')?.scrollIntoView({block: 'center'})"}
+      - {wait: 500}
+    crop:
+      union:
+        - {selector: '#deform-n-x'}
+        - {selector: '#deform-ease'}
+        - {selector: '#deform-form-name'}
+      pad: 6
+    fade: []
+    kind: ui
+    alt: >-
+      The Inspector's Deform section: points per axis, Smooth, the preset shapes with Twist chosen, amount and axis, the
+      Edit points, Reset, Apply and Remove buttons, and the Forms list.
+    caption: Inspector ▸ Deform on a box twisted with the Twist preset.
+    annotate: []
+md: deform.md

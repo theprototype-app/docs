@@ -1,0 +1,36 @@
+{
+ "id": "deform-section",
+ "spec": "2f456084f82a",
+ "dpr": 2,
+ "shotAt": "2026-12-08T19:21:37.621Z",
+ "app": {
+  "version": "1.97.0",
+  "sha": "35e0befc8"
+ },
+ "uiHits": [
+  "div#inspector.tp-ui",
+  "button.sec-panel-head",
+  "div.dn-wrap",
+  "div.tp-ui",
+  "div#deform-presets.tp-ui",
+  "button#deform-preset-taper.chip",
+  "div#deform-section.flex",
+  "div.flex",
+  "h4.mt-1",
+  "button.tp-ui",
+  "input#deform-form-name.ui-input",
+  "span.dn-label"
+ ],
+ "width": 592,
+ "height": 996,
+ "crop": {
+  "x": 1129,
+  "y": 219,
+  "w": 296,
+  "h": 498
+ },
+ "cut": [],
+ "fade": [],
+ "anchors": {},
+ "kind": "ui"
+}

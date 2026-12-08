@@ -15,6 +15,11 @@ bent shape, also on a subdivided object. Physics colliders keep the undeformed s
 
 Lights, decals and splats have no Deform section. For anything else that cannot be bent, the section says why.
 
+![The Inspector's Deform section: points per axis, Smooth, the preset shapes with Twist chosen, amount and axis, the Edit points, Reset, Apply and Remove buttons, and the Forms list.](img/deform/deform-section.webp){ .shot width="296" height="498" loading=lazy }
+/// caption
+Inspector ▸ Deform on a box twisted with the Twist preset.
+///
+
 | Control | What it does |
 |---|---|
 | **Points X / Y / Z** | 2 to 5 control points along each axis. More points give finer control; the shape is kept. |

@@ -43,6 +43,11 @@ too large). There is no Temperature field for this provider.
     only with an explicit browser-access setting that the app sends. Anyone who can use this browser profile can read
     and use the key ([where keys are stored](#where-keys-are-stored)), so use a key of its own with a spending limit.
 
+![The Add chat provider form with the preset Anthropic (Claude): name, base URL, API key and model fields.](../img/ai-providers/anthropic-form.webp){ .shot width="383" height="503" loading=lazy }
+/// caption
+Settings ▸ AI ▸ Add chat provider, with the Anthropic (Claude) preset.
+///
+
 **Thinking.** The provider's **Thinking** setting maps to each model's own control:
 
 | Setting | What the model does |

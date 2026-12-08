@@ -1,0 +1,36 @@
+{
+ "id": "anthropic-form",
+ "spec": "50fd925877a7",
+ "dpr": 2,
+ "shotAt": "2026-12-08T19:19:11.555Z",
+ "app": {
+  "version": "1.97.0",
+  "sha": "35e0befc8"
+ },
+ "uiHits": [
+  "header.wc-head",
+  "div#settings-main.settings-main",
+  "div#row-ai-preset.tp-ui",
+  "div#row-ai-label.tp-ui",
+  "div#row-ai-base.tp-ui",
+  "div#row-ai-key.tp-ui",
+  "div#row-ai-model.tp-ui",
+  "div#row-ai-stream.tp-ui",
+  "span.sr-name",
+  "p#row-ai-base-desc.sr-desc",
+  "input#ai-form-base.settings-text",
+  "div.sr-body"
+ ],
+ "width": 766,
+ "height": 1006,
+ "crop": {
+  "x": 263,
+  "y": 132,
+  "w": 383,
+  "h": 503
+ },
+ "cut": [],
+ "fade": [],
+ "anchors": {},
+ "kind": "ui"
+}

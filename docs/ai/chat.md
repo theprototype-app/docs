@@ -37,6 +37,11 @@ Hover a message (or tap it) for a small row of buttons.
 | A message you sent | **Resend**, **Edit & resend**: your words go back into the box, and Send replaces that message and everything after it |
 | A reply | **Retry**, **Retry with another model** |
 
+![The assistant window with a message and its reply, and under the reply a small row of buttons: Copy, Details, Raw, Retry and Retry with another model.](../img/ai-chat/message-actions.webp){ .shot width="498" height="382" loading=lazy }
+/// caption
+Click or hover a reply for its actions.
+///
+
 ## Details
 
 For a **message you sent**: its words and characters, the tokens sent with an estimate by part (system, tools, history,

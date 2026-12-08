@@ -7,6 +7,11 @@ The switch is **Configure Scene ▸ Play ▸ Walk with gravity, jumps and steps 
 never turned it on keep walking as before. To tune speed, jump height or eye height, add a
 [Character Controller](build-a-game.md#3-a-character-that-walks).
 
+![Configure Scene ▸ Play, with the switch Walk with gravity, jumps and steps (no Character Controller needed) turned on.](img/walking/walker-switch.webp){ .shot width="303" height="535" loading=lazy }
+/// caption
+Configure Scene ▸ Play in a new scene, where walking with gravity is on.
+///
+
 ## Hidden objects are not in your way
 
 *Since 1.97, a change in behaviour.* Something hidden no longer blocks the walker: a collected pickup, a gate opened by

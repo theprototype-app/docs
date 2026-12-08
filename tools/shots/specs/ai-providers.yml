@@ -1,0 +1,25 @@
+page: ai-providers
+defaults: {device: window-688-tall, theme: dark, dpr: 2, format: webp}
+shots:
+  - id: anthropic-form
+    setup:
+      - {eval: "(() => { const S = window.__stores; S.settingsSection.set('ai'); S.settingsOpen.set(true); })()"}
+      - {wait: 1500}
+      - {click: 'text=/Add (chat )?provider/'}
+      - {wait: 1000}
+      - {eval: "const s = document.querySelector('#ai-form-preset'); s.value = 'anthropic'; s.dispatchEvent(new Event('change', {bubbles: true}))"}
+      - {wait: 1000}
+      - {eval: "document.getElementById('row-ai-preset')?.scrollIntoView({block: 'start'})"}
+      - {wait: 600}
+    crop:
+      union:
+        - {selector: '#row-ai-preset'}
+        - {selector: '#row-ai-model'}
+      pad: 8
+    fade: []
+    kind: ui
+    alt: >-
+      The Add chat provider form with the preset Anthropic (Claude): name, base URL, API key and model fields.
+    caption: Settings ▸ AI ▸ Add chat provider, with the Anthropic (Claude) preset.
+    annotate: []
+md: ai/providers.md
