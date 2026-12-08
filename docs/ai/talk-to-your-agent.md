@@ -62,6 +62,8 @@ app messages go straight in.
 
 - *Since 1.94* **Activity tab**: what each agent is doing; **Stop** on a row, or **Stop all**. A stopped agent changes
   nothing until a person sends it a message. On a phone **Stop all** stays in reach however many agents are listed.
+- *Since 1.96* **Waiting for you** rows in the Activity tab: one for each question an agent has put to you and not yet had answered (an Allow / Deny card, a question it asked, a reference-image request, the chat ask), each with a **Go to it** button that takes you to the card, or opens the Toasts tab of the drawer when the card is past the three on screen. A stopped agent also gets a row that jumps to it.
+- *Since 1.96* An agent whose page has lost its tools shows **Stalled: tools unavailable** in the Activity tab and in the Connect agent list, instead of looking idle.
 - **Stop** (in the window while the agent works) ends its current request: its next scene change is refused as
   *cancelled*, and the next message starts fresh.
 - **Editors and admins** can ask the agent to build. **Viewers** can ask questions; the agent will not change the scene
