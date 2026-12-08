@@ -253,6 +253,7 @@ device your Statistics judges for.
   screen.
 - An error comes with its reasons (`errors`, `skipped`, `note`). It never carries a file path, or another person's
   name or id: someone else's lock reads *locked by another person*.
+- *Since 1.96* A call that does not finish answers `timedOut: true` and says to read the scene before calling again; a call with a wrongly shaped argument is refused with `expected` and `example` (see [Build with an AI agent](https://docs.theprototype.app/ai/build-with-an-agent.md)).
 
 **New in 1.81** — four new tools, so the connector lists **35**:
 

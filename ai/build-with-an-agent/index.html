@@ -66,7 +66,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Build with an AI agent", "url": "https://docs.theprototype.app/ai/build-with-an-agent/", "description": "You can invite an AI agent — Claude Code, Claude Desktop, or any tool that speaks MCP — into your session and build with it. Hand it a link, it joins like any other peer, and you watch the scene…", "dateModified": "2026-12-07", "about": {"@type": "SoftwareApplication", "name": "ThePrototype", "softwareVersion": "1.65.0"}, "image": [{"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/ai-build-with-an-agent/agent-activity.webp", "caption": "Agent activity in the AI assistant window."}]}</script>
+        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Build with an AI agent", "url": "https://docs.theprototype.app/ai/build-with-an-agent/", "description": "You can invite an AI agent — Claude Code, Claude Desktop, or any tool that speaks MCP — into your session and build with it. Hand it a link, it joins like any other peer, and you watch the scene…", "dateModified": "2026-12-08", "about": {"@type": "SoftwareApplication", "name": "ThePrototype", "softwareVersion": "1.65.0"}, "image": [{"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/ai-build-with-an-agent/agent-activity.webp", "caption": "Agent activity in the AI assistant window."}]}</script>
 </head>
   
   
@@ -7029,6 +7029,21 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="What you see while it works">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#agents-talking-to-each-other-since-196" class="md-nav__link">
+    <span class="md-ellipsis">
+      Agents talking to each other (since 1.96)
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -7683,6 +7698,21 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="What you see while it works">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#agents-talking-to-each-other-since-196" class="md-nav__link">
+    <span class="md-ellipsis">
+      Agents talking to each other (since 1.96)
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -7863,6 +7893,9 @@ before a join, scene tools answer <em>not connected — join first</em>. Then ca
 </tr>
 </tbody>
 </table>
+<p><em>Since 1.96</em> <code>status</code> also says when the agent's page is not working: <code>agentState: "stalled"</code> with a <code>reason</code> (the page does not answer, or it reports an empty tool list) and a note.</p>
+<p><strong>A call always gets an answer (since 1.96).</strong> A tool that throws, fails with no words, or never finishes now answers <code>{ok: false, error: "&lt;tool&gt;: &lt;what failed&gt; (&lt;cause&gt;)"}</code>. In the tab a call that is still running after 150 s answers this way with <code>timedOut: true</code>; the agent package gives up waiting for the page after 165 s with the same <code>timedOut: true</code>, and for the <code>tools</code>, <code>status</code> and <code>systemPrompt</code> reads after 60 s. The work of a call that timed out is not stopped, so the answer tells the agent to read the scene before calling again. A late answer after a time-out is dropped, and the next call runs as normal.</p>
+<p><strong>A wrongly shaped call says how to fix it (since 1.96).</strong> When the arguments of a call have the wrong shape (a wrong type, an object where a list belongs, a missing required field, an unknown field, a name where a uuid belongs, a value outside the allowed list), the error answer carries <code>expected</code> (the shape of each field at fault) and <code>example</code> (one call that would pass, built from the agent's own values where they fit). On the connector the same text is added to the <code>invalid_args</code> message.</p>
 <h3 id="rules-a-good-agent-follows">Rules a good agent follows</h3>
 <ul>
 <li>Read the scene first and edit by <strong>uuid</strong>.</li>
@@ -8043,6 +8076,14 @@ Latch and Once, Who on On Enter / On Exit, To on Proximity were silently dropped
   shrinking to nothing or moving far away, and a group counts with what is inside it.</li>
 <li>To stop it, revoke its invite or use <strong>Remove from session</strong> on its row (<a href="../../people/">Users and moderation</a>).</li>
 </ul>
+<h3 id="agents-talking-to-each-other-since-196">Agents talking to each other (since 1.96)</h3>
+<p>An agent's message to another agent normally goes on a link between the two. When an agent has no link to the other, the message goes through the host.</p>
+<ul>
+<li>Forwarding works only when the host and both agents are on 1.96.</li>
+<li>The host's tab passes the message on and is trusted to pass it unchanged.</li>
+<li>If the host cannot pass a message to the other agent, the sending agent is told it was not delivered (no reason given).</li>
+</ul>
+<p>In <code>status</code>, such an agent is listed with <code>via: "host"</code>, and the result of a send that went through the host says <code>via: "host"</code> too.</p>
 <figure>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../img/ai-build-with-an-agent/agent-activity.webp" data-desc-position="bottom"><img alt="The AI assistant window with Agent activity open: under the agent's name, Claude, two timed lines — created 3 objects (Rock1, Rock2 +1) and created 1 object (Flame) — each with Undo. 1: the number of steps so far. 2: Undo for one step." class="shot fade-b" height="214" loading="lazy" src="../../img/ai-build-with-an-agent/agent-activity.webp" width="498"></a></p>
 <figcaption>
@@ -8084,6 +8125,8 @@ additions listed under <em>New in 1.61</em> in <a href="../claude-connector/">th
 with no <code>position</code> now sits at the group's origin (<a href="../agent-geometry/#building-a-model-part-by-part">part by part</a>). The <code>@theprototype/agent</code> package follows the app release it shipped with and says so in its
 <code>status</code> (<code>contractNote</code>) when the page speaks a different contract major — update it with
 <code>npx -y @theprototype/agent@latest</code>.</p>
+<p><em>Since 1.96</em> The agent package prints one line to stderr when a session closes: the number of calls, bytes sent, bytes received and errors.</p>
+<p><strong>For tool authors: answer shapes are pinned.</strong> A test reduces sampled tool answers to their keys and types and compares them with a versioned file of shapes. Changing the shape of an answer fails that test until the answer version is bumped and the new shape is pinned. The rule is in the agent package's README.</p>
 <p><strong>Does what the agent built work?</strong> <code>npm run eval:results</code> in <code>tools/agent</code> (the app repository) plays what an agent
 built through the Claude connector across 15 game tasks (doors, stars, scores, timers, pickups, health, checkpoints,
 shared and late-joiner state). Each task starts from a small game scene; a fresh agent gets a spoken-style request and
@@ -8114,7 +8157,7 @@ recipes above, and <code>--replay &lt;run dir&gt;</code> re-scores a past run's 
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    2026-12-07
+    2026-12-08
   </span>
 
     

@@ -108,6 +108,12 @@ before a join, scene tools answer *not connected — join first*. Then call `con
 | `install_modules` | installs the modules the other peers run (games, tools) so the agent sees the same scene |
 | `pending_offers` / `accept_offer` | answers questions the app asks (for example an admin-role offer) |
 
+*Since 1.96* `status` also says when the agent's page is not working: `agentState: "stalled"` with a `reason` (the page does not answer, or it reports an empty tool list) and a note.
+
+**A call always gets an answer (since 1.96).** A tool that throws, fails with no words, or never finishes now answers `{ok: false, error: "<tool>: <what failed> (<cause>)"}`. In the tab a call that is still running after 150 s answers this way with `timedOut: true`; the agent package gives up waiting for the page after 165 s with the same `timedOut: true`, and for the `tools`, `status` and `systemPrompt` reads after 60 s. The work of a call that timed out is not stopped, so the answer tells the agent to read the scene before calling again. A late answer after a time-out is dropped, and the next call runs as normal.
+
+**A wrongly shaped call says how to fix it (since 1.96).** When the arguments of a call have the wrong shape (a wrong type, an object where a list belongs, a missing required field, an unknown field, a name where a uuid belongs, a value outside the allowed list), the error answer carries `expected` (the shape of each field at fault) and `example` (one call that would pass, built from the agent's own values where they fit). On the connector the same text is added to the `invalid_args` message.
+
 ### Rules a good agent follows
 
 - Read the scene first and edit by **uuid**.
@@ -265,6 +271,16 @@ Latch and Once, Who on On Enter / On Exit, To on Proximity were silently dropped
   shrinking to nothing or moving far away, and a group counts with what is inside it.
 - To stop it, revoke its invite or use **Remove from session** on its row ([Users and moderation](https://docs.theprototype.app/people.md)).
 
+### Agents talking to each other (since 1.96)
+
+An agent's message to another agent normally goes on a link between the two. When an agent has no link to the other, the message goes through the host.
+
+- Forwarding works only when the host and both agents are on 1.96.
+- The host's tab passes the message on and is trusted to pass it unchanged.
+- If the host cannot pass a message to the other agent, the sending agent is told it was not delivered (no reason given).
+
+In `status`, such an agent is listed with `via: "host"`, and the result of a send that went through the host says `via: "host"` too.
+
 ![The AI assistant window with Agent activity open: under the agent's name, Claude, two timed lines — created 3 objects (Rock1, Rock2 +1) and created 1 object (Flame) — each with Undo. 1: the number of steps so far. 2: Undo for one step.](https://docs.theprototype.app/img/ai-build-with-an-agent/agent-activity.webp)
 *Figure: Agent activity in the AI assistant window.*
 
@@ -302,6 +318,10 @@ additions listed under *New in 1.61* in [the Claude connector](https://docs.thep
 with no `position` now sits at the group's origin ([part by part](https://docs.theprototype.app/ai/agent-geometry.md#building-a-model-part-by-part)). The `@theprototype/agent` package follows the app release it shipped with and says so in its
 `status` (`contractNote`) when the page speaks a different contract major — update it with
 `npx -y @theprototype/agent@latest`.
+
+*Since 1.96* The agent package prints one line to stderr when a session closes: the number of calls, bytes sent, bytes received and errors.
+
+**For tool authors: answer shapes are pinned.** A test reduces sampled tool answers to their keys and types and compares them with a versioned file of shapes. Changing the shape of an answer fails that test until the answer version is bumped and the new shape is pinned. The rule is in the agent package's README.
 
 **Does what the agent built work?** `npm run eval:results` in `tools/agent` (the app repository) plays what an agent
 built through the Claude connector across 15 game tasks (doors, stars, scores, timers, pickups, health, checkpoints,
