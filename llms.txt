@@ -7,6 +7,7 @@ Every page in one file: https://docs.theprototype.app/llms-full.txt
 ## Getting Started
 
 - [Welcome](https://docs.theprototype.app/index.md): ThePrototype is a collaborative 3D prototyping app that runs in your browser — sessions are peer-to-peer, and you need no account.
+- [What's new](https://docs.theprototype.app/whats-new.md): Every ThePrototype release, newest first, with what changed in each one.
 - [Controls](https://docs.theprototype.app/controls.md): How to move the camera, select and transform objects, and find every keyboard shortcut — on desktop and in VR.
 - [The Interface](https://docs.theprototype.app/interface.md): Since 1.30 every window, menu, dialog, the main HUD and the phone layout are built from one small kit of parts and one set of colours. This page is the map: where things are and what the shapes…
 - [New menus and panels](https://docs.theprototype.app/menus-and-panels.md): Layouts and window positions saved by an earlier version open the new windows: a docked or placed AI assistant opens Chat on its Assistant tab, and an Image editor tab opens the Preview.
