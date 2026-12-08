@@ -72,6 +72,17 @@
    "app": "1.65.0",
    "shotAt": "2026-11-11T12:56:13.594Z"
   },
+  "img/ai-chat/message-actions.webp": {
+   "page": "ai-chat",
+   "kind": "ui",
+   "dpr": 2,
+   "width": 498,
+   "height": 382,
+   "badges": 0,
+   "labels": [],
+   "app": "1.97.0",
+   "shotAt": "2026-12-08T19:20:06.626Z"
+  },
   "img/ai-claude-connector/connect-card.webp": {
    "page": "ai-claude-connector",
    "kind": "ui",
@@ -86,6 +97,17 @@
    ],
    "app": "1.65.0",
    "shotAt": "2026-11-11T12:56:24.759Z"
+  },
+  "img/ai-providers/anthropic-form.webp": {
+   "page": "ai-providers",
+   "kind": "ui",
+   "dpr": 2,
+   "width": 383,
+   "height": 503,
+   "badges": 0,
+   "labels": [],
+   "app": "1.97.0",
+   "shotAt": "2026-12-08T19:19:11.555Z"
   },
   "img/appearance/themes.webp": {
    "page": "appearance",
@@ -898,6 +920,17 @@
    "labels": [],
    "app": "1.65.0",
    "shotAt": "2026-11-11T13:18:31.133Z"
+  },
+  "img/deform/deform-section.webp": {
+   "page": "deform",
+   "kind": "ui",
+   "dpr": 2,
+   "width": 296,
+   "height": 498,
+   "badges": 0,
+   "labels": [],
+   "app": "1.97.0",
+   "shotAt": "2026-12-08T19:21:37.621Z"
   },
   "img/edit-in-blender/card.webp": {
    "page": "edit-in-blender",
@@ -3212,6 +3245,17 @@
    "labels": [],
    "app": "1.55.0",
    "shotAt": "2026-11-03T18:26:39.734Z"
+  },
+  "img/walking/walker-switch.webp": {
+   "page": "walking",
+   "kind": "ui",
+   "dpr": 2,
+   "width": 303,
+   "height": 535,
+   "badges": 0,
+   "labels": [],
+   "app": "1.97.0",
+   "shotAt": "2026-12-08T19:19:39.890Z"
   },
   "img/water/lava.webp": {
    "page": "water",

@@ -39,6 +39,7 @@ nav:
     - Material Variants: material-variants.md
     - Architecture: architecture.md
     - Mesh Editing: mesh-editing.md
+    - Deform: deform.md
     - Splines: splines.md
     - 2D Scenes: 2d-scenes.md
     - Vector Shapes and SVG: vector-shapes.md
@@ -118,6 +119,7 @@ nav:
         - Set Variant: nodes/setvariant.md
         - Camera Rig: nodes/camerarig.md
         - Set Look: nodes/setlook.md
+        - Set form: nodes/setform.md
         - Start camera: nodes/gamestart.md
         - On Play start: nodes/onplaystart.md
         - On Play stop: nodes/onplaystop.md
@@ -266,6 +268,7 @@ nav:
     - Make an Enemy: make-an-enemy.md
     - Navigation: navigation.md
     - Game Rules on the Main Graph: game-rules.md
+    - Walking in Play: walking.md
     - Build a Game Loop: build-a-game.md
     - Levels and Progress: levels-and-progress.md
     - Make It Feel Like a Real Game: make-it-feel-like-a-real-game.md
@@ -296,6 +299,7 @@ nav:
     - Play on a Table (AR, Android): ar-table.md
   - AI:
     - Assistant: ai/assistant.md
+    - The assistant chat: ai/chat.md
     - Build with an AI agent: ai/build-with-an-agent.md
     - Materials and looks with an agent: ai/agent-look.md
     - HUD, sky and play with an agent: ai/agent-scene.md

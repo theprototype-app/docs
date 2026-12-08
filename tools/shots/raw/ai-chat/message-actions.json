@@ -1,0 +1,36 @@
+{
+ "id": "message-actions",
+ "spec": "9bee093858c5",
+ "dpr": 2,
+ "shotAt": "2026-12-08T19:20:06.626Z",
+ "app": {
+  "version": "1.97.0",
+  "sha": "35e0befc8"
+ },
+ "uiHits": [
+  "div.min-h-0",
+  "div.ai-composer",
+  "ul.flex",
+  "li.ai-msg",
+  "rect",
+  "select#ai-target.tp-field",
+  "input.tp-field",
+  "svg.lucide",
+  "button.ai-act",
+  "li.ai-acts",
+  "div.flex",
+  "button#ai-speak.ai-mic"
+ ],
+ "width": 996,
+ "height": 764,
+ "crop": {
+  "x": 926,
+  "y": 445,
+  "w": 498,
+  "h": 382
+ },
+ "cut": [],
+ "fade": [],
+ "anchors": {},
+ "kind": "ui"
+}

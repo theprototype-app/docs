@@ -3,8 +3,8 @@
 The assistant needs a model to talk to. You supply one — a hosted provider like Grok or
 Gemini, or your own self-hosted endpoint. Configure it once in **Settings ▸ AI**.
 
-Every supported provider speaks the same **OpenAI chat-completions** dialect, so the app
-uses one client for all of them.
+Most providers speak the **OpenAI chat-completions** dialect. **Anthropic (Claude)** has its own preset, which
+talks to the Anthropic API (*since 1.97*).
 
 ## Adding a provider
 
@@ -15,6 +15,7 @@ uses one client for all of them.
     |---|---|---|
     | **Grok (x.ai)** | `https://api.x.ai/v1` | Needs an x.ai API key. |
     | **Gemini (Google)** | `https://generativelanguage.googleapis.com/v1beta/openai` | Google AI Studio key; OpenAI-compatibility layer. |
+    | **Anthropic (Claude)** | `https://api.anthropic.com/v1` | A key from the Anthropic console. *Since 1.97*, [see below](#anthropic-claude). |
     | **Custom** | *(you fill it in)* | Any OpenAI-compatible / self-hosted server (vLLM, Ollama, LM Studio, llama.cpp, …). |
 
 3. Paste your **API key / bearer token**, adjust the **model id** if needed, and **Save**.
@@ -28,6 +29,40 @@ always stays the selected one; the hosted row sits beside it for you to switch t
 
 You can keep several providers side by side — for example Grok plus two self-hosted boxes —
 and switch the active one from the assistant window or Settings.
+
+## Anthropic (Claude)
+
+*Since 1.97.* Pick **Anthropic (Claude)**, paste a key from the Anthropic console and choose a model. The list comes
+from your account; Claude Opus 5.5, Sonnet 5.5, Haiku 5.5 and Fable 5.2 are offered before it loads. Replies stream,
+the model's thinking shows in the status row, scene tools work, and errors read in plain words (a rejected key, no
+access to a model, a retired model, a rate limit with its wait, a busy service that is tried again, a request that is
+too large). There is no Temperature field for this provider.
+
+!!! warning "The key is used from your browser"
+    The app has no server of its own in between: your browser calls the Anthropic API directly, which Anthropic allows
+    only with an explicit browser-access setting that the app sends. Anyone who can use this browser profile can read
+    and use the key ([where keys are stored](#where-keys-are-stored)), so use a key of its own with a spending limit.
+
+![The Add chat provider form with the preset Anthropic (Claude): name, base URL, API key and model fields.](../img/ai-providers/anthropic-form.webp){ .shot width="383" height="503" loading=lazy }
+/// caption
+Settings ▸ AI ▸ Add chat provider, with the Anthropic (Claude) preset.
+///
+
+**Thinking.** The provider's **Thinking** setting maps to each model's own control:
+
+| Setting | What the model does |
+|---|---|
+| **Default** | Thinks as much as the model does on its own |
+| **Off** | No thinking where the model allows it; on a model that always thinks, the lowest effort |
+| **Low / Medium / High** | That effort. On an older model without effort levels, a thinking budget of about 2,000, 8,000 or 16,000 tokens |
+
+## Tool list: short or full
+
+*Since 1.97.* The assistant tells the model which tools it can use, and that list takes tokens on every turn. To free
+tiers, small providers and self-hosted servers it now sends a **short** list (about a tenth of the size) and looks up
+any other tool when it needs it, so a first message fits a free tier. Anthropic, OpenAI, x.ai and Google get the
+**full** list. Change it per provider in **Settings ▸ AI ▸** your provider **▸ Tool list**: **Automatic**, **Short**
+or **Full**.
 
 ## Self-hosted / vLLM endpoints
 

@@ -64,8 +64,8 @@ menu gives way to your in-game HUD.
 
 ## 3. A character that walks
 
-By default play mode keeps you on the ground at eye height (since 1.26 flying is
-[opt-in](physics.md#flying)). For a character that walks, jumps and falls:
+A new scene already walks with gravity ([walking in Play](walking.md)). To tune the character, or for a scene saved
+before 1.96:
 
 1. In the node editor, add **Character ▸ Character Controller**.
 2. Set **mode** to `walk`. Adjust jump height and eye height to taste.

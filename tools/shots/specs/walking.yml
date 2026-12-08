@@ -1,0 +1,17 @@
+page: walking
+defaults: {device: desktop, theme: dark, dpr: 2, format: webp}
+shots:
+  - id: walker-switch
+    setup:
+      - {section: Play}
+      - {eval: "document.querySelector('#physics-play-walker')?.scrollIntoView({block: 'center'})"}
+      - {wait: 600}
+    crop: {selector: 'section.sec-panel:has(#physics-play-walker)', pad: 6, maxHeight: 700}
+    fade: []
+    kind: ui
+    alt: >-
+      Configure Scene ▸ Play, with the switch Walk with gravity, jumps and steps (no Character Controller needed) turned
+      on.
+    caption: Configure Scene ▸ Play in a new scene, where walking with gravity is on.
+    annotate: []
+md: walking.md
