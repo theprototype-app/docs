@@ -171,6 +171,8 @@ Only dynamic objects can be picked up, objects another peer has locked are refus
 | Playing banner | while you play, a small bar at the top says *Playing · Press Esc to stop* (with a Stop button). **Show** (default), **Hide** (also on a phone), or **Custom** — your own words, up to 80 characters. In a game it says *Press Esc for the menu* and the game's **Menu · Esc** button stays. Since 1.30 |
 | Spawn point | where desktop play starts. **Set to the view's focus** stores the point the view orbits around, facing the way the camera looks at it; **Clear** removes it |
 
+For gravity, jumps and what blocks you, see [walking in Play](walking.md).
+
 A module can override these for its own world by publishing them on its scene group.
 
 ### The screen stays awake
