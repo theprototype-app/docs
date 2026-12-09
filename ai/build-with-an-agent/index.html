@@ -8024,7 +8024,15 @@ before a join, scene tools answer <em>not connected — join first</em>. Then ca
 <li><em>Since 1.95</em> <code>graph</code> (on <code>create_flow_nodes</code> and <code>update_flow_nodes</code>) and <code>list_scene {flow}</code> also take an <strong>object's
   name</strong>, such as <code>"box called button"</code>. A name that matches one object is used (exact case first, then any case). With
   no match or several, the refusal lists up to five candidates as name and uuid, so the next call succeeds. A uuid and
-  <code>"scene"</code> work as before; <code>set_physics</code> and <code>create_joints</code> still take uuids.</li>
+  <code>"scene"</code> work as before. <em>Before 1.98</em> <code>set_physics</code> and <code>create_joints</code> took uuids only.</li>
+<li><em>Since 1.98</em> <strong>A name is accepted wherever a uuid is.</strong> Every tool field that names an object (<code>update_objects</code>,
+  <code>edit_mesh</code>, <code>set_physics</code>, <code>create_joints</code> and the rest) takes the object's exact name when one object has it. A
+  reference nothing answers gets the same one sentence from every tool, with the near names, so the next call succeeds.</li>
+<li><em>Since 1.98</em> The tool list keeps look-alike tools apart. <code>create_flow_nodes</code> is titled <em>Add and wire flow nodes</em> and
+  <code>create_behaviour</code> <em>Write game logic as code (a behaviour)</em>. A lamp or a spot is made and changed as an object
+  (<code>create_objects</code>, <code>update_objects</code>); <code>set_look</code> light is the sun and ambient only, and a call sent to the wrong one
+  is told where to go. No tool was added or renamed.</li>
+<li><em>Since 1.98</em> <code>describe_node_types</code> and <code>list_scene {flow}</code> always return a node's <code>code</code>.</li>
 <li><em>Since 1.95</em> A <code>create_behaviour</code> refusal now names the next call. A lint refusal gives the first issue's line, rule,
   the offending text and a fix (<code>this.rand()</code> for <code>Math.random</code>); a source without <code>export default behaviour(...)</code> or an
   empty one gets a minimal valid source to copy. If the <strong>name already exists</strong>, the answer gives that behaviour's id and
