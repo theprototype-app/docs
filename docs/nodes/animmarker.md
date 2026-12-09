@@ -25,7 +25,7 @@ Inside an object flow it watches that object's clips; elsewhere, connect an [Obj
 
 ## Loops are handled properly
 
-Crossing a marker is worked out from where the playhead was last frame and where it is now, and when a loop wraps back to the start, the two real pieces of travel are tested separately. A marker just before the loop point fires once per lap, not never; one just after fires once, not twice.
+Crossing a marker is worked out from where the playhead was last frame and where it is now. When a loop wraps back to the start, the two real pieces of travel are tested separately. A marker just before the loop point fires once per lap, not never; one just after fires once, not twice.
 
 ## Practical example
 

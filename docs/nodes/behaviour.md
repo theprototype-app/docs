@@ -29,7 +29,7 @@ Change the declaration, save, and the sockets follow. See
   and knobs.
 - **Code** (or double-click the node): the file in the [code workspace](../code-workspace.md);
   <kbd>Ctrl</kbd>+<kbd>S</kbd> reloads it.
-- **Stop** / **Run**. Switches the behaviour off and on; its state is kept.
+- **Stop** / **Run**: switches the behaviour off and on; its state is kept.
 
 ## Parameters
 

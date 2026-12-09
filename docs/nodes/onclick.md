@@ -2,7 +2,7 @@
 
 Fires a short pulse when its object is clicked: the bridge from user input into the graph.
 
-**Output:** event. Outputs 1 for a short window after the click, 0 otherwise (the card's dot lights up while pulsing)
+**Output:** event: outputs 1 for a short window after the click, 0 otherwise (the card's dot lights up while pulsing)
 
 ## Inputs
 
@@ -26,7 +26,7 @@ A click counter button:
 
 1. Add an **On Click**, an **Object Selector** picking your button cube, and a **Counter**.
 2. Connect On Click to the Object Selector (identifies the watched object) and On Click → Counter's **pulse** input.
-3. Click the cube in the viewport: the Counter ticks up. By exactly one, on every peer.
+3. Click the cube in the viewport: the Counter ticks up by exactly one, on every peer.
 
 !!! tip "It does not fire?"
     The card's live line says why (*blocked: not the player*, *won't fire: physics is not running*…) and the Flow

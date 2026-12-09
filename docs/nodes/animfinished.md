@@ -12,7 +12,7 @@ None.
 
 | Parameter | Default | Meaning |
 |---|---|---|
-| clip | *(the active clip)* | which clip to watch: leave empty for whichever is playing |
+| clip | *(the active clip)* | which clip to watch. Leave empty for whichever is playing |
 | pulse | 0.3 s | how long the output stays at 1 |
 
 ## Which object?

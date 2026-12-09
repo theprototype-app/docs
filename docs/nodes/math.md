@@ -49,8 +49,8 @@ These operations work on **a**; **b** is a setting, or is not used:
 | `clamp` | a kept between 0 and b (b of 0 or less = between 0 and 1) |
 | `neg` | −a |
 
-A [HUD Button](hudbutton.md), **On Game State** or **HUD Timer** can be wired into **a** or **b** since 1.23,
-see [Value wires](../main-graph.md#value-wires).
+A [HUD Button](hudbutton.md), **On Game State** or **HUD Timer** can be wired into **a** or **b** since 1.23.
+See [Value wires](../main-graph.md#value-wires).
 
 ## Practical example
 

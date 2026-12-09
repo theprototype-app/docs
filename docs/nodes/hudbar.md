@@ -1,6 +1,6 @@
 # HUD Bar
 
-Drives a HUD bar element's fill from a number. Health, fuel, progress.
+Drives a HUD bar element's fill from a number: health, fuel, progress.
 
 **Output:** none (it writes into its element)
 
@@ -9,14 +9,14 @@ Drives a HUD bar element's fill from a number. Health, fuel, progress.
 | Handle | Type | Meaning |
 |---|---|---|
 | value | number | how full the bar is, between min and max |
-| min | number | the empty end: wired, it replaces the card's **min** |
-| max | number | the full end: wired, it replaces the card's **max** |
+| min | number | the empty end. When wired, it replaces the card's **min** |
+| max | number | the full end. When wired, it replaces the card's **max** |
 
 ## Parameters
 
 | Parameter | Default | Options |
 |---|---|---|
-| element | (none) | the bar to drive: see below |
+| element | (none) | the bar to drive. See below |
 | min | 0 | −1000 to 1000 |
 | max | 100 | −1000 to 1000 |
 | format | (empty) | an optional label drawn on the bar; `{v}` is replaced by the value, so `{v} HP` reads *75 HP* |

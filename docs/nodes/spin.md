@@ -26,4 +26,4 @@ The classic first graph:
 3. For a live speed control, add a **Slider** (Min −5 / Max 5 in the ⓘ tab) and wire it into Spin's **speed** input.
 
 !!! tip
-    The rotation is computed from the synced clock, not accumulated. Pausing to drag the object and letting go resumes cleanly, and late joiners see the identical angle.
+    The rotation is computed from the synced clock, not accumulated, so pausing to drag the object and letting go resumes cleanly, and late joiners see the identical angle.

@@ -1,6 +1,6 @@
 # HUD Screen
 
-Shows, hides or toggles a whole HUD screen (a named layer of elements) each time a pulse arrives. Open a pause menu,
+Shows, hides or toggles a whole HUD screen (a named layer of elements) each time a pulse arrives: open a pause menu,
 a map, a results screen.
 
 **Output:** none (it changes which screen the HUD shows)
@@ -9,13 +9,13 @@ a map, a results screen.
 
 | Handle | Type | Meaning |
 |---|---|---|
-| trigger | event | each pulse applies the action once: wire a [Key Press](keypress.md), a [HUD Button](hudbutton.md), an [On Game State](ongamestate.md) |
+| trigger | event | each pulse applies the action once. Wire a [Key Press](keypress.md), a [HUD Button](hudbutton.md), an [On Game State](ongamestate.md) |
 
 ## Parameters
 
 | Parameter | Default | Options |
 |---|---|---|
-| screen | (none) | the screen to show or toggle, picked on the card: not needed for `hide` |
+| screen | (none) | the screen to show or toggle, picked on the card. Not needed for `hide` |
 | action | show | `show`, `hide`, `toggle` |
 
 ## Picking the screen

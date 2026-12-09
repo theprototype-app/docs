@@ -13,7 +13,7 @@ None. It reads the players and their numbers by itself.
 
 | Parameter | Default | Options |
 |---|---|---|
-| element | (none) | the List element to fill: see below |
+| element | (none) | the List element to fill. See below |
 | variable | `laps` | the name of the per-player variable to rank by |
 | order | desc | `desc` (highest first, a score), `asc` (lowest first, a best time) |
 | format | `{name} — {v}` | how each row reads: `{name}` is the player's name, `{v}` their number, `{rank}` their place (`{rank}. {name} {v}`) |
@@ -22,7 +22,7 @@ None. It reads the players and their numbers by itself.
 
 ## Where the numbers come from
 
-Each player has their own copy of a **per-player** variable. Written by a [Set Variable](setvariable.md) with scope
+Each player has their own copy of a **per-player** variable, written by a [Set Variable](setvariable.md) with scope
 `player`, or by a collectible whose scope is `player` (see [Build a Game Loop](../build-a-game.md)). Read one player's
 number with a [Player Variable](peervariable.md).
 

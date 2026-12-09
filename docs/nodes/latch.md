@@ -19,7 +19,7 @@ stays collected, a light that stays on.
 | Parameter | Default | Options |
 |---|---|---|
 | initial | off | what it reads before anything has set or reset it (toggles flip from this value) |
-| reset each round | off | forget every set, reset and toggle from earlier rounds: see below |
+| reset each round | off | forget every set, reset and toggle from earlier rounds. See below |
 
 ## How it decides
 
@@ -50,7 +50,7 @@ A lamp you switch with a key:
 1. Add a **Key Press** (capture <kbd>E</kbd>) and a **Latch**; wire Key Press → Latch's **toggle**.
 2. Add a **Visibility** node; wire Latch → its **on**.
 3. Add an **Object Selector** picking the lamp; wire Visibility → Object Selector.
-4. Press Play and tap <kbd>E</kbd>: the lamp appears, tap again and it is gone. For every player.
+4. Press Play and tap <kbd>E</kbd>: the lamp appears, tap again and it is gone, for every player.
 
 ![A Key Press wired into a Latch's toggle, the Latch driving a Visibility node on the lamp's Object Selector](../img/nodes-latch/latch.webp){ .shot width="650" height="243" loading=lazy }
 /// caption

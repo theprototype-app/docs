@@ -49,6 +49,6 @@ Scorch marks where a ball lands:
 
 ## See also
 
-- [Decals](../decals.md): Decals you place by hand
-- [On Impact](onimpact.md), where the contact point comes from
-- [Spawn](spawn.md): Copies of an object while the simulation runs
+- [Decals](../decals.md): decals you place by hand
+- [On Impact](onimpact.md): where the contact point comes from
+- [Spawn](spawn.md): copies of an object while the simulation runs

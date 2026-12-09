@@ -13,7 +13,7 @@ Switches the lights in the connected object on and off with a fade: a light obje
 | trigger | event | switch on |
 | back | event | switch off |
 | toggle | event | flip it (On Click into here = a lamp you click) |
-| on | boolean | on while true: wire a Toggle, a Proximity, a variable |
+| on | boolean | on while true. Wire a Toggle, a Proximity, a variable |
 
 ## Parameters
 

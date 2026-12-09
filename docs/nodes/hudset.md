@@ -1,6 +1,6 @@
 # HUD Set Input
 
-Writes a value into a HUD input element when a pulse arrives. To prefill, clear or correct it: a **Reset** button
+Writes a value into a HUD input element when a pulse arrives, to prefill, clear or correct it: a **Reset** button
 that puts the volume back, a difficulty the host sets.
 
 **Output:** none (it writes into its element)
@@ -10,14 +10,14 @@ that puts the volume back, a difficulty the host sets.
 | Handle | Type | Meaning |
 |---|---|---|
 | trigger | event | each pulse writes the value once |
-| value | number | the value to write: wired, it replaces the card's **value**; text works too, for a text field |
+| value | number | the value to write. When wired, it replaces the card's **value**; text works too, for a text field |
 | options | number | a comma-separated list (`Easy, Normal, Hard`) that replaces a dropdown's own options while it is wired |
 
 ## Parameters
 
 | Parameter | Default | Options |
 |---|---|---|
-| element | (none) | the Slider, Toggle, Dropdown, Text field or Tabs to write into: see below |
+| element | (none) | the Slider, Toggle, Dropdown, Text field or Tabs to write into. See below |
 | value | 0 | −1000 to 1000 |
 
 ## How the write behaves

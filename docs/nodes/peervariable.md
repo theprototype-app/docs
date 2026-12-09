@@ -1,6 +1,6 @@
 # Player Variable
 
-Reads a number kept **per player**. Laps, touches, a personal score. Each player reads their
+Reads a number kept **per player**: laps, touches, a personal score. Each player reads their
 own, or you can read one named player's, the team total, or the highest.
 
 **Output:** number (shown live on the card)

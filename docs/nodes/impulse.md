@@ -47,6 +47,6 @@ Three ways, all equivalent:
 
 ## See also
 
-- [Set Velocity](setvelocity.md): Replace a body's speed outright instead of adding to it
-- [On Rest](onrest.md): Fire when the thing you pushed has settled again
-- [Physics](../physics.md): Bodies, ground, gravity and the simulation controls
+- [Set Velocity](setvelocity.md): replace a body's speed outright instead of adding to it
+- [On Rest](onrest.md): fire when the thing you pushed has settled again
+- [Physics](../physics.md): bodies, ground, gravity and the simulation controls

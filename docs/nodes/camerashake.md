@@ -40,4 +40,4 @@ crate feels it, the others do not.
 ## See also
 
 - [Screen Flash](screenflash.md) · [Hit Pause](hitpause.md): the other two game feel nodes
-- [Shake](shake.md): Shakes an object, not the camera
+- [Shake](shake.md): shakes an object, not the camera

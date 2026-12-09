@@ -17,7 +17,7 @@ That is the difference between this and the rest of the physics nodes. [Impulse]
 |---|---|---|
 | kind | revolute | `revolute` = a hinge that turns about one axis; `weld` = rigidly fixed together; `ball` = swings and twists every way; `slider` = moves along one axis; `spring` = pulls back to the distance it was made at; `rope` = can get no further apart than it was made at (the last four *since 1.74*) |
 | axis | y | which axis the hinge turns about or the slider moves along |
-| vel | 0 | motor speed (rad/s): leave at 0 for a free-swinging hinge |
+| vel | 0 | motor speed (rad/s). Leave at 0 for a free-swinging hinge |
 | maxForce | 100 | how hard the motor may push to reach that speed |
 
 Spring stiffness, rope length and slider limits are tuned afterwards in **Properties ▸ Physics ▸ Joints** (see
@@ -44,5 +44,5 @@ Spring stiffness, rope length and slider limits are tuned afterwards in **Proper
 
 ## See also
 
-- [Motor](motor.md): Change the speed of existing hinges, per side
-- [Physics](../physics.md): Joints, bodies and the simulation controls
+- [Motor](motor.md): change the speed of existing hinges, per side
+- [Physics](../physics.md): joints, bodies and the simulation controls

@@ -35,7 +35,7 @@ A marble run where the ball actually rolls:
 
 1. Build a ramp (Add ▸ *Wedge*) and drop a sphere above it.
 2. In the sphere's flow: **Collider** (shape *sphere*) → **Object Selector** picking the sphere.
-3. Press <kbd>P</kbd> to simulate: the ball rolls instead of sliding like a crate.
+3. Press <kbd>P</kbd> to simulate. The ball rolls instead of sliding like a crate.
 4. Turn on *Show collider* (Inspector ▸ Physics) to see the green wireframe that physics is really using.
 
 !!! tip

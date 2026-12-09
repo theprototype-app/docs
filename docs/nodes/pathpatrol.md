@@ -1,6 +1,6 @@
 # Path patrol
 
-Walks the connected object along a [Path](../paths.md) object. Stopping, speeding up, jumping and firing events where
+Walks the connected object along a [Path](../paths.md) object, stopping, speeding up, jumping and firing events where
 the Path's points say, looping, ping-ponging, walking once or picking random points. Every player sees the walker in the
 same place at the same moment.
 

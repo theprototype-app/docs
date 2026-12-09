@@ -8,14 +8,14 @@ Writes a number into a HUD text element through a format such as `Gems: {v}`: a 
 
 | Handle | Type | Meaning |
 |---|---|---|
-| value | number | the number to show: wire a [Counter](counter.md), a [Get Variable](getvariable.md), a Math node |
+| value | number | the number to show. Wire a [Counter](counter.md), a [Get Variable](getvariable.md), a Math node |
 | format | any | wire text here to replace the whole format: a Behaviour's status line, a [Stored Value](storedvalue.md) read as text |
 
 ## Parameters
 
 | Parameter | Default | Options |
 |---|---|---|
-| element | (none) | the HUD element to write into: see below |
+| element | (none) | the HUD element to write into. See below |
 | format | `{v}` | the text to show; `{v}` is replaced by the number, so `Gems: {v}` reads *Gems: 3*. Text without `{v}` is shown as typed; an empty format shows just the number |
 | decimals | 0 | 0–4 digits after the point |
 

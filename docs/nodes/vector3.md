@@ -1,6 +1,6 @@
 # Vector3
 
-An x/y/z triple. Used as a direction, an offset, or most often a fixed **point in the world**.
+An x/y/z triple, used as a direction, an offset, or most often a fixed **point in the world**.
 
 **Output:** vector3
 

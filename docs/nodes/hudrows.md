@@ -15,7 +15,7 @@ Appends, replaces or clears rows in a HUD List element on a pulse: a log, a chat
 
 | Parameter | Default | Options |
 |---|---|---|
-| element | (none) | the List element to write into: see below |
+| element | (none) | the List element to write into. See below |
 | op | append | `append` (add the row at the end), `set` (replace every row with this one), `clear` (empty the list) |
 | text | (empty) | the row when nothing is wired into **text**: a fixed line such as `GAME OVER` |
 
@@ -27,7 +27,7 @@ Appends, replaces or clears rows in a HUD List element on a pulse: a log, a chat
   list that must be right for a joiner should be rebuilt with `set`, or be a [Leaderboard](leaderboard.md).
 - **The list shows its first rows.** It holds up to 64, but shows only as many as its row limit (the
   [HUD List](hudlist.md) node's **rows**, else the element's **max rows**). Once the list is full, newer appends are
-  kept but not shown: `clear` or `set` to start over.
+  kept but not shown. Use `clear` or `set` to start over.
 - **`clear` empties the pushed rows**, so an element with rows typed on it in the HUD editor shows those again.
 
 ## Picking the element

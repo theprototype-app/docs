@@ -1,6 +1,6 @@
 # Spawn
 
-Makes copies of an object while the simulation runs. Crates off a conveyor, targets, debris, ammo, waves of anything.
+Makes copies of an object while the simulation runs: crates off a conveyor, targets, debris, ammo, waves of anything.
 
 **Inputs:** `trigger` (event) · `at` (vector3: an offset from the template) · `place` (vector3: copies land exactly here; wins over `at`) · `source` (object: the template)
 **Output:** effect (or wire the template into `source`)
@@ -56,7 +56,7 @@ The same three ways as every other action node:
 4. Add an **Object Selector** naming the box → Spawn `source`.
 5. Press <kbd>P</kbd> to start physics, then <kbd>G</kbd>: a copy appears 3 m above the template and falls.
 
-**A burst.** Set *copies per fire* to 5. Five at once, scattered by *spread*.
+**A burst.** Set *copies per fire* to 5: five at once, scattered by *spread*.
 
 **A capped fountain.** Set *max alive* to 8 and hold <kbd>G</kbd>: the count climbs to 8 and stays there, the oldest copy vanishing as each new one lands. That is the recycling, and it is what makes a spawner safe to leave running.
 
@@ -71,7 +71,7 @@ The same three ways as every other action node:
 
 ## See also
 
-- [Impulse](impulse.md): Shove a copy the moment it appears
-- [On Rest](onrest.md): Fire when a spawned body has settled
-- [Counter](counter.md): Count what you have made
-- [Physics](../physics.md): Bodies, ground, gravity and the simulation controls
+- [Impulse](impulse.md): shove a copy the moment it appears
+- [On Rest](onrest.md): fire when a spawned body has settled
+- [Counter](counter.md): count what you have made
+- [Physics](../physics.md): bodies, ground, gravity and the simulation controls

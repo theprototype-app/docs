@@ -9,7 +9,7 @@ player when a pulse arrives. New in 1.39; find it in the palette under **Animati
 
 | Handle | Type | Meaning |
 |---|---|---|
-| trigger | event | each pulse performs the action: wire [On Click](onclick.md), [On Enter](onenter.md), [Key Press](keypress.md) or [On Sequence Event](onseqevent.md) here |
+| trigger | event | each pulse performs the action. Wire [On Click](onclick.md), [On Enter](onenter.md), [Key Press](keypress.md) or [On Sequence Event](onseqevent.md) here |
 
 ## Parameters
 

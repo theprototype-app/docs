@@ -1,6 +1,6 @@
 # Sound
 
-Plays an audio file *from* the connected object. Positional 3D sound that everyone hears.
+Plays an audio file *from* the connected object: positional 3D sound that everyone hears.
 
 **Output:** effect (wire into an [Object Selector](objectselector.md))
 

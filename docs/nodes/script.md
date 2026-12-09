@@ -29,9 +29,9 @@ A node with [typed sockets](#typed-sockets) has the inputs you declare instead.
 Your code receives:
 
 - `object`: the connected THREE object,
-- `base` (its logical resting transform `{pos, rot, scale, visible}` (restored before every frame; apply offsets *from* it),
-- `data`. This node's data, including wired a/b/c,
-- `time`. Synced seconds.
+- `base`: its logical resting transform `{pos, rot, scale, visible}` (restored before every frame; apply offsets *from* it),
+- `data`: this node's data, including wired a/b/c,
+- `time`: synced seconds.
 
 Errors show on the card.
 
@@ -54,7 +54,7 @@ opens read-only, with **Make editable copy**. See [Main graph & node properties]
    ```js
    object.position.y = base.pos[1] + Math.sin(time * 2) * 0.5;
    ```
-3. The cube bobs. Identically on every peer, because the code is a pure function of `base` and `time`.
+3. The cube bobs, identically on every peer, because the code is a pure function of `base` and `time`.
 
 !!! warning
     Keep scripts deterministic: no `Math.random()`, no accumulating (`rotation.y += …`). Compute everything from `base`, `data` and `time`, or peers will drift apart.
@@ -103,7 +103,7 @@ Press **Typed sockets…** above the code in the code workspace to declare your 
   It is a pure function of its inputs and `time`, so it gets no `object` to move.
 - A node with inputs but no outputs is still an effect: it drives its object as before, with
   `inputs` beside `data`.
-- An **any** output passes what you return through unchanged. Text for a HUD Text's `format`
+- An **any** output passes what you return through unchanged: text for a HUD Text's `format`
   socket, for example.
 - The helpers `dist(a, b)`, `lerp` and `clamp` are there for you, and so is the [`api` object](#the-api-object).
 - An unwired input uses the value set for it in the **ⓘ Params** tab.
@@ -209,7 +209,7 @@ that cannot is **refused** with its line, before it runs:
 | `Math.random`, `crypto` randomness | wire a [Random](random.md) node into an input |
 | `Date.now`, `new Date()`, `performance.now` | read `time` (the synced clock) |
 | the page: `document`, `window`, `navigator`, `globalThis`, `fetch`, `eval`, `new Function`, `import()`… | reach the scene through your inputs |
-| storage: `localStorage`, `sessionStorage`, `indexedDB` |: this device's state is not the game's |
+| storage: `localStorage`, `sessionStorage`, `indexedDB` | this device's state is not the game's |
 | timers: `setTimeout`, `setInterval`, `requestAnimationFrame`, `queueMicrotask` | compute from `time` |
 | a loop with no way out (`while (true)` with no `break`, `return` or `throw`) | give it an exit |
 

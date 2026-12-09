@@ -1,6 +1,6 @@
 # On Play start
 
-Fires once when Play begins. By default when the **first** player presses Play (every peer pulses), or with *who: me*
+Fires once when Play begins, by default when the **first** player presses Play (every peer pulses), or with *who: me*
 when **you** press Play. The place to reset the score, spawn the gems and arm timers.
 
 *Since 1.64.* Before 1.64 people reached for *Game Start* here; that node is now called

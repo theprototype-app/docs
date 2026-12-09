@@ -13,7 +13,7 @@ While a simulation runs, the peer stepping the physics detects each real contact
 
 | Parameter | Default | Meaning |
 |---|---|---|
-| minStrength | 1 | minimum impact speed (m/s, along the contact; downward with *landing only*): raise it so only hard hits count |
+| minStrength | 1 | minimum impact speed (m/s, along the contact; downward with *landing only*). Raise it so only hard hits count |
 | direction (**From**) | any side | *any side*: a hit from any direction: a ball thrown at a wall or a target; *landing only*: landings only (before 1.45 every On Impact worked this way) |
 
 *New in 1.45.* **From: any side** is the default for a new node. On Impact nodes in scenes saved before 1.45 keep

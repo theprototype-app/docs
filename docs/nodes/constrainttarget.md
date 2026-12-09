@@ -38,5 +38,5 @@ Make a hand reach for a different cup:
 
 ## See also
 
-- [Set Constraint Weight](constraintweight.md): Fade a constraint in and out
+- [Set Constraint Weight](constraintweight.md): fade a constraint in and out
 - [Constraints and IK](../constraints-and-ik.md): the constraint kinds and the Inspector section

@@ -37,4 +37,4 @@ A door you open and shut by clicking it:
 
 1. Give the door an **On Click** and a **Rotate To**: angle 90, axis y, **pivot left**, duration 1.
 2. Wire On Click into **toggle**.
-3. Press Play and click it: the door swings open on its left edge; click again and it shuts. For everyone.
+3. Press Play and click it: the door swings open on its left edge; click again and it shuts, for everyone.

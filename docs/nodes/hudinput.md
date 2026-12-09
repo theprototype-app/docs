@@ -12,8 +12,8 @@ None. It reads its element.
 
 | Parameter | Default | Options |
 |---|---|---|
-| element | (none) | the Slider, Toggle, Dropdown, Text field or Tabs to read: see below |
-| read | value | what to read from it: see the table below |
+| element | (none) | the Slider, Toggle, Dropdown, Text field or Tabs to read. See below |
+| read | value | what to read from it. See the table below |
 | fallback | 0 | −1000 to 1000: what it reads while the control has no value yet |
 
 | read | Gives |
@@ -57,7 +57,7 @@ A speed slider with a readout:
 1. In the HUD editor, add a **Slider** (min 0, max 100, start value 50) and a **Text** element.
 2. Add a **HUD Input** picking the slider, read `value`, **fallback** 50.
 3. Add a **HUD Text** picking the text, format `Speed: {v}`; wire HUD Input → HUD Text's **value**.
-4. Press Play and drag the slider: the text follows. On your screen only, because the slider is not shared.
+4. Press Play and drag the slider: the text follows, on your screen only, because the slider is not shared.
 
 ![A HUD Input reading the Speed slider (read value, fallback 50), wired into a HUD Text with the format "Speed: {v}"](../img/nodes-hudinput/hudinput.webp){ .shot width="402" height="252" loading=lazy }
 /// caption

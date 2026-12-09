@@ -8,13 +8,13 @@ Plays a keyframed [clip](../animation.md) on an object: the bridge from an event
 
 | Handle | Type | Meaning |
 |---|---|---|
-| trigger | event | each pulse performs the action: wire [On Click](onclick.md), [Key Press](keypress.md), [Timer](timer.md) or [Animation Finished](animfinished.md) here |
+| trigger | event | each pulse performs the action. Wire [On Click](onclick.md), [Key Press](keypress.md), [Timer](timer.md) or [Animation Finished](animfinished.md) here |
 
 ## Parameters
 
 | Parameter | Default | Options |
 |---|---|---|
-| clip | *(first clip)* | which clip to drive: leave empty for the object's active one |
+| clip | *(first clip)* | which clip to drive. Leave empty for the object's active one |
 | action | `toggle` | `toggle`, `play`, `stop`, `restart` |
 | speed | 1 | playback rate (0.1–4×); it changes the clip's data not at all |
 

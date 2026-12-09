@@ -1,6 +1,6 @@
 # Random
 
-A random number in a range. Deterministic, so every peer sees the *same* "random" value.
+A random number in a range: deterministic, so every peer sees the *same* "random" value.
 
 **Output:** number
 
@@ -40,7 +40,7 @@ Give a hovering drone an erratic wobble:
 1. Add a **Random** with min 0.5, max 3, interval 2.
 2. Add a **Shake** node and an **Object Selector** targeting the drone.
 3. Wire Random → Shake's **speed** input, and Shake → Object Selector.
-4. Every 2 seconds the shake speed jumps to a new value. Identical on every screen.
+4. Every 2 seconds the shake speed jumps to a new value, identical on every screen.
 
 !!! tip
     Add several Random nodes for several independent streams: each node rolls its own sequence.

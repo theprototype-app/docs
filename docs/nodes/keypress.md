@@ -12,12 +12,12 @@ None.
 
 | Parameter | Default | Meaning |
 |---|---|---|
-| key | KeyR | the key to watch: click the button on the card and press a key to capture it |
+| key | KeyR | the key to watch. Click the button on the card and press a key to capture it |
 | pulse | 0.3 s | how long a single press keeps the output at 1 |
 
 The key is stored as a physical key code (`KeyR`, `Digit1`, `Space`…), so it works the same across keyboard layouts and with <kbd>Shift</kbd> held. Presses are ignored while you are typing in a text field.
 
-Each press travels as one tiny replicated message with a shared timestamp: every peer's graph computes the same pulse, and **anyone's** key press fires the node. Holding the key re-pulses it, so the output stays at 1 for as long as the key is down.
+Each press travels as one tiny replicated message with a shared timestamp, so every peer's graph computes the same pulse, and **anyone's** key press fires the node. Holding the key re-pulses it, so the output stays at 1 for as long as the key is down.
 
 ## Practical example
 

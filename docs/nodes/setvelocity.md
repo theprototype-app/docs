@@ -1,6 +1,6 @@
 # Set Velocity
 
-Sets a physics body's speed outright. To launch it at an exact velocity, to hold it at a constant one, or to stop it dead.
+Sets a physics body's speed outright, to launch it at an exact velocity, to hold it at a constant one, or to stop it dead.
 
 **Inputs:** `trigger` (event) · `linear` (vector3) · `angular` (vector3) · `target` (object)
 **Output:** effect (wire into an [Object Selector](objectselector.md))
@@ -38,6 +38,6 @@ Speeds come from the inputs. Wire a [Vector3](vector3.md) into `linear` (m/s) an
 
 ## See also
 
-- [Impulse](impulse.md): Add force instead of replacing velocity
-- [Velocity](velocity.md): Read a body's current speed
-- [Measure](measure.md): Read its height, top or bottom
+- [Impulse](impulse.md): add force instead of replacing velocity
+- [Velocity](velocity.md): read a body's current speed
+- [Measure](measure.md): read its height, top or bottom

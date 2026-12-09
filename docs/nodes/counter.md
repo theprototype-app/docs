@@ -8,7 +8,7 @@ Counts trigger pulses and outputs the running total.
 
 | Handle | Type | Meaning |
 |---|---|---|
-| pulse | event | each pulse applies the operation once: wire an [On Click](onclick.md) here |
+| pulse | event | each pulse applies the operation once. Wire an [On Click](onclick.md) here |
 | reset | event | a pulse here sets the count back to 0, whatever `op` is: a new round, a restart button |
 
 ## Parameters
@@ -18,7 +18,7 @@ Counts trigger pulses and outputs the running total.
 | op | count up | `count up`, `count down`, `reset to 0`: applied per pulse |
 | step | 1 | how much each pulse adds/subtracts |
 
-The count rides the shared trigger log, so all peers hold the same number. Including peers who join later.
+The count rides the shared trigger log, so all peers hold the same number, including peers who join later.
 
 ## Practical example
 

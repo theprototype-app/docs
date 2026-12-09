@@ -10,14 +10,14 @@ written into the scene file.
 
 | Handle | Type | Meaning |
 |---|---|---|
-| trigger | event | each pulse writes once: wire [On Game State](../nodes.md#game) (`over`), a [HUD Button](hudbutton.md) or a Counter |
-| value | number | what to save: wire a [Counter](counter.md), a Get Variable, a Measure |
+| trigger | event | each pulse writes once. Wire [On Game State](../nodes.md#game) (`over`), a [HUD Button](hudbutton.md) or a Counter |
+| value | number | what to save. Wire a [Counter](counter.md), a Get Variable, a Measure |
 
 ## Parameters
 
 | Parameter | Default | Options |
 |---|---|---|
-| key | `best` | the name it is saved under: give each game its own (`towers-best`, not `best`) |
+| key | `best` | the name it is saved under. Give each game its own (`towers-best`, not `best`) |
 | mode | max | `set` (overwrite), `max` (keep the highest), `min` (keep the lowest: a best time), `add` (a running total) |
 
 ## How it is stored

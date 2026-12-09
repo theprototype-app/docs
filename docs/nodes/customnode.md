@@ -1,6 +1,6 @@
 # Custom Node
 
-Your own reusable node, designed in the app: named controls plus a per-frame script. Shared with everyone in the session.
+Your own reusable node, designed in the app: named controls plus a per-frame script, shared with everyone in the session.
 
 **Output:** effect (wire into an [Object Selector](objectselector.md))
 

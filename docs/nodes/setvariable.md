@@ -11,7 +11,7 @@ is one number the whole game shares, with no object needed to hold it; with scop
 | Handle | Type | Meaning |
 |---|---|---|
 | trigger | event | each pulse writes once: an [On Click](onclick.md), a [HUD Button](hudbutton.md), an [On Hit](onhit.md), [On Game State](ongamestate.md) |
-| value | any | the amount to set, add or subtract: wire a [Number](number.md), a [Counter](counter.md), a [Math](math.md) result (unwired: 0); for op `text`, the words |
+| value | any | the amount to set, add or subtract. Wire a [Number](number.md), a [Counter](counter.md), a [Math](math.md) result (unwired: 0); for op `text`, the words |
 
 The card has no field for a number: wire one in. The HUD editor's **Actions ▸ Set a variable**
 builds a Set Variable that adds 1 to `score`.

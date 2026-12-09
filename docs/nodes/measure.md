@@ -38,5 +38,5 @@ Wire an [Object Selector](objectselector.md) into `target`, or drop the node unw
 
 ## See also
 
-- [Velocity](velocity.md): Speed only, same local-readout rule
-- [Distance](distance.md): How far apart two objects are
+- [Velocity](velocity.md): speed only, same local-readout rule
+- [Distance](distance.md): how far apart two objects are

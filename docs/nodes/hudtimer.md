@@ -9,13 +9,13 @@ Runs a countdown in a HUD Timer element from its duration, formatted like `{v}s`
 | Handle | Type | Meaning |
 |---|---|---|
 | start | event | a pulse starts (or restarts) the countdown from the full duration |
-| duration | number | the length in seconds: wired, it replaces the card's **duration** |
+| duration | number | the length in seconds. When wired, it replaces the card's **duration** |
 
 ## Parameters
 
 | Parameter | Default | Options |
 |---|---|---|
-| element | (none) | the Timer element to write into: see below |
+| element | (none) | the Timer element to write into. See below |
 | duration | 60 | 1–600 seconds |
 | format | `{v}` | `{v}` is replaced by the seconds left, so `{v}s` reads *42s* |
 | decimals | 0 | 0–2 digits after the point |

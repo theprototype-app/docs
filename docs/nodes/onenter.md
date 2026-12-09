@@ -54,7 +54,7 @@ A checkpoint that celebrates:
 3. Press <kbd>P</kbd> and drive or throw something through the gate.
 
 !!! tip
-    Pair with [On Exit](onexit.md) to know when the object leaves again. E.g. a door that opens on enter and closes on exit.
+    Pair with [On Exit](onexit.md) to know when the object leaves again, e.g. a door that opens on enter and closes on exit.
     The [walk-up door recipe](../recipe-walk-up-door.md) builds exactly that around a door in one step.
 
 !!! tip "It does not fire?"

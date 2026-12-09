@@ -19,7 +19,7 @@ from the same shared pulses.
 | Parameter | Default | Meaning |
 |---|---|---|
 | style | swing | **swing** (rocks about an axis, like a bell), **wobble** (a quick shiver) or **pop** (grows and settles) |
-| mode | energy | how repeats behave: see below |
+| mode | energy | how repeats behave. See below |
 | amount | 20 | degrees for swing and wobble, % for pop (0 – 90) |
 | axis | z | the axis it swings about: z, x or y |
 | swings per second | 1.2 | 0.2 – 6 |

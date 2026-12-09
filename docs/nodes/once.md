@@ -15,7 +15,7 @@ Lets exactly one pulse through until it is re-armed: a checkpoint, a pickup, a f
 
 | Parameter | Default | Options |
 |---|---|---|
-| reset each round | off | re-arm by itself at the start of every round: see below |
+| reset each round | off | re-arm by itself at the start of every round. See below |
 | pulse | 0.3 | how long the output pulse lasts, in seconds (in the **ⓘ Params** tab, not on the card) |
 
 ## How it behaves

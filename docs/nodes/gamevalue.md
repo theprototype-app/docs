@@ -16,7 +16,7 @@ the level, its stars, lives. A HUD needs no code to show them. *Since 1.74.*
 
 | Parameter | Default | Options |
 |---|---|---|
-| read | score | what to read: see the table below |
+| read | score | what to read. See the table below |
 | name | (empty) | the variable, key, level or value name, for the reads that take one |
 | format | number | `number`, `time`, `fraction`, `percent`, `stars`, `text` |
 | decimals | 0 | 0 to 4 |

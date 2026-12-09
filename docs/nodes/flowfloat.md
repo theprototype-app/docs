@@ -9,7 +9,7 @@ bobbing and turning with the current, looping at the end. Uses the nearest Flow 
 
 | Handle | Type | Meaning |
 |---|---|---|
-| path | object | the Flow path to ride: wire an Object Selector picking it |
+| path | object | the Flow path to ride. Wire an Object Selector picking it |
 | speed, bob | number | override the card sliders when wired |
 
 With **path** unwired it rides the Flow path nearest to where the object was placed, if one is within about 4 m;

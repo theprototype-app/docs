@@ -3,7 +3,7 @@
 Adds **one row to the game's Settings** (the page in the game's pause menu, on the desktop and in VR) and outputs
 **this player's** value. Each player's choice is saved on their own device, for this game, and never sent to anyone.
 
-**Output:** the value. True/false for a toggle, a number for a range, the picked option for a choice
+**Output:** the value: true/false for a toggle, a number for a range, the picked option for a choice
 
 ## Parameters
 

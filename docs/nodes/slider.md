@@ -23,7 +23,7 @@ The output is always clamped to the Min–Max range, so retune the range freely.
 1. Add a **Slider** and set **Min 0 / Max 5** in the ⓘ tab.
 2. Add a **Spin** node and an **Object Selector** targeting your cube.
 3. Wire Slider → Spin's **speed** input, and Spin → Object Selector.
-4. Drag the slider: the cube's spin speed follows in real time. On every peer's screen.
+4. Drag the slider: the cube's spin speed follows in real time, on every peer's screen.
 
 !!! tip
     In older scenes a Slider wired *directly* into an Object Selector scales the target object (20 = neutral 1×). That legacy behavior still runs for saved graphs, but new graphs should drive a node parameter instead. It's clearer and works with any effect.

@@ -16,7 +16,7 @@ or typed on the element in the HUD editor.
 
 | Parameter | Default | Options |
 |---|---|---|
-| element | (none) | the List element: see below |
+| element | (none) | the List element. See below |
 | title | (empty) | a line shown above the rows; empty shows no title |
 | rows | 5 | 1–20: how many rows the list shows |
 

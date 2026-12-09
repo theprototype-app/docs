@@ -40,5 +40,5 @@ Swap the Slider for a timer or a counter and a [Map Range](maprange.md) to fade 
 
 ## See also
 
-- [Set Constraint Target](constrainttarget.md): Point a constraint at another object
+- [Set Constraint Target](constrainttarget.md): point a constraint at another object
 - [Constraints and IK](../constraints-and-ik.md): the constraint kinds and the Inspector section

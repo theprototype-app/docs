@@ -8,7 +8,7 @@ Outputs how fast the connected object is moving right now, in metres per second.
 
 | Handle | Type | Meaning |
 |---|---|---|
-| target | object | the object to measure: wire an [Object Selector](objectselector.md), or leave it unwired inside an object's flow to measure that object |
+| target | object | the object to measure. Wire an [Object Selector](objectselector.md), or leave it unwired inside an object's flow to measure that object |
 
 Reads `0` when the object is at rest, and falls back to `0` if it stops receiving movement for about half a second.
 
