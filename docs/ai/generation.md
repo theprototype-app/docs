@@ -109,7 +109,7 @@ localhost) TLS + auth.
 | Base URL | `http://localhost:8188` (or `https://comfy.example.com`) |
 | Bearer token | blank on LAN; your proxy secret if remote |
 | Workflow JSON | paste the API-format JSON with `{{PROMPT}}`/`{{SEED}}` |
-| Output node id | optional: leave blank to auto-detect the SaveGLB node; set the node id if you have several |
+| Output node id | optional. Leave blank to auto-detect the SaveGLB node; set the node id if you have several |
 
 Enable **Mesh generation**, pick the provider as active, and you're ready.
 

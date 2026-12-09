@@ -51,7 +51,7 @@ Tool use is the bottleneck, not prose quality. Rough guide:
 
 | Model class | What works |
 |---|---|
-| **~4B** (e.g. Qwen3.5-4B) | Creating and arranging primitives; single behavior nodes ("make it spin"). The floor: below this, tool calls get unreliable. |
+| **~4B** (e.g. Qwen3.5-4B) | Creating and arranging primitives; single behavior nodes ("make it spin"). That is the floor. Below this, tool calls get unreliable. |
 | **8–14B** | Multi-node behaviors, path patrols, basic physics tuning. |
 | **14B–32B quantized / hosted** | Joints, motors, multi-step assemblies ("a moving spider", "a door that swings"). Materially better at chaining tools and reading their results. |
 

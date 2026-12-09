@@ -12,7 +12,7 @@ claude.ai they are grouped as **run** (`inspect`, `validate`, `logs`).
 
 `inspect_runtime` reads the running game the way the app's debugger does, without being able to change it:
 
-- `node`: one flow node: when it last fired (seconds ago) and how often, what is wired into it and out of it, and in
+- `node`: one flow node, covering when it last fired (seconds ago) and how often, what is wired into it and out of it, and in
   plain words **why it has not fired**: an On Click that waits for its object to be clicked, an action whose source
   never fired, an Object Selector wired the wrong way round, clicks switched off in Play.
 - `object`: every node that acts on one object, with the same answers.

@@ -196,8 +196,8 @@ reset it first, then one undo reverts the whole prompt.
   but it does not paint textures from a prompt.
 - Behavior nodes it creates come from the built-in catalog (plus validated path points and
   script code); Object Flow composition and sound nodes stay editor-only.
-- Results depend on the model you point it at; smaller models place things more crudely;
-  see [Local & Small Models](local-models.md) for sizing guidance.
+- Results depend on the model you point it at; smaller models place things more crudely.
+  See [Local & Small Models](local-models.md) for sizing guidance.
 
 ## Troubleshooting
 
