@@ -1,7 +1,7 @@
 # AI Assistant
 
 Build and rearrange the scene by describing what you want. The assistant turns a prompt
-into real objects — primitives, lights and groups — placed, colored and named for you.
+into real objects (primitives, lights and groups), placed, colored and named for you.
 Everything it does is a normal edit: it **replicates live to everyone in the session** and
 **undoes as a single step**.
 
@@ -32,7 +32,7 @@ bar. It stays hidden until you summon it, so it never gets in the way.
 
 *Since 1.65* the assistant is not a window of its own: it is the **Assistant** tab of the one **Chat** window, beside
 **Session** (the people in this session). The window floats, docks in a sidebar or the bottom dock, and on a phone
-opens as one sheet. It keeps the conversation, so you can refine across turns — "make them taller", "now paint the
+opens as one sheet. It keeps the conversation, so you can refine across turns: "make them taller", "now paint the
 front one blue". Use **Stop** to cancel a run in progress.
 
 The clock button opens **History**: your own provider's chats kept on this device and AI agent chats saved in the
@@ -45,13 +45,13 @@ While it works, and when something goes wrong, see [the assistant chat](https://
 
 Once the assistant is enabled and a provider is set, a round **AI assistant** button (a sparkles icon) appears at the
 bottom-left of the viewport (just below the **＋** add button). Click it to open the Chat window on its **Assistant**
-tab — the same tab the quick prompt bar opens into. If the window is on **Session**, the button switches to
+tab, the same tab the quick prompt bar opens into. If the window is on **Session**, the button switches to
 **Assistant**; if **Assistant** is already showing, it closes the window.
 
 ### In VR
 
 Radial menu ▸ **Tools ▸ AI** opens the same conversation on a panel in the headset, where you can type or hold a button
-and talk — see [The AI assistant in VR](https://docs.theprototype.app/vr.md#the-ai-assistant-in-vr).
+and talk. See [The AI assistant in VR](https://docs.theprototype.app/vr.md#the-ai-assistant-in-vr).
 
 ## Voice typing
 
@@ -60,7 +60,7 @@ Talk to the assistant instead of typing. Set up a speech-to-text provider in **S
 
 | Setting | Default | Notes |
 |---|---|---|
-| **Provider** | OpenAI | **OpenAI** (`whisper-1`), **Groq** (`whisper-large-v3`), or **Self-hosted** — any OpenAI-compatible `/audio/transcriptions` server, such as faster-whisper |
+| **Provider** | OpenAI | **OpenAI** (`whisper-1`), **Groq** (`whisper-large-v3`), or **Self-hosted** (any OpenAI-compatible `/audio/transcriptions` server, such as faster-whisper) |
 | **Base URL / API key / Model** | from the preset | OpenAI and Groq need a key; a self-hosted server only its URL |
 | **Language hint** | blank (detect) | for example `en` |
 | **Test connection** | — | sends half a second of silence; *Connected* means the server accepted it |
@@ -129,54 +129,54 @@ The assistant works with the building blocks the app already has:
 - **Create** primitives (box, sphere, cylinder, cone, capsule, torus, plane, and the
   building-block shapes like wedge/stairs/arch) and lights, with positions, rotations,
   scales, colors and names.
-- **Arrange** — grids, rows, rings, stacks. It knows the ground is the `y=0` plane and
+- **Arrange**: grids, rows, rings, stacks. It knows the ground is the `y=0` plane and
   seats objects on it.
-- **Modify** existing objects — move, recolor, rescale, change material, rename, hide.
+- **Modify** existing objects: move, recolor, rescale, change material, rename, hide.
 - **Group** objects together, or clear the scene when you want to start over.
-- **Your files, screen and scenes** (*1.81*) — read and write the text files in your Explorer, open a panel, move
+- **Your files, screen and scenes** (*1.81*): read and write the text files in your Explorer, open a panel, move
   your view or open code at a line (it asks first), and open another scene. See
   [Your files, your screen and your scenes](https://docs.theprototype.app/ai/your-files-and-screen.md).
 
-Good prompts are concrete: *"a small campfire — a ring of 6 grey rocks around an orange
+Good prompts are concrete: *"a small campfire: a ring of 6 grey rocks around an orange
 cone flame"* works better than *"make something cozy"*.
 
 ## Behaviors and physics
 
-**Things the assistant builds stay put when you press Play** (*1.44*), unless you ask for physics — *"make it fall"*,
+**Things the assistant builds stay put when you press Play** (*1.44*), unless you ask for physics, like *"make it fall"*,
 *"give it a mass of 5 kg"*. And as a **viewer** the assistant can read the scene and answer questions, but it tells
 you it cannot change anything instead of pretending to.
 
-The assistant can also wire up **flow-node behavior** — the same nodes you'd drag into
+The assistant can also wire up **flow-node behavior**, the same nodes you'd drag into
 the node editor. Ask for motion and it adds the node to the right object's graph: *"make
 the crate spin"*, *"the drone should patrol between the towers"*, *"create a moving
 spider"* (body + legs from primitives, grouped, patrolling with bouncing legs). Follow-ups
-work too — *"make the spider faster"* edits the existing node instead of stacking a new
+work too: *"make the spider faster"* edits the existing node instead of stacking a new
 one. Everything replicates and undoes like any other edit.
 
-**Game rules as code.** For anything bigger than a node or two — rules, waves, scoring, reach limits — the assistant can
+**Game rules as code.** For anything bigger than a node or two (rules, waves, scoring, reach limits) the assistant can
 write a [behaviour](https://docs.theprototype.app/behaviours.md) instead: a small JavaScript file it creates (*"make a behaviour that counts the
 stars lit and ends the round at 24"*) or edits later by name. Before anything is applied the source is checked by the
 same determinism lint you get when you write one yourself (no `Math.random`, no clock, no DOM, no timers, no loop without
-an exit); if it fails, the errors go back to the model with line numbers and it tries again — nothing broken reaches the
+an exit); if it fails, the errors go back to the model with line numbers and it tries again, so nothing broken reaches the
 scene.
 
 The assistant reads your graphs as the same [compact text](https://docs.theprototype.app/node-system.md#flow-code-the-graph-as-text) Flow Code shows,
 which is several times shorter than JSON, and can add nodes by writing that text.
 
 **Physics** (bodies, welds/hinges with motors, and starting the simulation) is a
-per-provider opt-in — the **Physics tools (advanced)** checkbox in the provider's form (**Settings ▸ AI**, **Set up**).
+per-provider opt-in: the **Physics tools (advanced)** checkbox in the provider's form (**Settings ▸ AI**, **Set up**).
 It's off by default because multi-step physics is hard for small local models; see
 [Local & Small Models](https://docs.theprototype.app/ai/local-models.md) for what the checkbox gates, model-size guidance
 and recommended vLLM flags. With it enabled, the assistant may **start the simulation
-itself** after a physics build. Note: undo does not stop a running simulation — stop or
+itself** after a physics build. Note: undo does not stop a running simulation. Stop or
 reset it first, then one undo reverts the whole prompt.
 
 ## How edits behave
 
 - **Replicated.** Every object the assistant creates or changes appears for all connected
   peers, exactly as if you had made the edit by hand.
-- **One undo per prompt.** A whole prompt — even one that creates a dozen objects across
-  several steps — collapses into a single <kbd>Ctrl</kbd>+<kbd>Z</kbd>. Redo restores it.
+- **One undo per prompt.** A whole prompt, even one that creates a dozen objects across
+  several steps, collapses into a single <kbd>Ctrl</kbd>+<kbd>Z</kbd>. Redo restores it.
   The window shows an "Applied N actions" note when a prompt finishes.
 - **Respects locks.** Objects another person currently has selected are skipped rather
   than fought over.
@@ -188,8 +188,8 @@ reset it first, then one undo reverts the whole prompt.
   but it does not paint textures from a prompt.
 - Behavior nodes it creates come from the built-in catalog (plus validated path points and
   script code); Object Flow composition and sound nodes stay editor-only.
-- Results depend on the model you point it at; smaller models place things more crudely —
-  see [Local & Small Models](https://docs.theprototype.app/ai/local-models.md) for sizing guidance.
+- Results depend on the model you point it at; smaller models place things more crudely.
+  See [Local & Small Models](https://docs.theprototype.app/ai/local-models.md) for sizing guidance.
 
 ## Troubleshooting
 
@@ -197,5 +197,5 @@ reset it first, then one undo reverts the whole prompt.
 |---|---|
 | <kbd>`</kbd> shows a toast about Settings | Enable the assistant and add a provider first. |
 | "Invalid API key" | Re-check the key in **Settings ▸ AI**, **Set up**. |
-| "Network or CORS error" | A self-hosted endpoint must allow browser origins — see [Providers](https://docs.theprototype.app/ai/providers.md). |
-| Objects look wrong / oversized | Ask a follow-up ("half the size", "move it to the origin") — it edits in place. |
+| "Network or CORS error" | A self-hosted endpoint must allow browser origins (see [Providers](https://docs.theprototype.app/ai/providers.md)). |
+| Objects look wrong / oversized | Ask a follow-up ("half the size", "move it to the origin"). It edits in place. |

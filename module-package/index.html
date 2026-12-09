@@ -66,7 +66,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Module Packages", "url": "https://docs.theprototype.app/module-package/", "description": "The format the Modules manager installs (zip upload or URL) and exports (\"Download as example\"). One folder or zip root per module.", "dateModified": "2026-08-09"}</script>
+        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Module Packages", "url": "https://docs.theprototype.app/module-package/", "description": "The format the Modules manager installs (zip upload or URL) and exports (\"Download as example\"). One folder or zip root per module.", "dateModified": "2026-12-09"}</script>
 </head>
   
   
@@ -7741,16 +7741,16 @@ refusing an entry file with a top-level <code>import</code>). <code>Compress-Arc
 folder nests it and the manager rejects the result.</p>
 </div>
 <div class="highlight"><pre><span></span><code>mymodule.zip
-├── manifest.json        required — see below
-├── module.js            required — the entry (default export, self-contained)
-├── assets/              optional — sounds/, models/ (.glb), textures/ …
+├── manifest.json        required (see below)
+├── module.js            required: the entry (default export, self-contained)
+├── assets/              optional: sounds/, models/ (.glb), textures/ …
 │   ├── sounds/pling.mp3        → api.assetUrl('assets/sounds/pling.mp3')
 │   └── models/lever.glb
-├── prefabs/*.json       optional — object snapshots your module instantiates
+├── prefabs/*.json       optional: object snapshots your module instantiates
 │                          (exported via "Save as prefab" → export)
-├── nodes/*.js|.svelte   optional — sources for reference; user-module entries
+├── nodes/*.js|.svelte   optional: sources for reference; user-module entries
 │                          cannot import them (see limits below)
-└── config.json          optional — defaults your module fetches itself via
+└── config.json          optional: defaults your module fetches itself via
                            api.assetUrl('config.json')
 </code></pre></div>
 <h2 id="manifestjson">manifest.json</h2>
@@ -7764,10 +7764,10 @@ folder nests it and the manager rejects the result.</p>
 <span class="p">}</span>
 </code></pre></div>
 <ul>
-<li><code>id</code> — stable, unique, kebab-case. Routes messages and the enable/disable
+<li><code>id</code>: stable, unique, kebab-case. Routes messages and the enable/disable
   state; changing it is a new module.</li>
-<li><code>entry</code> — the module file, default <code>module.js</code>.</li>
-<li><code>files</code> — <strong>URL installs only</strong>: every file to fetch relative to the base
+<li><code>entry</code>: the module file, default <code>module.js</code>.</li>
+<li><code>files</code>: <strong>URL installs only</strong>: every file to fetch relative to the base
   URL (zips just include the files). The entry is fetched regardless.</li>
 </ul>
 <h2 id="url-installs">URL installs</h2>
@@ -7780,18 +7780,18 @@ Any static host works if it sends CORS headers (<code>Access-Control-Allow-Origi
 <h2 id="entry-constraints-user-modules">Entry constraints (user modules)</h2>
 <p>The entry loads as a blob ES module, so:</p>
 <ul>
-<li><strong>No <code>import</code> statements</strong> — bare specifiers (<code>three</code>, <code>svelte</code>) and relative
+<li><strong>No <code>import</code> statements</strong>: bare specifiers (<code>three</code>, <code>svelte</code>) and relative
   files cannot resolve. Everything arrives on the <code>api</code> object: <code>api.THREE</code>,
   <code>api.assetUrl(path)</code>, stores/actions via the documented api surface.</li>
 <li>One file. If you develop with multiple files, bundle before zipping
   (esbuild: <code>esbuild src/module.js --bundle --format=esm --external:none
-  --outfile=module.js</code> — but keep <code>three</code> OUT of the bundle and use
+  --outfile=module.js</code>, but keep <code>three</code> OUT of the bundle and use
   <code>api.THREE</code>, or the module ships a second copy of three).</li>
 <li>Custom Svelte node components only work for in-repo (core) modules; user
   modules get the generic param-driven node UI (<code>params</code> in the catalog item).</li>
 <li>Assets: keep zips ≤ ~20 MB; they persist in the browser's IndexedDB.</li>
 </ul>
-<p>Core modules in <code>src/modules/</code> have none of these limits — they're part of the
+<p>Core modules in <code>src/modules/</code> have none of these limits. They're part of the
 build. The downloaded examples therefore may need small edits (replace <code>import
 * as THREE from 'three'</code> with <code>const THREE = api.THREE</code>, inline component-based
 nodes as <code>params</code>) before they run as user modules; <code>hello</code> runs with just the
@@ -7800,7 +7800,7 @@ THREE swap.</p>
 <p>Installing a module = running its code in your session, with your peer
 connections. There is no sandbox in v1. Install only from sources you trust,
 and expect peers to need the same module (same id + version) for shared
-behavior to match — the connect handshake warns when lists differ.</p>
+behavior to match. The connect handshake warns when lists differ.</p>
 
 
 
@@ -7821,7 +7821,7 @@ behavior to match — the connect handshake warns when lists differ.</p>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    2026-08-09
+    2026-12-09
   </span>
 
     

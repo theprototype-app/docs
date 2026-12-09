@@ -66,7 +66,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Profiler & Recordings", "url": "https://docs.theprototype.app/profiler/", "description": "The Statistics window tells you where a scene stands right now. The Profiler tells you what happened: it records frame time, draw calls, triangles and the quality level over time, and — in a…", "dateModified": "2026-12-02", "about": {"@type": "SoftwareApplication", "name": "ThePrototype", "softwareVersion": "1.65.0"}, "image": [{"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/profiler/details-sidebar.webp", "caption": "The Tree in the middle, Details for the picked frame on the right."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/profiler/report-a-problem.webp", "caption": "Report a problem: box what is wrong, add a note, choose whether to send it."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/profiler/live-row.jpg", "caption": "The live profile is the first row of the Profiler's list."}]}</script>
+        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Profiler & Recordings", "url": "https://docs.theprototype.app/profiler/", "description": "The Statistics window tells you where a scene stands right now. The Profiler tells you what happened: it records frame time, draw calls, triangles and the quality level over time, and, in a…", "dateModified": "2026-12-09", "about": {"@type": "SoftwareApplication", "name": "ThePrototype", "softwareVersion": "1.65.0"}, "image": [{"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/profiler/details-sidebar.webp", "caption": "The Tree in the middle, Details for the picked frame on the right."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/profiler/report-a-problem.webp", "caption": "Report a problem: box what is wrong, add a note, choose whether to send it."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/profiler/live-row.jpg", "caption": "The live profile is the first row of the Profiler's list."}]}</script>
 </head>
   
   
@@ -8002,7 +8002,7 @@
 <h1 id="profiler-performance-recordings">Profiler &amp; performance recordings</h1>
 <p>The <a href="../performance/#the-meter">Statistics window</a> tells you where a scene stands right now. The
 <strong>Profiler</strong> tells you <em>what happened</em>: it records frame time, draw calls, triangles and the
-quality level over time, and — in a detailed recording — which objects, materials and shadow
+quality level over time, and, in a detailed recording, which objects, materials and shadow
 casters the draws went to. Everything is measured on the device it runs on, so a recording made
 in a headset is a recording of the headset.</p>
 <p>Recordings are <strong>local</strong>. They are kept in this browser, nothing replicates to your peers, and
@@ -8026,7 +8026,7 @@ as a floating window and the window's <strong>Dock</strong> puts it back.</p>
 <tr>
 <td><strong>Light</strong></td>
 <td>Frame time, draw calls, triangles and the quality level for every frame, plus the markers below.</td>
-<td>Next to nothing — the app keeps a light recording running all the time anyway.</td>
+<td>Next to nothing. The app keeps a light recording running all the time anyway.</td>
 </tr>
 <tr>
 <td><strong>Detailed</strong></td>
@@ -8046,7 +8046,7 @@ trying to make it happen again.</p>
 then the GPU column is simply absent.</p>
 </div>
 <h3 id="markers">Markers</h3>
-<p>Every recording — including the always-on one — carries markers for what was going on:
+<p>Every recording (including the always-on one) carries markers for what was going on:
 scene loads, teleports, grabs, menus, quality changes from the
 <a href="../performance/#the-quality-governor">quality governor</a>, entering and leaving VR, and every
 <strong>stall</strong> over 100 ms together with what the app was doing at the time. They appear on the
@@ -8059,8 +8059,8 @@ the ones you want to keep.</p>
 <h2 id="reading-a-recording">Reading a recording</h2>
 <h3 id="the-timeline">The timeline</h3>
 <p>Five graphs share one time axis: <strong>fps</strong>, <strong>frame ms</strong>, <strong>draw calls</strong>, <strong>triangles</strong> and the
-<strong>quality</strong> level. The Quest budget is drawn as a red dashed line in each graph that has one —
-<strong>72 fps</strong>, <strong>13.9 ms</strong>, <strong>150 draw calls</strong> and <strong>300k triangles</strong> — and any column past it turns
+<strong>quality</strong> level. The Quest budget is drawn as a red dashed line in each graph that has one:
+<strong>72 fps</strong>, <strong>13.9 ms</strong>, <strong>150 draw calls</strong> and <strong>300k triangles</strong>. Any column past it turns
 red, so the moments you crossed the budget stand out.</p>
 <table>
 <thead>
@@ -8116,24 +8116,24 @@ red, so the moments you crossed the budget stand out.</p>
 </tr>
 </tbody>
 </table>
-<p>A selection counts exactly the frames you picked — the range's frame count is what you selected. (Before 1.35, on a
+<p>A selection counts exactly the frames you picked, so the range's frame count is what you selected. (Before 1.35, on a
 busy machine a selection could take in the neighbouring frame and read <em>5 frames</em> for four.)</p>
 <h3 id="what-the-selection-cost">What the selection cost</h3>
 <p>Below the timeline, the selected frame or range is broken down four ways:</p>
 <ul>
-<li><strong>Tree</strong> — scene → module or game → object → mesh and material, with draw calls, triangles and
+<li><strong>Tree</strong>: scene → module or game → object → mesh and material, with draw calls, triangles and
   milliseconds on every row; click a column header to sort by it. The editor's own gizmo and
   helpers are listed last as <strong>Editor (not in Play)</strong>: they cost while you edit, not in the game.</li>
-<li><strong>Who draws most</strong> — objects, materials, shadow casters and transparent surfaces, ranked by
+<li><strong>Who draws most</strong>: objects, materials, shadow casters and transparent surfaces, ranked by
   their share of the budget.</li>
-<li><strong>CPU phases</strong> — the mean time per frame of each phase.</li>
-<li><strong>Events</strong> — the markers inside the selection.</li>
+<li><strong>CPU phases</strong>: the mean time per frame of each phase.</li>
+<li><strong>Events</strong>: the markers inside the selection.</li>
 </ul>
 <p>Tree, Who draws most and CPU phases need a <strong>Detailed</strong> recording; a light one counts the whole
 frame only, and says so. When no capture falls inside your selection, the nearest one is shown
 and labelled as such.</p>
 <p><strong>Click a row</strong> (in the Tree or <em>Who draws most</em>) to pick that object: its numbers fill the
-<a href="#details-and-settings">Details</a> sidebar, and it is selected in the scene with its settings open — straight to its
+<a href="#details-and-settings">Details</a> sidebar, and it is selected in the scene with its settings open, straight to its
 <a href="../lod/">LOD section</a> when it has a LOD group, which is often the fix. Switch off <strong>Settings ▸ Select picked objects
 in the scene</strong> and a row only fills Details.</p>
 <div class="admonition info">
@@ -8146,12 +8146,12 @@ far fewer triangles than it holds; hover the number to see both.</p>
 <p>Since 1.32 the Profiler has a sidebar on each side. The <strong>left</strong> one lists the recordings; it hides and comes back with
 its edge button, like the Explorer's. The <strong>right</strong> one has two tabs:</p>
 <ul>
-<li><strong>ⓘ Details</strong> — what the selection cost. With nothing selected it is the whole recording, after a click on the graph
+<li><strong>ⓘ Details</strong>: what the selection cost. With nothing selected it is the whole recording, after a click on the graph
   that one frame, after a drag the range: frame time (p50 / p95 / max), FPS, draw calls and triangles against the Quest
   budget (150 / 300k), GPU time when the device measures it, the quality level, stalls and the heaviest CPU phases. From
   a <strong>Detailed</strong> recording it also shows how many materials were drawn, what each module or game cost, and the <strong>picked
-  object</strong> — its draw calls, triangles, meshes, materials and CPU time.</li>
-<li><strong>Settings</strong> (the cog) — <em>Timeline graphs</em> (FPS, Frame ms, Draw calls, Triangles, Quality; one always stays), <em>Quest budget
+  object</strong>: its draw calls, triangles, meshes, materials and CPU time.</li>
+<li><strong>Settings</strong> (the cog): <em>Timeline graphs</em> (FPS, Frame ms, Draw calls, Triangles, Quality; one always stays), <em>Quest budget
   lines</em>, <em>Follow a live stream</em>, <em>Select picked objects in the scene</em> (on by default) and <em>FPS and draw calls overlay</em>
   (the same switch as <strong>Settings ▸ Interface</strong>).</li>
 </ul>
@@ -8176,23 +8176,23 @@ The headline numbers come first, then the differences <strong>by module or game<
 biggest change first, and the CPU phases when both recordings have them. Per-object differences
 need two Detailed recordings. Use it for before/after: record, change something, record again.</p>
 <h2 id="export-and-import">Export and import</h2>
-<p><strong>Export</strong> writes a recording as a <code>.tpprof</code> file. <strong>Import</strong> — or dropping files on the panel —
+<p><strong>Export</strong> writes a recording as a <code>.tpprof</code> file. <strong>Import</strong> (or dropping files on the panel)
 opens <code>.tpprof</code> files, several at once, including the exports the operators' performance-reports
 script writes from <a href="#send-performance-reports">sent reports</a>. An imported recording is an
 ordinary recording from then on: rename it, pin it, compare it.</p>
 <h2 id="report-a-bug">Report a bug</h2>
 <p><a id="report-a-problem"></a><a id="report-this-moment"></a>
-When something is wrong — a bug, a hitch, a corner where the frame rate drops — <strong>Menu ▸ Help ▸ Report a bug</strong> sends
+When something is wrong (a bug, a hitch, a corner where the frame rate drops), <strong>Menu ▸ Help ▸ Report a bug</strong> sends
 it to the theprototype team with a picture of what you saw. <em>Since 1.66</em> this is the one report view: <em>Report a
 problem</em> and <em>Report this moment</em> were merged into it. In a headset it is the radial menu's <strong>Tools ▸ Profile ▸
 Report a problem</strong> (or <strong>Report moment</strong>).</p>
 <p><strong>On a desktop, a phone or the Quest browser</strong> the picture and the numbers are of the moment you pressed. Then:</p>
 <ol>
 <li><strong>Drag on the picture</strong> to box what is wrong (<strong>×</strong> removes a box).</li>
-<li>Keep or untick <strong>Include the last 30 s</strong> — it shows the frames, fps and stalls it would add.</li>
+<li>Keep or untick <strong>Include the last 30 s</strong>. It shows the frames, fps and stalls it would add.</li>
 <li>Say <strong>what happened</strong> (a long note makes the card scroll).</li>
 <li>When you are signed in, <strong>Send as</strong> <em>your name</em> lets staff reply to you; untick it to send without your account.</li>
-<li>Press <strong>Send</strong> — it always goes to the developers — or <strong>Save on this device</strong> to keep it as a Profiler
+<li>Press <strong>Send</strong> (it always goes to the developers) or <strong>Save on this device</strong> to keep it as a Profiler
    <a href="#the-recordings-list">recording</a> and send nothing.</li>
 </ol>
 <figure>
@@ -8201,7 +8201,7 @@ Report a problem</strong> (or <strong>Report moment</strong>).</p>
 <p>Report a problem: box what is wrong, add a note, choose whether to send it.</p>
 </figcaption>
 </figure>
-<p><strong>In a headset</strong> the VR keyboard asks what is wrong — say where on the screen. When you are signed in, its title says
+<p><strong>In a headset</strong> the VR keyboard asks what is wrong. Say where on the screen. When you are signed in, its title says
 that <kbd>Enter</kbd> sends it.</p>
 <p><strong>What is sent:</strong> the picture, your note and boxes, the app version and your device (and the frame data, if ticked),
 with your account only when <strong>Send as</strong> is ticked. Nothing leaves the device unless you press <strong>Send</strong>.</p>
@@ -8216,9 +8216,9 @@ record it there and read it on a desktop.</p>
 <p>The radial menu's <strong>Tools ▸ Profile</strong> holds <strong>Record</strong> and <strong>Record detailed</strong> (<strong>Stop recording</strong> while
 one runs) and <strong>Report moment</strong>. While a recording runs, a small pill sits in your view:</p>
 <ul>
-<li><strong>● REC 0:12</strong> — a light recording,</li>
-<li><strong>● REC DETAILED 0:04</strong> — a detailed one (it costs frame time, so it says so),</li>
-<li><strong>◉ LIVE 1</strong> — someone is watching this headset live from a desktop (see below).</li>
+<li><strong>● REC 0:12</strong>: a light recording,</li>
+<li><strong>● REC DETAILED 0:04</strong>: a detailed one (it costs frame time, so it says so),</li>
+<li><strong>◉ LIVE 1</strong>: someone is watching this headset live from a desktop (see below).</li>
 </ul>
 <p>A recording made in the headset is saved in the headset's browser; export it from there, or use
 the live view below to keep a copy on the desktop.</p>
@@ -8232,8 +8232,8 @@ Compare) opens the same row.</p>
 <p>The live profile is the first row of the Profiler's list.</p>
 </figcaption>
 </figure>
-<p>On the desktop, the live row lists the other peers <strong>in your room</strong> — the same scene
-as you; a peer in another room is not offered. Press <strong>Watch</strong> and that peer's frame time, draw
+<p>On the desktop, the live row lists the other peers <strong>in your room</strong> (the same scene
+as you). A peer in another room is not offered. Press <strong>Watch</strong> and that peer's frame time, draw
 calls, triangles and quality level stream to you twice a second, drawn against the Quest budget
 lines. A light stream is small (about 2 KB a second).</p>
 <ul>
@@ -8249,14 +8249,14 @@ lines. A light stream is small (about 2 KB a second).</p>
 <p><strong>Settings ▸ Interface ▸ Send performance reports</strong> sends this device's numbers to the
 developers, so slow spots on real devices get found and fixed.</p>
 <ul>
-<li><strong>Off by default.</strong> A preview build offers it once; the production app never asks — you turn it
+<li><strong>Off by default.</strong> A preview build offers it once; the production app never asks. You turn it
   on yourself or not at all. If the row is not there, the build you are using does not send
   reports at all.</li>
 <li><strong>What is sent</strong>: every 10 seconds a window of frame times, draw calls, triangles and the
   quality level, with the markers above, the build and the versions of the modules in use. A
   window containing a stall is flagged as one. There is <strong>no account</strong> and <strong>no scene content</strong>;
   the session id is random for each run of the app.</li>
-<li>A <strong>dot on the FPS counter</strong> — on the desktop and in a headset — shows that reporting is on.</li>
+<li>A <strong>dot on the FPS counter</strong> (on the desktop and in a headset) shows that reporting is on.</li>
 <li>Reports are <strong>kept for 30 days</strong> and are <strong>readable only by the operators</strong>. A moment you
   <a href="#report-this-moment">report</a> and choose to send carries its screenshot; the picture is stored
   with that report and deleted with it.</li>
@@ -8272,15 +8272,15 @@ markers too, so a recording says which versions it ran with.</p>
 <h2 id="the-tpprof-format">The <code>.tpprof</code> format</h2>
 <p>A <code>.tpprof</code> file is a JSON document, normally gzip-compressed (plain JSON opens too). In outline:</p>
 <ul>
-<li><code>meta</code> — the build and version, the modules and their versions, the device and GPU, whether it
+<li><code>meta</code>: the build and version, the modules and their versions, the device and GPU, whether it
   was in XR, the refresh rate, the scene and game, the start time and the mode (<code>light</code> or
   <code>detailed</code>);</li>
-<li><code>frames</code> — one row per frame: its time, milliseconds, draw calls, triangles and quality level,
+<li><code>frames</code>: one row per frame: its time, milliseconds, draw calls, triangles and quality level,
   plus CPU phases and GPU ms where they were measured;</li>
-<li><code>events</code> — the markers, each with a time, a kind and details;</li>
-<li><code>captures</code> — in a detailed recording, the per-object captures (object, path, owning module,
+<li><code>events</code>: the markers, each with a time, a kind and details;</li>
+<li><code>captures</code>: in a detailed recording, the per-object captures (object, path, owning module,
   draw calls, triangles, material, shadow pass, memory);</li>
-<li><code>notes</code> — a reported moment's note and screenshot.</li>
+<li><code>notes</code>: a reported moment's note and screenshot.</li>
 </ul>
 <p>Unknown keys are kept, so a newer file still opens in an older app. The full definition is the
 JSON Schema in the core repo:
@@ -8305,7 +8305,7 @@ JSON Schema in the core repo:
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    2026-12-02
+    2026-12-09
   </span>
 
     

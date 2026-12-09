@@ -1,7 +1,7 @@
 # Set Shader Uniform
 
 Writes a number, a colour or a vector inside an object's [shader graph](https://docs.theprototype.app/shader-graph.md), so a trigger, a
-timer or a counter can drive how the material looks — a panel that heats up when you stand
+timer or a counter can drive how the material looks: a panel that heats up when you stand
 near it, a glow that pulses when something is picked up, dissolve that runs on a countdown.
 
 **Output:** effect (wire into an [Object Selector](https://docs.theprototype.app/nodes/objectselector.md))
@@ -12,15 +12,15 @@ near it, a glow that pulses when something is picked up, dissolve that runs on a
 |---|---|---|
 | uniform | *(empty)* | the name of the value to write, as shown in the Shader editor |
 | value | 0 | the number to write (usually wired, not typed) |
-| slot | *(empty)* | *since 1.79*: which [material slot](https://docs.theprototype.app/materials.md#material-slots)'s shader to write — its number (0 = the first), id or name. Empty = every slot of the object that has this uniform (on a one-material object, its one shader, as before) |
+| slot | *(empty)* | *since 1.79*: which [material slot](https://docs.theprototype.app/materials.md#material-slots)'s shader to write: its number (0 = the first), id or name. Empty = every slot of the object that has this uniform (on a one-material object, its one shader, as before) |
 
 ## Inputs
 
 | Handle | Type | Drives |
 |---|---|---|
 | value | number | a **float** uniform; on a colour or vector uniform it sets every component (a grey, a uniform scale) |
-| color | color | a **colour** (vec3) uniform — *since 1.74* |
-| vector | vector3 | a **vec2 / vec3 / vec4** uniform: x, y, z in order (a vec2 takes x and y; a vec4 keeps its own fourth value) — *since 1.74* |
+| color | color | a **colour** (vec3) uniform: *since 1.74* |
+| vector | vector3 | a **vec2 / vec3 / vec4** uniform: x, y, z in order (a vec2 takes x and y; a vec4 keeps its own fourth value): *since 1.74* |
 
 On a colour or vector uniform, a wired **vector** wins over a **colour**, and a colour over the number.
 
@@ -31,7 +31,7 @@ name:
 
 1. open the **Shader editor** on the object,
 2. click the node whose parameter you want to drive (a **Float** node, say),
-3. read the **uniforms** list in the ⓘ info pane on the right — it shows names like
+3. read the **uniforms** list in the ⓘ info pane on the right. It shows names like
    `u_rgh_value`,
 4. paste that into this node's *uniform* field.
 
@@ -52,7 +52,7 @@ every peer computes the same number and writes the same result. This is the same
 [Set Color](https://docs.theprototype.app/nodes/setcolor.md) takes.
 
 If the object has no shader graph, or the name does not match anything in it, the node does
-nothing — it will not error or break the material.
+nothing. It will not error or break the material.
 
 ## Practical example
 

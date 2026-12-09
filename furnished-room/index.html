@@ -66,7 +66,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Recipe: a furnished room", "url": "https://docs.theprototype.app/furnished-room/", "description": "A room that feels alive, built from nodes — a door you open, a lamp you switch, a doorbell you press, a sofa you sit on, a cat that wanders, plants in a breeze and a little pond. Every piece is…", "dateModified": "2026-11-10"}</script>
+        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Recipe: a furnished room", "url": "https://docs.theprototype.app/furnished-room/", "description": "A room that feels alive, built from nodes: a door you open, a lamp you switch, a doorbell you press, a sofa you sit on, a cat that wanders, plants in a breeze and a little pond. Every piece is the…", "dateModified": "2026-12-09"}</script>
 </head>
   
   
@@ -7820,7 +7820,7 @@
 
 
 <h1 id="recipe-a-furnished-room">Recipe: A Furnished Room</h1>
-<p>A room that feels alive, built from nodes — a door you open, a lamp you switch, a doorbell you press, a sofa you sit on,
+<p>A room that feels alive, built from nodes: a door you open, a lamp you switch, a doorbell you press, a sofa you sit on,
 a cat that wanders, plants in a breeze and a little pond. Every piece is the same for everyone in the session, and an
 agent can build all of it for you (see <a href="#ask-an-agent">Ask an agent</a> at the end). <em>Since 1.64.</em></p>
 <p>Each step gives the object its own flow: select the object, open the node editor, add the nodes there (an effect node
@@ -7832,10 +7832,10 @@ in an object's own flow drives that object; no Object Selector needed).</p>
 <li>Wire On Click into Rotate To's <strong>toggle</strong>.</li>
 </ol>
 <p>Press Play and click it: it swings open on its left edge, and shut on the next click.</p>
-<p><strong>Opens by itself:</strong> wire any boolean into <strong>open</strong> instead of the click — a <a href="../nodes/proximity/">Proximity</a> between
-the door and a character or a cart, or a Toggle on a wall switch — and the door opens while it is true and closes again
+<p><strong>Opens by itself:</strong> wire any boolean into <strong>open</strong> instead of the click (a <a href="../nodes/proximity/">Proximity</a> between
+the door and a character or a cart, or a Toggle on a wall switch) and the door opens while it is true and closes again
 after.</p>
-<p><strong>Opens when a player walks up ("On Near"):</strong> use the <a href="../recipe-walk-up-door/">walk-up door recipe</a> — right-click the
+<p><strong>Opens when a player walks up ("On Near"):</strong> use the <a href="../recipe-walk-up-door/">walk-up door recipe</a>: right-click the
 node editor ▸ <strong>Recipes ▸ Door (opens when you walk up)</strong>. It adds a sensor zone round the door, with
 <a href="../nodes/onenter/">On Enter</a> (who: <em>player</em>) to open and <a href="../nodes/onexit/">On Exit</a> to close, so every player sees the
 same door. (A Proximity with <strong>to: player</strong> measures each player's own distance, so it suits a light for whoever is
@@ -7848,7 +7848,7 @@ near rather than a shared door.) For a door that opens with a click in one step,
 <h2 id="a-doorbell-you-can-press">A doorbell you can press</h2>
 <p>A small box on the wall by the door:</p>
 <ol>
-<li><strong><a href="../nodes/highlight/">Highlight</a></strong> (leave <strong>on</strong> unwired) — it lights up while you point at it: the VR laser, the
+<li><strong><a href="../nodes/highlight/">Highlight</a></strong> (leave <strong>on</strong> unwired). It lights up while you point at it: the VR laser, the
    Play crosshair, the mouse in Interact, or a finger resting on it on a phone.</li>
 <li><strong>On Click</strong> into <strong><a href="../nodes/pressbutton/">Press Button</a></strong> (axis -z for a button facing +z out of the wall) and
    into a <strong><a href="../nodes/sound/">Sound</a></strong> node's trigger with a chime from the Explorer.</li>
@@ -7867,12 +7867,12 @@ left). The gusts are the same for everyone.</p>
 <h2 id="a-little-pond">A little pond</h2>
 <p>A flat box with the <strong>Water</strong> material preset and <strong><a href="../nodes/waterflow/">Flowing Water</a></strong> (speed 0.15, swell 0.02).</p>
 <h2 id="a-mug-you-can-pick-up">A mug you can pick up</h2>
-<p><strong><a href="../nodes/grabbable/">Grabbable</a></strong> on the mug, release <strong>stay</strong> — players carry it in Play without a physics
+<p><strong><a href="../nodes/grabbable/">Grabbable</a></strong> on the mug, release <strong>stay</strong>. Players carry it in Play without a physics
 simulation. On a remote control that should always go back to the coffee table: release <strong>return</strong>.</p>
 <h2 id="ask-an-agent">Ask an agent</h2>
 <p>Through the <a href="../ai/claude-connector/">Claude connector</a> or the in-app assistant, describe the room: <em>"Make the door swing
 open when clicked, a lamp I can switch, a button that rings a bell, a sofa I can sit on and a cat that wanders around."</em>
-The agent places the same nodes with <code>create_flow_nodes</code> — it finds them by name or by everyday words (door, lamp,
+The agent places the same nodes with <code>create_flow_nodes</code>. It finds them by name or by everyday words (door, lamp,
 button, seat, sofa, cat, pet, flag, river) and <code>describe_node_types</code> tells it every input and setting.</p>
 
 
@@ -7894,7 +7894,7 @@ button, seat, sofa, cat, pet, flag, river) and <code>describe_node_types</code> 
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    2026-11-10
+    2026-12-09
   </span>
 
     

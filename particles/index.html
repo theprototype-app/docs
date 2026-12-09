@@ -66,7 +66,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Particle Effects", "url": "https://docs.theprototype.app/particles/", "description": "Add dust, smoke, fire, sparkles, confetti and sparks to your scene. Emitters attach to any object (or stand on their own), follow it around, and — because everything replicates — everyone in the…", "dateModified": "2026-11-21", "about": {"@type": "SoftwareApplication", "name": "ThePrototype", "softwareVersion": "1.71.0"}, "image": [{"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/particles/draw-as.webp", "caption": "Draw as set to Trails."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/particles/wisps-trails.webp", "caption": "The Magic wisps preset."}]}</script>
+        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Particle Effects", "url": "https://docs.theprototype.app/particles/", "description": "Add dust, smoke, fire, sparkles, confetti and sparks to your scene. Emitters attach to any object (or stand on their own), follow it around, and because everything replicates, everyone in the…", "dateModified": "2026-12-09", "about": {"@type": "SoftwareApplication", "name": "ThePrototype", "softwareVersion": "1.71.0"}, "image": [{"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/particles/draw-as.webp", "caption": "Draw as set to Trails."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/particles/wisps-trails.webp", "caption": "The Magic wisps preset."}]}</script>
 </head>
   
   
@@ -7880,8 +7880,8 @@
 
 
 <h1 id="particle-effects">Particle Effects</h1>
-<p>Add dust, smoke, fire, sparkles, confetti and sparks to your scene. Emitters attach to any object (or stand on their own), follow it around, and — because everything replicates — everyone in the session sees the same effect.</p>
-<p>Particles are <strong>deterministic</strong>: each particle's motion is computed from a shared clock, so peers see identical results without streaming anything. They're also cheap — one draw call per emitter, simulated on the GPU.</p>
+<p>Add dust, smoke, fire, sparkles, confetti and sparks to your scene. Emitters attach to any object (or stand on their own), follow it around, and because everything replicates, everyone in the session sees the same effect.</p>
+<p>Particles are <strong>deterministic</strong>: each particle's motion is computed from a shared clock, so peers see identical results without streaming anything. They're also cheap: one draw call per emitter, simulated on the GPU.</p>
 <h2 id="adding-an-emitter">Adding an emitter</h2>
 <p>There are three ways in, and they all end up as the same emitter.</p>
 <h3 id="from-the-object-menu">From the object menu</h3>
@@ -7893,7 +7893,7 @@
 <li>With one attached: tweak every property (below), swap the preset, <strong>Burst now</strong>, or <strong>Remove emitter</strong>.</li>
 </ul>
 <h3 id="as-a-standalone-object">As a standalone object</h3>
-<p>Right-click empty space ▸ <strong>Add ▸ Effects ▸</strong> places a small marker object that carries the emitter — perfect for a campfire in the middle of the room with nothing to attach to. It moves, saves and replicates like any other object.</p>
+<p>Right-click empty space ▸ <strong>Add ▸ Effects ▸</strong> places a small marker object that carries the emitter, perfect for a campfire in the middle of the room with nothing to attach to. It moves, saves and replicates like any other object.</p>
 <h2 id="the-presets">The presets</h2>
 <table>
 <thead>
@@ -7931,7 +7931,7 @@
 </tr>
 <tr>
 <td><strong>Sparks</strong></td>
-<td>fast bright streaks that arc and die — since 1.27 drawn <a href="#how-particles-are-drawn">stretched along their motion</a>, and thrown along by a moving emitter</td>
+<td>fast bright streaks that arc and die (since 1.27 drawn <a href="#how-particles-are-drawn">stretched along their motion</a>, and thrown along by a moving emitter)</td>
 <td>burst</td>
 </tr>
 <tr>
@@ -7946,7 +7946,7 @@
 </tr>
 <tr>
 <td><strong>Ribbon trail</strong></td>
-<td>one glowing band behind a moving object — a sword swish, a comet tail (since 1.27)</td>
+<td>one glowing band behind a moving object (a sword swish, a comet tail; since 1.27)</td>
 <td>continuous</td>
 </tr>
 <tr>
@@ -7963,17 +7963,17 @@
 </table>
 <p><strong>Rain</strong> and <strong>Snow</strong> (1.22) are weather: <strong>Add ▸ Effects ▸ Rain</strong> places the emitter up at cloud height, and the drops fall
 about 6 m to the ground below it, drifting with a little wind. Pair them with <a href="../water/">Water</a> for a storm over the sea.</p>
-<p>A preset is just a starting point — every value below is editable afterwards. A Sparks emitter added before 1.27 keeps
+<p>A preset is just a starting point: every value below is editable afterwards. A Sparks emitter added before 1.27 keeps
 its old look.</p>
 <h2 id="continuous-burst-and-on-impact">Continuous, burst, and on-impact</h2>
 <ul>
 <li><strong>Continuous</strong> emitters (Sparkles, Fire, Smoke) emit forever.</li>
 <li><strong>Burst</strong> emitters (Dust puff, Confetti, Sparks) fire all their particles at once, then wait for the next trigger. They auto-fire once when you attach them so you get instant feedback; after that, replay them with <strong>Burst now</strong> or wire an event into the <a href="../nodes/particle/">Particles node</a>.</li>
-<li><strong>On impact (physics)</strong> emitters fire automatically when a <a href="../physics/">physics simulation</a> lands the object on the ground or another object — a dust puff exactly when the crate hits the floor. Set the object's body to <strong>Dynamic</strong>, set the emitter's <strong>Emission</strong> to <em>On impact</em>, and press <kbd>P</kbd>. Every peer sees the same burst. Small settling bounces are filtered out (the object has to be actually falling), and a rolling object won't machine-gun bursts.</li>
+<li><strong>On impact (physics)</strong> emitters fire automatically when a <a href="../physics/">physics simulation</a> lands the object on the ground or another object, such as a dust puff exactly when the crate hits the floor. Set the object's body to <strong>Dynamic</strong>, set the emitter's <strong>Emission</strong> to <em>On impact</em>, and press <kbd>P</kbd>. Every peer sees the same burst. Small settling bounces are filtered out (the object has to be actually falling), and a rolling object won't machine-gun bursts.</li>
 </ul>
 <div class="admonition tip">
 <p class="admonition-title">Throwing things</p>
-<p>While a simulation runs you can <strong>grab and throw</strong> any dynamic object — drag it with the gizmo on desktop, or grip-grab it in VR — and it flies off with the velocity of your hand when you let go. Heavier objects (higher <strong>Mass</strong>) hit harder. Combine with an on-impact emitter for very satisfying crashes.</p>
+<p>While a simulation runs you can <strong>grab and throw</strong> any dynamic object (drag it with the gizmo on desktop, or grip-grab it in VR) and it flies off with the velocity of your hand when you let go. Heavier objects (higher <strong>Mass</strong>) hit harder. Combine with an on-impact emitter for very satisfying crashes.</p>
 </div>
 <h2 id="properties">Properties</h2>
 <p>Open the Inspector's <strong>Particles</strong> section on an object with an emitter:</p>
@@ -8034,7 +8034,7 @@ its old look.</p>
 <tr>
 <td><strong>Emit from</strong></td>
 <td>X / Y / Z</td>
-<td>where particles spawn, relative to the object's center (local axes) — lift them to the top, a corner, an exhaust, etc.</td>
+<td>where particles spawn, relative to the object's center (local axes), so you can lift them to the top, a corner, an exhaust, etc.</td>
 </tr>
 <tr>
 <td><strong>Color</strong></td>
@@ -8044,7 +8044,7 @@ its old look.</p>
 <tr>
 <td><strong>Draw as</strong></td>
 <td>Sprites · Stretch · Trails · Ribbon</td>
-<td>how each particle is drawn — see <a href="#how-particles-are-drawn">below</a></td>
+<td>how each particle is drawn. See <a href="#how-particles-are-drawn">below</a></td>
 </tr>
 <tr>
 <td><strong>Sprite</strong></td>
@@ -8064,22 +8064,22 @@ its old look.</p>
 <tr>
 <td><strong>Inherit velocity</strong></td>
 <td>0 – 1</td>
-<td>World space only — see <a href="#inherit-velocity">below</a></td>
+<td>World space only. See <a href="#inherit-velocity">below</a></td>
 </tr>
 </tbody>
 </table>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>Glowing presets (Sparkles, Fire, Sparks — additive blending) render <em>through</em> the object they emit from, so they're visible even when the spawn point is inside a solid mesh. Smoke, Confetti and Dust use normal blending and are properly hidden behind geometry.</p>
+<p>Glowing presets (Sparkles, Fire, Sparks, with additive blending) render <em>through</em> the object they emit from, so they're visible even when the spawn point is inside a solid mesh. Smoke, Confetti and Dust use normal blending and are properly hidden behind geometry.</p>
 </div>
 <h3 id="local-vs-world-space">Local vs world space</h3>
 <ul>
-<li><strong>Local</strong> — particles ride along with the object. Best for auras, fire on a moving torch, sparkles on a pickup.</li>
-<li><strong>World</strong> — particles keep the spot they were born and the object trails away from them. Best for smoke plumes and debris.</li>
+<li><strong>Local</strong>: particles ride along with the object. Best for auras, fire on a moving torch, sparkles on a pickup.</li>
+<li><strong>World</strong>: particles keep the spot they were born and the object trails away from them. Best for smoke plumes and debris.</li>
 </ul>
 <h3 id="inherit-velocity">Inherit velocity</h3>
 <p>In <strong>World</strong> space, <strong>Inherit velocity</strong> sets how much of the emitter's own speed a particle keeps when it is born. At 0
-(the default) particles stay where they were born; at 1 they are thrown along with the moving object — exhaust off a
+(the default) particles stay where they were born; at 1 they are thrown along with the moving object, like exhaust off a
 car, sparks off a swung sword.</p>
 <h2 id="how-particles-are-drawn">How particles are drawn</h2>
 <p>Since 1.27 <strong>Inspector ▸ Particles ▸ Draw as</strong> draws the particles one of four ways. The particles move exactly the
@@ -8107,7 +8107,7 @@ same in every mode; only the shape on screen changes.</p>
 <tr>
 <td><strong>Stretch</strong></td>
 <td>each particle is a streak pointing the way it moves: fast particles are long, slow ones round. The <strong>Sparks</strong> preset uses it</td>
-<td><strong>Stretch</strong> — the seconds of motion each streak covers (0.005–0.3)</td>
+<td><strong>Stretch</strong>: the seconds of motion each streak covers (0.005–0.3)</td>
 </tr>
 <tr>
 <td><strong>Trails</strong></td>
@@ -8116,7 +8116,7 @@ same in every mode; only the shape on screen changes.</p>
 </tr>
 <tr>
 <td><strong>Ribbon</strong></td>
-<td><strong>one</strong> band joining the particles in the order they were born. In <strong>World</strong> space that is the path the emitter took — a sword swish, a comet tail, a car's tail light. The <strong>Ribbon trail</strong> preset is set up for it</td>
+<td><strong>one</strong> band joining the particles in the order they were born. In <strong>World</strong> space that is the path the emitter took (a sword swish, a comet tail, a car's tail light). The <strong>Ribbon trail</strong> preset is set up for it</td>
 <td>none: the width runs from <strong>Size start</strong> to <strong>Size end</strong>, and the band fades out as its particles do</td>
 </tr>
 </tbody>
@@ -8142,7 +8142,7 @@ same in every mode; only the shape on screen changes.</p>
 <strong>Draw as</strong> mode, trails and ribbons included). Extra emitters beyond the cap are skipped with a toast. Particles are hidden in <strong>Wireframe</strong> view mode.</p>
 <div class="admonition tip">
 <p class="admonition-title">Tip</p>
-<p>For fully flow-driven effects — emission wired to a slider, colour from a picker, or a burst fired by a click or key — use the <a href="../nodes/particle/">Particles node</a> in the node editor instead of the Inspector.</p>
+<p>For fully flow-driven effects (emission wired to a slider, colour from a picker, or a burst fired by a click or key), use the <a href="../nodes/particle/">Particles node</a> in the node editor instead of the Inspector.</p>
 </div>
 
 
@@ -8164,7 +8164,7 @@ same in every mode; only the shape on screen changes.</p>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    2026-11-21
+    2026-12-09
   </span>
 
     

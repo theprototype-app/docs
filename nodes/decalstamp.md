@@ -3,7 +3,7 @@
 Presses a mark onto a surface while the game runs: a footprint, a scorch, a paint splat. The mark lands where the wired
 [On Impact](https://docs.theprototype.app/nodes/onimpact.md) touched, or at a point you wire. *New in 1.75.*
 
-**Inputs:** `trigger` (event) · `look` (object — a [Decal](https://docs.theprototype.app/decals.md) to copy the image, tint and opacity from) · `on` (object — the object to mark) · `at` (vector3 — a world point) · `facing` (vector3 — the surface direction at that point)
+**Inputs:** `trigger` (event) · `look` (object: a [Decal](https://docs.theprototype.app/decals.md) to copy the image, tint and opacity from) · `on` (object: the object to mark) · `at` (vector3: a world point) · `facing` (vector3: the surface direction at that point)
 **Output:** effect
 
 ## How it works
@@ -49,6 +49,6 @@ Scorch marks where a ball lands:
 
 ## See also
 
-- [Decals](https://docs.theprototype.app/decals.md) — decals you place by hand
-- [On Impact](https://docs.theprototype.app/nodes/onimpact.md) — where the contact point comes from
-- [Spawn](https://docs.theprototype.app/nodes/spawn.md) — copies of an object while the simulation runs
+- [Decals](https://docs.theprototype.app/decals.md): decals you place by hand
+- [On Impact](https://docs.theprototype.app/nodes/onimpact.md): where the contact point comes from
+- [Spawn](https://docs.theprototype.app/nodes/spawn.md): copies of an object while the simulation runs

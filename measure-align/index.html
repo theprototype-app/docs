@@ -66,7 +66,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Measure, Align & Distribute", "url": "https://docs.theprototype.app/measure-align/", "description": "Since 1.38 the Measure tool snaps to the geometry and chains segments, and a selection can be lined up, spaced out and dropped onto the ground in one click. Since 1.39 the measurements you keep…", "dateModified": "2026-11-03", "about": {"@type": "SoftwareApplication", "name": "ThePrototype", "softwareVersion": "1.65.0"}, "image": [{"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/measure-align/measure-chain.webp", "caption": "A chain of three measured segments with lengths."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/measure-align/measure-items.webp", "caption": "Two kept measurements."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/measure-align/measure-edit.webp", "caption": "Editing a measurement."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/measure-align/arrange.webp", "caption": "The Properties Arrange section for three selected objects."}]}</script>
+        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Measure, Align & Distribute", "url": "https://docs.theprototype.app/measure-align/", "description": "Since 1.38 the Measure tool snaps to the geometry and chains segments, and a selection can be lined up, spaced out and dropped onto the ground in one click. Since 1.39 the measurements you keep…", "dateModified": "2026-12-09", "about": {"@type": "SoftwareApplication", "name": "ThePrototype", "softwareVersion": "1.65.0"}, "image": [{"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/measure-align/measure-chain.webp", "caption": "A chain of three measured segments with lengths."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/measure-align/measure-items.webp", "caption": "Two kept measurements."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/measure-align/measure-edit.webp", "caption": "Editing a measurement."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/measure-align/arrange.webp", "caption": "The Properties Arrange section for three selected objects."}]}</script>
 </head>
   
   
@@ -7728,7 +7728,7 @@
 and dropped onto the ground in one click. Since 1.39 the measurements you keep are scene items everyone sees.</p>
 <h2 id="measure">Measure</h2>
 <p><strong>Where:</strong> right-click the viewport ▸ <strong>Measure distance</strong> (the row reads <em>Stop measuring</em> while it is on). A small
-<strong>Measure</strong> window opens — a bottom sheet on a phone.</p>
+<strong>Measure</strong> window opens (a bottom sheet on a phone).</p>
 <div class="admonition note">
 <p class="admonition-title">Changed in 1.39</p>
 <p>A measurement you keep is now an <strong>object in the scene</strong>, like a drawn stroke: it is in the object list, every
@@ -7749,8 +7749,8 @@ pinned measurements, which only you could see and a reload cleared.</p>
 </ol>
 </div>
 <ul>
-<li><strong>Click (or tap) points.</strong> Each point <strong>snaps</strong> to the corner, edge or face under the pointer — a small orange dot
-  shows where the next click will land, and a dashed line runs to it from the last point.</li>
+<li><strong>Click (or tap) points.</strong> Each point <strong>snaps</strong> to the corner, edge or face under the pointer (a small orange dot
+  shows where the next click will land, and a dashed line runs to it from the last point).</li>
 <li><strong>Keep clicking to chain segments.</strong> Every segment shows its length, every corner the <strong>angle</strong> between its two
   segments, and the end of the chain the <strong>total</strong>. The window also shows the last segment's Δ x / y / z.</li>
 <li><strong>Keep it:</strong> <strong>✓</strong> (Done) or <kbd>Enter</kbd> keeps the measurement; <strong>Keep</strong> in the window keeps it and starts the
@@ -7778,7 +7778,7 @@ rename, hide, delete and undo it like any object.</p>
 <li><strong>Select</strong> one by clicking its line (or its row in the object list). Properties shows a <strong>Measurement</strong> section with
   each segment's length, the angle at each joint and the total.</li>
 <li><strong>Edit its points:</strong> select it and press <kbd>Tab</kbd> (or Properties ▸ <em>Edit points</em>, or the object menu ▸ <em>Edit
-  measurement</em>). Click a point to pick it up, click again to put it down — it snaps exactly like drawing. Click
+  measurement</em>). Click a point to pick it up, click again to put it down. It snaps exactly like drawing. Click
   anywhere else to add a point at the end. <kbd>Backspace</kbd> / <kbd>Delete</kbd> removes the picked (or last)
   point. <kbd>Tab</kbd>, <kbd>Esc</kbd> or ✓ finishes. Each placed point is one undo step.</li>
 <li><strong>Delete them all:</strong> viewport menu ▸ <strong>Delete measurements (N)</strong> removes every measurement in the scene in one undo
@@ -7840,7 +7840,7 @@ no physics body and an export draws nothing for them.</p>
 </tr>
 <tr>
 <td><strong>Distribute X / Y / Z — Gaps</strong></td>
-<td>Makes the empty space between neighbours equal — better when the objects are different sizes.</td>
+<td>Makes the empty space between neighbours equal. Better when the objects are different sizes.</td>
 </tr>
 <tr>
 <td><strong>Drop to ground</strong></td>
@@ -7870,7 +7870,7 @@ another person is editing are left where they are. (<em>Drop to ground</em> repl
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    2026-11-03
+    2026-12-09
   </span>
 
     

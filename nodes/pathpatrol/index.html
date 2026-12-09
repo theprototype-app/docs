@@ -66,7 +66,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Path Patrol", "url": "https://docs.theprototype.app/nodes/pathpatrol/", "description": "Walks the connected object along a Path object — stopping, speeding up, jumping and firing events where the Path's points say, looping, ping-ponging, walking once or picking random points. Every…", "dateModified": "2026-11-10"}</script>
+        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Path Patrol", "url": "https://docs.theprototype.app/nodes/pathpatrol/", "description": "Walks the connected object along a Path object, stopping, speeding up, jumping and firing events where the Path's points say, looping, ping-ponging, walking once or picking random points. Every…", "dateModified": "2026-12-09"}</script>
 </head>
   
   
@@ -7734,7 +7734,7 @@
 
 
 <h1 id="path-patrol">Path patrol</h1>
-<p>Walks the connected object along a <a href="../../paths/">Path</a> object — stopping, speeding up, jumping and firing events where
+<p>Walks the connected object along a <a href="../../paths/">Path</a> object, stopping, speeding up, jumping and firing events where
 the Path's points say, looping, ping-ponging, walking once or picking random points. Every player sees the walker in the
 same place at the same moment.</p>
 <p><strong>Output:</strong> effect (wire into an <a href="../objectselector/">Object Selector</a>, or leave it in an object's own flow)</p>
@@ -7783,12 +7783,12 @@ same place at the same moment.</p>
 </tr>
 </tbody>
 </table>
-<p>Every timing — waits, speeds, eases, jumps, events and the walk mode — lives on the <strong>Path</strong>, so one Path can be shared
+<p>Every timing (waits, speeds, eases, jumps, events and the walk mode) lives on the <strong>Path</strong>, so one Path can be shared
 by several walkers. While the node editor is open, the card shows where the walker is: <em>walking to 3</em>, <em>waiting at 2</em>.</p>
 <h2 id="patrols-made-before-164">Patrols made before 1.64</h2>
 <p>A Path patrol saved before 1.64 has <strong>clicked waypoints</strong> instead of a Path. It keeps walking them exactly as before
 (speed, loop or ping-pong on the card, <strong>Capture clicks</strong> and <strong>Clear</strong> still work). Its card offers
-<strong>Convert to a Path</strong>: the waypoints become a Path you can edit — waits, speeds, events — and the walk stays exactly the
+<strong>Convert to a Path</strong>: the waypoints become a Path you can edit (waits, speeds, events) and the walk stays exactly the
 same. One undo step.</p>
 <h2 id="practical-example">Practical example</h2>
 <p>A guard on rounds:</p>
@@ -7802,7 +7802,7 @@ same. One undo step.</p>
 <a href="../../recipe-guard/">Guard recipe</a> builds a square round and a "Spotted!" warning in one step.</p>
 <div class="admonition tip">
 <p class="admonition-title">Tip</p>
-<p>While a patrol is active the Path owns the object's position — pause it by disconnecting the edge (right-click ▸
+<p>While a patrol is active the Path owns the object's position. Pause it by disconnecting the edge (right-click ▸
 Disconnect), and the object returns to its resting spot. Switch off <strong>Animate in editor</strong> to see every walker rest at
 its authored pose while you build (<a href="../../node-system/#animate-in-editor">Node system</a>).</p>
 </div>
@@ -7826,7 +7826,7 @@ its authored pose while you build (<a href="../../node-system/#animate-in-editor
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    2026-11-10
+    2026-12-09
   </span>
 
     

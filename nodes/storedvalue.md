@@ -1,6 +1,6 @@
 # Stored Value
 
-Reads what a [Store Value](https://docs.theprototype.app/nodes/storevalue.md) node saved **on this device** — the read side of a best
+Reads what a [Store Value](https://docs.theprototype.app/nodes/storevalue.md) node saved **on this device**: the read side of a best
 score. Each player sees their own number.
 
 **Output:** number or text (shown live on the card)
@@ -19,5 +19,5 @@ Nothing saved yet reads as the fallback (0).
 Show "Best: 12 m" on a menu screen: Stored Value (key `towers-best`) → a **HUD Text** with the
 format `Best: {v} m`. The number updates the moment a Store Value writes it.
 
-Modules can read and write the same kind of storage through `api.storage` — see
+Modules can read and write the same kind of storage through `api.storage`. See
 [Module SDK](https://docs.theprototype.app/module-sdk.md).

@@ -9,7 +9,7 @@ player when a pulse arrives. New in 1.39; find it in the palette under **Animati
 
 | Handle | Type | Meaning |
 |---|---|---|
-| trigger | event | each pulse performs the action — wire [On Click](https://docs.theprototype.app/nodes/onclick.md), [On Enter](https://docs.theprototype.app/nodes/onenter.md), [Key Press](https://docs.theprototype.app/nodes/keypress.md) or [On Sequence Event](https://docs.theprototype.app/nodes/onseqevent.md) here |
+| trigger | event | each pulse performs the action. Wire [On Click](https://docs.theprototype.app/nodes/onclick.md), [On Enter](https://docs.theprototype.app/nodes/onenter.md), [Key Press](https://docs.theprototype.app/nodes/keypress.md) or [On Sequence Event](https://docs.theprototype.app/nodes/onseqevent.md) here |
 
 ## Parameters
 
@@ -24,7 +24,7 @@ The pulse is shared, so every player starts the sequence from the same moment an
 clips start together, each device plays the audio, and each player's **own** view cuts to the camera shots. Nothing
 else is sent.
 
-A sequence with **Autoplay** on needs no node at all — it starts when a player enters Play, and when an exported game
+A sequence with **Autoplay** on needs no node at all. It starts when a player enters Play, and when an exported game
 opens.
 
 ## Practical example

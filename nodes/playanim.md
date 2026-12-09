@@ -1,6 +1,6 @@
 # Play Animation
 
-Plays a keyframed [clip](https://docs.theprototype.app/animation.md) on an object — the bridge from an event into an authored animation. Wire an [On Click](https://docs.theprototype.app/nodes/onclick.md) to it and a door opens for everybody who sees it clicked.
+Plays a keyframed [clip](https://docs.theprototype.app/animation.md) on an object: the bridge from an event into an authored animation. Wire an [On Click](https://docs.theprototype.app/nodes/onclick.md) to it and a door opens for everybody who sees it clicked.
 
 **Output:** none (it acts on the object).
 
@@ -8,13 +8,13 @@ Plays a keyframed [clip](https://docs.theprototype.app/animation.md) on an objec
 
 | Handle | Type | Meaning |
 |---|---|---|
-| trigger | event | each pulse performs the action — wire [On Click](https://docs.theprototype.app/nodes/onclick.md), [Key Press](https://docs.theprototype.app/nodes/keypress.md), [Timer](https://docs.theprototype.app/nodes/timer.md) or [Animation Finished](https://docs.theprototype.app/nodes/animfinished.md) here |
+| trigger | event | each pulse performs the action. Wire [On Click](https://docs.theprototype.app/nodes/onclick.md), [Key Press](https://docs.theprototype.app/nodes/keypress.md), [Timer](https://docs.theprototype.app/nodes/timer.md) or [Animation Finished](https://docs.theprototype.app/nodes/animfinished.md) here |
 
 ## Parameters
 
 | Parameter | Default | Options |
 |---|---|---|
-| clip | *(first clip)* | which clip to drive — leave empty for the object's active one |
+| clip | *(first clip)* | which clip to drive. Leave empty for the object's active one |
 | action | `toggle` | `toggle`, `play`, `stop`, `restart` |
 | speed | 1 | playback rate (0.1–4×); it changes the clip's data not at all |
 

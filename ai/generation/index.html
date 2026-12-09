@@ -66,7 +66,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "3D Generation", "url": "https://docs.theprototype.app/ai/generation/", "description": "Generate custom 3D meshes from a text prompt and drop them straight into the scene — replicated to everyone, undoable like any other object. You bring the generator: a self-hosted ComfyUI running…", "dateModified": "2026-11-23"}</script>
+        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "3D Generation", "url": "https://docs.theprototype.app/ai/generation/", "description": "Generate custom 3D meshes from a text prompt and drop them straight into the scene, replicated to everyone, undoable like any other object. You bring the generator: a self-hosted ComfyUI running a…", "dateModified": "2026-12-09"}</script>
 </head>
   
   
@@ -7436,11 +7436,11 @@
         <li class="md-nav__item">
   <a href="#option-a-self-hosted-comfyui-trellis-recommended" class="md-nav__link">
     <span class="md-ellipsis">
-      Option A — Self-hosted ComfyUI + TRELLIS (recommended)
+      Option A: Self-hosted ComfyUI + TRELLIS (recommended)
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Option A — Self-hosted ComfyUI + TRELLIS (recommended)">
+    <nav class="md-nav" aria-label="Option A: Self-hosted ComfyUI + TRELLIS (recommended)">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -7505,7 +7505,7 @@
         <li class="md-nav__item">
   <a href="#option-b-hosted-api-meshy" class="md-nav__link">
     <span class="md-ellipsis">
-      Option B — Hosted API (Meshy)
+      Option B: Hosted API (Meshy)
     </span>
   </a>
   
@@ -7766,11 +7766,11 @@
         <li class="md-nav__item">
   <a href="#option-a-self-hosted-comfyui-trellis-recommended" class="md-nav__link">
     <span class="md-ellipsis">
-      Option A — Self-hosted ComfyUI + TRELLIS (recommended)
+      Option A: Self-hosted ComfyUI + TRELLIS (recommended)
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Option A — Self-hosted ComfyUI + TRELLIS (recommended)">
+    <nav class="md-nav" aria-label="Option A: Self-hosted ComfyUI + TRELLIS (recommended)">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -7835,7 +7835,7 @@
         <li class="md-nav__item">
   <a href="#option-b-hosted-api-meshy" class="md-nav__link">
     <span class="md-ellipsis">
-      Option B — Hosted API (Meshy)
+      Option B: Hosted API (Meshy)
     </span>
   </a>
   
@@ -7898,7 +7898,7 @@
 
 
 <h1 id="3d-model-generation">3D Model Generation</h1>
-<p>Generate custom 3D meshes from a text prompt and drop them straight into the scene —
+<p>Generate custom 3D meshes from a text prompt and drop them straight into the scene,
 replicated to everyone, undoable like any other object. You bring the generator: a
 <strong>self-hosted ComfyUI</strong> running a TRELLIS workflow, or a <strong>hosted API</strong> (Meshy).</p>
 <div class="admonition note">
@@ -7915,14 +7915,14 @@ the AI assistant call a <code>generate_mesh</code> tool.</p>
   cancel. On the hosted service the card also shows your place in the queue while the job
   waits (<em>"You are #3 in queue for the hosted AI"</em>).</li>
 <li><strong>Time:</strong> roughly <strong>1–3 minutes</strong> depending on your GPU / the hosted plan. Generation is
-  asynchronous — you keep working while it runs.</li>
+  asynchronous, so you keep working while it runs.</li>
 <li><strong>Provenance:</strong> each generated object stores the prompt/provider/seed in its
   <code>userData.aiGen</code>, which survives scene saves.</li>
 </ul>
 <p>Generation is best for organic or detailed props no primitive can approximate. For simple
 blocky shapes, primitives are faster and cleaner.</p>
 <hr>
-<h2 id="option-a-self-hosted-comfyui-trellis-recommended">Option A — Self-hosted ComfyUI + TRELLIS (recommended)</h2>
+<h2 id="option-a-self-hosted-comfyui-trellis-recommended">Option A: Self-hosted ComfyUI + TRELLIS (recommended)</h2>
 <p>This is the flexible, no-per-generation-cost path. <strong>TRELLIS is image-conditioned</strong> (it
 turns an image into 3D), so a <em>text</em> prompt needs a text→image step first. ComfyUI chains
 both in one graph, so the whole <code>text → image → 3D → GLB</code> pipeline is a single request.</p>
@@ -7951,11 +7951,11 @@ it in <strong>API format</strong>:</p>
 <h3 id="3-add-the-two-placeholders">3. Add the two placeholders</h3>
 <p>Open that JSON and replace the values you want driven by the app with tokens:</p>
 <ul>
-<li><strong><code>{{PROMPT}}</code></strong> — in the text node's <code>text</code> input, e.g. <code>"text": "{{PROMPT}}"</code>.</li>
-<li><strong><code>{{SEED}}</code></strong> — in the sampler's <code>seed</code> input, e.g. <code>"seed": "{{SEED}}"</code>.
+<li><strong><code>{{PROMPT}}</code></strong>: in the text node's <code>text</code> input, e.g. <code>"text": "{{PROMPT}}"</code>.</li>
+<li><strong><code>{{SEED}}</code></strong>: in the sampler's <code>seed</code> input, e.g. <code>"seed": "{{SEED}}"</code>.
   (A value that is exactly <code>"{{SEED}}"</code> is substituted with a random number each run.)</li>
 </ul>
-<p>That's the whole contract. The app treats the rest of the graph as an opaque template — you
+<p>That's the whole contract. The app treats the rest of the graph as an opaque template, so you
 can retune steps, texture resolution, remesh, guidance, etc. entirely inside ComfyUI and
 re-export; the app doesn't need to change. Everything the model does is decided by <em>your</em>
 workflow.</p>
@@ -7970,7 +7970,7 @@ localhost) TLS + auth.</p>
 </code></pre></div>
 </li>
 <li>
-<p><strong>Remote:</strong> front ComfyUI with a reverse proxy for TLS + a bearer token — the <strong>same
+<p><strong>Remote:</strong> front ComfyUI with a reverse proxy for TLS + a bearer token, the <strong>same
   pattern you already use for the self-hosted PeerJS server</strong> (e.g. a Caddy site
   <code>comfy.example.com</code> that adds TLS and checks <code>Authorization: Bearer …</code>, proxying to
   <code>127.0.0.1:8188</code>). Set that token as the provider's API key.</p>
@@ -8012,7 +8012,7 @@ CORS headers.)</p>
 </tr>
 <tr>
 <td>Output node id</td>
-<td>optional — leave blank to auto-detect the SaveGLB node; set the node id if you have several</td>
+<td>optional. Leave blank to auto-detect the SaveGLB node; set the node id if you have several</td>
 </tr>
 </tbody>
 </table>
@@ -8026,10 +8026,10 @@ CORS headers.)</p>
    lists a <code>.glb</code>/<code>.gltf</code> file.</li>
 <li>Download it: <code>GET {baseUrl}/view?filename=…&amp;subfolder=…&amp;type=output</code>.</li>
 </ol>
-<p>If the workflow finishes but emits no GLB, the app reports it — check that your SaveGLB node
+<p>If the workflow finishes but emits no GLB, the app reports it. Check that your SaveGLB node
 actually writes to the output and (if you have multiple outputs) set the output node id.</p>
 <hr>
-<h2 id="option-b-hosted-api-meshy">Option B — Hosted API (Meshy)</h2>
+<h2 id="option-b-hosted-api-meshy">Option B: Hosted API (Meshy)</h2>
 <p>No GPU required. Uses your provider account credits per generation.</p>
 <p><strong>Settings ▸ AI ▸ Mesh providers ▸ Add mesh provider:</strong></p>
 <table>
@@ -8069,16 +8069,16 @@ error. If you hit this, prefer the self-hosted ComfyUI path (same-origin via you
 <hr>
 <h2 id="using-it">Using it</h2>
 <ul>
-<li><strong>Add menu → Generate 3D model…</strong> — the <strong>Generate</strong> window: pick a provider, type a prompt,
+<li><strong>Add menu → Generate 3D model…</strong>: the <strong>Generate</strong> window: pick a provider, type a prompt,
   optional name, <strong>Generate</strong>. The mesh lands where you opened the menu. You can also open it from the dock's
   <strong>+</strong> ▸ <strong>Generate 3D</strong>. See <a href="#the-generate-window">The Generate window</a> below.</li>
-<li><strong>From a picture</strong> — the same window takes a photo, an Explorer picture or the viewport (Meshy, or a
+<li><strong>From a picture</strong>: the same window takes a photo, an Explorer picture or the viewport (Meshy, or a
   ComfyUI workflow with <code>{{IMAGE}}</code> in a LoadImage node). Meshy asks first (credits, and that the picture
   goes to Meshy). See <a href="../pictures-and-shaders/">Give the AI pictures and shaders</a>.</li>
-<li><strong>AI assistant</strong> — just ask (“add a treasure chest by the wall”). The assistant calls
+<li><strong>AI assistant</strong>: just ask (“add a treasure chest by the wall”). The assistant calls
   <code>generate_mesh</code> when no primitive fits; it returns immediately and the mesh appears when
   ready. It won't block the conversation.</li>
-<li><strong>Console agent</strong> — pass <code>--mesh-kind comfyui --mesh-url … --mesh-workflow path/to.json</code>
+<li><strong>Console agent</strong>: pass <code>--mesh-kind comfyui --mesh-url … --mesh-workflow path/to.json</code>
   (or <code>AGENT_MESH_*</code> env vars) and the agent's <code>generate_mesh</code> tool works the same way,
   pushing the GLB into the session. See <a href="../console-agent/">Console Agent</a>.</li>
 </ul>
@@ -8098,10 +8098,10 @@ bottom-dock tab or a sidebar tab. On a phone it is a sheet. The form has not cha
 </ul>
 <h2 id="limits">Limits</h2>
 <ul>
-<li>Generated meshes replicate as full GLB data — very heavy meshes (&gt;40 MB) are rejected, and
+<li>Generated meshes replicate as full GLB data, and very heavy meshes (&gt;40 MB) are rejected, and
   a large one may exceed the 5 MB undo-snapshot cap (still placed, just not undoable). Keep
   prompts to single objects.</li>
-<li>Quality is entirely your generator's — a better TRELLIS workflow or a higher hosted tier
+<li>Quality is entirely your generator's: a better TRELLIS workflow or a higher hosted tier
   gives better meshes.</li>
 <li>Generated meshes are also cached into the Explorer <strong>“Generated”</strong> folder so you can
   re-place them without regenerating.</li>
@@ -8126,7 +8126,7 @@ bottom-dock tab or a sidebar tab. On a phone it is a sheet. The form has not cha
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    2026-11-23
+    2026-12-09
   </span>
 
     

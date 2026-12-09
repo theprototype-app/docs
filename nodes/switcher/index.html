@@ -66,7 +66,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Switcher", "url": "https://docs.theprototype.app/nodes/switcher/", "description": "A radio-button list that outputs the index of the selected item — a hand-operated multi-way switch. Since 1.27 it is also a multi-way switch for values: each item has its own input, and the value…", "dateModified": "2026-10-07"}</script>
+        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Switcher", "url": "https://docs.theprototype.app/nodes/switcher/", "description": "A radio-button list that outputs the index of the selected item: a hand-operated multi-way switch. Since 1.27 it is also a multi-way switch for values: each item has its own input, and the value…", "dateModified": "2026-12-09"}</script>
 </head>
   
   
@@ -7734,7 +7734,7 @@
 
 
 <h1 id="switcher">Switcher</h1>
-<p>A radio-button list that outputs the <strong>index</strong> of the selected item — a hand-operated multi-way switch. Since 1.27
+<p>A radio-button list that outputs the <strong>index</strong> of the selected item: a hand-operated multi-way switch. Since 1.27
 it is also a multi-way switch for <strong>values</strong>: each item has its own input, and the <strong>value</strong> output passes on whatever is
 wired into the selected item.</p>
 <p><strong>Outputs:</strong></p>
@@ -7794,12 +7794,12 @@ wired into the selected item.</p>
 <tr>
 <td>items</td>
 <td><code>cube</code>, <code>pyramid</code></td>
-<td>ⓘ Params tab — edit, add (<strong>＋ Add item</strong>) or remove entries</td>
+<td>ⓘ Params tab: edit, add (<strong>＋ Add item</strong>) or remove entries</td>
 </tr>
 <tr>
 <td>Inputs carry</td>
 <td>number</td>
-<td>ⓘ Params tab — number, boolean, vector3, color or object</td>
+<td>ⓘ Params tab: number, boolean, vector3, color or object</td>
 </tr>
 <tr>
 <td>selection</td>
@@ -7810,7 +7810,7 @@ wired into the selected item.</p>
 </table>
 <h2 id="switching-values">Switching values</h2>
 <p>Pick an item with its radio button, or wire a number into <strong>index</strong> to choose from the graph. The <strong>value</strong> output then
-passes on the selected item's input — a speed, a colour, a target object.</p>
+passes on the selected item's input: a speed, a colour, a target object.</p>
 <ul>
 <li>The plain output is still the selected index, so graphs made before 1.27 keep working unchanged.</li>
 <li>Removing an item in the ⓘ tab keeps the other wires on their items.</li>
@@ -7830,7 +7830,7 @@ passes on the selected item's input — a speed, a colour, a target object.</p>
 </ol>
 <div class="admonition tip">
 <p class="admonition-title">Tip</p>
-<p>The index output pairs naturally with <a href="../select/">Select</a> (pick between two wired values) and <a href="../compare/">Compare</a>. Legacy note: in older scenes a Switcher with <code>cube</code>/<code>pyramid</code> items wired straight into an Object Selector swaps the target's geometry — kept working for saved graphs.</p>
+<p>The index output pairs naturally with <a href="../select/">Select</a> (pick between two wired values) and <a href="../compare/">Compare</a>. Legacy note: in older scenes a Switcher with <code>cube</code>/<code>pyramid</code> items wired straight into an Object Selector swaps the target's geometry. Kept working for saved graphs.</p>
 </div>
 
 
@@ -7852,7 +7852,7 @@ passes on the selected item's input — a speed, a colour, a target object.</p>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    2026-10-07
+    2026-12-09
   </span>
 
     

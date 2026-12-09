@@ -1,6 +1,6 @@
 # Game Sound
 
-Plays one of the built-in game sounds when a pulse arrives — no audio files needed. Placed at a
+Plays one of the built-in game sounds when a pulse arrives: no audio files needed. Placed at a
 wired object (it pans and fades with distance), or everywhere when nothing is wired.
 
 **Output:** none (a sink)
@@ -10,7 +10,7 @@ wired object (it pans and fades with distance), or everywhere when nothing is wi
 | Handle | Type | Meaning |
 |---|---|---|
 | trigger | event | each pulse plays the sound once |
-| at | object | optional — where the sound comes from |
+| at | object | optional: where the sound comes from |
 
 ## Parameters
 

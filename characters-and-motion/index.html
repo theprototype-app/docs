@@ -66,7 +66,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Characters and motion", "url": "https://docs.theprototype.app/characters-and-motion/", "description": "Any rigged model is a character, any clip plays on any humanoid, and the clips are small files of their own. Characters and motions come as free CC0 packs, and a character downloads with its clips…", "dateModified": "2026-12-03", "about": {"@type": "SoftwareApplication", "name": "ThePrototype", "softwareVersion": "1.65.0"}, "image": [{"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/characters-and-motion/motion-tab.webp", "caption": "Asset Browser ▸ Motion lists the 87 clips of the Motion pack."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/characters-and-motion/clip-tools.webp", "caption": "The clip tools in the Animation window."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/characters-and-motion/animation-states.webp", "caption": "The Animation states window for a Knight."}]}</script>
+        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Characters and motion", "url": "https://docs.theprototype.app/characters-and-motion/", "description": "Any rigged model is a character, any clip plays on any humanoid, and the clips are small files of their own. Characters and motions come as free CC0 packs, and a character downloads with its clips…", "dateModified": "2026-12-09", "about": {"@type": "SoftwareApplication", "name": "ThePrototype", "softwareVersion": "1.65.0"}, "image": [{"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/characters-and-motion/motion-tab.webp", "caption": "Asset Browser ▸ Motion lists the 87 clips of the Motion pack."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/characters-and-motion/clip-tools.webp", "caption": "The clip tools in the Animation window."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/characters-and-motion/animation-states.webp", "caption": "The Animation states window for a Knight."}]}</script>
 </head>
   
   
@@ -8142,8 +8142,8 @@
 and motions come as free CC0 packs, and a character downloads with its clips for Blender, Unity, Unreal or Godot.</p>
 <h2 id="rigged-characters">Rigged characters</h2>
 <ul>
-<li>Any model with a skeleton — a <code>.vrm</code>, a rigged <code>.glb</code> / <code>.fbx</code> (Mixamo, Meshy, UniRig, KayKit, Quaternius,
-  VRoid) — is a <strong>character</strong>. It reaches every peer as its original file, so its rig is exact everywhere.</li>
+<li>Any model with a skeleton (a <code>.vrm</code>, a rigged <code>.glb</code> / <code>.fbx</code> (Mixamo, Meshy, UniRig, KayKit, Quaternius,
+  VRoid) is a <strong>character</strong>. It reaches every peer as its original file, so its rig is exact everywhere.</li>
 <li><strong>Inspector ▸ Character</strong> shows the rig family and how much of the VRM 1.0 humanoid it maps ("Mixamo · 52 of 55
   humanoid bones"), the clips applied to it, its licence, and three ways in: <strong>Apply clip…</strong>, <strong>Skeleton…</strong>,
   <strong>Download…</strong>. The same three are under the object's right-click menu ▸ Character.</li>
@@ -8152,11 +8152,11 @@ and motions come as free CC0 packs, and a character downloads with its clips for
 <ul>
 <li>Every character's bones are named onto <strong>VRM 1.0's humanoid bone set</strong>, detected automatically: by bone names
   (Mixamo, KayKit, Meshy, VRoid/UniRig <code>J_Bip_*</code>, Unreal <code>pelvis/thigh_l</code>, Rigify/Quaternius <code>DEF-*</code>), by the
-  hierarchy (which spine bone is the chest is read from the path between hips and head), and — for numbered
-  bones such as UniRig's <code>bone_0…</code> — by the rig's shape. A VRM brings its own map.</li>
+  hierarchy (which spine bone is the chest is read from the path between hips and head), and, for numbered
+  bones such as UniRig's <code>bone_0…</code>, by the rig's shape. A VRM brings its own map.</li>
 <li><strong>Apply clip…</strong> plays a clip on any mapped humanoid: pick the clip (one another model in the scene plays, or the
   built-in avatar motions, a <code>.tpanim</code> clip file in your Explorer, listed under <em>Clip files</em>, or any clip of the Motion pack), tick the characters, Apply. The clip is fitted to
-  each character's own skeleton — rest pose and facing corrected, the hips' travel scaled to its size — on every
+  each character's own skeleton (rest pose and facing corrected, the hips' travel scaled to its size) on every
   peer for itself: <strong>the model's file never changes</strong>, and a late joiner computes the same clip.
   Also from the Animation window's <em>Imported clips</em> header: <strong>Apply to…</strong>.</li>
 <li>Remove an applied clip with ✕ in Inspector ▸ Character. Undo works.</li>
@@ -8181,17 +8181,17 @@ and motions come as free CC0 packs, and a character downloads with its clips for
   (its children move up to its parent, its weights go to the parent), <em>Mirror left → right</em> / <em>right → left</em>
   (bones paired by name: Left/Right, <code>.l/.r</code>, <code>_l/_r</code>, <code>L_/R_</code>).</li>
 <li><strong>Weights</strong>: <em>Automatic weights</em> (bone heat: every vertex starts on its nearest bone and the heat diffuses over
-  the surface — never across a gap between two legs — computed in a worker), <em>Smooth</em>, <em>Normalize</em> (≤ 4 bones per
+  the surface, never across a gap between two legs, computed in a worker), <em>Smooth</em>, <em>Normalize</em> (≤ 4 bones per
   vertex), a <strong>weight brush</strong> for the picked bone (radius, strength, erase; paint on the model) and a <strong>test pose</strong>
   slider that bends the picked bone here only.</li>
 <li>Each edit rewrites the model's file and sends it to peers <strong>once</strong> when it ends (a brush stroke is one edit);
-  one Undo puts the old file back everywhere. Rig fix-ups edit GLB / VRM files — an FBX character must be
+  one Undo puts the old file back everywhere. Rig fix-ups edit GLB / VRM files. An FBX character must be
   downloaded as GLB and re-imported first. Full rigging stays a Blender job.</li>
 </ul>
 <h2 id="download">Download…</h2>
 <ul>
-<li>Object ▸ <strong>Download…</strong> (or Inspector ▸ Character ▸ Download…): tick the clips and pick a layout —
-  <strong>One GLB</strong> (default: the model with the clips embedded — what Blender, Unity, Unreal and Godot expect),
+<li>Object ▸ <strong>Download…</strong> (or Inspector ▸ Character ▸ Download…): tick the clips and pick a layout:
+  <strong>One GLB</strong> (default: the model with the clips embedded; what Blender, Unity, Unreal and Godot expect),
   <strong>Model + clips</strong> (a zip: the model and one <code>.tpanim</code> per clip), <strong>Model only</strong>. Applied clips are baked onto the
   character's own skeleton. The model's bytes are its own: a GLB/VRM keeps everything it had (a VRM stays a <code>.vrm</code>).</li>
 <li><strong>One clip</strong> downloads as <code>.tpanim</code>, <code>.glb</code> (skeleton + clip), <code>.vrma</code> (VRM Animation, humanoids only) or
@@ -8204,8 +8204,8 @@ and motions come as free CC0 packs, and a character downloads with its clips for
 <li>Every imported, generated, rigged, retargeted or converted asset records where it came from:
   <code>{tool, model, version, licence, prompt?, date}</code> (on the object, in the scene file, and in a downloaded GLB's
   extras). Inspector ▸ Character shows the licence and the last step.</li>
-<li>Licences that ask something — credit (CC-BY), non-commercial, no modification, or a VRM that says "no
-  redistribution" — show a <strong>warning</strong> at the top of Publish, Export, Community gallery and Download. It never
+<li>Licences that ask something: credit (CC-BY), non-commercial, no modification, or a VRM that says "no
+  redistribution", show a <strong>warning</strong> at the top of Publish, Export, Community gallery and Download. It never
   blocks: you decide. Exports write a <code>CREDITS.txt</code> for everything that carries a licence.</li>
 </ul>
 <h2 id="packs-cc0-only">Packs (CC0 only)</h2>
@@ -8223,7 +8223,7 @@ and motions come as free CC0 packs, and a character downloads with its clips for
   own meta.</li>
 </ul>
 <figure>
-<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../img/characters-and-motion/motion-tab.webp" data-desc-position="bottom"><img alt="The Free assets (CC0) window on its Motion tab: a search box, All categories and the resolution, then a grid of humanoid clips from the Motion pack — Crouch_Fwd_Loop, Crouch_Idle_Loop, Dance_Loop… — each with Add to Explorer. 1: the Motion tab. 2: Add to Explorer." class="shot fade-b" height="616" loading="lazy" src="../img/characters-and-motion/motion-tab.webp" width="580"></a></p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../img/characters-and-motion/motion-tab.webp" data-desc-position="bottom"><img alt="The Free assets (CC0) window on its Motion tab: a search box, All categories and the resolution, then a grid of humanoid clips from the Motion pack — Crouch_Fwd_Loop, Crouch_Idle_Loop, Dance_Loop…, each with Add to Explorer. 1: the Motion tab. 2: Add to Explorer." class="shot fade-b" height="616" loading="lazy" src="../img/characters-and-motion/motion-tab.webp" width="580"></a></p>
 <figcaption>
 <p>Asset Browser ▸ Motion lists the 87 clips of the Motion pack.</p>
 </figcaption>
@@ -8253,9 +8253,9 @@ to your peers once, and every peer applies it to its own copy of the model.</p>
 <h3 id="which-clips-fit-which-model">Which clips fit which model</h3>
 <ul>
 <li><strong>Humanoid clips</strong> are stored on the standard VRM 1.0 humanoid bone set, so one clip plays on any
-  character whose bones are mapped (VRM characters map themselves; other rigs are mapped by name —
+  character whose bones are mapped (VRM characters map themselves; other rigs are mapped by name:
   Mixamo names out of the box, more rigs with the humanoid map from <em>Characters</em>).</li>
-<li><strong>Other clips</strong> (a creature, a machine, a door) play on models with the same skeleton — the same
+<li><strong>Other clips</strong> (a creature, a machine, a door) play on models with the same skeleton: the same
   bone names. A clip made for another skeleton says so when you drop it.</li>
 </ul>
 <h2 id="the-tpanim-format-spec-format-1">The <code>.tpanim</code> format (spec, format 1)</h2>
@@ -8404,8 +8404,8 @@ plays changed for everyone, and after a reload too. On a phone the clip tools ar
 <h3 id="flow-nodes">Flow nodes</h3>
 <ul>
 <li><strong>Play Animation</strong> gains <strong>Crossfade (s)</strong>: changing clip blends from the one already playing.</li>
-<li><strong>Blend by Speed</strong> (Animation group): blends a character's idle, walk and run clips by a speed —
-  the character's own speed when nothing is wired — so it never snaps between poses. Empty clip
+<li><strong>Blend by Speed</strong> (Animation group): blends a character's idle, walk and run clips by a speed
+  (the character's own speed when nothing is wired), so it never snaps between poses. Empty clip
   fields pick the character's clips by name (Idle / Walk / Run). Walk and run play faster or slower
   to match the speed.</li>
 </ul>
@@ -8426,7 +8426,7 @@ plays changed for everyone, and after a reload too. On a phone the clip tools ar
 <ul>
 <li><strong>Locomotion preset</strong>: one click builds <em>Move</em> (idle / walk / run blended by speed), <em>Jump</em> and
   <em>Fall</em> from the character's clips (a humanoid gets the ones it lacks from the Motion pack, so a fresh
-  VRM works at once), driven by how the character moves — possess it (Player), drive
+  VRM works at once), driven by how the character moves: possess it (Player), drive
   it from logic, or let an NPC wander, and it walks, runs, jumps and lands with crossfades. No wiring.</li>
 <li><strong>States</strong> are a clip (loop or once) or a <em>Blend by speed</em>; <strong>transitions</strong> go from a state (or
   <em>Any state</em>) to another when all their <strong>conditions</strong> hold (<code>speed &gt; 2</code>, <code>grounded true</code>,
@@ -8447,11 +8447,11 @@ bones, and the skin weights are worked out for you. It is one step to undo.</p>
 <a href="../constraints-and-ik/">constraints and IK</a> hold its bones, clips key them, and a
 <a href="../nodes/script/#bones">Script node can move them</a>. People on 1.90 or older receive it as an ordinary rigged import.</p>
 <h2 id="animate-imported-parts">Animate imported parts</h2>
-<p>A model's <strong>named parts</strong> (child nodes — a rotor, a door, a lid; what an img2threejs model brings)
+<p>A model's <strong>named parts</strong> (child nodes: a rotor, a door, a lid; what an img2threejs model brings)
 can be animated: drop a clip on the model, or let the assistant do it with <strong>animate_parts</strong>
 ("make the rotor spin": one clip on the named part, saved as a <code>.tpanim</code>, one undo step).
 <strong>Attach to Socket</strong> (node): on a pulse, an object follows one of a model's named nodes (a sword in
-a hand, a lamp on a rotor arm) — or lets go, staying where it was.</p>
+a hand, a lamp on a rotor arm), or lets go, staying where it was.</p>
 <h3 id="animate_parts-assistant-agent-tool"><code>animate_parts</code> (assistant / agent tool)</h3>
 <div class="highlight"><pre><span></span><code><span class="p">{</span><span class="w"> </span><span class="nt">"object"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;uuid or name&gt;"</span><span class="p">,</span><span class="w"> </span><span class="nt">"clip"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Spin"</span><span class="p">,</span><span class="w"> </span><span class="nt">"loop"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="nt">"mode"</span><span class="p">:</span><span class="w"> </span><span class="s2">"relative"</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"tracks"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"part"</span><span class="p">:</span><span class="w"> </span><span class="s2">"rotor"</span><span class="p">,</span><span class="w"> </span><span class="nt">"keys"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"t"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nt">"rot"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="p">},</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"t"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nt">"rot"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">360</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">]</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">]</span><span class="w"> </span><span class="p">}</span>
@@ -8469,7 +8469,7 @@ preset (<a href="../ai/claude-connector/#tool-families">the connector's list</a>
 <ul>
 <li>Blend by Speed and the states graph blend at most the clips they name; their phases are per
   device (a walk's step can be a fraction of a cycle apart between two screens).</li>
-<li>Possess (the Player) jumps with <kbd>Space</kbd> or gamepad A since 1.54.3 — a hop to the
+<li>Possess (the Player) jumps with <kbd>Space</kbd> or gamepad A since 1.54.3, a hop to the
   <a href="../nodes/possessnode/#driving">Possess Object</a> node's <strong>Jump height</strong>. Any other jump comes from vertical motion (a
   physics hop, logic) or the <code>jump</code> trigger (Set Animation Parameter, the window's <em>Fire</em>).</li>
 <li>A part clip binds by node name: renaming a part in the model breaks the clip for that part.</li>
@@ -8537,7 +8537,7 @@ column is pessimistic; a real-headset row is owed.</p>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    2026-12-03
+    2026-12-09
   </span>
 
     

@@ -16,10 +16,10 @@ pier.
 | event | — | the event name; blank = any event |
 | pulse | 0.3 | how long the pulse stays high (seconds) |
 
-Every peer walks the same schedule, so each one fires the event itself at the same shared moment — nothing extra is
+Every peer walks the same schedule, so each one fires the event itself at the same shared moment. Nothing extra is
 sent.
 
 ## Practical example
 
 On a guard's Path, pick the point by the gate and type *look* into its **Event** field. Add **On Path Event** (event
-*look*) into an [Announce](https://docs.theprototype.app/nodes/announce.md) "Who goes there?" — the line shows each time the guard reaches the gate.
+*look*) into an [Announce](https://docs.theprototype.app/nodes/announce.md) "Who goes there?": the line shows each time the guard reaches the gate.

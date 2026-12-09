@@ -66,7 +66,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Shader Nodes", "url": "https://docs.theprototype.app/shader-nodes/", "description": "Every node the Shader editor offers, grouped exactly as the palette and the right-click menu group them. Each node's one-line description is the same text the editor shows in its info pane when…", "dateModified": "2026-11-03"}</script>
+        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Shader Nodes", "url": "https://docs.theprototype.app/shader-nodes/", "description": "Every node the Shader editor offers, grouped exactly as the palette and the right-click menu group them. Each node's one-line description is the same text the editor shows in its info pane when…", "dateModified": "2026-12-09"}</script>
 </head>
   
   
@@ -7983,7 +7983,7 @@ editor shows in its info pane when you select the node, so the two cannot disagr
 <code>sampler2D</code> (an image). Values convert automatically where it makes sense: a number
 feeding a colour input becomes grey, and a colour feeding a number input gives its red
 channel.</p>
-<p>† marks an input whose type <strong>follows whatever you wire into it</strong> — Multiply of two
+<p>† marks an input whose type <strong>follows whatever you wire into it</strong>. Multiply of two
 colours gives a colour, of two numbers a number.</p>
 <h2 id="input">Input</h2>
 <table>
@@ -8016,21 +8016,21 @@ colours gives a colour, of two numbers a number.</p>
 <td>—</td>
 <td>out <em>(vec2)</em></td>
 <td>value <code>[0, 0]</code></td>
-<td>Two numbers — usually a UV offset, a tiling amount or a 2D direction.</td>
+<td>Two numbers, usually a UV offset, a tiling amount or a 2D direction.</td>
 </tr>
 <tr>
 <td><strong>Vector 3</strong></td>
 <td>—</td>
 <td>out <em>(vec3)</em></td>
 <td>value <code>[0, 0, 0]</code></td>
-<td>Three numbers — a direction, a position offset, or a colour you want as numbers.</td>
+<td>Three numbers, such as a direction, a position offset, or a colour you want as numbers.</td>
 </tr>
 <tr>
 <td><strong>UV</strong></td>
 <td>—</td>
 <td>out <em>(vec2)</em></td>
 <td>—</td>
-<td>The surface's texture coordinates: 0..1 across the mesh's UV layout — or, in a post graph, the screen position. The starting point for anything that varies across a surface.</td>
+<td>The surface's texture coordinates: 0..1 across the mesh's UV layout, or, in a post graph, the screen position. The starting point for anything that varies across a surface.</td>
 </tr>
 <tr>
 <td><strong>Normal</strong></td>
@@ -8044,7 +8044,7 @@ colours gives a colour, of two numbers a number.</p>
 <td>—</td>
 <td>out <em>(vec3)</em></td>
 <td>—</td>
-<td>The direction from the surface towards the camera. Surface stage only — there is no camera vector while vertices are being placed. <strong>(surface only)</strong></td>
+<td>The direction from the surface towards the camera. Surface stage only. There is no camera vector while vertices are being placed. <strong>(surface only)</strong></td>
 </tr>
 <tr>
 <td><strong>Time</strong></td>
@@ -8114,7 +8114,7 @@ colours gives a colour, of two numbers a number.</p>
 <td>a <em>(float)</em></td>
 <td>out <em>(float)</em></td>
 <td>—</td>
-<td>Like Sin, a quarter-cycle ahead — the pair makes circular motion.</td>
+<td>Like Sin, a quarter-cycle ahead. The pair makes circular motion.</td>
 </tr>
 <tr>
 <td><strong>Fract</strong></td>
@@ -8170,7 +8170,7 @@ colours gives a colour, of two numbers a number.</p>
 <td>a <em>(float)</em></td>
 <td>out <em>(float)</em></td>
 <td>edge0 <code>0</code>, edge1 <code>1</code></td>
-<td>An eased 0..1 ramp between two edges — a soft-edged mask.</td>
+<td>An eased 0..1 ramp between two edges, a soft-edged mask.</td>
 </tr>
 <tr>
 <td><strong>Remap</strong></td>
@@ -8191,14 +8191,14 @@ colours gives a colour, of two numbers a number.</p>
 <td>a <em>(float†)</em></td>
 <td>out <em>(float)</em></td>
 <td>—</td>
-<td>Rounds up, so anything above zero becomes at least 1 — a quick "is this non-zero" mask.</td>
+<td>Rounds up, so anything above zero becomes at least 1, a quick "is this non-zero" mask.</td>
 </tr>
 <tr>
 <td><strong>Saturate</strong></td>
 <td>a <em>(float†)</em></td>
 <td>out <em>(float)</em></td>
 <td>—</td>
-<td>Clamps to 0..1 — a safety net before something is used as a mask.</td>
+<td>Clamps to 0..1, a safety net before something is used as a mask.</td>
 </tr>
 <tr>
 <td><strong>Normalize</strong></td>
@@ -8212,14 +8212,14 @@ colours gives a colour, of two numbers a number.</p>
 <td>a <em>(float†)</em>, b <em>(float†)</em></td>
 <td>out <em>(float)</em></td>
 <td>—</td>
-<td>The smaller of two values — an upper limit, or the intersection of two masks.</td>
+<td>The smaller of two values: an upper limit, or the intersection of two masks.</td>
 </tr>
 <tr>
 <td><strong>Max</strong></td>
 <td>a <em>(float†)</em>, b <em>(float†)</em></td>
 <td>out <em>(float)</em></td>
 <td>—</td>
-<td>The larger of two values — a lower limit, or the union of two masks.</td>
+<td>The larger of two values: a lower limit, or the union of two masks.</td>
 </tr>
 <tr>
 <td><strong>Modulo</strong></td>
@@ -8233,7 +8233,7 @@ colours gives a colour, of two numbers a number.</p>
 <td>a <em>(float)</em>, edge <em>(float)</em></td>
 <td>out <em>(float)</em></td>
 <td>—</td>
-<td>0 below the edge and 1 at or above it — a hard-edged mask.</td>
+<td>0 below the edge and 1 at or above it, a hard-edged mask.</td>
 </tr>
 <tr>
 <td><strong>Length</strong></td>
@@ -8247,7 +8247,7 @@ colours gives a colour, of two numbers a number.</p>
 <td>a <em>(vec3)</em>, b <em>(vec3)</em></td>
 <td>out <em>(float)</em></td>
 <td>—</td>
-<td>How far apart two points are — glows and radial falloffs.</td>
+<td>How far apart two points are, for glows and radial falloffs.</td>
 </tr>
 <tr>
 <td><strong>Cross product</strong></td>
@@ -8310,7 +8310,7 @@ colours gives a colour, of two numbers a number.</p>
 <td>uv <em>(vec2)</em></td>
 <td>out <em>(vec2)</em></td>
 <td>speed <code>[0.1, 0]</code></td>
-<td>Scrolls texture coordinates over time on the shared clock — flowing water, conveyor belts, moving clouds. Every peer sees the same offset.</td>
+<td>Scrolls texture coordinates over time on the shared clock, such as flowing water, conveyor belts, moving clouds. Every peer sees the same offset.</td>
 </tr>
 </tbody>
 </table>
@@ -8331,7 +8331,7 @@ colours gives a colour, of two numbers a number.</p>
 <td>—</td>
 <td>out <em>(float)</em></td>
 <td>power <code>3</code></td>
-<td>Bright at grazing angles, dark face-on — the rim light that reads as glass, water or a force field. Power tightens the rim. <strong>(surface only)</strong></td>
+<td>Bright at grazing angles, dark face-on: the rim light that reads as glass, water or a force field. Power tightens the rim. <strong>(surface only)</strong></td>
 </tr>
 <tr>
 <td><strong>Noise</strong></td>
@@ -8397,7 +8397,7 @@ chain adds them when a graph asks for one, and not otherwise.</p>
 <td>uv <em>(vec2)</em></td>
 <td>rgb <em>(vec3)</em>, a <em>(float)</em>, rgba <em>(vec4)</em></td>
 <td>—</td>
-<td>The frame colour at ANY screen position you give it — offset the UV by a texel to read a neighbour, which is how blurs and edge detectors are built.</td>
+<td>The frame colour at ANY screen position you give it. Offset the UV by a texel to read a neighbour, which is how blurs and edge detectors are built.</td>
 </tr>
 <tr>
 <td><strong>Scene depth</strong></td>
@@ -8418,7 +8418,7 @@ chain adds them when a graph asks for one, and not otherwise.</p>
 <td>—</td>
 <td>size <em>(vec2)</em>, texel <em>(vec2)</em></td>
 <td>—</td>
-<td>The frame size in pixels, and one texel as a UV step — what you multiply a screen offset by so it stays one pixel wide at any window size.</td>
+<td>The frame size in pixels, and one texel as a UV step: what you multiply a screen offset by so it stays one pixel wide at any window size.</td>
 </tr>
 <tr>
 <td><strong>Bayer pattern</strong></td>
@@ -8432,7 +8432,7 @@ chain adds them when a graph asks for one, and not otherwise.</p>
 <td>uv <em>(vec2)</em></td>
 <td>out <em>(float)</em></td>
 <td>depthWeight <code>4</code>, normalWeight <code>1</code></td>
-<td>A line strength, 0..1, where depth or normals change sharply — silhouettes and creases. Mix a line colour over the scene colour by it for an ink look.</td>
+<td>A line strength, 0..1, where depth or normals change sharply: silhouettes and creases. Mix a line colour over the scene colour by it for an ink look.</td>
 </tr>
 <tr>
 <td><strong>Ambient occlusion (depth)</strong></td>
@@ -8469,7 +8469,7 @@ mean to read somewhere else.</p>
 <td>albedo <em>(vec3)</em>, emissive <em>(vec3)</em>, roughness <em>(float)</em>, metalness <em>(float)</em>, normal <em>(vec3)</em>, opacity <em>(float)</em>, ao <em>(float)</em>, position <em>(vec3)</em></td>
 <td>—</td>
 <td>—</td>
-<td>The graph's output. Each input replaces one part of the material and anything left unconnected keeps the material's own value: albedo (base colour), emissive (glow), roughness, metalness, normal (surface detail), opacity (needs blending), ao (shades indirect light) and position (moves vertices — note it does not recompute normals or move the shadow).</td>
+<td>The graph's output. Each input replaces one part of the material and anything left unconnected keeps the material's own value: albedo (base colour), emissive (glow), roughness, metalness, normal (surface detail), opacity (needs blending), ao (shades indirect light) and position (moves vertices, but note it does not recompute normals or move the shadow).</td>
 </tr>
 </tbody>
 </table>
@@ -8479,7 +8479,7 @@ mean to read somewhere else.</p>
 re-sent as you edit. Assign it by clicking the swatch or dropping an
 <a href="../explorer/">Explorer</a> image on it; hover for a preview with dimensions and file size.</p>
 <p>With no image chosen it is opaque <strong>white</strong>, which changes nothing when multiplied into
-albedo — so a fresh Texture node never blacks an object out. While an image is still
+albedo, so so a fresh Texture node never blacks an object out. While an image is still
 arriving from a peer, the same neutral white stands in.</p>
 <p>Its three outputs share one sample: <code>rgb</code> for colour, <code>a</code> for the alpha channel (useful
 straight into <em>opacity</em>), and <code>rgba</code> for all four at once.</p>
@@ -8489,7 +8489,7 @@ from its red channel while <em>albedo</em> uses the whole colour. Split always g
 even for a three-component input, where it reads 1.</p>
 <h3 id="tiling-offset-and-panner">Tiling &amp; offset, and Panner</h3>
 <p>Both rewrite texture coordinates, so wire them <strong>into</strong> a Texture node's <code>uv</code> input
-rather than into Surface. Chain them — Tiling then Panner — for a scrolling, repeating
+rather than into Surface. Chain them (Tiling then Panner) for a scrolling, repeating
 pattern.</p>
 <p>Panner uses the <strong>shared clock</strong>, so every peer sees the same offset without any network
 traffic. The same is true of anything driven by <strong>Time</strong>.</p>
@@ -8508,8 +8508,7 @@ Into <em>emissive</em> it glows; into <em>albedo</em> it tints; as the <code>t</
 whole looks by viewing angle. Surface stage only.</p>
 <h3 id="noise">Noise</h3>
 <p>A smooth random pattern computed from UV, with no texture needed and <strong>identical on every
-peer</strong>. Scale controls how fine it is. Good for grime, clouds, and — wired into <em>position</em>
-— a rippling surface.</p>
+peer</strong>. Scale controls how fine it is. Good for grime, clouds and, wired into <em>position</em>, a rippling surface.</p>
 <h3 id="glsl-expression">GLSL expression</h3>
 <p>The escape hatch when the curated set will not do it. Write an expression using <code>a</code>, <code>b</code>
 and <code>c</code> for the wired inputs and say which type it returns. It is one expression on one line:
@@ -8541,7 +8540,7 @@ that moves geometry rather than shading it.</p>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    2026-11-03
+    2026-12-09
   </span>
 
     

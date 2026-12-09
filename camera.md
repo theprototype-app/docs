@@ -1,6 +1,6 @@
 # Camera & View
 
-Everything about how the scene *looks on your screen* — the camera lens, render mode, shadows, the grid and the environment — lives in one place: **Configure Scene**.
+Everything about how the scene *looks on your screen* (the camera lens, render mode, shadows, the grid and the environment) lives in one place: **Configure Scene**.
 
 ## Opening Configure Scene
 
@@ -8,23 +8,23 @@ Click **Configure Scene** in the sidebar menu. It opens as a tab of the [sidebar
 (drag its tab to the left to keep it there). *Since 1.64* its sections are in two groups: **The scene** (shared,
 everyone sees them) and **This device** (only you), and only Environment and Scene look start open:
 
-- **Quality** — the quality preset and the automatic-quality, shadow and model switches (your device only; see
+- **Quality**: the quality preset and the automatic-quality, shadow and model switches (your device only; see
   [The Quality preset](https://docs.theprototype.app/performance.md#the-quality-preset)).
-- **Environment** — lighting preset, exposure, [sky image](#sky-images-hdri), saved presets (shared).
-- **Music** — the shared background track and your local volume (see [Music & Sound](https://docs.theprototype.app/audio.md)).
-- **Lights** — the scene's [shadow quality](#shadow-quality) (shared; *since 1.79*).
-- **View** — the render mode (on a computer, a row that opens the Preview menu), the scene-look overrides and light
+- **Environment**: lighting preset, exposure, [sky image](#sky-images-hdri), saved presets (shared).
+- **Music**: the shared background track and your local volume (see [Music & Sound](https://docs.theprototype.app/audio.md)).
+- **Lights**: the scene's [shadow quality](#shadow-quality) (shared; *since 1.79*).
+- **View**: the render mode (on a computer, a row that opens the Preview menu), the scene-look overrides and light
   helpers (your device only).
-- **Camera** — lens presets, field of view and clip planes (your device only).
+- **Camera**: lens presets, field of view and clip planes (your device only).
 - **Background** and **Fog** (shared).
 
 A dot appears next to the menu item while the panel is open; click it again to close.
 
-**Who changed it** (*since 1.64*): under each shared section a small line says who changed it last and when — a person
+**Who changed it** (*since 1.64*): under each shared section a small line says who changed it last and when: a person
 by name, an AI agent, or *Claude (AI)* through the connector. Loading a scene or joining does not count as a change.
 
 !!! note "Shared vs. this device"
-    The **Environment**, **Background** and **Fog** settings replicate to everyone. The **View** and **Camera** sections — render mode, lens and clip planes — are **local to your device**, so you can zoom, wireframe or dim shadows without changing what your peers see.
+    The **Environment**, **Background** and **Fog** settings replicate to everyone. The **View** and **Camera** sections (render mode, lens and clip planes) are **local to your device**, so you can zoom, wireframe or dim shadows without changing what your peers see.
 
 ## Render mode (View)
 
@@ -38,7 +38,7 @@ Three per-device render modes:
 | Mode | Look |
 |---|---|
 | **Shaded** | Plain lit shading. |
-| **Shaded + AO** | Adds ambient occlusion — soft contact shadows in creases and corners (the default on a desktop; phones and tablets start in plain **Shaded**). |
+| **Shaded + AO** | Adds ambient occlusion: soft contact shadows in creases and corners (the default on a desktop; phones and tablets start in plain **Shaded**). |
 | **Wireframe** | Shows every edge. |
 
 ![The same three objects in the three render modes: Shaded, Shaded + AO (soft contact shadows where surfaces meet) and Wireframe (every edge).](https://docs.theprototype.app/img/camera/render-modes.webp)
@@ -71,13 +71,13 @@ for Draw as and Quality.
 
 Ambient occlusion and wireframe are **desktop-only** and never shown to peers. AO detail follows your shadow-quality setting (below), so lowering shadow quality also lightens the AO cost.
 
-These are SHADING modes — they are not how you see the scene's own look. A
+These are SHADING modes. They are not how you see the scene's own look. A
 [scene look](https://docs.theprototype.app/post-processing.md) renders for everyone in every mode except Wireframe, and
 you switch it off for yourself under **Overrides — this device**. If the scene sets its own
 ambient occlusion, **Shaded + AO** switches off and says so: the scene's setting is used
 instead of yours.
 
-![Configure Scene ▸ View. 1: the render mode switch — Shaded, Shaded + AO, Wireframe. 2: Show light helpers.](https://docs.theprototype.app/img/camera/view-section.webp)
+![Configure Scene ▸ View. 1: the render mode switch: Shaded, Shaded + AO, Wireframe. 2: Show light helpers.](https://docs.theprototype.app/img/camera/view-section.webp)
 *Figure: Configure Scene ▸ View: how the scene is drawn on your screen. Since 1.79 the render mode chips show here on a phone;
 on a computer a row opens the Preview menu instead.*
 
@@ -86,11 +86,11 @@ on a computer a row opens the Preview menu instead.*
 
 [Try it](https://theprototype.app/)
 
-The **Show light helpers** toggle here draws icons for lights so you can see where they are — in the editor only; see [Helpers hide in Play](#helpers-hide-in-play).
+The **Show light helpers** toggle here draws icons for lights so you can see where they are, in the editor only; see [Helpers hide in Play](#helpers-hide-in-play).
 
 ## Camera objects
 
-Besides your own view, a scene can hold **cameras** of its own — the shot a game starts from, a cutscene angle, a
+Besides your own view, a scene can hold **cameras** of its own: the shot a game starts from, a cutscene angle, a
 security monitor. Add one from **right-click ▸ Add ▸ Camera ▸ Perspective** (or **Orthographic**). It appears as a small
 camera marker you move and turn like any object; selecting it opens **Properties ▸ Camera**:
 
@@ -111,7 +111,7 @@ camera marker you move and turn like any object; selecting it opens **Properties
 | **Preview window while selected** | the picture-in-picture window (below), on by default |
 | **Show camera frustums — this device** | draw every camera's viewing pyramid |
 
-The camera itself — including its *Letterbox guide* and *Preview window while selected* switches — is shared with
+The camera itself (including its *Letterbox guide* and *Preview window while selected* switches) is shared with
 everyone; previewing and the frustum lines are yours alone. The object's right-click menu has **Preview camera** and **Set from current view** too.
 
 **Picture-in-picture.** While a camera is selected, a small window shows what it sees, live. **⤢** looks through it full
@@ -125,7 +125,7 @@ camera, [Set Look](https://docs.theprototype.app/nodes/setlook.md) for each came
 
 ## Camera lens
 
-The default camera is a **40° field of view** — a natural, product-viz look with real depth and little wide-angle distortion. You can change it in the **Camera** section:
+The default camera is a **40° field of view**, a natural, product-viz look with real depth and little wide-angle distortion. You can change it in the **Camera** section:
 
 **Lens presets** (labelled by their full-frame focal-length equivalent):
 
@@ -139,7 +139,7 @@ The default camera is a **40° field of view** — a natural, product-viz look w
 Below the presets, the **Camera FOV** slider gives fine control (15°–120°).
 
 !!! note
-    Your FOV is broadcast, but a peer only *sees through* it while they're spectating your view — during normal editing everyone keeps their own camera.
+    Your FOV is broadcast, but a peer only *sees through* it while they're spectating your view. During normal editing everyone keeps their own camera.
 
 ## Film look
 
@@ -166,8 +166,8 @@ Aperture and focus can also be keyed over time on a Timeline **Property** track.
 
 In the **Camera** section, the near/far clip planes control the depth range the camera renders (per-device):
 
-- **Near clip** (0.01–2) — surfaces closer than this are cut away. Lower it if very close objects vanish.
-- **Far clip** (from 10) — the far limit. It **grows automatically to fit the scene**, and the orbit zoom-out limit is paired to it so you can never dolly past the far plane and blank the scene.
+- **Near clip** (0.01–2): surfaces closer than this are cut away. Lower it if very close objects vanish.
+- **Far clip** (from 10): the far limit. It **grows automatically to fit the scene**, and the orbit zoom-out limit is paired to it so you can never dolly past the far plane and blank the scene.
 
 ## Shadow quality
 
@@ -188,8 +188,8 @@ it stands on) are a separate switch for this device, see [Contact shadows](#cont
 
 Every scene made before 1.79 is **Basic** and looks exactly as it did.
 
-**This device's cap.** **Configure Scene ▸ Quality ▸ Shadow detail** — the same setting as **Settings ▸ Scene ▸
-Performance ▸ Shadow quality**: **Off · Low · Medium · High** (default High) — caps every light's shadow-map size on
+**This device's cap.** **Configure Scene ▸ Quality ▸ Shadow detail** (the same setting as **Settings ▸ Scene ▸
+Performance ▸ Shadow quality**): **Off · Low · Medium · High** (default High). It caps every light's shadow-map size on
 your computer, and so caps what the scene asks for here; *Off* disables shadows entirely. Per-light shadow settings still
 replicate; this only changes what your machine renders. Settings search finds both rows: *Shadow quality* (this device)
 and *Scene shadow quality* (it opens Configure Scene ▸ Lights).
@@ -205,10 +205,10 @@ and *Scene shadow quality* (it opens Configure Scene ▸ Lights).
 map can blur away. The switch is in the [Preview menu](https://docs.theprototype.app/cinematic-view.md#the-preview-pill) ▸ **Look** ▸ **Contact
 shadows**. It is a setting for this device: never saved in the scene and never shared with other people.
 
-- **Auto** — what this kind of device draws. Today that is off on every device.
-- **On** — drawn whenever this device draws the scene's shadows (Basic, Soft or Far). On is for computers: on a phone
+- **Auto**: what this kind of device draws. Today that is off on every device.
+- **On**: drawn whenever this device draws the scene's shadows (Basic, Soft or Far). On is for computers: on a phone
   or a headset, On is disabled and says why, and only Auto and Off are offered.
-- **Off** — never drawn on this device.
+- **Off**: never drawn on this device.
 
 Next to the switch the menu shows what contact shadows cost on this computer (*costs about 2 ms*), measured while you
 use them and kept for the next visit. The cost needs the browser's GPU timer (Chrome on a desktop has it); without it
@@ -232,7 +232,7 @@ The **Environment** section sets the scene's lighting and sky. Pick a preset chi
 | **Daylight** | Bright sky, strong sun, soft fog. |
 | **Sunset** | Warm, low sun. |
 | **Night** | Dim and cool. |
-| **Classic** | The pre-lighting look with the rig **off** — bring your own lights. |
+| **Classic** | The pre-lighting look with the rig **off**. Bring your own lights. |
 | **Product shot**, **Cinematic**, **Stylised** | *New in 1.63.* Pro presets: they also set the tone mapping and a stack of post effects. See [Pro Look](https://docs.theprototype.app/pro-look.md). |
 
 ![The same scene under four environment presets: Studio (neutral grey), Daylight (bright sky), Sunset (warm, low sun) and Night (dim and cool).](https://docs.theprototype.app/img/camera/env-presets.webp)
@@ -245,12 +245,12 @@ applied), and a line that says what the preset is for and what it sets. After yo
 **dot** beside a row (Exposure, Sky light, Sky / ground, Sun, Sun color, Background, Fog) marks a value that differs from
 the preset; press the dot to put just that value back.
 
-Since 1.27 five more chips — **Clear sky**, **Meadow**, **Sunrise**, **Starlight** and **Photo studio** — use a real sky
+Since 1.27 five more chips (**Clear sky**, **Meadow**, **Sunrise**, **Starlight** and **Photo studio**) use a real sky
 photo; see [Sky images](#sky-images-hdri).
 
 An **Exposure** slider tunes overall brightness. The lit presets add a sun that casts shadows, with a shadow-catcher disc under the scene so shadows land even on the infinite grid.
 
-Environment is a **shared, latest-wins** setting — the most recent change wins for everyone. You can also **save**, **export** and **import** custom presets (stored locally), and adopt presets other peers have shared.
+Environment is a **shared, latest-wins** setting: the most recent change wins for everyone. You can also **save**, **export** and **import** custom presets (stored locally), and adopt presets other peers have shared.
 
 Below Environment, **Background** sets the clear color and **Fog** adds fog, both shared. A fog you set by hand keeps exactly the near and far you typed; a preset's fog still grows with a big scene.
 
@@ -261,7 +261,7 @@ Below Environment, **Background** sets the clear color and **Fog** adds fog, bot
 | Kind | Rows | What it looks like |
 |---|---|---|
 | **Linear (near to far)** (the default) | Near, Far | no fog up to Near, full fog colour from Far |
-| **Distance** | Density | fog that thickens the further you look, with no hard edge — a hazy valley, a dusty hall |
+| **Distance** | Density | fog that thickens the further you look, with no hard edge, like a hazy valley or a dusty hall |
 | **Height (ground fog)** | Density, Ground height, Thickness | fog lying on the ground: thickest at **Ground height**, thinning out over **Thickness** metres above it. Looking down into it fogs more than looking across above it, and a tower top stands clear |
 
 - Density 0.01 is a light haze, 0.1 is thick; Thickness 2-6 m reads as ground fog, 20 m and more as a low cloud.
@@ -271,7 +271,7 @@ Below Environment, **Background** sets the clear color and **Fog** adds fog, bot
 
 ## Sky images (HDRI)
 
-Since 1.27 a sky image — an HDRI, a 360° photo that keeps the real brightness of the sun and the sky — can be the
+Since 1.27 a sky image (an HDRI, a 360° photo that keeps the real brightness of the sun and the sky) can be the
 scene's sky **and** its light. Every object picks up the image's colours and brightness, shiny objects reflect it, and
 [water](https://docs.theprototype.app/water.md) mirrors the real clouds. The scene's sun is placed where the photo's sun is, so shadows agree with the
 sky.
@@ -294,7 +294,7 @@ with the download blocked, the preset's flat colours show until the sky can load
 | **Meadow** | a sunny meadow with trees |
 | **Sunrise** | a low warm sun and long shadows |
 | **Starlight** | dusk under the stars |
-| **Photo studio** | softbox lighting over a plain grey backdrop — light only; reflections show the studio |
+| **Photo studio** | softbox lighting over a plain grey backdrop. Light only; reflections show the studio |
 
 In VR the five skies are they are in the radial menu's **Scene ▸ Environment**. All five are CC0
 images from [Poly Haven](https://polyhaven.com).
@@ -307,7 +307,7 @@ images from [Poly Haven](https://polyhaven.com).
 | **Rotation** | turns the sky; the sun and its shadows turn with it |
 | **Image light** | how strongly the image lights objects (the sky itself is unchanged) |
 | **Show as sky** | off keeps the image's light and reflections but shows the colour sky instead |
-| **Sky blur** | softens the background — handy behind a product shot |
+| **Sky blur** | softens the background. Handy behind a product shot |
 | **Tone mapping** | **ACES Filmic** (the default), **AgX** or **Neutral**: how the bright image is fitted to the screen |
 | **None** | back to the colour sky and the light rig |
 
@@ -336,8 +336,8 @@ file; the original faces are not kept. Agents can upload a cube-map cross or str
 
 *New in 1.59.* The five skies come as **UltraHDR** images in several sizes: 1K, 2K and 4K, and 8K for **Meadow**. The
 small one shows first, so the scene is lit and has its sky after one small download; then, if your device should show
-more, the sharper one downloads and swaps in. **The lighting always comes from the 1K file** — the larger files only
-draw the sky you see — so objects look the same at every quality and nothing shifts at the swap.
+more, the sharper one downloads and swaps in. **The lighting always comes from the 1K file**. The larger files only
+draw the sky you see, so objects look the same at every quality and nothing shifts at the swap.
 
 The sizes are for the five built-in skies, shown as the sky (**Show as sky** on) with no **Sky blur**. A sky you
 uploaded yourself shows as it is.
@@ -375,7 +375,7 @@ our servers. The game menu's **Sky quality** row only counts while the scene's S
 
 ### Sky image quality (this device)
 
-**Settings ▸ Scene ▸ Performance ▸ Sky image quality** is for **this device only** — the scene and your peers are
+**Settings ▸ Scene ▸ Performance ▸ Sky image quality** is for **this device only**. The scene and your peers are
 unaffected:
 
 ![Settings ▸ Scene: the Sky image quality row with its five choices Auto, Low (headset), Standard (1K), High (2K) and Max (4K).](https://docs.theprototype.app/img/settings/sky-image-quality.webp)
@@ -383,25 +383,25 @@ unaffected:
 | Choice | What it does |
 |---|---|
 | **Auto** (the default) | follows the scene and the device, as above. In a headset, in VR, or once the scene is too heavy for effects, the light and reflections are also prepared at 512 px |
-| **Low (headset)** | the sky stays at Standard whatever the scene says, and the light and reflections are prepared at 512 px — a quarter of the memory, softer reflections |
+| **Low (headset)** | the sky stays at Standard whatever the scene says, and the light and reflections are prepared at 512 px (a quarter of the memory, softer reflections) |
 | **Standard (1K)**, **High (2K)**, **Max (4K)** | your own pick for scenes that leave Sky quality on Auto (a player's pick in a game's menu comes first) |
 
 ### Limits
 
 - An `.exr` must be RGB or RGBA.
-- Files over 25 MB are refused — your peers could not receive them.
+- Files over 25 MB are refused, since your peers could not receive them.
 - Someone on an app older than 1.27 in the same session sees the preset's flat colours instead of the image.
 - A [scene look](https://docs.theprototype.app/post-processing.md) with its own [Tone mapping](https://docs.theprototype.app/post-processing.md#tone-mapping) effect keeps its own curve.
 
 ## Lights
 
-A **directional** or **spot** light shines where it points. Turn it with the rotate gizmo — or type into the rotation rows — and the beam and its shadow follow, the way a light behaves in any 3D tool. Older scenes that aimed a spot at a saved point load aimed the same way.
+A **directional** or **spot** light shines where it points. Turn it with the rotate gizmo (or type into the rotation rows) and the beam and its shadow follow, the way a light behaves in any 3D tool. Older scenes that aimed a spot at a saved point load aimed the same way.
 
 **Aim at**, in the Properties panel's Light section, points the light once at a spot: type a world **X / Y / Z**, or press **Pick in viewport** and click a surface (<kbd>Esc</kbd> cancels). It writes the rotation, so the gizmo and the rows agree afterwards.
 
-A directional light has a direction, not a distance. Its helper line reaches as far as **Settings ▸ Scene ▸ Light helper length** says — display only.
+A directional light has a direction, not a distance. Its helper line reaches as far as **Settings ▸ Scene ▸ Light helper length** says. It is display only.
 
-![A point light and a spot light in the scene with light helpers on. 1: the point light's helper — a small wire sphere at the light. 2: the spot light's cone, showing where it shines.](https://docs.theprototype.app/img/camera/grid-and-lights.webp)
+![A point light and a spot light in the scene with light helpers on. 1: the point light's helper: a small wire sphere at the light. 2: the spot light's cone, showing where it shines.](https://docs.theprototype.app/img/camera/grid-and-lights.webp)
 *Figure: Light helpers show where each light is and where it shines; they are editor-only.*
 
 1. A **point light**'s helper.
@@ -409,10 +409,10 @@ A directional light has a direction, not a distance. Its helper line reaches as 
 
 ### A light with an origin
 
-Lights have an [origin](https://docs.theprototype.app/controls.md#each-objects-origin) like any other object. Give a sun one — type it in the Transform section's Origin block, or press **World 0** — and **Rotate** swings the light around that point instead of turning it in place: a sun on an orbit, in one gesture. *Move* still moves the light and carries its origin along.
+Lights have an [origin](https://docs.theprototype.app/controls.md#each-objects-origin) like any other object. Give a sun one (type it in the Transform section's Origin block, or press **World 0**) and **Rotate** swings the light around that point instead of turning it in place: a sun on an orbit, in one gesture. *Move* still moves the light and carries its origin along.
 
 ### Helpers hide in Play
 
 Light helpers, camera frustums and camera markers are editor furniture. They disappear when Play starts, and camera previews and captures never show them, so a screenshot is the game and nothing else.
 
-**Show helpers in Play (debug)** — on the viewport menu under **View**, and in **Settings ▸ Controls** — brings them back while you debug a scene, with an amber **DEBUG · HELPERS** chip in the corner so a capture cannot be mistaken for the real thing. It is your setting alone.
+**Show helpers in Play (debug)**, on the viewport menu under **View** and in **Settings ▸ Controls**, brings them back while you debug a scene, with an amber **DEBUG · HELPERS** chip in the corner so a capture cannot be mistaken for the real thing. It is your setting alone.

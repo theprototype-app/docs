@@ -1,6 +1,6 @@
 # Player Variable
 
-Reads a number kept **per player** — laps, touches, a personal score. Each player reads their
+Reads a number kept **per player**: laps, touches, a personal score. Each player reads their
 own, or you can read one named player's, the team total, or the highest.
 
 **Output:** number (shown live on the card)
@@ -11,7 +11,7 @@ own, or you can read one named player's, the team total, or the highest.
 |---|---|---|
 | name | `laps` | the per-player variable to read, up to 40 characters |
 | read | mine | `mine` (this player's own number), `sum` (everyone's added up), `max` (the highest anyone holds), `peer` (one player's, named below) |
-| peer | (empty) | a player's peer id — used only when read is `peer` |
+| peer | (empty) | a player's peer id: used only when read is `peer` |
 
 A player who has not written the name yet counts as 0, and `max` reads 0 when nobody has it.
 
@@ -35,7 +35,7 @@ of that name. A [Leaderboard](https://docs.theprototype.app/nodes/leaderboard.md
 Count each player's own bell rings on their own HUD:
 
 1. Add an **On Hit** (who `me`) and an **Object Selector** picking the `Bell`; wire On Hit →
-   Object Selector. The bell needs a dynamic body and the scene's **Knock** on — see
+   Object Selector. The bell needs a dynamic body and the scene's **Knock** on. See
    [On Hit](https://docs.theprototype.app/nodes/onhit.md).
 2. Add a **Set Variable** (name `rings`, op `add`, scope `player`); wire On Hit → its
    **trigger**, and a **Number** (value 1) → its **value**.

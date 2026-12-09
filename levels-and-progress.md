@@ -21,7 +21,7 @@ A row's up and down arrows change the order; **Next level** follows it. **Player
 can be reached) or *In order* (a level opens when the one before it is finished).
 
 The table is saved with the scene and shared with everyone in the session. The **Kit: Levels** nodes (*Go to level*,
-*Next level*, *Finish level* — see [Game kit](https://docs.theprototype.app/game-kit.md#levels)) and every portal use this table, so there is only
+*Next level*, *Finish level*; see [Game kit](https://docs.theprototype.app/game-kit.md#levels)) and every portal use this table, so there is only
 ever one list.
 
 ## Keep across levels
@@ -86,7 +86,7 @@ past that, the save is skipped. While you test in the editor, each checkpoint me
 ## Ask Claude
 
 In a connected session, Claude can build all of this for you, for example *"make three levels, keep the score, and put a
-portal at the end of each one"*. It uses the **game_setup** actions `levels`, `portal`, `checkpoint` and `loading` — see
+portal at the end of each one"*. It uses the **game_setup** actions `levels`, `portal`, `checkpoint` and `loading`; see
 [HUD, sky and play with an agent](https://docs.theprototype.app/ai/agent-scene.md#levels-portals-checkpoints-and-loading-screens).
 
 ## Start from a template

@@ -1,11 +1,11 @@
 # Scatter
 
-*New in 1.43.* Scatter places many copies of a model — rocks, trees, grass, crates, barnacles — over a surface and
+*New in 1.43.* Scatter places many copies of a model (rocks, trees, grass, crates, barnacles) over a surface and
 draws them all together, so thousands cost about as much as a handful of objects. It works on a
 [Terrain](https://docs.theprototype.app/terrain.md#scatter) and, since 1.43, on **any object**.
 
 A scatter set is **its settings + a seed + your hand edits**. Every computer in your session builds the same instances
-from those, and so does every reload — a set of thousands of instances travels as a few hundred bytes.
+from those, and so does every reload: a set of thousands of instances travels as a few hundred bytes.
 
 ## Add scatter to an object
 
@@ -29,7 +29,7 @@ Each set's **Fill** block places instances over the whole surface instead of by 
 | Row | What it does |
 |---|---|
 | **Count / Density** | Exactly N instances over the surface, or N per square metre. |
-| **Spacing** | The minimum distance between two instances (0 = off) — nothing closer, nothing overlapping. When the surface is full, Count places what fits and stops. |
+| **Spacing** | The minimum distance between two instances (0 = off). Nothing closer, nothing overlapping. When the surface is full, Count places what fits and stops. |
 | **Slope** | Only where the surface is between two angles from "up": 0° flat ground, 90° a wall, 180° an overhang. 0–30° keeps instances on the flat top of a rock. |
 | **Height** | Only between two heights, in metres, measured in the object's own frame. |
 | **On paint** | (Terrains) only where a painted layer covers the ground, above a Coverage threshold. Repaint and the fill follows. |
@@ -42,16 +42,16 @@ density are measured before the object's scale, so moving or scaling the object 
 ## What you can scatter
 
 - **Primitives** and **Library models**.
-- **Pack items** — a kit piece such as a Nature Kit rock, picked in the model list. Everyone fetches it from the pack
+- **Pack items**: a kit piece such as a Nature Kit rock, picked in the model list. Everyone fetches it from the pack
   server, so nothing extra travels.
-- **Prefabs** — a prefab scatters as its **look only** (model and materials); its logic, physics and scripts are not
+- **Prefabs**: a prefab scatters as its **look only** (model and materials); its logic, physics and scripts are not
   copied, and the model's row says so. [To objects](#convert-both-ways) brings the real prefab back, logic and all.
-- **Use as scatter source** — right-click any object ▸ **Physics & effects ▸ Use as scatter source**, then paint it. A kit piece you have not
+- **Use as scatter source**: right-click any object ▸ **Physics & effects ▸ Use as scatter source**, then paint it. A kit piece you have not
   edited scatters as its pack item; anything else scatters as its look.
 
 ### Mix, tint and sink
 
-- **Add a model to the mix** turns a set into a weighted mix — three rocks at 50/30/20. Drag a model's **w** to change
+- **Add a model to the mix** turns a set into a weighted mix, such as three rocks at 50/30/20. Drag a model's **w** to change
   how often it is picked; ✕ removes a model and the instances painted with it.
 - **Tint** varies each instance's colour a little (0 = all alike).
 - **Sink** pushes each instance into the ground, in metres at scale 1 (bigger instances sink deeper); a negative value
@@ -67,10 +67,10 @@ On a terrain, the scatter brush in the Sculpt toolbox has a row of **tools**:
 | **Erase** | Removes instances under the brush. |
 | **Rotate** | Turns the instances under the brush (*Turn the other way* reverses). |
 | **Scale** | Grows them (*Shrink* to shrink). |
-| **Relax** | Evens out the spacing under the brush — clumps spread, nothing leaves the brush. |
+| **Relax** | Evens out the spacing under the brush. Clumps spread, nothing leaves the brush. |
 | **Select** | Pick instances and edit them directly. |
 
-**Affects** (every tool but Paint) limits a tool to one model of a mix — erase only the boxes, turn only the trees.
+**Affects** (every tool but Paint) limits a tool to one model of a mix, for example erase only the boxes or turn only the trees.
 
 ![The Sculpt toolbox's Select tool on a terrain painted with cones and boxes: a box drag picked seven cones, ringed in orange, with the gizmo on them and the selection commands (Move, Turn, Size, Bigger, Re-roll, Delete, To objects) in the toolbox. 1: the selection commands. 2: the picked instances.](https://docs.theprototype.app/img/scatter/select-tool.webp)
 *Figure: The Select tool.*
@@ -80,9 +80,9 @@ On a terrain, the scatter brush in the Sculpt toolbox has a row of **tools**:
 
 **Select**: click an instance; <kbd>Shift</kbd>/<kbd>Ctrl</kbd>+click adds or removes; drag a box to select everything
 inside it; <kbd>Ctrl</kbd>+<kbd>A</kbd> selects every instance of the Affects model. The gizmo's **Move** slides the
-selection over the ground, **Turn** rotates it about up, **Size** scales it — one drag is one undo step. The toolbox adds
+selection over the ground, **Turn** rotates it about up, **Size** scales it. One drag is one undo step. The toolbox adds
 **Turn left / Turn right** (15°), **Bigger / Smaller** (10 %), **Re-roll** (a new random turn and size), **Delete** (or
-the <kbd>Delete</kbd> key — it deletes instances, never the terrain) and **To objects**. <kbd>Esc</kbd> drops the
+the <kbd>Delete</kbd> key; it deletes instances, never the terrain) and **To objects**. <kbd>Esc</kbd> drops the
 selection; a second <kbd>Esc</kbd> leaves sculpting.
 
 !!! note "On an object"
@@ -92,7 +92,7 @@ selection; a second <kbd>Esc</kbd> leaves sculpting.
 ## Convert both ways
 
 - **Instances → objects**: *To objects* in the Select tool (the selection) or on a model's row in Properties ▸ Scatter
-  (every instance of it). Each instance becomes a real object exactly where it stood — on the ground, turned, tilted
+  (every instance of it). Each instance becomes a real object exactly where it stood: on the ground, turned, tilted
   and sized the same. A prefab's look becomes the **real prefab with its logic** (when that prefab is in your
   library); a pack item becomes the pack piece. More than 500 asks first. One undo turns them back into instances.
 - **Copies → scatter**: select several copies of one primitive or one Library model standing on a Terrain,
@@ -101,7 +101,7 @@ selection; a second <kbd>Esc</kbd> leaves sculpting.
 
 ## Distant scatter (each device)
 
-Far scattered models fade out so each device stays inside its budget — about half of its triangle line in the
+Far scattered models fade out so each device stays inside its budget, about half of its triangle line in the
 [budget meter](https://docs.theprototype.app/performance.md#judge-for-will-it-fit-on-a-quest) (Quest 150k, phone 250k, desktop 2M). The layout
 is the same everywhere: instances within 30 m of you, and every [collider](https://docs.theprototype.app/terrain.md#scatter-collider), are never
 thinned, so a ball hits the same rock on a phone and on a desktop.

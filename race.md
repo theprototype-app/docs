@@ -3,7 +3,7 @@
 A racing game for up to four players: a circuit in a valley of mountains, four cars, three laps. The first driver
 across the line after every lap wins; everyone else gets 30 seconds to finish. It works with one player too.
 
-**Templates ▸ Games ▸ Race.** Race is built into the app — it needs no module.
+**Templates ▸ Games ▸ Race.** Race is built into the app, so it needs no module.
 
 ![The Race start screen over the start line: the title RACE, click a car to take the wheel then Start, 3 laps, the Start button, the keys W / S drive, A / D steer, R back on the road, and In the car — press Start. 1: the Start button. 2: the line that says you are in a car.](https://docs.theprototype.app/img/race/menu.webp)
 *Figure: The Race start screen.*
@@ -60,8 +60,8 @@ you leave Interact) you step out beside the driver's door.
 
 The game's comfort vignette (**Game settings ▸ Comfort**) also applies while driving.
 
-**Shadows in the headset** (1.37). Race keeps its sun's shadows in VR: one sun casts (the scene's own — the sky
-preset's sun stops casting), and its shadow covers the 45 m around you instead of the whole valley — sharper shadows
+**Shadows in the headset** (1.37). Race keeps its sun's shadows in VR: one sun casts (the scene's own; the sky
+preset's sun stops casting), and its shadow covers the 45 m around you instead of the whole valley, so sharper shadows
 near you, none far away. That brings the start line from 142 to 89 draw calls and from 306k to 153k triangles, inside
 the Quest budget. If the headset cannot hold its frame rate, [adaptive quality](https://docs.theprototype.app/performance.md#the-quality-governor)
 still turns shadows off.
@@ -70,13 +70,13 @@ still turns shadows off.
 *Figure: The view from the driver's seat in a headset.*
 ## Make it yours
 
-Everything the race runs on is on the **Main graph** (node editor, <kbd>N</kbd> — see [Main graph](https://docs.theprototype.app/main-graph.md)):
+Everything the race runs on is on the **Main graph** (node editor, <kbd>N</kbd>; see [Main graph](https://docs.theprototype.app/main-graph.md)):
 
 - **Race rules** node: laps, countdown seconds, top speed, acceleration, braking, turn rate and grip. Change a number and
   the next race uses it.
 - **The road is a spline** (`Race road`): move its points with the [spline tool](https://docs.theprototype.app/splines.md) and the starting grid, the
   lap counting and the "back on the road" reset all follow. There are no gates to re-place.
-- **Finish line** is a sensor: its **On Enter** node beeps; wire it to anything — particles, a sound.
+- **Finish line** is a sensor: its **On Enter** node beeps; wire it to anything: particles, a sound.
 - **Race info** nodes feed the HUD texts (lap, clock, lap clock, position, best, countdown, status, standings, result);
   the **Leaderboard** node shows the laps on the results screen.
 - The mountains are one parametric [Terrain](https://docs.theprototype.app/terrain.md) (Inspector ▸ Geometry: seed, height, detail…), painted grass,

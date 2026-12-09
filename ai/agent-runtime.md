@@ -2,8 +2,8 @@
 
 An agent joined to your session ([Build with an AI agent](https://docs.theprototype.app/ai/build-with-an-agent.md)) and Claude on claude.ai
 ([Use theprototype from claude.ai and voice](https://docs.theprototype.app/ai/claude-connector.md)) can now see what a game **does**, not only what is in
-the scene: why a node did not fire, what is wrong with the wiring, what the last errors were, and — on the agent's own
-page — what happens when a player walks in and clicks things. Added in 1.60.
+the scene: why a node did not fire, what is wrong with the wiring, what the last errors were, and (on the agent's own
+page) what happens when a player walks in and clicks things. Added in 1.60.
 
 None of these tools change your scene, except that `playtest` plays the agent's own copy of it for a moment. On
 claude.ai they are grouped as **run** (`inspect`, `validate`, `logs`).
@@ -12,11 +12,11 @@ claude.ai they are grouped as **run** (`inspect`, `validate`, `logs`).
 
 `inspect_runtime` reads the running game the way the app's debugger does, without being able to change it:
 
-- `node`: one flow node — when it last fired (seconds ago) and how often, what is wired into it and out of it, and in
+- `node`: one flow node, covering when it last fired (seconds ago) and how often, what is wired into it and out of it, and in
   plain words **why it has not fired**: an On Click that waits for its object to be clicked, an action whose source
   never fired, an Object Selector wired the wrong way round, clicks switched off in Play.
 - `object`: every node that acts on one object, with the same answers.
-- With neither: an overview — who simulates the physics, the game state, round and variables, the kit pieces and what
+- With neither: an overview: who simulates the physics, the game state, round and variables, the kit pieces and what
   they refused, and the nodes that fired most recently (`limit`).
 
 ## What is wrong with this game? (`validate_scene`)
@@ -43,7 +43,7 @@ session were shown. `status` carries the last five too, so an agent sees a failu
 
 ## Play it (`playtest`)
 
-`playtest` is a virtual player in the **agent's own** Play — never in yours, and never from claude.ai (the connector
+`playtest` is a virtual player in the **agent's own** Play, never in yours, and never from claude.ai (the connector
 acts in your own tab, so there is no separate player to drive). Steps, up to 40 and 60 seconds in all:
 
 - `walk`: a point or a path, at walking speed · `look`: a point to face · `click` / `grab`: an object · `key`: a key code

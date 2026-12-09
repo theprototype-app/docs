@@ -1,6 +1,6 @@
 # Scale To
 
-Grows or shrinks the connected object to a size and back — a pop-up, a growing plant, a button that swells.
+Grows or shrinks the connected object to a size and back: a pop-up, a growing plant, a button that swells.
 
 *Since 1.64.*
 
@@ -15,7 +15,7 @@ Grows or shrinks the connected object to a size and back — a pop-up, a growing
 | toggle | event | go if it is at rest, come back if it is at the goal (On Click into here = a door) |
 | open | boolean | go while true, come back while false (a Toggle, a Proximity, a Gate) |
 | amount | number | 0 – 1, how far along: wire a Slider or a variable to drive it directly |
-| to | object | an [Object Selector](https://docs.theprototype.app/nodes/objectselector.md) — go to (match) that object instead of the numbers |
+| to | object | an [Object Selector](https://docs.theprototype.app/nodes/objectselector.md): go to (match) that object instead of the numbers |
 
 ## Parameters
 

@@ -1,6 +1,6 @@
 # Math
 
-Combines numbers with an arithmetic operation — two, or up to eight — or shapes one (sine, rounding, clamping…).
+Combines numbers with an arithmetic operation (two, or up to eight) or shapes one (sine, rounding, clamping…).
 
 **Output:** number (live result on the card)
 
@@ -43,14 +43,14 @@ These operations work on **a**; **b** is a setting, or is not used:
 | op | Result |
 |---|---|
 | `pow` | a to the power b (aᵇ) |
-| `sin` / `cos` | sin(a) or cos(a), times b — b = 0 counts as 1, so a fresh node gives plain sin(a) |
+| `sin` / `cos` | sin(a) or cos(a), times b: b = 0 counts as 1, so a fresh node gives plain sin(a) |
 | `abs` | \|a\| |
 | `round` / `floor` | a rounded to the nearest whole number / down |
 | `clamp` | a kept between 0 and b (b of 0 or less = between 0 and 1) |
 | `neg` | −a |
 
-A [HUD Button](https://docs.theprototype.app/nodes/hudbutton.md), **On Game State** or **HUD Timer** can be wired into **a** or **b** since 1.23 —
-see [Value wires](https://docs.theprototype.app/main-graph.md#value-wires).
+A [HUD Button](https://docs.theprototype.app/nodes/hudbutton.md), **On Game State** or **HUD Timer** can be wired into **a** or **b** since 1.23.
+See [Value wires](https://docs.theprototype.app/main-graph.md#value-wires).
 
 ## Practical example
 

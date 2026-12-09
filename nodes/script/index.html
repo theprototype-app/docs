@@ -66,7 +66,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Script", "url": "https://docs.theprototype.app/nodes/script/", "description": "Write a small piece of code — the escape hatch when no built-in node fits. A Script node works two ways:", "dateModified": "2026-12-03"}</script>
+        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Script", "url": "https://docs.theprototype.app/nodes/script/", "description": "Write a small piece of code: the escape hatch when no built-in node fits. A Script node works two ways:", "dateModified": "2026-12-09"}</script>
 </head>
   
   
@@ -7902,11 +7902,11 @@
 
 
 <h1 id="script">Script</h1>
-<p>Write a small piece of code — the escape hatch when no built-in node fits. A Script node works
+<p>Write a small piece of code: the escape hatch when no built-in node fits. A Script node works
 two ways:</p>
 <ul>
 <li><strong>As an effect</strong> (the default): code that runs every frame on the connected object.</li>
-<li><strong>With typed sockets</strong> (since 1.20): a small function with named, typed inputs and outputs —
+<li><strong>With typed sockets</strong> (since 1.20): a small function with named, typed inputs and outputs,
   a value other nodes can read, like a Math or Compare node you wrote yourself.</li>
 </ul>
 <p><strong>Output:</strong> effect (wire into an <a href="../objectselector/">Object Selector</a>), or the outputs you
@@ -7954,28 +7954,28 @@ declare.</p>
 </table>
 <p>Your code receives:</p>
 <ul>
-<li><code>object</code> — the connected THREE object,</li>
-<li><code>base</code> — its logical resting transform <code>{pos, rot, scale, visible}</code> (restored before every frame — apply offsets <em>from</em> it),</li>
-<li><code>data</code> — this node's data, including wired a/b/c,</li>
-<li><code>time</code> — synced seconds.</li>
+<li><code>object</code>: the connected THREE object,</li>
+<li><code>base</code>: its logical resting transform <code>{pos, rot, scale, visible}</code> (restored before every frame; apply offsets <em>from</em> it),</li>
+<li><code>data</code>: this node's data, including wired a/b/c,</li>
+<li><code>time</code>: synced seconds.</li>
 </ul>
 <p>Errors show on the card.</p>
 <h2 id="edit-code-opens-the-code-workspace">Edit code opens the code workspace</h2>
-<p>Since 1.23 <strong>Edit code</strong> — or a double-click on the node — opens the script as a tab in the
+<p>Since 1.23 <strong>Edit code</strong> (or a double-click on the node) opens the script as a tab in the
 <a href="../../code-workspace/">code workspace</a>, the same place behaviours, script files and module code open. Type,
 then press <kbd>Ctrl</kbd>+<kbd>S</kbd> (or <strong>Save</strong>): code that does not parse is <strong>not applied</strong>, the
 banner names the line, and the node keeps running its last good version. Tick <strong>Live</strong> on the tab to apply
 your edits as you type instead, the way the old Script panel did.</p>
 <p>From the same tab, <strong>Save as file</strong> keeps the code as a <code>.js</code> file in your Explorer that several nodes can
 run, and <strong>Use file…</strong> runs one you already have. A Script node that a module ships bound to its own file
-opens read-only, with <strong>Make editable copy</strong> — see <a href="../../main-graph/#make-editable-copy">Main graph &amp; node properties</a>.</p>
+opens read-only, with <strong>Make editable copy</strong>. See <a href="../../main-graph/#make-editable-copy">Main graph &amp; node properties</a>.</p>
 <h2 id="practical-example">Practical example</h2>
 <ol>
 <li>Add a <strong>Script</strong> node and an <strong>Object Selector</strong> targeting your cube; wire Script → Object Selector.</li>
 <li>Click <strong>Edit code</strong> and enter:
    <div class="highlight"><pre><span></span><code><span class="nx">object</span><span class="p">.</span><span class="nx">position</span><span class="p">.</span><span class="nx">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">base</span><span class="p">.</span><span class="nx">pos</span><span class="p">[</span><span class="mf">1</span><span class="p">]</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nb">Math</span><span class="p">.</span><span class="nx">sin</span><span class="p">(</span><span class="nx">time</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">2</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">0.5</span><span class="p">;</span>
 </code></pre></div></li>
-<li>The cube bobs — identically on every peer, because the code is a pure function of <code>base</code> and <code>time</code>.</li>
+<li>The cube bobs, identically on every peer, because the code is a pure function of <code>base</code> and <code>time</code>.</li>
 </ol>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
@@ -7986,19 +7986,19 @@ opens read-only, with <strong>Make editable copy</strong> — see <a href="../..
 <ul>
 <li><strong>A loop that never ends</strong> is stopped after a million iterations in one run, and the card shows a <em>Script loop limit</em>
   error.</li>
-<li><strong>A script that is slow every frame</strong> — more than about 8 ms, for half a second in a row — is paused, with a
+<li><strong>A script that is slow every frame</strong> (more than about 8 ms, for half a second in a row) is paused, with a
   <em>paused: too slow</em> badge on the card, so the rest of the scene keeps its frame rate. Editing its code starts it again.</li>
 </ul>
 <p>If a scene's scripts hang so badly that the editor never gets a frame, open it in <a href="../../node-system/#safe-mode">safe mode</a>.</p>
 <h2 id="where-your-code-runs">Where your code runs</h2>
-<p><em>Since 1.43.1.</em> Scripts run in a <strong>sandbox</strong> — a separate JavaScript engine, not the app page — so a scene you open
+<p><em>Since 1.43.1.</em> Scripts run in a <strong>sandbox</strong> (a separate JavaScript engine, not the app page) so a scene you open
 from someone else cannot read your keys or your sign-in, or send anything off your device
 (<a href="../../security/">Security</a>). What that means for your code:</p>
 <ul>
 <li><code>object</code> is a <strong>view</strong> of the object: <code>uuid</code>, <code>name</code>, <code>position</code>, <code>rotation</code>, <code>scale</code>, <code>quaternion</code>, <code>visible</code>,
   <code>userData</code> and the <code>material</code>'s values (<code>color</code>, <code>opacity</code>, <code>emissive</code> …), with the usual helpers (<code>set</code>, <code>copy</code>,
   <code>add</code>, <code>multiplyScalar</code>, <code>setHSL</code>, <code>lerp</code> …). What you change on it is applied to the real object after the call.
-  It has no <code>parent</code>, <code>children</code> or <code>geometry</code> — reach other objects through inputs or <code>api.object()</code>.</li>
+  It has no <code>parent</code>, <code>children</code> or <code>geometry</code>. Reach other objects through inputs or <code>api.object()</code>.</li>
 <li>There is no <code>document</code>, <code>window</code>, network, storage or timers, and one call may run for at most a quarter of a
   second.</li>
 <li>Changing transforms is cheap; touching <code>material</code> every frame costs more, so set colours when they change.</li>
@@ -8030,24 +8030,24 @@ from someone else cannot read your keys or your sign-in, or send anything off yo
   <code>true</code>/<code>false</code>, <code>[x, y, z]</code>, a colour string; an <strong>object</strong> input is <code>{uuid, name, position}</code>.
   An unwired input reads as its type's zero (<code>null</code> for an object).</li>
 <li>Fill the outputs by <strong>returning</strong> them: <code>return { allow: …, gap: … }</code>. A node with outputs is
-  a <strong>value node</strong> — other nodes read its sockets, and the card shows each output's live value.
+  a <strong>value node</strong>. Other nodes read its sockets, and the card shows each output's live value.
   It is a pure function of its inputs and <code>time</code>, so it gets no <code>object</code> to move.</li>
 <li>A node with inputs but no outputs is still an effect: it drives its object as before, with
   <code>inputs</code> beside <code>data</code>.</li>
-<li>An <strong>any</strong> output passes what you return through unchanged — text for a HUD Text's <code>format</code>
+<li>An <strong>any</strong> output passes what you return through unchanged: text for a HUD Text's <code>format</code>
   socket, for example.</li>
 <li>The helpers <code>dist(a, b)</code>, <code>lerp</code> and <code>clamp</code> are there for you, and so is the <a href="#the-api-object"><code>api</code> object</a>.</li>
 <li>An unwired input uses the value set for it in the <strong>ⓘ Params</strong> tab.</li>
 <li>Renaming or removing a socket removes the wires that went into it. <strong>Back to a, b, c</strong> returns
   the node to the plain effect.</li>
 </ul>
-<div class="highlight"><pre><span></span><code><span class="c1">// inputs: hand (vector3), piece (object), reach (number) — outputs: allow (boolean), gap (number)</span>
+<div class="highlight"><pre><span></span><code><span class="c1">// inputs: hand (vector3), piece (object), reach (number). Outputs: allow (boolean), gap (number)</span>
 <span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">inputs</span><span class="p">.</span><span class="nx">piece</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">allow</span><span class="o">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w"> </span><span class="nx">gap</span><span class="o">:</span><span class="w"> </span><span class="mf">0</span><span class="w"> </span><span class="p">};</span>
 <span class="kd">const</span><span class="w"> </span><span class="nx">gap</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">dist</span><span class="p">(</span><span class="nx">inputs</span><span class="p">.</span><span class="nx">hand</span><span class="p">,</span><span class="w"> </span><span class="nx">inputs</span><span class="p">.</span><span class="nx">piece</span><span class="p">.</span><span class="nx">position</span><span class="p">);</span>
 <span class="k">return</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">allow</span><span class="o">:</span><span class="w"> </span><span class="nx">gap</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="nx">inputs</span><span class="p">.</span><span class="nx">reach</span><span class="p">,</span><span class="w"> </span><span class="nx">gap</span><span class="w"> </span><span class="p">};</span>
 </code></pre></div>
 <h3 id="firing-an-event">Firing an event</h3>
-<p><em>Since 1.74.</em> Give an output the type <strong>event</strong> and wire it into anything that takes a trigger — a
+<p><em>Since 1.74.</em> Give an output the type <strong>event</strong> and wire it into anything that takes a trigger: a
 <a href="../counter/">Counter</a>, a Latch, Set Game State, a HUD screen. The event <strong>fires each time the value your code
 returns for it turns true</strong>:</p>
 <div class="highlight"><pre><span></span><code><span class="c1">// fires once each time the ball comes within reach, not every frame it stays there</span>
@@ -8056,13 +8056,13 @@ returns for it turns true</strong>:</p>
 <ul>
 <li>Return <code>true</code> (or a non-zero number) to fire, <code>false</code> to wait; leaving the output out of the return means <em>not now</em>.</li>
 <li>Every peer runs the same code, so each fires the event for itself and nothing is sent; a Counter counts it once.</li>
-<li>When a scene opens, or you join one, an output that is <strong>already</strong> true does not fire — only a change does.</li>
+<li>When a scene opens, or you join one, an output that is <strong>already</strong> true does not fire. Only a change does.</li>
 <li>Peers on an app older than 1.74 read the output as a number, so a Counter wired to it does not count there.</li>
 </ul>
 <h3 id="sockets-follow-the-code">Sockets follow the code</h3>
 <p>Start reading <code>inputs.speed</code>, or return <code>{ hit: … }</code>, and when you save the code the node grows that
 socket (as a number; change its type in the socket list). Sockets are never removed for you, because a
-wire may hang on one — remove them yourself in the socket list. This works for scripts with typed sockets;
+wire may hang on one. Remove them yourself in the socket list. This works for scripts with typed sockets;
 a plain a/b/c script keeps its three inputs.</p>
 <h2 id="the-api-object">The api object</h2>
 <p>A script with typed sockets also gets <code>api</code>:</p>
@@ -8118,7 +8118,7 @@ a plain a/b/c script keeps its three inputs.</p>
   host creates the object, once, for everyone. It is limited to 4 a second and 50 per script (editing
   the code resets the count).</li>
 </ul>
-<div class="highlight"><pre><span></span><code><span class="c1">// inputs: from (vector3) — outputs: hit (boolean), gap (number)</span>
+<div class="highlight"><pre><span></span><code><span class="c1">// inputs: from (vector3). Outputs: hit (boolean), gap (number)</span>
 <span class="kd">const</span><span class="w"> </span><span class="nx">ray</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">api</span><span class="p">.</span><span class="nx">raycast</span><span class="p">(</span><span class="nx">inputs</span><span class="p">.</span><span class="kr">from</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="mf">0</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mf">1</span><span class="p">,</span><span class="w"> </span><span class="mf">0</span><span class="p">],</span><span class="w"> </span><span class="mf">20</span><span class="p">);</span>
 <span class="k">return</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">hit</span><span class="o">:</span><span class="w"> </span><span class="o">!!</span><span class="nx">ray</span><span class="p">,</span><span class="w"> </span><span class="nx">gap</span><span class="o">:</span><span class="w"> </span><span class="nx">ray</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="nx">ray</span><span class="p">.</span><span class="nx">distance</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mf">20</span><span class="w"> </span><span class="p">};</span>
 </code></pre></div>
@@ -8201,7 +8201,7 @@ that cannot is <strong>refused</strong> with its line, before it runs:</p>
 </tr>
 <tr>
 <td>storage: <code>localStorage</code>, <code>sessionStorage</code>, <code>indexedDB</code></td>
-<td>— this device's state is not the game's</td>
+<td>this device's state is not the game's</td>
 </tr>
 <tr>
 <td>timers: <code>setTimeout</code>, <code>setInterval</code>, <code>requestAnimationFrame</code>, <code>queueMicrotask</code></td>
@@ -8213,7 +8213,7 @@ that cannot is <strong>refused</strong> with its line, before it runs:</p>
 </tr>
 </tbody>
 </table>
-<p>A plain a/b/c script is not held to the lint — it keeps running as it always did — but the code
+<p>A plain a/b/c script is not held to the lint (it keeps running as it always did) but the code
 workspace shows the same findings as advice.</p>
 
 
@@ -8235,7 +8235,7 @@ workspace shows the same findings as advice.</p>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    2026-12-03
+    2026-12-09
   </span>
 
     

@@ -17,10 +17,10 @@ the way of the objects you are placing.
 
 **Tools ▸ Reference images…** lists every reference image in the scene. For each one:
 
-- **Opacity** — how see-through it is (50 % to start).
+- **Opacity**: how see-through it is (50 % to start).
 - **Size** (its width in metres) and **Height** over the ground.
 - **On the ground / Facing the view**, and **Move here** (or **Face the view**) to re-place it from where you look now.
-- **Share with session** — see below.
+- **Share with session**: see below.
 - **Remove** (the bin).
 
 *Since 1.91* each image has real tools too:
@@ -71,5 +71,5 @@ Trace works on flat art and plans. A photo has no clean edges to follow: draw ov
 - **Never exported or published:** not in a `.tpscene`, a glTF, a published scene, a thumbnail or a screenshot of the
   scene.
 - **Yours by default.** Reference images are kept on this device, per scene (they come back after a reload). Tick
-  **Share with session** and everyone in the session sees it — read-only, following your opacity — until you untick it
+  **Share with session** and everyone in the session sees it. It is read-only and follows your opacity until you untick it
   or remove it; someone who joins later gets it too.

@@ -23,7 +23,7 @@ session.
 - Right-click an image in the Explorer ▸ **Edit image…**
 - **Edit** in the header of an image's [preview](https://docs.theprototype.app/explorer.md#the-preview-window) (**View | Edit**). **View** goes back.
 - **Edit** beside a texture in the Inspector (**Material ▸ Texture**).
-- In the docked **Preview** tab — see [In the dock](#in-the-dock).
+- In the docked **Preview** tab (see [In the dock](#in-the-dock)).
 
 Only images in your Library can be edited, not pack items or files inside a mounted project.
 
@@ -120,7 +120,7 @@ The **Versions** page lists every saved state of this image with a thumbnail, da
 ## Textures and their images
 
 A texture remembers the library image it was made from when you apply it from the Explorer. **Edit** in the Inspector
-on any other texture — one picked from disk, or one that came with an imported model — first puts it into the library
+on any other texture (one picked from disk, or one that came with an imported model) first puts it into the library
 as *‹object› texture.webp*, then opens it, so it updates on **Save** the same way.
 
 Painting over a texture in the [UV editor](https://docs.theprototype.app/uv-editor.md#painting) breaks the link: a later save of the image will not
@@ -128,8 +128,8 @@ paint over your strokes.
 
 ## Big photos as textures
 
-Pick any photo as a texture — **Inspector ▸ Material ▸ Texture ▸ Set texture…**, or drop an Explorer image on the
-object — and it is scaled down to fit 1024 px on its longest side and applied. Since 1.32 nothing is refused for being
+Pick any photo as a texture with **Inspector ▸ Material ▸ Texture ▸ Set texture…**, or drop an Explorer image on the
+object. It is scaled down to fit 1024 px on its longest side and applied. Since 1.32 nothing is refused for being
 large. Only a file over 64 MB is turned away, because a phone cannot decode it.
 
 ## In the dock

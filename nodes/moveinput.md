@@ -1,6 +1,6 @@
 # Move Input
 
-The player's own movement keys as numbers — the W/A/S/D axes — for driving things by hand.
+The player's own movement keys as numbers (the W/A/S/D axes) for driving things by hand.
 
 **Outputs:**
 
@@ -26,4 +26,4 @@ None.
 ## Practical example
 
 Wire **Move Input**'s **x** into a **Spin** node's speed through an Object Selector: <kbd>A</kbd> and <kbd>D</kbd> spin
-the object by hand — a turntable, a crane, a valve.
+the object by hand: a turntable, a crane, a valve.

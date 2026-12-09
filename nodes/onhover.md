@@ -1,13 +1,13 @@
 # On Hover
 
-Fires when a player's pointer goes **over** its object, **leaves** it, or stays high **while** it is over — the mouse
+Fires when a player's pointer goes **over** its object, **leaves** it, or stays high **while** it is over: the mouse
 in Interact, the crosshair in Play, a tap on a phone, the laser in VR. The bell that swings when you point at it, the
 sign that lights up as you look at it.
 
 *Since 1.64.*
 
 **Output:** event (wire it into an [Object Selector](https://docs.theprototype.app/nodes/objectselector.md) to say which object it watches, and into
-whatever should react — a [Hover Animate](https://docs.theprototype.app/nodes/hoveranimate.md), a [Highlight](https://docs.theprototype.app/nodes/highlight.md) **on**, a
+whatever should react: a [Hover Animate](https://docs.theprototype.app/nodes/hoveranimate.md), a [Highlight](https://docs.theprototype.app/nodes/highlight.md) **on**, a
 [Game Sound](https://docs.theprototype.app/nodes/gamesound.md))
 
 ## Inputs
@@ -43,5 +43,5 @@ A bell that swings when anyone points at it:
 The [Bell recipe](https://docs.theprototype.app/recipe-bell.md) builds this (plus a click and a knock) in one step.
 
 !!! tip "It does not fire?"
-    The card's live line says why — *blocked: still in its cooldown*, *blocked: "enabled" is off*, *won't fire: in Edit
+    The card's live line says why: *blocked: still in its cooldown*, *blocked: "enabled" is off*, *won't fire: in Edit
     mode (use Play)*. See [Why did this not fire?](https://docs.theprototype.app/debugger.md#why-did-this-not-fire).

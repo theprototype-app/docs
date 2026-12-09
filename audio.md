@@ -12,24 +12,24 @@ To set it, open **Configure Scene ▸ Music**:
 2. In the Music section, pick it from the **Scene track (shared)** dropdown. Choosing a track pushes its bytes to your peers automatically.
 3. Use **▶ Play / ■ Stop** to control playback, and **Shared volume** for everyone's baseline level.
 
-Because it's synced to a shared clock, a peer who joins mid-song hears it from the right point — not restarted.
+Because it's synced to a shared clock, a peer who joins mid-song hears it from the right point, not restarted.
 
 **Your own listening level** is separate from the shared volume, under *This device*:
 
-- **Local volume** — trims the music for you only.
-- **Mute music on this device** — silences it just for you.
+- **Local volume**: trims the music for you only.
+- **Mute music on this device**: silences it just for you.
 
 !!! note
-    The scene track is a single, latest-wins setting — the most recent change wins for everyone — and it's kept separate from the environment preset, so it never leaks into exported presets. If playback doesn't start, browsers block audio until you interact with the page: a *"click anywhere to enable audio"* hint appears; just click once.
+    The scene track is a single, latest-wins setting (the most recent change wins for everyone) and it's kept separate from the environment preset, so it never leaks into exported presets. If playback doesn't start, browsers block audio until you interact with the page: a *"click anywhere to enable audio"* hint appears; just click once.
 
 ## Sound effect nodes
 
-For sound tied to a *place or object* — a fire crackle, a machine hum, a click — use the [Sound node](https://docs.theprototype.app/nodes/sound.md) in the flow graph. It plays a chosen audio item as **spatial 3D sound** positioned at the object it's wired to, with controls for:
+For sound tied to a *place or object* (a fire crackle, a machine hum, a click), use the [Sound node](https://docs.theprototype.app/nodes/sound.md) in the flow graph. It plays a chosen audio item as **spatial 3D sound** positioned at the object it's wired to, with controls for:
 
 - **Volume**,
-- **Radius** — how close you must be before it's at full volume,
-- **Rolloff** — how quickly it fades with distance,
-- **Loop** — synced to the shared clock so it's in phase for everyone.
+- **Radius**: how close you must be before it's at full volume,
+- **Rolloff**: how quickly it fades with distance,
+- **Loop**: synced to the shared clock so it's in phase for everyone.
 
 Walk (or fly) around and the sound pans and fades with the object's position.
 
@@ -55,8 +55,8 @@ Audio files can be bundled and shared as [Packs](https://docs.theprototype.app/p
 
 ## Game volumes
 
-**Settings ▸ Interface ▸ Sound** has two sliders of your own: **Game sounds** — the built-in effects games play with
-the [Game Sound](https://docs.theprototype.app/nodes/gamesound.md) node (coins, goals, whistles) — and **Music**, the looping tracks of
+**Settings ▸ Interface ▸ Sound** has two sliders of your own: **Game sounds**, the built-in effects games play with
+the [Game Sound](https://docs.theprototype.app/nodes/gamesound.md) node (coins, goals, whistles), and **Music**, the looping tracks of
 [Game Music](https://docs.theprototype.app/nodes/gamemusic.md). They are per device; nobody else's volume changes.
 
 ## Voice chat
@@ -65,11 +65,11 @@ Talk to your peers directly:
 
 - Toggle your **mic** on to transmit continuously.
 - While the mic is off, **hold <kbd>V</kbd>** for push-to-talk.
-- Voice is **spatial** — a peer's voice comes from where their avatar is (toggle spatial voice in Settings).
+- Voice is **spatial**: a peer's voice comes from where their avatar is (toggle spatial voice in Settings).
 - You can mute individual peers.
 
-In VR the mic has three modes — **Push-to-talk / Open / Off** — set from the radial menu's **Settings ▸ Microphone** (press it to cycle); the right-hand **A** button is push-to-talk, and a small mic dot in the corner shows when you're transmitting.
+In VR the mic has three modes (**Push-to-talk / Open / Off**), set from the radial menu's **Settings ▸ Microphone** (press it to cycle); the right-hand **A** button is push-to-talk, and a small mic dot in the corner shows when you're transmitting.
 
 ## Pings
 
-Pings play a short synthesized chime at the pinged location — see [Notifications & Notes ▸ Pinging](https://docs.theprototype.app/notifications.md#pinging) for how to ping and pick your chime.
+Pings play a short synthesized chime at the pinged location. See [Notifications & Notes ▸ Pinging](https://docs.theprototype.app/notifications.md#pinging) for how to ping and pick your chime.

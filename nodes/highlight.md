@@ -1,7 +1,7 @@
 # Highlight
 
-Makes the connected object glow while **you** point at it — the mouse in Interact, a phone tap resting on it, the VR
-laser or the Play crosshair — or while a boolean wired into **on** is true. Each player sees what they point at; nothing
+Makes the connected object glow while **you** point at it: the mouse in Interact, a phone tap resting on it, the VR
+laser or the Play crosshair, or while a boolean wired into **on** is true. Each player sees what they point at; nothing
 is sent.
 
 *Since 1.64.*

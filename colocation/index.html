@@ -66,7 +66,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Colocation (shared room)", "url": "https://docs.theprototype.app/colocation/", "description": "Two people in the same real room, each in a headset, standing around the same virtual model. Point at a cube and your friend looks where you point, because for both of you it is sitting on the…", "dateModified": "2026-10-27"}</script>
+        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Colocation (shared room)", "url": "https://docs.theprototype.app/colocation/", "description": "Two people in the same real room, each in a headset, standing around the same virtual model. Point at a cube and your friend looks where you point, because for both of you it is sitting on the…", "dateModified": "2026-12-09"}</script>
 </head>
   
   
@@ -7808,48 +7808,48 @@
 <p>Colocation is for peers who are <strong>physically together</strong>. Remote peers need nothing: they already share the scene, and they keep working exactly as before while you and the person next to you line your rooms up.</p>
 </div>
 <h2 id="why-there-is-a-ritual">Why there is a ritual</h2>
-<p>WebXR gives every headset its own private idea of where the world starts, and the browser has no way to hand one headset's anchors to another. So the two devices have to be <em>told</em>, once, that they are looking at the same room — and that is the whole of what calibration does. Afterwards everything else is already shared: objects, edits, flow graphs, voice.</p>
+<p>WebXR gives every headset its own private idea of where the world starts, and the browser has no way to hand one headset's anchors to another. So the two devices have to be <em>told</em>, once, that they are looking at the same room, and that is the whole of what calibration does. Afterwards everything else is already shared: objects, edits, flow graphs, voice.</p>
 <p>Expect agreement within <strong>one to three centimetres</strong>, not millimetres. That is the difference between "we are both pointing at the same cube" and "we can both touch the same screw head".</p>
 <h2 id="calibrating-point-aim">Calibrating (point + aim)</h2>
-<p>Agree on two things with the person you are with: <strong>a point</strong> you can both touch — a table corner is ideal — and <strong>a direction</strong> to aim along, usually an edge running away from that corner.</p>
+<p>Agree on two things with the person you are with: <strong>a point</strong> you can both touch (a table corner is ideal) and <strong>a direction</strong> to aim along, usually an edge running away from that corner.</p>
 <p>Then each of you, in your own headset:</p>
 <ol>
 <li>Open the radial menu ▸ <strong>Scene ▸ Colocate ▸ Point + aim</strong>.</li>
 <li>Put your controller tip on the agreed point and pull the <strong>trigger</strong>. A ghost marker drops there.</li>
 <li>Hold the controller along the agreed edge and pull the <strong>trigger</strong> again.</li>
 </ol>
-<p>A toast confirms the room, and a small badge shows which room you are in. That is it — you are colocated.</p>
+<p>A toast confirms the room, and a small badge shows which room you are in. That is it. You are colocated.</p>
 <p><strong>Colocate here</strong> is the no-skill fallback: both of you stand on the same floor spot facing the same way and press it. Quicker, less precise, and useful when you have no controllers to hand.</p>
 <div class="admonition tip">
 <p class="admonition-title">Tip</p>
-<p>While you are colocated the thumbsticks stop moving you around, on purpose — in a real room you walk with your legs, and a stick flick would quietly break the alignment you just made.</p>
+<p>While you are colocated the thumbsticks stop moving you around, on purpose. In a real room you walk with your legs, and a stick flick would quietly break the alignment you just made.</p>
 </div>
 <h2 id="fine-tuning">Fine-tuning</h2>
 <p>Calibration gets you close. If a box that should rest <strong>on</strong> the table hovers a centimetre above it, trim your own view:</p>
 <ul>
-<li><strong>In VR</strong> — radial ▸ <strong>Scene ▸ Colocate ▸ Fine-tune</strong>. The left stick slides the world, the right stick lifts and turns it. Push right and it moves right as you see it, wherever you are facing. The rates are deliberately gentle, because a fast trim cannot be stopped on the right centimetre.</li>
-<li><strong>On the desktop</strong> — <strong>Settings ▸ VR ▸ Fine-tune</strong> has X / Y / Z and Yaw fields plus <strong>Reset</strong>.</li>
+<li><strong>In VR</strong>: radial ▸ <strong>Scene ▸ Colocate ▸ Fine-tune</strong>. The left stick slides the world, the right stick lifts and turns it. Push right and it moves right as you see it, wherever you are facing. The rates are deliberately gentle, because a fast trim cannot be stopped on the right centimetre.</li>
+<li><strong>On the desktop</strong>: <strong>Settings ▸ VR ▸ Fine-tune</strong> has X / Y / Z and Yaw fields plus <strong>Reset</strong>.</li>
 </ul>
 <p>Your fine-tune is <strong>yours alone</strong>, and that is deliberate: each headset's calibration carries its own small error, so each person corrects their own. If you both trim toward the same real table corner you end up better aligned than the ritual alone managed.</p>
-<p>To move the scene <strong>for everyone</strong> — to put the model on a different table — grab the world with <strong>both grips</strong> instead. While colocated that moves the shared room anchor, so your partner's view comes with you.</p>
+<p>To move the scene <strong>for everyone</strong> (to put the model on a different table), grab the world with <strong>both grips</strong> instead. While colocated that moves the shared room anchor, so your partner's view comes with you.</p>
 <h2 id="coming-back-tomorrow">Coming back tomorrow</h2>
-<p>A calibration made in a headset is <strong>remembered per room</strong>. The next session in that room re-aligns with no ritual at all, and your fine-tune comes back with it — calibrate once, fine-tune once.</p>
+<p>A calibration made in a headset is <strong>remembered per room</strong>. The next session in that room re-aligns with no ritual at all, and your fine-tune comes back with it: calibrate once, fine-tune once.</p>
 <ul>
 <li><strong>Stop colocating</strong> leaves the room but keeps the memory.</li>
 <li><strong>Forget</strong> (Settings ▸ VR) drops it, so the next visit needs the ritual again.</li>
 </ul>
-<p>If the room is not recognised — a different building, or the headset lost its map of the space — nothing breaks: you simply run the ritual again.</p>
+<p>If the room is not recognised (a different building, or the headset lost its map of the space), nothing breaks: you simply run the ritual again.</p>
 <h2 id="what-your-room-mate-looks-like">What your room-mate looks like</h2>
 <p>Someone standing next to you does not need a virtual body standing in the same spot, so while you are colocated:</p>
 <ul>
-<li>their <strong>avatar and name label are hidden</strong> — you can see the actual person</li>
-<li>their <strong>voice is muted</strong> for you — you can hear them through the air, and the network copy would arrive a beat later as an echo</li>
+<li>their <strong>avatar and name label are hidden</strong>: you can see the actual person</li>
+<li>their <strong>voice is muted</strong> for you: you can hear them through the air, and the network copy would arrive a beat later as an echo</li>
 <li>their <strong>hands stay</strong> as faint ghosts, so you can still see what they are pointing at (toggle under <strong>Settings ▸ VR ▸ Ghost hands</strong>)</li>
 </ul>
 <p>This is local to the two of you. A remote peer still sees and hears you both normally.</p>
 <h2 id="ar-passthrough">AR passthrough</h2>
-<p>Colocation works in ordinary VR — useful for keeping out of each other's way. It comes into its own in <strong>AR</strong>, where the scene composites over your real room and objects genuinely sit on real furniture.</p>
-<p>Turn on <strong>Settings ▸ VR ▸ Mixed reality</strong>. The play button then shows a headset with <strong>A</strong> and <strong>R</strong> in its lenses, and the next press enters an AR session: the sky, fog and grid stand down, while contact shadows stay — that darkening under an object is what makes it look like it is really resting on your table.</p>
+<p>Colocation works in ordinary VR, useful for keeping out of each other's way. It comes into its own in <strong>AR</strong>, where the scene composites over your real room and objects genuinely sit on real furniture.</p>
+<p>Turn on <strong>Settings ▸ VR ▸ Mixed reality</strong>. The play button then shows a headset with <strong>A</strong> and <strong>R</strong> in its lenses, and the next press enters an AR session: the sky, fog and grid stand down, while contact shadows stay. That darkening under an object is what makes it look like it is really resting on your table.</p>
 <p>Mixed sessions are normal. You can be in AR, the person beside you in VR, and a third peer on a desktop across the world, all in one scene.</p>
 <h2 id="troubleshooting">Troubleshooting</h2>
 <table>
@@ -7862,11 +7862,11 @@
 <tbody>
 <tr>
 <td>The scene is in the right place but rotated</td>
-<td>The aim step. Re-run the ritual and sight carefully along the agreed edge — a small angle error grows with distance.</td>
+<td>The aim step. Re-run the ritual and sight carefully along the agreed edge. A small angle error grows with distance.</td>
 </tr>
 <tr>
 <td>Objects sit a few cm off for one of you</td>
-<td>Normal calibration error — use <strong>Fine-tune</strong> (it is per person for exactly this reason).</td>
+<td>Normal calibration error. Use <strong>Fine-tune</strong> (it is per person for exactly this reason).</td>
 </tr>
 <tr>
 <td>It drifted after a while</td>
@@ -7874,7 +7874,7 @@
 </tr>
 <tr>
 <td>Nothing happens on <strong>Fine-tune</strong></td>
-<td>It needs a room to adjust — colocate first.</td>
+<td>It needs a room to adjust. Colocate first.</td>
 </tr>
 <tr>
 <td>Your partner's avatar is still there</td>
@@ -7885,7 +7885,7 @@
 <h2 id="join-from-a-phone">Join from a phone</h2>
 <p>An Android phone with AR can join a room the headsets have already calibrated, and see the scene where they do.</p>
 <ol>
-<li>Calibrate the headsets first (above) — note the <strong>point</strong> and the <strong>edge</strong> you agreed on.</li>
+<li>Calibrate the headsets first (above) and note the <strong>point</strong> and the <strong>edge</strong> you agreed on.</li>
 <li>On the phone: <strong>More ▸ Join room (AR)</strong>, or open the Play menu (long-press or right-click Play) ▸
    <strong>Join the room (AR)</strong>. On an unfolded phone the Play menu offers it, along with <a href="../ar-table/">Play on a table</a>;
    an AR table that is still looking for a surface has a <strong>Join room</strong> button too.</li>
@@ -7893,7 +7893,7 @@
    <strong>Mark point 1</strong>.</li>
 <li>Move the ring to anywhere <strong>along the agreed edge</strong> and press <strong>Mark point 2</strong>. This is the headset's <em>aim</em> step:
    the two taps give the direction. They must be at least <strong>30 cm</strong> apart (closer is refused with a note), and a longer
-   span is better — taps that are each 1 cm off over a 1 m span still agree within about 4 cm at 1.5 m out.</li>
+   span is better: taps that are each 1 cm off over a 1 m span still agree within about 4 cm at 1.5 m out.</li>
 </ol>
 <p>The phone takes the headsets' room key (the chip beside the status shows it) and the room's anchored objects land
 where the headsets see them. <strong>Play</strong> plays the game from there. <strong>Start over</strong> (between the taps) and
@@ -7928,7 +7928,7 @@ they hide each other's, and a remote peer sees it where the phone is.</p>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    2026-10-27
+    2026-12-09
   </span>
 
     

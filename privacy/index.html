@@ -66,7 +66,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Privacy & Error Reports", "url": "https://docs.theprototype.app/privacy/", "description": "In a session your scene goes from your browser straight to the people you connect to (peer-to-peer); our servers introduce you, relay the encrypted traffic when a direct link is impossible, and…", "dateModified": "2026-11-23"}</script>
+        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Privacy & Error Reports", "url": "https://docs.theprototype.app/privacy/", "description": "In a session your scene goes from your browser straight to the people you connect to (peer-to-peer); our servers introduce you, relay the encrypted traffic when a direct link is impossible, and…", "dateModified": "2026-12-09"}</script>
 </head>
   
   
@@ -7780,8 +7780,8 @@
 <h1 id="privacy-error-reports">Privacy &amp; Error Reports</h1>
 <p>In a session your scene goes from your browser straight to the people you connect to (peer-to-peer); our servers
 introduce you, relay the encrypted traffic when a direct link is impossible, and serve accounts, cloud saves, assets
-and community pages (<a href="../#how-it-works">how it works</a>). This page covers what the app sends about itself —
-<strong>anonymous error reports</strong> and <strong>first-visit usage counts</strong>, and how to switch them off — and the anonymous counters. For accounts,
+and community pages (<a href="../#how-it-works">how it works</a>). This page covers what the app sends about itself:
+<strong>anonymous error reports</strong> and <strong>first-visit usage counts</strong> (and how to switch them off), and the anonymous counters. For accounts,
 cloud saves and the community, see the site's <a href="https://theprototype.app/privacy">privacy page</a>. To download your
 data or delete your account, see <a href="../account-and-data/">Your account and data</a>.</p>
 <h2 id="hide-my-ip">Hide my IP</h2>
@@ -7790,15 +7790,15 @@ connections go only through a relay server, so they see the relay's address inst
 signaling server still see it. It is off by default and kept on this device. More in
 <a href="../connection/#hide-my-ip">Connection</a>.</p>
 <h2 id="anonymous-error-reports">Anonymous error reports</h2>
-<p><em>New in 1.39.</em> When something in the app breaks — an error, a crash, the 3D view losing its graphics context, running
-out of memory — the app sends a short <strong>anonymous report</strong> so the team can find and fix it. It is <strong>on by default</strong>, and
+<p><em>New in 1.39.</em> When something in the app breaks (an error, a crash, the 3D view losing its graphics context, running
+out of memory), the app sends a short <strong>anonymous report</strong> so the team can find and fix it. It is <strong>on by default</strong>, and
 one switch turns it off.</p>
 <p><strong>Where:</strong> <strong>Settings ▸ Privacy ▸ Send anonymous error reports</strong> (in the <em>Devices &amp; services</em> group). The settings
 search finds it under <em>privacy</em>, <em>crash</em>, <em>telemetry</em> or <em>error reports</em>.</p>
 <h3 id="what-a-report-holds">What a report holds</h3>
 <ul>
 <li>The <strong>kind</strong> of failure: error, rejected promise, WebGL context lost, out of memory, or crash.</li>
-<li>The <strong>error message</strong> — with anything that could name you or your work removed <strong>on your device first</strong>: web
+<li>The <strong>error message</strong>, with anything that could name you or your work removed <strong>on your device first</strong>: web
   addresses, server names, IP addresses, file paths, emails, ids and quoted names become placeholders (server names
   and IP addresses since 1.40).</li>
 <li>The lines of the <strong>app's own code</strong> where it happened.</li>
@@ -7806,21 +7806,21 @@ search finds it under <em>privacy</em>, <em>crash</em>, <em>telemetry</em> or <e
   version, <strong>WebGL / WebGPU</strong>, the <strong>app area</strong> (editing / playing / VR) and whether it was the live site or a preview (a preview reports under its own label, such as <code>1.40.0-preview</code>).</li>
 </ul>
 <h3 id="what-it-never-holds">What it never holds</h3>
-<p>No account, no IP address, no scene content, no names, no cookie — and nothing that links two reports to one person.</p>
+<p>No account, no IP address, no scene content, no names, no cookie, and nothing that links two reports to one person.</p>
 <ul>
 <li>At most <strong>five reports per visit</strong>.</li>
 <li>Reports <strong>expire</strong> after about three months.</li>
-<li>A crash that kills the tab — common when a phone or headset runs out of memory — is reported on the tab's <strong>next
+<li>A crash that kills the tab (common when a phone or headset runs out of memory) is reported on the tab's <strong>next
   load</strong>, as kind <em>crash</em>.</li>
 </ul>
 <h2 id="anonymous-counters">Anonymous counters</h2>
-<p>theprototype.app also counts things in aggregate — page visits and plays of a published scene. These are totals:
+<p>theprototype.app also counts things in aggregate: page visits and plays of a published scene. These are totals:
 no cookie, no account, nothing that links one visit to another or to you.</p>
 <h2 id="usage-counts-first-visits">Usage counts (first visits)</h2>
 <p>To learn whether a first visit works, theprototype.app counts a few steps of a visit that met the Welcome card: the card
 shown and which answer was picked, a first change, a first Play (with roughly how many minutes after the card), a first
 invite, finishing or skipping the <a href="../tours/#the-first-game-quest">first-game quest</a>. A count carries only the app version
-and the kind of device (desktop, touch screen or headset) — <strong>no account, no IP address, no cookie, no identifier</strong>.</p>
+and the kind of device (desktop, touch screen or headset): <strong>no account, no IP address, no cookie, no identifier</strong>.</p>
 <p><strong>By default nothing is stored in your browser</strong>, and each step counts once per page, so a reload can count it again.</p>
 <p><strong>After your first Play</strong> a small card asks:</p>
 <ul>
@@ -7858,7 +7858,7 @@ address, sends nothing, and the Privacy row says so.</p>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    2026-11-23
+    2026-12-09
   </span>
 
     

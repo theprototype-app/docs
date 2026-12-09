@@ -66,7 +66,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Camera & View", "url": "https://docs.theprototype.app/camera/", "description": "Everything about how the scene looks on your screen — the camera lens, render mode, shadows, the grid and the environment — lives in one place: Configure Scene.", "dateModified": "2026-12-07", "about": {"@type": "SoftwareApplication", "name": "ThePrototype", "softwareVersion": "1.94.1"}, "image": [{"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/camera/render-modes.webp", "caption": "Shaded, Shaded + AO and Wireframe. AO darkens creases and the ground where objects touch it."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/camera/view-section.webp", "caption": "Configure Scene ▸ View: how the scene is drawn on your screen. Since 1.79 the render mode chips show here on a phone; on a computer a row opens the Preview menu instead."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/camera/camera-object.webp", "caption": "A camera's properties, with its preview window at the lower left."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/camera/film-look.webp", "caption": "A camera's Film look: depth of field, what stays in focus, and the letterbox."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/camera/env-presets.webp", "caption": "Studio, Daylight, Sunset and Night on the same three objects."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/camera/sky-meadow.webp", "caption": "The Meadow sky image lighting a mirror sphere and a box."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/camera/sky-image-section.webp", "caption": "Configure Scene ▸ Environment, with its Sky image section."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/settings/sky-image-quality.webp", "caption": "Sky image quality, for this device only."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/camera/grid-and-lights.webp", "caption": "Light helpers show where each light is and where it shines; they are editor-only."}]}</script>
+        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Camera & View", "url": "https://docs.theprototype.app/camera/", "description": "Everything about how the scene looks on your screen (the camera lens, render mode, shadows, the grid and the environment) lives in one place: Configure Scene.", "dateModified": "2026-12-09", "about": {"@type": "SoftwareApplication", "name": "ThePrototype", "softwareVersion": "1.94.1"}, "image": [{"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/camera/render-modes.webp", "caption": "Shaded, Shaded + AO and Wireframe. AO darkens creases and the ground where objects touch it."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/camera/view-section.webp", "caption": "Configure Scene ▸ View: how the scene is drawn on your screen. Since 1.79 the render mode chips show here on a phone; on a computer a row opens the Preview menu instead."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/camera/camera-object.webp", "caption": "A camera's properties, with its preview window at the lower left."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/camera/film-look.webp", "caption": "A camera's Film look: depth of field, what stays in focus, and the letterbox."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/camera/env-presets.webp", "caption": "Studio, Daylight, Sunset and Night on the same three objects."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/camera/sky-meadow.webp", "caption": "The Meadow sky image lighting a mirror sphere and a box."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/camera/sky-image-section.webp", "caption": "Configure Scene ▸ Environment, with its Sky image section."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/settings/sky-image-quality.webp", "caption": "Sky image quality, for this device only."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/camera/grid-and-lights.webp", "caption": "Light helpers show where each light is and where it shines; they are editor-only."}]}</script>
 </head>
   
   
@@ -8108,28 +8108,28 @@
 
 
 <h1 id="camera-view">Camera &amp; View</h1>
-<p>Everything about how the scene <em>looks on your screen</em> — the camera lens, render mode, shadows, the grid and the environment — lives in one place: <strong>Configure Scene</strong>.</p>
+<p>Everything about how the scene <em>looks on your screen</em> (the camera lens, render mode, shadows, the grid and the environment) lives in one place: <strong>Configure Scene</strong>.</p>
 <h2 id="opening-configure-scene">Opening Configure Scene</h2>
 <p>Click <strong>Configure Scene</strong> in the sidebar menu. It opens as a tab of the <a href="../interface/#sidebars">sidebar</a> on the right
 (drag its tab to the left to keep it there). <em>Since 1.64</em> its sections are in two groups: <strong>The scene</strong> (shared,
 everyone sees them) and <strong>This device</strong> (only you), and only Environment and Scene look start open:</p>
 <ul>
-<li><strong>Quality</strong> — the quality preset and the automatic-quality, shadow and model switches (your device only; see
+<li><strong>Quality</strong>: the quality preset and the automatic-quality, shadow and model switches (your device only; see
   <a href="../performance/#the-quality-preset">The Quality preset</a>).</li>
-<li><strong>Environment</strong> — lighting preset, exposure, <a href="#sky-images-hdri">sky image</a>, saved presets (shared).</li>
-<li><strong>Music</strong> — the shared background track and your local volume (see <a href="../audio/">Music &amp; Sound</a>).</li>
-<li><strong>Lights</strong> — the scene's <a href="#shadow-quality">shadow quality</a> (shared; <em>since 1.79</em>).</li>
-<li><strong>View</strong> — the render mode (on a computer, a row that opens the Preview menu), the scene-look overrides and light
+<li><strong>Environment</strong>: lighting preset, exposure, <a href="#sky-images-hdri">sky image</a>, saved presets (shared).</li>
+<li><strong>Music</strong>: the shared background track and your local volume (see <a href="../audio/">Music &amp; Sound</a>).</li>
+<li><strong>Lights</strong>: the scene's <a href="#shadow-quality">shadow quality</a> (shared; <em>since 1.79</em>).</li>
+<li><strong>View</strong>: the render mode (on a computer, a row that opens the Preview menu), the scene-look overrides and light
   helpers (your device only).</li>
-<li><strong>Camera</strong> — lens presets, field of view and clip planes (your device only).</li>
+<li><strong>Camera</strong>: lens presets, field of view and clip planes (your device only).</li>
 <li><strong>Background</strong> and <strong>Fog</strong> (shared).</li>
 </ul>
 <p>A dot appears next to the menu item while the panel is open; click it again to close.</p>
-<p><strong>Who changed it</strong> (<em>since 1.64</em>): under each shared section a small line says who changed it last and when — a person
+<p><strong>Who changed it</strong> (<em>since 1.64</em>): under each shared section a small line says who changed it last and when: a person
 by name, an AI agent, or <em>Claude (AI)</em> through the connector. Loading a scene or joining does not count as a change.</p>
 <div class="admonition note">
 <p class="admonition-title">Shared vs. this device</p>
-<p>The <strong>Environment</strong>, <strong>Background</strong> and <strong>Fog</strong> settings replicate to everyone. The <strong>View</strong> and <strong>Camera</strong> sections — render mode, lens and clip planes — are <strong>local to your device</strong>, so you can zoom, wireframe or dim shadows without changing what your peers see.</p>
+<p>The <strong>Environment</strong>, <strong>Background</strong> and <strong>Fog</strong> settings replicate to everyone. The <strong>View</strong> and <strong>Camera</strong> sections (render mode, lens and clip planes) are <strong>local to your device</strong>, so you can zoom, wireframe or dim shadows without changing what your peers see.</p>
 </div>
 <h2 id="render-mode-view">Render mode (View)</h2>
 <p><em>Since 1.79</em>, on a computer and a tablet, how this device draws the scene lives in the <strong>Preview</strong> menu at the top right
@@ -8151,7 +8151,7 @@ everywhere. See <a href="../cinematic-view/#the-preview-pill">Cinematic view</a>
 </tr>
 <tr>
 <td><strong>Shaded + AO</strong></td>
-<td>Adds ambient occlusion — soft contact shadows in creases and corners (the default on a desktop; phones and tablets start in plain <strong>Shaded</strong>).</td>
+<td>Adds ambient occlusion: soft contact shadows in creases and corners (the default on a desktop; phones and tablets start in plain <strong>Shaded</strong>).</td>
 </tr>
 <tr>
 <td><strong>Wireframe</strong></td>
@@ -8208,13 +8208,13 @@ AO and Wireframe are remembered as before). While one is on, a dot on the Previe
 the Cinematic view always draw the normal look. On a phone, add the optional <strong>Preview</strong> drawer (<strong>More ▸ Windows</strong>)
 for Draw as and Quality.</p>
 <p>Ambient occlusion and wireframe are <strong>desktop-only</strong> and never shown to peers. AO detail follows your shadow-quality setting (below), so lowering shadow quality also lightens the AO cost.</p>
-<p>These are SHADING modes — they are not how you see the scene's own look. A
+<p>These are SHADING modes. They are not how you see the scene's own look. A
 <a href="../post-processing/">scene look</a> renders for everyone in every mode except Wireframe, and
 you switch it off for yourself under <strong>Overrides — this device</strong>. If the scene sets its own
 ambient occlusion, <strong>Shaded + AO</strong> switches off and says so: the scene's setting is used
 instead of yours.</p>
 <figure>
-<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../img/camera/view-section.webp" data-desc-position="bottom"><img alt="Configure Scene ▸ View. 1: the render mode switch — Shaded, Shaded + AO, Wireframe. 2: Show light helpers." class="shot" height="615" loading="lazy" src="../img/camera/view-section.webp" width="311"></a></p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../img/camera/view-section.webp" data-desc-position="bottom"><img alt="Configure Scene ▸ View. 1: the render mode switch: Shaded, Shaded + AO, Wireframe. 2: Show light helpers." class="shot" height="615" loading="lazy" src="../img/camera/view-section.webp" width="311"></a></p>
 <figcaption>
 <p>Configure Scene ▸ View: how the scene is drawn on your screen. Since 1.79 the render mode chips show here on a phone;
 on a computer a row opens the Preview menu instead.</p>
@@ -8227,9 +8227,9 @@ on a computer a row opens the Preview menu instead.</p>
 </ol>
 </div>
 <p><a class="tryit" data-tryit="camera-view-section" href="https://theprototype.app/">Try it</a></p>
-<p>The <strong>Show light helpers</strong> toggle here draws icons for lights so you can see where they are — in the editor only; see <a href="#helpers-hide-in-play">Helpers hide in Play</a>.</p>
+<p>The <strong>Show light helpers</strong> toggle here draws icons for lights so you can see where they are, in the editor only; see <a href="#helpers-hide-in-play">Helpers hide in Play</a>.</p>
 <h2 id="camera-objects">Camera objects</h2>
-<p>Besides your own view, a scene can hold <strong>cameras</strong> of its own — the shot a game starts from, a cutscene angle, a
+<p>Besides your own view, a scene can hold <strong>cameras</strong> of its own: the shot a game starts from, a cutscene angle, a
 security monitor. Add one from <strong>right-click ▸ Add ▸ Camera ▸ Perspective</strong> (or <strong>Orthographic</strong>). It appears as a small
 camera marker you move and turn like any object; selecting it opens <strong>Properties ▸ Camera</strong>:</p>
 <figure>
@@ -8296,7 +8296,7 @@ camera marker you move and turn like any object; selecting it opens <strong>Prop
 </tr>
 </tbody>
 </table>
-<p>The camera itself — including its <em>Letterbox guide</em> and <em>Preview window while selected</em> switches — is shared with
+<p>The camera itself (including its <em>Letterbox guide</em> and <em>Preview window while selected</em> switches) is shared with
 everyone; previewing and the frustum lines are yours alone. The object's right-click menu has <strong>Preview camera</strong> and <strong>Set from current view</strong> too.</p>
 <p><strong>Picture-in-picture.</strong> While a camera is selected, a small window shows what it sees, live. <strong>⤢</strong> looks through it full
 screen, <strong>✕</strong> hides the window (the <em>Preview window while selected</em> row brings it back), and right-drag moves it. Since
@@ -8306,7 +8306,7 @@ grip for the default size. The size is remembered.</p>
 camera, <a href="../nodes/setlook/">Set Look</a> for each camera's own <a href="../post-processing/">look</a>, and since 1.27 the
 <a href="../nodes/camerarig/">Camera Rig</a> node, which makes a camera follow or watch an object.</p>
 <h2 id="camera-lens">Camera lens</h2>
-<p>The default camera is a <strong>40° field of view</strong> — a natural, product-viz look with real depth and little wide-angle distortion. You can change it in the <strong>Camera</strong> section:</p>
+<p>The default camera is a <strong>40° field of view</strong>, a natural, product-viz look with real depth and little wide-angle distortion. You can change it in the <strong>Camera</strong> section:</p>
 <p><strong>Lens presets</strong> (labelled by their full-frame focal-length equivalent):</p>
 <table>
 <thead>
@@ -8337,7 +8337,7 @@ camera, <a href="../nodes/setlook/">Set Look</a> for each camera's own <a href="
 <p>Below the presets, the <strong>Camera FOV</strong> slider gives fine control (15°–120°).</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>Your FOV is broadcast, but a peer only <em>sees through</em> it while they're spectating your view — during normal editing everyone keeps their own camera.</p>
+<p>Your FOV is broadcast, but a peer only <em>sees through</em> it while they're spectating your view. During normal editing everyone keeps their own camera.</p>
 </div>
 <h2 id="film-look">Film look</h2>
 <p><em>New in 1.95.</em> Select a <strong>camera object</strong> and open <strong>Film look</strong> in the Inspector for the two things a film camera does: blur what is not in focus, and cut the picture to a wide frame. The setting is <strong>shared</strong>, so everyone who looks through that camera sees it.</p>
@@ -8367,8 +8367,8 @@ camera, <a href="../nodes/setlook/">Set Look</a> for each camera's own <a href="
 <h2 id="clip-planes">Clip planes</h2>
 <p>In the <strong>Camera</strong> section, the near/far clip planes control the depth range the camera renders (per-device):</p>
 <ul>
-<li><strong>Near clip</strong> (0.01–2) — surfaces closer than this are cut away. Lower it if very close objects vanish.</li>
-<li><strong>Far clip</strong> (from 10) — the far limit. It <strong>grows automatically to fit the scene</strong>, and the orbit zoom-out limit is paired to it so you can never dolly past the far plane and blank the scene.</li>
+<li><strong>Near clip</strong> (0.01–2): surfaces closer than this are cut away. Lower it if very close objects vanish.</li>
+<li><strong>Far clip</strong> (from 10): the far limit. It <strong>grows automatically to fit the scene</strong>, and the orbit zoom-out limit is paired to it so you can never dolly past the far plane and blank the scene.</li>
 </ul>
 <h2 id="shadow-quality">Shadow quality</h2>
 <p><em>New in 1.79.</em> <strong>Configure Scene ▸ Lights ▸ Shadow quality</strong> sets how the scene's shadows are drawn, for <strong>everyone</strong>
@@ -8404,8 +8404,8 @@ cost frames there). When this device draws less than the scene asks, the row say
 <a href="../cinematic-view/">Cinematic view</a> draws Far as Soft. Contact shadows (the thin dark line where an object meets what
 it stands on) are a separate switch for this device, see <a href="#contact-shadows-this-device">Contact shadows</a>.</p>
 <p>Every scene made before 1.79 is <strong>Basic</strong> and looks exactly as it did.</p>
-<p><strong>This device's cap.</strong> <strong>Configure Scene ▸ Quality ▸ Shadow detail</strong> — the same setting as <strong>Settings ▸ Scene ▸
-Performance ▸ Shadow quality</strong>: <strong>Off · Low · Medium · High</strong> (default High) — caps every light's shadow-map size on
+<p><strong>This device's cap.</strong> <strong>Configure Scene ▸ Quality ▸ Shadow detail</strong> (the same setting as <strong>Settings ▸ Scene ▸
+Performance ▸ Shadow quality</strong>): <strong>Off · Low · Medium · High</strong> (default High). It caps every light's shadow-map size on
 your computer, and so caps what the scene asks for here; <em>Off</em> disables shadows entirely. Per-light shadow settings still
 replicate; this only changes what your machine renders. Settings search finds both rows: <em>Shadow quality</em> (this device)
 and <em>Scene shadow quality</em> (it opens Configure Scene ▸ Lights).</p>
@@ -8420,10 +8420,10 @@ until then.</p>
 map can blur away. The switch is in the <a href="../cinematic-view/#the-preview-pill">Preview menu</a> ▸ <strong>Look</strong> ▸ <strong>Contact
 shadows</strong>. It is a setting for this device: never saved in the scene and never shared with other people.</p>
 <ul>
-<li><strong>Auto</strong> — what this kind of device draws. Today that is off on every device.</li>
-<li><strong>On</strong> — drawn whenever this device draws the scene's shadows (Basic, Soft or Far). On is for computers: on a phone
+<li><strong>Auto</strong>: what this kind of device draws. Today that is off on every device.</li>
+<li><strong>On</strong>: drawn whenever this device draws the scene's shadows (Basic, Soft or Far). On is for computers: on a phone
   or a headset, On is disabled and says why, and only Auto and Off are offered.</li>
-<li><strong>Off</strong> — never drawn on this device.</li>
+<li><strong>Off</strong>: never drawn on this device.</li>
 </ul>
 <p>Next to the switch the menu shows what contact shadows cost on this computer (<em>costs about 2 ms</em>), measured while you
 use them and kept for the next visit. The cost needs the browser's GPU timer (Chrome on a desktop has it); without it
@@ -8461,7 +8461,7 @@ The <a href="../cinematic-view/">Cinematic view</a> does not draw contact shadow
 </tr>
 <tr>
 <td><strong>Classic</strong></td>
-<td>The pre-lighting look with the rig <strong>off</strong> — bring your own lights.</td>
+<td>The pre-lighting look with the rig <strong>off</strong>. Bring your own lights.</td>
 </tr>
 <tr>
 <td><strong>Product shot</strong>, <strong>Cinematic</strong>, <strong>Stylised</strong></td>
@@ -8481,10 +8481,10 @@ applied), and a line that says what the preset is for and what it sets. After yo
 <em>Studio · Modified: sun</em>, with a <strong>Reset</strong> button that puts the whole preset back in one undo step, for everyone. A
 <strong>dot</strong> beside a row (Exposure, Sky light, Sky / ground, Sun, Sun color, Background, Fog) marks a value that differs from
 the preset; press the dot to put just that value back.</p>
-<p>Since 1.27 five more chips — <strong>Clear sky</strong>, <strong>Meadow</strong>, <strong>Sunrise</strong>, <strong>Starlight</strong> and <strong>Photo studio</strong> — use a real sky
+<p>Since 1.27 five more chips (<strong>Clear sky</strong>, <strong>Meadow</strong>, <strong>Sunrise</strong>, <strong>Starlight</strong> and <strong>Photo studio</strong>) use a real sky
 photo; see <a href="#sky-images-hdri">Sky images</a>.</p>
 <p>An <strong>Exposure</strong> slider tunes overall brightness. The lit presets add a sun that casts shadows, with a shadow-catcher disc under the scene so shadows land even on the infinite grid.</p>
-<p>Environment is a <strong>shared, latest-wins</strong> setting — the most recent change wins for everyone. You can also <strong>save</strong>, <strong>export</strong> and <strong>import</strong> custom presets (stored locally), and adopt presets other peers have shared.</p>
+<p>Environment is a <strong>shared, latest-wins</strong> setting: the most recent change wins for everyone. You can also <strong>save</strong>, <strong>export</strong> and <strong>import</strong> custom presets (stored locally), and adopt presets other peers have shared.</p>
 <p>Below Environment, <strong>Background</strong> sets the clear color and <strong>Fog</strong> adds fog, both shared. A fog you set by hand keeps exactly the near and far you typed; a preset's fog still grows with a big scene.</p>
 <h3 id="fog-kinds">Fog kinds</h3>
 <p><em>New in 1.74.</em> The Fog rows start with <strong>Kind</strong>:</p>
@@ -8505,7 +8505,7 @@ photo; see <a href="#sky-images-hdri">Sky images</a>.</p>
 <tr>
 <td><strong>Distance</strong></td>
 <td>Density</td>
-<td>fog that thickens the further you look, with no hard edge — a hazy valley, a dusty hall</td>
+<td>fog that thickens the further you look, with no hard edge, like a hazy valley or a dusty hall</td>
 </tr>
 <tr>
 <td><strong>Height (ground fog)</strong></td>
@@ -8521,7 +8521,7 @@ photo; see <a href="#sky-images-hdri">Sky images</a>.</p>
 <li>Agents set it with <code>set_sky</code> fog <code>{kind, density, base, thickness}</code>.</li>
 </ul>
 <h2 id="sky-images-hdri">Sky images (HDRI)</h2>
-<p>Since 1.27 a sky image — an HDRI, a 360° photo that keeps the real brightness of the sun and the sky — can be the
+<p>Since 1.27 a sky image (an HDRI, a 360° photo that keeps the real brightness of the sun and the sky) can be the
 scene's sky <strong>and</strong> its light. Every object picks up the image's colours and brightness, shiny objects reflect it, and
 <a href="../water/">water</a> mirrors the real clouds. The scene's sun is placed where the photo's sun is, so shadows agree with the
 sky.</p>
@@ -8567,7 +8567,7 @@ with the download blocked, the preset's flat colours show until the sky can load
 </tr>
 <tr>
 <td><strong>Photo studio</strong></td>
-<td>softbox lighting over a plain grey backdrop — light only; reflections show the studio</td>
+<td>softbox lighting over a plain grey backdrop. Light only; reflections show the studio</td>
 </tr>
 </tbody>
 </table>
@@ -8605,7 +8605,7 @@ images from <a href="https://polyhaven.com">Poly Haven</a>.</p>
 </tr>
 <tr>
 <td><strong>Sky blur</strong></td>
-<td>softens the background — handy behind a product shot</td>
+<td>softens the background. Handy behind a product shot</td>
 </tr>
 <tr>
 <td><strong>Tone mapping</strong></td>
@@ -8637,8 +8637,8 @@ file; the original faces are not kept. Agents can upload a cube-map cross or str
 <h3 id="how-sharp-the-sky-is">How sharp the sky is</h3>
 <p><em>New in 1.59.</em> The five skies come as <strong>UltraHDR</strong> images in several sizes: 1K, 2K and 4K, and 8K for <strong>Meadow</strong>. The
 small one shows first, so the scene is lit and has its sky after one small download; then, if your device should show
-more, the sharper one downloads and swaps in. <strong>The lighting always comes from the 1K file</strong> — the larger files only
-draw the sky you see — so objects look the same at every quality and nothing shifts at the swap.</p>
+more, the sharper one downloads and swaps in. <strong>The lighting always comes from the 1K file</strong>. The larger files only
+draw the sky you see, so objects look the same at every quality and nothing shifts at the swap.</p>
 <p>The sizes are for the five built-in skies, shown as the sky (<strong>Show as sky</strong> on) with no <strong>Sky blur</strong>. A sky you
 uploaded yourself shows as it is.</p>
 <h4 id="sky-quality-for-the-scene">Sky quality for the scene</h4>
@@ -8681,7 +8681,7 @@ larger than the graphics card can hold steps down a size.</p>
 files (and the 8K Meadow for a scene set to Max), so players can pick theirs in the game menu without any download from
 our servers. The game menu's <strong>Sky quality</strong> row only counts while the scene's Sky quality is Auto.</p>
 <h3 id="sky-image-quality-this-device">Sky image quality (this device)</h3>
-<p><strong>Settings ▸ Scene ▸ Performance ▸ Sky image quality</strong> is for <strong>this device only</strong> — the scene and your peers are
+<p><strong>Settings ▸ Scene ▸ Performance ▸ Sky image quality</strong> is for <strong>this device only</strong>. The scene and your peers are
 unaffected:</p>
 <figure>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../img/settings/sky-image-quality.webp" data-desc-position="bottom"><img alt="Settings ▸ Scene: the Sky image quality row with its five choices Auto, Low (headset), Standard (1K), High (2K) and Max (4K)." class="shot" height="62" loading="lazy" src="../img/settings/sky-image-quality.webp" width="646"></a></p>
@@ -8703,7 +8703,7 @@ unaffected:</p>
 </tr>
 <tr>
 <td><strong>Low (headset)</strong></td>
-<td>the sky stays at Standard whatever the scene says, and the light and reflections are prepared at 512 px — a quarter of the memory, softer reflections</td>
+<td>the sky stays at Standard whatever the scene says, and the light and reflections are prepared at 512 px (a quarter of the memory, softer reflections)</td>
 </tr>
 <tr>
 <td><strong>Standard (1K)</strong>, <strong>High (2K)</strong>, <strong>Max (4K)</strong></td>
@@ -8714,16 +8714,16 @@ unaffected:</p>
 <h3 id="limits">Limits</h3>
 <ul>
 <li>An <code>.exr</code> must be RGB or RGBA.</li>
-<li>Files over 25 MB are refused — your peers could not receive them.</li>
+<li>Files over 25 MB are refused, since your peers could not receive them.</li>
 <li>Someone on an app older than 1.27 in the same session sees the preset's flat colours instead of the image.</li>
 <li>A <a href="../post-processing/">scene look</a> with its own <a href="../post-processing/#tone-mapping">Tone mapping</a> effect keeps its own curve.</li>
 </ul>
 <h2 id="lights">Lights</h2>
-<p>A <strong>directional</strong> or <strong>spot</strong> light shines where it points. Turn it with the rotate gizmo — or type into the rotation rows — and the beam and its shadow follow, the way a light behaves in any 3D tool. Older scenes that aimed a spot at a saved point load aimed the same way.</p>
+<p>A <strong>directional</strong> or <strong>spot</strong> light shines where it points. Turn it with the rotate gizmo (or type into the rotation rows) and the beam and its shadow follow, the way a light behaves in any 3D tool. Older scenes that aimed a spot at a saved point load aimed the same way.</p>
 <p><strong>Aim at</strong>, in the Properties panel's Light section, points the light once at a spot: type a world <strong>X / Y / Z</strong>, or press <strong>Pick in viewport</strong> and click a surface (<kbd>Esc</kbd> cancels). It writes the rotation, so the gizmo and the rows agree afterwards.</p>
-<p>A directional light has a direction, not a distance. Its helper line reaches as far as <strong>Settings ▸ Scene ▸ Light helper length</strong> says — display only.</p>
+<p>A directional light has a direction, not a distance. Its helper line reaches as far as <strong>Settings ▸ Scene ▸ Light helper length</strong> says. It is display only.</p>
 <figure>
-<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../img/camera/grid-and-lights.webp" data-desc-position="bottom"><img alt="A point light and a spot light in the scene with light helpers on. 1: the point light's helper — a small wire sphere at the light. 2: the spot light's cone, showing where it shines." class="shot vignette" height="680" loading="lazy" src="../img/camera/grid-and-lights.webp" width="1080"></a></p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../img/camera/grid-and-lights.webp" data-desc-position="bottom"><img alt="A point light and a spot light in the scene with light helpers on. 1: the point light's helper: a small wire sphere at the light. 2: the spot light's cone, showing where it shines." class="shot vignette" height="680" loading="lazy" src="../img/camera/grid-and-lights.webp" width="1080"></a></p>
 <figcaption>
 <p>Light helpers show where each light is and where it shines; they are editor-only.</p>
 </figcaption>
@@ -8735,10 +8735,10 @@ unaffected:</p>
 </ol>
 </div>
 <h3 id="a-light-with-an-origin">A light with an origin</h3>
-<p>Lights have an <a href="../controls/#each-objects-origin">origin</a> like any other object. Give a sun one — type it in the Transform section's Origin block, or press <strong>World 0</strong> — and <strong>Rotate</strong> swings the light around that point instead of turning it in place: a sun on an orbit, in one gesture. <em>Move</em> still moves the light and carries its origin along.</p>
+<p>Lights have an <a href="../controls/#each-objects-origin">origin</a> like any other object. Give a sun one (type it in the Transform section's Origin block, or press <strong>World 0</strong>) and <strong>Rotate</strong> swings the light around that point instead of turning it in place: a sun on an orbit, in one gesture. <em>Move</em> still moves the light and carries its origin along.</p>
 <h3 id="helpers-hide-in-play">Helpers hide in Play</h3>
 <p>Light helpers, camera frustums and camera markers are editor furniture. They disappear when Play starts, and camera previews and captures never show them, so a screenshot is the game and nothing else.</p>
-<p><strong>Show helpers in Play (debug)</strong> — on the viewport menu under <strong>View</strong>, and in <strong>Settings ▸ Controls</strong> — brings them back while you debug a scene, with an amber <strong>DEBUG · HELPERS</strong> chip in the corner so a capture cannot be mistaken for the real thing. It is your setting alone.</p>
+<p><strong>Show helpers in Play (debug)</strong>, on the viewport menu under <strong>View</strong> and in <strong>Settings ▸ Controls</strong>, brings them back while you debug a scene, with an amber <strong>DEBUG · HELPERS</strong> chip in the corner so a capture cannot be mistaken for the real thing. It is your setting alone.</p>
 
 
 
@@ -8759,7 +8759,7 @@ unaffected:</p>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    2026-12-07
+    2026-12-09
   </span>
 
     

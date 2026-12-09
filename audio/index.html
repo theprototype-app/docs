@@ -66,7 +66,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Music & Sound", "url": "https://docs.theprototype.app/audio/", "description": "Sound in ThePrototype comes in a few flavors: one shared background track for the whole scene, spatial sound effects attached to objects, and live voice chat. All of it is synced so everyone hears…", "dateModified": "2026-11-26"}</script>
+        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Music & Sound", "url": "https://docs.theprototype.app/audio/", "description": "Sound in ThePrototype comes in a few flavors: one shared background track for the whole scene, spatial sound effects attached to objects, and live voice chat. All of it is synced so everyone hears…", "dateModified": "2026-12-09"}</script>
 </head>
   
   
@@ -7793,23 +7793,23 @@
 <li>In the Music section, pick it from the <strong>Scene track (shared)</strong> dropdown. Choosing a track pushes its bytes to your peers automatically.</li>
 <li>Use <strong>▶ Play / ■ Stop</strong> to control playback, and <strong>Shared volume</strong> for everyone's baseline level.</li>
 </ol>
-<p>Because it's synced to a shared clock, a peer who joins mid-song hears it from the right point — not restarted.</p>
+<p>Because it's synced to a shared clock, a peer who joins mid-song hears it from the right point, not restarted.</p>
 <p><strong>Your own listening level</strong> is separate from the shared volume, under <em>This device</em>:</p>
 <ul>
-<li><strong>Local volume</strong> — trims the music for you only.</li>
-<li><strong>Mute music on this device</strong> — silences it just for you.</li>
+<li><strong>Local volume</strong>: trims the music for you only.</li>
+<li><strong>Mute music on this device</strong>: silences it just for you.</li>
 </ul>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>The scene track is a single, latest-wins setting — the most recent change wins for everyone — and it's kept separate from the environment preset, so it never leaks into exported presets. If playback doesn't start, browsers block audio until you interact with the page: a <em>"click anywhere to enable audio"</em> hint appears; just click once.</p>
+<p>The scene track is a single, latest-wins setting (the most recent change wins for everyone) and it's kept separate from the environment preset, so it never leaks into exported presets. If playback doesn't start, browsers block audio until you interact with the page: a <em>"click anywhere to enable audio"</em> hint appears; just click once.</p>
 </div>
 <h2 id="sound-effect-nodes">Sound effect nodes</h2>
-<p>For sound tied to a <em>place or object</em> — a fire crackle, a machine hum, a click — use the <a href="../nodes/sound/">Sound node</a> in the flow graph. It plays a chosen audio item as <strong>spatial 3D sound</strong> positioned at the object it's wired to, with controls for:</p>
+<p>For sound tied to a <em>place or object</em> (a fire crackle, a machine hum, a click), use the <a href="../nodes/sound/">Sound node</a> in the flow graph. It plays a chosen audio item as <strong>spatial 3D sound</strong> positioned at the object it's wired to, with controls for:</p>
 <ul>
 <li><strong>Volume</strong>,</li>
-<li><strong>Radius</strong> — how close you must be before it's at full volume,</li>
-<li><strong>Rolloff</strong> — how quickly it fades with distance,</li>
-<li><strong>Loop</strong> — synced to the shared clock so it's in phase for everyone.</li>
+<li><strong>Radius</strong>: how close you must be before it's at full volume,</li>
+<li><strong>Rolloff</strong>: how quickly it fades with distance,</li>
+<li><strong>Loop</strong>: synced to the shared clock so it's in phase for everyone.</li>
 </ul>
 <p>Walk (or fly) around and the sound pans and fades with the object's position.</p>
 <h2 id="trim-fade-and-normalise">Trim, fade and normalise</h2>
@@ -7829,20 +7829,20 @@ undo step.</p>
 <h2 id="audio-packs">Audio packs</h2>
 <p>Audio files can be bundled and shared as <a href="../packs/">Packs</a>, just like models. An audio pack is a <code>.zip</code> containing sound items; import one from the Explorer's <strong>Packs</strong> section (right-click ▸ <strong>Install pack</strong>, or <strong>＋ Import pack</strong> for a local zip). Its sounds land in your library as ordinary audio items, ready to assign as scene music or wire into Sound nodes. Prefer CC0 loops and one-shots small enough to share with peers.</p>
 <h2 id="game-volumes">Game volumes</h2>
-<p><strong>Settings ▸ Interface ▸ Sound</strong> has two sliders of your own: <strong>Game sounds</strong> — the built-in effects games play with
-the <a href="../nodes/gamesound/">Game Sound</a> node (coins, goals, whistles) — and <strong>Music</strong>, the looping tracks of
+<p><strong>Settings ▸ Interface ▸ Sound</strong> has two sliders of your own: <strong>Game sounds</strong>, the built-in effects games play with
+the <a href="../nodes/gamesound/">Game Sound</a> node (coins, goals, whistles), and <strong>Music</strong>, the looping tracks of
 <a href="../nodes/gamemusic/">Game Music</a>. They are per device; nobody else's volume changes.</p>
 <h2 id="voice-chat">Voice chat</h2>
 <p>Talk to your peers directly:</p>
 <ul>
 <li>Toggle your <strong>mic</strong> on to transmit continuously.</li>
 <li>While the mic is off, <strong>hold <kbd>V</kbd></strong> for push-to-talk.</li>
-<li>Voice is <strong>spatial</strong> — a peer's voice comes from where their avatar is (toggle spatial voice in Settings).</li>
+<li>Voice is <strong>spatial</strong>: a peer's voice comes from where their avatar is (toggle spatial voice in Settings).</li>
 <li>You can mute individual peers.</li>
 </ul>
-<p>In VR the mic has three modes — <strong>Push-to-talk / Open / Off</strong> — set from the radial menu's <strong>Settings ▸ Microphone</strong> (press it to cycle); the right-hand <strong>A</strong> button is push-to-talk, and a small mic dot in the corner shows when you're transmitting.</p>
+<p>In VR the mic has three modes (<strong>Push-to-talk / Open / Off</strong>), set from the radial menu's <strong>Settings ▸ Microphone</strong> (press it to cycle); the right-hand <strong>A</strong> button is push-to-talk, and a small mic dot in the corner shows when you're transmitting.</p>
 <h2 id="pings">Pings</h2>
-<p>Pings play a short synthesized chime at the pinged location — see <a href="../notifications/#pinging">Notifications &amp; Notes ▸ Pinging</a> for how to ping and pick your chime.</p>
+<p>Pings play a short synthesized chime at the pinged location. See <a href="../notifications/#pinging">Notifications &amp; Notes ▸ Pinging</a> for how to ping and pick your chime.</p>
 
 
 
@@ -7863,7 +7863,7 @@ the <a href="../nodes/gamesound/">Game Sound</a> node (coins, goals, whistles) �
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    2026-11-26
+    2026-12-09
   </span>
 
     

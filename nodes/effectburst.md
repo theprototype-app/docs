@@ -1,6 +1,6 @@
 # Effect Burst
 
-A short burst of particles — sparkles, confetti, smoke or sparks — at a wired object, or in front of
+A short burst of particles (sparkles, confetti, smoke or sparks) at a wired object, or in front of
 the player when nothing is wired. Made for the moment a coin is collected, a ring is reached or a
 goal is scored.
 
@@ -11,7 +11,7 @@ goal is scored.
 | Handle | Type | Meaning |
 |---|---|---|
 | trigger | event | each pulse fires one burst |
-| at | object | optional — where the burst happens |
+| at | object | optional: where the burst happens |
 
 ## Parameters
 
@@ -26,4 +26,4 @@ Bursts are **local** and pooled: every player's graph fires its own from the sha
 nothing is saved into the scene.
 
 !!! tip
-    An additive sparkle can vanish against a bright sky — pair it with a `confetti` burst there.
+    An additive sparkle can vanish against a bright sky. Pair it with a `confetti` burst there.

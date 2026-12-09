@@ -14,9 +14,9 @@ Shakes the Play camera for a moment: a hit, a landing, an explosion. *Since 1.74
 
 | Parameter | Default | Options |
 |---|---|---|
-| strength | 0.15 | 0 to 1 — how far the view moves |
-| seconds | 0.35 | 0.05 to 3 — how long it lasts |
-| frequency | 18 | 2 to 40 — how fast it shakes |
+| strength | 0.15 | 0 to 1: how far the view moves |
+| seconds | 0.35 | 0.05 to 3: how long it lasts |
+| frequency | 18 | 2 to 40: how fast it shakes |
 | who | me | `me` = only the player whose press or hit made the pulse; `everyone` = every player |
 | vibrate | on | *since 1.79*: also gives a short [vibration](https://docs.theprototype.app/nodes/vibrate.md) on a gamepad or an Android phone (and the VR controllers), for the same players; switch it off for no buzz |
 
@@ -39,5 +39,5 @@ crate feels it, the others do not.
 
 ## See also
 
-- [Screen Flash](https://docs.theprototype.app/nodes/screenflash.md) · [Hit Pause](https://docs.theprototype.app/nodes/hitpause.md) — the other two game feel nodes
-- [Shake](https://docs.theprototype.app/nodes/shake.md) — shakes an object, not the camera
+- [Screen Flash](https://docs.theprototype.app/nodes/screenflash.md) · [Hit Pause](https://docs.theprototype.app/nodes/hitpause.md): the other two game feel nodes
+- [Shake](https://docs.theprototype.app/nodes/shake.md): shakes an object, not the camera

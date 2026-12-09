@@ -1,8 +1,8 @@
 # Animation State
 
-Reads what a [clip](https://docs.theprototype.app/animation.md) is doing, as a number — the *readable* half of [Animation Finished](https://docs.theprototype.app/nodes/animfinished.md). Use it to drive something continuously instead of only handing off at the end.
+Reads what a [clip](https://docs.theprototype.app/animation.md) is doing, as a number: the *readable* half of [Animation Finished](https://docs.theprototype.app/nodes/animfinished.md). Use it to drive something continuously instead of only handing off at the end.
 
-**Output:** number — what it means depends on **read**.
+**Output:** number. What it means depends on **read**.
 
 ## Inputs
 
@@ -40,4 +40,4 @@ A lift whose indicator light rises with it:
 The light now tracks the lift's real position, for everyone, however the clip is retimed.
 
 !!! tip
-    `playing` into a [Gate](https://docs.theprototype.app/nodes/gate.md) is the clean way to say "only while this is moving" — a fan that spins only while its door is opening, say.
+    `playing` into a [Gate](https://docs.theprototype.app/nodes/gate.md) is the clean way to say "only while this is moving": a fan that spins only while its door is opening, say.

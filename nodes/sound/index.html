@@ -66,7 +66,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Sound", "url": "https://docs.theprototype.app/nodes/sound/", "description": "Plays an audio file from the connected object — positional 3D sound that everyone hears.", "dateModified": "2026-10-22"}</script>
+        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Sound", "url": "https://docs.theprototype.app/nodes/sound/", "description": "Plays an audio file from the connected object: positional 3D sound that everyone hears.", "dateModified": "2026-12-09"}</script>
 </head>
   
   
@@ -7734,7 +7734,7 @@
 
 
 <h1 id="sound">Sound</h1>
-<p>Plays an audio file <em>from</em> the connected object — positional 3D sound that everyone hears.</p>
+<p>Plays an audio file <em>from</em> the connected object: positional 3D sound that everyone hears.</p>
 <p><strong>Output:</strong> effect (wire into an <a href="../objectselector/">Object Selector</a>)</p>
 <h2 id="inputs">Inputs</h2>
 <table>
@@ -7776,7 +7776,7 @@
 <tr>
 <td>radius</td>
 <td>5 m</td>
-<td>slider, 1–30 — how far the sound carries</td>
+<td>slider, 1–30: how far the sound carries</td>
 </tr>
 <tr>
 <td>loop</td>
@@ -7790,21 +7790,21 @@
 </tr>
 </tbody>
 </table>
-<p>Picking a file <strong>pushes its bytes to your peers</strong> automatically (by content hash), so everyone builds the same audio chain — late joiners fetch it too.</p>
+<p>Picking a file <strong>pushes its bytes to your peers</strong> automatically (by content hash), so everyone builds the same audio chain. Late joiners fetch it too.</p>
 <h2 id="practical-example">Practical example</h2>
 <p>A campfire with crackle:</p>
 <ol>
 <li>Drag an <code>mp3</code>/<code>ogg</code>/<code>wav</code> into the Explorer.</li>
 <li>Add a <strong>Sound</strong> node and an <strong>Object Selector</strong> targeting the campfire object; wire them.</li>
 <li>Pick the file on the card, set radius 8, loop on, press <strong>▶ Play</strong>.</li>
-<li>Everyone hears the fire — from the fire's position, fading with distance as they move around.</li>
+<li>Everyone hears the fire: from the fire's position, fading with distance as they move around.</li>
 </ol>
 <div class="admonition tip">
 <p class="admonition-title">Tip</p>
 <p>Looping sounds run off the synced clock, so all peers hear the same phase. Wire <strong>volume</strong> from a <a href="../slider/">Slider</a> for a shared mixing knob.</p>
 </div>
 <h2 id="caption">Caption</h2>
-<p>The <strong>caption</strong> field (1.41) is the line players with captions on read while the sound plays — <code>[rain on the roof]</code>,
+<p>The <strong>caption</strong> field (1.41) is the line players with captions on read while the sound plays: <code>[rain on the roof]</code>,
 <code>[engine starts]</code>. It shows each time the sound starts. See <a href="../../making-your-game-accessible/#captions">Making your game accessible</a>.</p>
 
 
@@ -7826,7 +7826,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    2026-10-22
+    2026-12-09
   </span>
 
     

@@ -7,7 +7,7 @@ Reads a number off an object: how tall it is, where its top is, how fast it is g
 
 ## How it works
 
-Measure reports one number at a time, picked by the `read` parameter. Sizes come from the object's **collider shape** — the same measurement the physics engine builds its body from — so what you read is what the simulation uses, and it costs nothing per frame.
+Measure reports one number at a time, picked by the `read` parameter. Sizes come from the object's **collider shape** (the same measurement the physics engine builds its body from) so what you read is what the simulation uses, and it costs nothing per frame.
 
 Like [Velocity](https://docs.theprototype.app/nodes/velocity.md), it is a local readout: every peer computes it from data everyone already has, so it puts nothing on the wire.
 
@@ -15,7 +15,7 @@ Like [Velocity](https://docs.theprototype.app/nodes/velocity.md), it is a local 
 
 | Parameter | Default | Meaning |
 |---|---|---|
-| read | top | `top` — the world Y of the object's highest point<br>`bottom` — the world Y of its lowest<br>`height` — how tall it is<br>`y` — the object's own position Y<br>`speed` — how fast it is moving (m/s) |
+| read | top | `top`: the world Y of the object's highest point<br>`bottom`: the world Y of its lowest<br>`height`: how tall it is<br>`y`: the object's own position Y<br>`speed`: how fast it is moving (m/s) |
 
 ## Choosing the object
 
@@ -38,5 +38,5 @@ Wire an [Object Selector](https://docs.theprototype.app/nodes/objectselector.md)
 
 ## See also
 
-- [Velocity](https://docs.theprototype.app/nodes/velocity.md) — speed only, same local-readout rule
-- [Distance](https://docs.theprototype.app/nodes/distance.md) — how far apart two objects are
+- [Velocity](https://docs.theprototype.app/nodes/velocity.md): speed only, same local-readout rule
+- [Distance](https://docs.theprototype.app/nodes/distance.md): how far apart two objects are

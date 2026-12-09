@@ -66,7 +66,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Node Graph Debugger", "url": "https://docs.theprototype.app/debugger/", "description": "It is yours alone. The other players in the session keep playing, and nothing you set in the debugger is saved into the scene or sent to anyone.", "dateModified": "2026-11-11", "about": {"@type": "SoftwareApplication", "name": "ThePrototype", "softwareVersion": "1.65.0"}, "image": [{"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/debugger/paused-dark.webp", "caption": "The Debugger paused at a Counter."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/debugger/why-card.webp", "caption": "A trigger card says why it will not fire."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/debugger/paused-light.webp", "caption": "The Debugger in the light theme."}]}</script>
+        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Node Graph Debugger", "url": "https://docs.theprototype.app/debugger/", "description": "It is yours alone. The other players in the session keep playing, and nothing you set in the debugger is saved into the scene or sent to anyone.", "dateModified": "2026-12-09", "about": {"@type": "SoftwareApplication", "name": "ThePrototype", "softwareVersion": "1.65.0"}, "image": [{"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/debugger/paused-dark.webp", "caption": "The Debugger paused at a Counter."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/debugger/why-card.webp", "caption": "A trigger card says why it will not fire."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/debugger/paused-light.webp", "caption": "The Debugger in the light theme."}]}</script>
 </head>
   
   
@@ -7785,20 +7785,20 @@ into the scene or sent to anyone.</p>
 <h2 id="breakpoints">Breakpoints</h2>
 <p>In the <a href="../node-system/">node editor</a>, right-click a node ▸ <strong>Breakpoint (pause Play here)</strong>, or select nodes and press
 <kbd>F9</kbd>. A red dot marks the node. Remove it the same way.</p>
-<p>Breakpoints pause on <strong>events</strong>. A pure value node (Math, Number) never pauses — watch it instead; the panel says so.</p>
+<p>Breakpoints pause on <strong>events</strong>. A pure value node (Math, Number) never pauses. Watch it instead; the panel says so.</p>
 <h2 id="the-debugger-panel">The Debugger panel</h2>
 <p>Open it with the <strong>bug</strong> button in the node editor's top bar. It also opens by itself when a breakpoint pauses Play. On
 a phone it is a bottom sheet.</p>
 <ol>
-<li><strong>Set a breakpoint</strong> on the node you want to watch — an On Click, a Counter, a Set Variable.</li>
+<li><strong>Set a breakpoint</strong> on the node you want to watch, such as an On Click, a Counter or a Set Variable.</li>
 <li><strong>Press Play.</strong> The game runs normally until an event reaches that node. Then your view of the game pauses <em>just
    before the node runs</em>, the pointer is freed, and the panel says <strong>Paused at ‹node›</strong>.</li>
-<li><strong>Step</strong> (<kbd>F10</kbd>) runs the next event: first the one that just paused you, then each event as it arrives — a
-   click, a key, another player's action, a Delay finishing. With nothing waiting, Step runs the next event the moment
+<li><strong>Step</strong> (<kbd>F10</kbd>) runs the next event: first the one that just paused you, then each event as it arrives (a
+   click, a key, another player's action, a Delay finishing). With nothing waiting, Step runs the next event the moment
    it comes.</li>
 <li><strong>Wires</strong> lists the node's inputs (←) and outputs (→) with their current values: numbers, on/off, vectors, object
    names. An event wire shows <strong>● pulse</strong> when it fires, or how long ago it did. Click a neighbour to walk the graph.</li>
-<li><strong>Watch</strong> a variable — a Set / Get Variable name, or <strong>My variable</strong> for a per-player one — or press
+<li><strong>Watch</strong> a variable (a Set / Get Variable name, or <strong>My variable</strong> for a per-player one) or press
    <strong>Watch ‹node›</strong> to follow any node's output.</li>
 <li><strong>Resume</strong> (<kbd>F8</kbd>) rejoins the live game. <strong>Pause</strong> (<kbd>F8</kbd> while running) pauses at any moment,
    without a breakpoint. Leaving Play always resumes.</li>
@@ -7828,15 +7828,15 @@ a phone it is a bottom sheet.</p>
 </tbody>
 </table>
 <h2 id="why-did-this-not-fire">Why did this not fire?</h2>
-<p><em>New in 1.64.</em> The trigger nodes — <a href="../nodes/onenter/">On Enter</a>, <a href="../nodes/onexit/">On Exit</a>,
+<p><em>New in 1.64.</em> The trigger nodes (<a href="../nodes/onenter/">On Enter</a>, <a href="../nodes/onexit/">On Exit</a>,
 <a href="../nodes/onhover/">On Hover</a>, <a href="../nodes/onclick/">On Click</a>, <strong>Collect pickup</strong> (<a href="../game-kit/#pickups">Game kit</a>) and
-<a href="../nodes/timer/">Timer</a> — remember their <strong>last check</strong> on this device: when it was, who or what it was about (<em>the
+<a href="../nodes/timer/">Timer</a>) remember their <strong>last check</strong> on this device: when it was, who or what it was about (<em>the
 player</em>, an object's name), and whether it fired or what blocked it.</p>
 <p><strong>On the node card</strong> (while the node editor is open) one line says it:</p>
 <ul>
-<li><em>fired 2 s ago</em> — it fired;</li>
-<li><em>blocked: not the player</em> — something reached it in the last few seconds, and this stopped it;</li>
-<li><em>won't fire: physics is not running</em> — nothing has reached it yet, and this is why nothing can right now.</li>
+<li><em>fired 2 s ago</em>: it fired;</li>
+<li><em>blocked: not the player</em>: something reached it in the last few seconds, and this stopped it;</li>
+<li><em>won't fire: physics is not running</em>: nothing has reached it yet, and this is why nothing can right now.</li>
 </ul>
 <figure>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../img/debugger/why-card.webp" data-desc-position="bottom"><img alt="An On Enter card wired to an Announce in a door's flow, in Edit mode, with the line under it saying why it cannot fire right now. 1: the card's line." class="shot" height="154" loading="lazy" src="../img/debugger/why-card.webp" width="148"></a></p>
@@ -7849,7 +7849,7 @@ player</em>, an object's name), and whether it fired or what blocked it.</p>
 <li>The card's <strong>line</strong>: <em>won't fire</em> and the reason, <em>blocked</em> and what stopped it, or when it last fired.</li>
 </ol>
 </div>
-<p><strong>In the Debugger</strong> (in Play), the node you are focused on — the one Play paused at, or one you clicked in the panel —
+<p><strong>In the Debugger</strong> (in Play), the node you are focused on (the one Play paused at, or one you clicked in the panel)
 gets the full sentence above its wires:</p>
 <blockquote>
 <p>Last check 3 s ago · the player: blocked, the player (wants objects).</p>
@@ -7866,11 +7866,11 @@ gets the full sentence above its wires:</p>
 <tbody>
 <tr>
 <td>in Edit mode (use Play)</td>
-<td>triggers do not fire while you edit — press Play (or Interact)</td>
+<td>triggers do not fire while you edit. Press Play (or Interact)</td>
 </tr>
 <tr>
 <td>physics is not running</td>
-<td>sensor zones are checked by the physics world — start Play or a simulation</td>
+<td>sensor zones are checked by the physics world. Start Play or a simulation</td>
 </tr>
 <tr>
 <td>checked on the physics peer</td>
@@ -7910,7 +7910,7 @@ gets the full sentence above its wires:</p>
 </tr>
 <tr>
 <td>its object is muted</td>
-<td>the object has <strong>Disable flow effects</strong> on (its right-click menu) — switch them back on</td>
+<td>the object has <strong>Disable flow effects</strong> on (its right-click menu). Switch them back on</td>
 </tr>
 <tr>
 <td>touch off, nothing wired</td>
@@ -7918,7 +7918,7 @@ gets the full sentence above its wires:</p>
 </tr>
 <tr>
 <td>refused</td>
-<td>the game kit said no — the card adds its reason (taken already, the round is over…)</td>
+<td>the game kit said no. The card adds its reason (taken already, the round is over…)</td>
 </tr>
 <tr>
 <td>nothing wired into it</td>
@@ -7927,7 +7927,7 @@ gets the full sentence above its wires:</p>
 </tbody>
 </table>
 <p>Checks are <strong>local to each device</strong>: nothing is sent, and each player's card says what <em>their</em> device saw. That is the
-point — on a joiner, an On Enter of an object may well say <em>checked on the physics peer</em>.</p>
+point: on a joiner, an On Enter of an object may well say <em>checked on the physics peer</em>.</p>
 <p>An AI agent asks the same question with <code>inspect_runtime</code> (<a href="../ai/agent-runtime/">Test and fix a game</a>).</p>
 <h2 id="the-console">The Console</h2>
 <p><em>New in 1.64.</em> An <a href="../nodes/announce/">Announce</a> in Edit draws no banner: its line goes to the Debugger's <strong>Console</strong>
@@ -7942,7 +7942,7 @@ Messages from modules show here too. <strong>Clear console</strong> empties it. 
 </ul>
 <div class="admonition note">
 <p class="admonition-title">Limits</p>
-<p>Breakpoints are off in VR — on a headset the game just keeps running. <a href="../modules/">Module</a> code keeps running while
+<p>Breakpoints are off in VR. On a headset the game just keeps running. <a href="../modules/">Module</a> code keeps running while
 you are paused.</p>
 </div>
 <figure>
@@ -7958,7 +7958,7 @@ you are paused.</p>
 </div>
 <h2 id="several-hud-buttons-one-module-input">Several HUD Buttons, one module input</h2>
 <p>Also in 1.39: several <strong>HUD Buttons</strong> can be wired into one module input (a Match Button's <em>press</em>, a Realms Button's
-<em>press</em>) — any of them presses it. A HUD Button wires straight into a module input; the Delay "bridge" older templates
+<em>press</em>), and any of them presses it. A HUD Button wires straight into a module input; the Delay "bridge" older templates
 used is no longer needed, and the Football and Dungeon Realms templates are simpler for it.</p>
 
 
@@ -7980,7 +7980,7 @@ used is no longer needed, and the Football and Dungeon Realms templates are simp
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    2026-11-11
+    2026-12-09
   </span>
 
     

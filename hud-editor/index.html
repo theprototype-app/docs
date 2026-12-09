@@ -66,7 +66,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "HUD Editor", "url": "https://docs.theprototype.app/hud-editor/", "description": "The HUD is the 2D layer over the game — a score, a health bar, a start menu, a pause screen. You lay it out in the HUD editor and drive it from the flow graph. For a step-by-step game built this…", "dateModified": "2026-11-22", "about": {"@type": "SoftwareApplication", "name": "ThePrototype", "softwareVersion": "1.65.0"}, "image": [{"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/hud-editor/hud-editor.webp", "caption": "The HUD editor on the Stars Room's menu screen."}]}</script>
+        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "HUD Editor", "url": "https://docs.theprototype.app/hud-editor/", "description": "The HUD is the 2D layer over the game: a score, a health bar, a start menu, a pause screen. You lay it out in the HUD editor and drive it from the flow graph. For a step-by-step game built this…", "dateModified": "2026-12-09", "about": {"@type": "SoftwareApplication", "name": "ThePrototype", "softwareVersion": "1.65.0"}, "image": [{"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/hud-editor/hud-editor.webp", "caption": "The HUD editor on the Stars Room's menu screen."}]}</script>
 </head>
   
   
@@ -7838,12 +7838,12 @@
 
 
 <h1 id="hud-editor">HUD Editor</h1>
-<p>The <strong>HUD</strong> is the 2D layer over the game — a score, a health bar, a start menu, a pause screen. You lay it out in the
+<p>The <strong>HUD</strong> is the 2D layer over the game: a score, a health bar, a start menu, a pause screen. You lay it out in the
 <strong>HUD editor</strong> and drive it from the flow graph. For a step-by-step game built this way, see
 <a href="../build-a-game/">Build a Game Loop</a>; this page is the reference.</p>
 <h2 id="opening-it">Opening it</h2>
 <p>Press <kbd>Alt</kbd>+<kbd>H</kbd>, or the <strong>＋</strong> in the bottom dock's tab strip ▸ <strong>HUD editor</strong> (the toolbar can carry a
-HUD button too — see <a href="../controls/#the-toolbar">The toolbar</a>). Like every editor window it docks at the bottom or floats.</p>
+HUD button too; see <a href="../controls/#the-toolbar">The toolbar</a>). Like every editor window it docks at the bottom or floats.</p>
 <figure>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../img/hud-editor/hud-editor.webp" data-desc-position="bottom"><img alt="The HUD editor on the Stars Room's menu screen: the toolbar with the arrange buttons and Snap along the top, and the stage below with the menu card, its title, Start round, Restart round, More stars, Resume and Quit to free play, the start button selected. 1: the selected start button. 2: the Snap box." class="shot fade-l fade-r fade-b" height="593" loading="lazy" src="../img/hud-editor/hud-editor.webp" width="597"></a></p>
 <figcaption>
@@ -7866,11 +7866,11 @@ HUD button too — see <a href="../controls/#the-toolbar">The toolbar</a>). Like
 <tbody>
 <tr>
 <td><strong>Left column, top</strong></td>
-<td>which HUD you are editing (the document picker), then the <strong>screens</strong> of that HUD — click one to edit it; its <strong>while</strong> and <strong>input</strong> settings open under it; <strong>★</strong> makes it the default screen everyone starts on; <strong>✕</strong> deletes it; <strong>+ Screen</strong> adds one</td>
+<td>which HUD you are editing (the document picker), then the <strong>screens</strong> of that HUD. Click one to edit it; its <strong>while</strong> and <strong>input</strong> settings open under it; <strong>★</strong> makes it the default screen everyone starts on; <strong>✕</strong> deletes it; <strong>+ Screen</strong> adds one</td>
 </tr>
 <tr>
 <td><strong>Left column, below</strong></td>
-<td>the <strong>palette</strong>: every element kind, grouped <em>Display</em>, <em>Input</em> and <em>Layout</em>, with a filter box — click one to add it, or drag it onto the stage</td>
+<td>the <strong>palette</strong>: every element kind, grouped <em>Display</em>, <em>Input</em> and <em>Layout</em>, with a filter box. Click one to add it, or drag it onto the stage</td>
 </tr>
 <tr>
 <td><strong>Toolbar</strong></td>
@@ -7889,12 +7889,12 @@ HUD button too — see <a href="../controls/#the-toolbar">The toolbar</a>). Like
 <h2 id="which-hud-the-scenes-or-a-cameras">Which HUD: the scene's, or a camera's</h2>
 <p>The document picker at the top of the left column chooses which HUD you edit:</p>
 <ul>
-<li><strong>Scene HUD</strong> — shown whatever camera you look through.</li>
-<li><strong>A camera</strong> — this HUD shows <strong>only while you look through that camera</strong>. Attach a menu to a title-shot camera and it
+<li><strong>Scene HUD</strong>: shown whatever camera you look through.</li>
+<li><strong>A camera</strong>: this HUD shows <strong>only while you look through that camera</strong>. Attach a menu to a title-shot camera and it
   travels with the shot (see <a href="../camera/#camera-objects">Camera objects</a>).</li>
 </ul>
 <h2 id="screens">Screens</h2>
-<p>A HUD holds one or more <strong>screens</strong> — named layers of elements: <em>Menu</em>, <em>Playing</em>, <em>Paused</em>, <em>Results</em>. Only one screen
+<p>A HUD holds one or more <strong>screens</strong>, named layers of elements: <em>Menu</em>, <em>Playing</em>, <em>Paused</em>, <em>Results</em>. Only one screen
 of a HUD shows at a time. Each screen has two settings:</p>
 <table>
 <thead>
@@ -7908,7 +7908,7 @@ of a HUD shows at a time. Each screen has two settings:</p>
 <tr>
 <td><strong>while</strong></td>
 <td><em>only when asked</em>, or a game state (<code>menu</code>, <code>playing</code>, <code>paused</code>, <code>over</code>…)</td>
-<td>show this screen automatically whenever the shared game state is that state — including for someone who joins later</td>
+<td>show this screen automatically whenever the shared game state is that state, including for someone who joins later</td>
 </tr>
 <tr>
 <td><strong>input</strong></td>
@@ -7936,7 +7936,7 @@ painting itself over the editor, and the play button's menu offers <strong>Test 
   monospace), <strong>Fantasy</strong> (parchment and gold, serif), <strong>Minimal</strong> (no boxes, just text), <strong>Clean</strong> (light cards) or
   <strong>Follow my theme</strong> (each viewer's own <a href="../appearance/">theme</a> colours).</li>
 </ul>
-<p>A small mark on an element on the stage means something is wired to it — a button with no action is obvious at a glance.</p>
+<p>A small mark on an element on the stage means something is wired to it, so a button with no action is obvious at a glance.</p>
 <h2 id="element-kinds">Element kinds</h2>
 <p><strong>Display</strong></p>
 <table>
@@ -7957,15 +7957,15 @@ painting itself over the editor, and the play button's menu offers <strong>Test 
 </tr>
 <tr>
 <td><strong>Bar</strong></td>
-<td>a filled bar, horizontal or vertical, optionally showing %: the fill is (value − min) / (max − min) — health, fuel, progress</td>
+<td>a filled bar, horizontal or vertical, optionally showing %: the fill is (value − min) / (max − min), like health, fuel or progress</td>
 </tr>
 <tr>
 <td><strong>Radial progress</strong></td>
-<td>a ring that fills — a cooldown, a charge. Takes the same value/min/max as a Bar</td>
+<td>a ring that fills, such as a cooldown or a charge. Takes the same value/min/max as a Bar</td>
 </tr>
 <tr>
 <td><strong>Icon row</strong></td>
-<td>N repeated icons off a number — hearts, ammo, keys</td>
+<td>N repeated icons off a number, like hearts, ammo or keys</td>
 </tr>
 <tr>
 <td><strong>Hotbar</strong></td>
@@ -7977,7 +7977,7 @@ painting itself over the editor, and the play button's menu offers <strong>Test 
 </tr>
 <tr>
 <td><strong>List</strong></td>
-<td>rows, one per line — a leaderboard, standings, an inventory</td>
+<td>rows, one per line, such as a leaderboard, standings or an inventory</td>
 </tr>
 <tr>
 <td><strong>Timer</strong></td>
@@ -7989,7 +7989,7 @@ painting itself over the editor, and the play button's menu offers <strong>Test 
 </tr>
 <tr>
 <td><strong>Key hint</strong></td>
-<td>a key glyph and what it does — <em>[E] Interact</em></td>
+<td>a key glyph and what it does, like <em>[E] Interact</em></td>
 </tr>
 <tr>
 <td><strong>Minimap</strong></td>
@@ -8001,11 +8001,11 @@ painting itself over the editor, and the play button's menu offers <strong>Test 
 </tr>
 <tr>
 <td><strong>Debug</strong></td>
-<td>level, game state, round, variables, players and fps — a pill that expands on click</td>
+<td>level, game state, round, variables, players and fps, as a pill that expands on click</td>
 </tr>
 <tr>
 <td><strong>Custom (code)</strong></td>
-<td>you write the render function; double-click it on the stage to edit the code. It draws text, boxes, styles, SVG and a 2D canvas in a <a href="../security/#scene-code-runs-in-a-sandbox">sandbox</a> — no event listeners or timers; use a Button for presses</td>
+<td>you write the render function; double-click it on the stage to edit the code. It draws text, boxes, styles, SVG and a 2D canvas in a <a href="../security/#scene-code-runs-in-a-sandbox">sandbox</a>, with no event listeners or timers; use a Button for presses</td>
 </tr>
 </tbody>
 </table>
@@ -8036,7 +8036,7 @@ painting itself over the editor, and the play button's menu offers <strong>Test 
 </tr>
 <tr>
 <td><strong>Text field</strong></td>
-<td>typed text — a player name, a room code</td>
+<td>typed text, such as a player name or a room code</td>
 </tr>
 <tr>
 <td><strong>Tabs</strong></td>
@@ -8050,14 +8050,14 @@ painting itself over the editor, and the play button's menu offers <strong>Test 
 </table>
 <p>Slider, Toggle, Dropdown, Text field and Tabs are read with a <strong>HUD Input</strong> node and have a <strong>shared</strong> switch: off, the value is yours alone (a volume slider);
 on, every player sees the same value (a host setting).</p>
-<p><strong>Layout</strong>: <strong>Panel</strong> (a background box to group things on — draw it first) and <strong>Scroll panel</strong> (a scrollable box of
+<p><strong>Layout</strong>: <strong>Panel</strong> (a background box to group things on, so draw it first) and <strong>Scroll panel</strong> (a scrollable box of
 rich text: credits, a rulebook, a quest log).</p>
 <p>Modules can add element kinds of their own; they appear in the palette like the built-ins.</p>
 <h2 id="actions-a-button-in-two-clicks">Actions: a button in two clicks</h2>
-<p>Select a button and open <strong>Actions ▸ ＋ Add action</strong> in the properties pane. Actions are grouped — <em>Game</em> (start the
+<p>Select a button and open <strong>Actions ▸ ＋ Add action</strong> in the properties pane. Actions are grouped: <em>Game</em> (start the
 game, pause, resume, end the game, back to the menu, reset the game, set a variable, save best score, travel to a level,
 reset a counter), <em>Camera</em> (look through a camera), <em>HUD</em> (show, hide or toggle a screen), <em>Scene</em> (count the presses,
-play an animation, play a sound, fire particles, apply an impulse, toggle an object's visibility) — and several can hang off one press. The
+play an animation, play a sound, fire particles, apply an impulse, toggle an object's visibility), and several can hang off one press. The
 pane lists them back in plain language. Behind the scenes an action is ordinary flow nodes, so you can open the node
 editor and extend it.</p>
 <h2 id="show-a-game-value">Show a game value</h2>
@@ -8116,11 +8116,11 @@ a <strong>HUD Bar</strong>. Every read is local and needs no network. See <a hre
 </tr>
 <tr>
 <td><strong>HUD Text</strong></td>
-<td>puts a value into a Text element — a live score</td>
+<td>puts a value into a Text element, like a live score</td>
 </tr>
 <tr>
 <td><strong>HUD Timer</strong></td>
-<td>runs a Timer element's countdown on the shared clock — duration, display format, start automatically or on a pulse</td>
+<td>runs a Timer element's countdown on the shared clock: duration, display format, start automatically or on a pulse</td>
 </tr>
 <tr>
 <td><strong>HUD Bar</strong></td>
@@ -8136,19 +8136,19 @@ a <strong>HUD Bar</strong>. Every read is local and needs no network. See <a hre
 </tr>
 <tr>
 <td><strong>Game Value</strong></td>
-<td>writes a game value as words for a HUD Text — see <a href="#show-a-game-value">Show a game value</a></td>
+<td>writes a game value as words for a HUD Text. See <a href="#show-a-game-value">Show a game value</a></td>
 </tr>
 <tr>
 <td><strong>HUD List</strong> / <strong>HUD Rows</strong></td>
-<td>fill a list, or append rows to it — a log, a scoreboard feed</td>
+<td>fill a list, or append rows to it, like a log or a scoreboard feed</td>
 </tr>
 <tr>
 <td><strong>HUD Input</strong> / <strong>HUD Set Input</strong></td>
-<td>read what a player typed, picked or dragged — or set it</td>
+<td>read what a player typed, picked or dragged, or set it</td>
 </tr>
 </tbody>
 </table>
-<p>An element's own value in the properties pane is only the preview and the fallback — a node driving it always wins at
+<p>An element's own value in the properties pane is only the preview and the fallback. A node driving it always wins at
 runtime. See the <a href="../nodes/#hud">HUD nodes</a>.</p>
 <h2 id="game-feel-shake-flash-and-hit-pause">Game feel: shake, flash and hit pause</h2>
 <p><em>Since 1.74</em> three Game nodes make hits and pickups feel strong. Each fires on a pulse and works on each player's own
@@ -8181,7 +8181,7 @@ player. A pulse that went through a Delay no longer knows whose it was, so use <
 <h2 id="in-vr">In VR</h2>
 <p>A game's menu-like screens (menu, pause, results) appear on a <strong>game board</strong> in front of you; buttons there answer the
 laser and a poke. Since 1.24 the playing screen you lay out here also shows in the headset, arranged as you placed it,
-on a curved band in front of the player (or on their wrist) — see
+on a curved band in front of the player (or on their wrist). See
 <a href="../vr/#the-game-hud-in-a-headset">The game HUD in a headset</a>. The band is read-only; a crosshair, a minimap and a
 full-screen flash have no headset form.</p>
 
@@ -8204,7 +8204,7 @@ full-screen flash have no headset form.</p>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    2026-11-22
+    2026-12-09
   </span>
 
     

@@ -1,7 +1,7 @@
 # Store Value
 
-Saves a value **on this device** when a pulse arrives — a best score, the tallest tower, the
-level a player reached — so it survives a reload. It is never sent to other players and never
+Saves a value **on this device** when a pulse arrives: a best score, the tallest tower, the
+level a player reached. It survives a reload. It is never sent to other players and never
 written into the scene file.
 
 **Output:** none (a sink)
@@ -10,20 +10,20 @@ written into the scene file.
 
 | Handle | Type | Meaning |
 |---|---|---|
-| trigger | event | each pulse writes once — wire [On Game State](https://docs.theprototype.app/nodes.md#game) (`over`), a [HUD Button](https://docs.theprototype.app/nodes/hudbutton.md) or a Counter |
-| value | number | what to save — wire a [Counter](https://docs.theprototype.app/nodes/counter.md), a Get Variable, a Measure |
+| trigger | event | each pulse writes once. Wire [On Game State](https://docs.theprototype.app/nodes.md#game) (`over`), a [HUD Button](https://docs.theprototype.app/nodes/hudbutton.md) or a Counter |
+| value | number | what to save. Wire a [Counter](https://docs.theprototype.app/nodes/counter.md), a Get Variable, a Measure |
 
 ## Parameters
 
 | Parameter | Default | Options |
 |---|---|---|
-| key | `best` | the name it is saved under — give each game its own (`towers-best`, not `best`) |
-| mode | max | `set` (overwrite), `max` (keep the highest), `min` (keep the lowest — a best time), `add` (a running total) |
+| key | `best` | the name it is saved under. Give each game its own (`towers-best`, not `best`) |
+| mode | max | `set` (overwrite), `max` (keep the highest), `min` (keep the lowest: a best time), `add` (a running total) |
 
 ## How it is stored
 
 Values live in the browser's local storage under `tp:scene:<scene name>:<key>`. A game loaded
-from the Games tab has no scene name yet, so it uses `untitled` — which is why every game should
+from the Games tab has no scene name yet, so it uses `untitled`, which is why every game should
 use a **game-specific key**, or two games' bests would share one slot.
 
 Each player keeps their own copy. A trigger that fires for everyone (a shared Game State) saves

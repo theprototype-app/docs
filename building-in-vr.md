@@ -2,11 +2,11 @@
 
 Since 1.45 you can build a whole scene with the headset on: measure and line things up, paint terrain and scatter, pull
 models off your wrist and drop them in, and shrink the world to a miniature to work on it from above. Since the next
-release you can also [edit the game logic](#logic-in-the-headset) — the node graph — without taking the headset off. Everything here
+release you can also [edit the game logic](#logic-in-the-headset) (the node graph) without taking the headset off. Everything here
 works in **Edit**; the radial menu, grabbing and getting around are on the [VR Guide](https://docs.theprototype.app/vr.md).
 
 **Controllers do everything.** With [hand tracking](#hands) you can browse and place; tools that need precision ask you
-to pick up a controller. The comfort settings — vignette, seated, one-handed — apply to every tool on this page.
+to pick up a controller. The comfort settings (vignette, seated, one-handed) apply to every tool on this page.
 
 ## Shrink the world: miniature mode
 
@@ -31,9 +31,9 @@ air* (two grips on an object scale that object).
 
 ## Measure
 
-![In the headset: a measured chain along the top of a selected block with its labels — 2.000 m, 90.0°, 1.000 m and the total 3.000 m — and the Arrange ring open on the menu hand, with Axis and the Align sectors.](https://docs.theprototype.app/img/building-in-vr/measure-arrange.webp)
+![In the headset: a measured chain along the top of a selected block with its labels (2.000 m, 90.0°, 1.000 m and the total 3.000 m) and the Arrange ring open on the menu hand, with Axis and the Align sectors.](https://docs.theprototype.app/img/building-in-vr/measure-arrange.webp)
 *Figure: A measured chain with its labels, and the Arrange ring.*
-Radial menu ▸ **Tools ▸ Measure** — a trigger tool beside Select, Box select and Draw mode.
+Radial menu ▸ **Tools ▸ Measure**: a trigger tool beside Select, Box select and Draw mode.
 
 - Point the laser of the hand that does not hold the menu. A dashed segment and a marker show where the next point lands.
 - Pull the **trigger** to put a point down. Points **snap** like the desktop [Measure tool](https://docs.theprototype.app/measure-align.md): to a
@@ -43,7 +43,7 @@ Radial menu ▸ **Tools ▸ Measure** — a trigger tool beside Select, Box sele
 - Keep pulling to make a **chain**: each segment shows its length, each corner its angle, and a chain of two or more
   segments a running **Total**.
 - **Keep** it: pull the trigger twice on the same spot, or use the **Measure ring** the radial opens on while the tool is
-  up — **Keep · Undo point · Discard · Snap · Done**. A kept chain is a **measurement item** in the object list, saved
+  up: **Keep · Undo point · Discard · Snap · Done**. A kept chain is a **measurement item** in the object list, saved
   with the scene, seen by everyone and undoable, the same as one made on the desktop.
 - **Edit** one: select it, then **Selected ▸ Edit measurement**. Point at a point and pull the trigger to pick it up, pull
   again to put it down; pull anywhere else to add a point at the end. **Done** on the Measure ring ends editing.
@@ -60,7 +60,7 @@ Select two or more objects, then radial ▸ **Selected ▸ Arrange**:
 **Axis** (tap to cycle X → Y → Z) · **Align min / centre / max** · **Even centres** · **Even gaps** · **Drop to ground** ·
 **Align to** (Selection / Active)
 
-- **Align** lines every object's edge or centre up on the chosen axis with the selection's bounds — or, with **Align to:
+- **Align** lines every object's edge or centre up on the chosen axis with the selection's bounds, or, with **Align to:
   Active**, with the last object you picked, which stays put.
 - **Even centres** and **Even gaps** need three or more objects; the two outermost stay where they are.
 - **Drop to ground** rests each object on the surface below it (or the floor), lowest first.
@@ -72,8 +72,8 @@ and everyone in the session sees the objects move.
 
 The terrain [sculpt brush](https://docs.theprototype.app/vr.md#sculpting-terrain-in-vr) now has two more tool sets on its **Sculpt** ring:
 
-- **Paint ▸** — terrain layers **1 – 4**, the same layers as the desktop's [terrain paint](https://docs.theprototype.app/terrain.md).
-- **Scatter ▸** — **Paint**, **Erase**, **Rotate**, **Scale**, **Relax**, and **Source ▸** to choose what you scatter
+- **Paint ▸**: terrain layers **1 – 4**, the same layers as the desktop's [terrain paint](https://docs.theprototype.app/terrain.md).
+- **Scatter ▸**: **Paint**, **Erase**, **Rotate**, **Scale**, **Relax**, and **Source ▸** to choose what you scatter
   (the current source, the ones already in use, or a primitive). See [Scatter](https://docs.theprototype.app/scatter.md).
 
 Pull the **trigger** to paint. The pointing hand's thumbstick sets the brush: **left / right** the radius, **up / down**
@@ -91,17 +91,17 @@ work in a miniature too: the ring and the stroke follow your laser at the world'
 
 Radial menu ▸ **Add ▸ Assets** opens a panel on the wrist of your menu hand, facing you. Point at it with the other hand.
 
-- **Packs** — the packs in your Explorer. Press a pack to open it, **‹ Packs** to go back.
-- **Free CC0** — free models from Poly Haven. A card with **↓** downloads first (the card shows the progress) into your
+- **Packs**: the packs in your Explorer. Press a pack to open it, **‹ Packs** to go back.
+- **Free CC0**: free models from Poly Haven. A card with **↓** downloads first (the card shows the progress) into your
   Library, folder *Poly Haven*, with its credit; **✓** means it is already in your Library.
-- **My library** — your models and prefabs.
-- **Search** — press the search box: the VR keyboard opens and the cards filter as you type. Page with **‹ ›**, or push
+- **My library**: your models and prefabs.
+- **Search**: press the search box: the VR keyboard opens and the cards filter as you type. Page with **‹ ›**, or push
   the stick up and down while you point at the panel.
 
 ### Placing
 
 The same drag-to-place ghost as the desktop: the item's size before it loads, its real look when it is ready, resting on
-whatever you point at — amber when it overlaps something, red when there is nowhere to put it.
+whatever you point at: amber when it overlaps something, red when there is nowhere to put it.
 
 - **Trigger-drag** a card out of the panel and let go where it should land: it is placed there, once.
 - **Click** a card and it rides your laser: each **trigger** places one more, the **stick** sideways turns it 15° a
@@ -115,7 +115,7 @@ whatever you point at — amber when it overlaps something, red when there is no
 1. The card you clicked: its model rides **your laser** until the grip stops it.
 2. The bottom line says **what** the **trigger does** right now: place one more Duck; the stick turns it.
 
-**Pin it:** grip the panel and let go in the air — it stays there, bigger. Grip it again and let go near your wrist to put
+**Pin it:** grip the panel and let go in the air. It stays there, bigger. Grip it again and let go near your wrist to put
 it back (or press **Pin** / **To wrist**). In one-handed mode it opens pinned in front of you.
 
 Add ▸ **Prefabs** uses the same ghost: real size, the stick turns it, it rests on surfaces and snaps.
@@ -142,7 +142,7 @@ land live.
 | Zoom | push the **stick** up or down while your laser is on the panel (it zooms where you point) |
 | Move the panel | **grip** it and let go where it should stay |
 
-The buttons along the top: **+ Node** opens a palette with the desktop's groups — pick a node and it lands in the middle
+The buttons along the top: **+ Node** opens a palette with the desktop's groups. Pick a node and it lands in the middle
 of the view; **↶ / ↷** undo and redo; **Fit** frames every card; **− / +** zoom; **✕** closes the panel.
 
 ![The wrist pad for the selected Number node on the Spinner's flow: value and step, each with − and + buttons around the number, and Rename, Unwire and Delete along the bottom. 1: the value row. 2: Rename, Unwire, Delete.](https://docs.theprototype.app/img/building-in-vr/logic-pad.webp)
@@ -164,14 +164,14 @@ In [one-handed mode](https://docs.theprototype.app/vr.md#comfort-for-everyone) t
 !!! note "Limits"
     - Groups are read-only in VR: you can move a collapsed group's card, but not wire into it or delete it. Edit groups
       on the desktop.
-    - Custom (code) nodes, Object Flow nodes and Sound nodes need desktop pickers, so the palette leaves them out —
-      add them on the desktop, then wire and tune them here.
+    - Custom (code) nodes, Object Flow nodes and Sound nodes need desktop pickers, so the palette leaves them out.
+      Add them on the desktop, then wire and tune them here.
 
 ## Hands
 
 Without controllers, a **pinch is the trigger**: pinch a card to pick it, pinch-drag it out of the panel and let go to drop
-it, or pinch a card and pinch again to place it. Tools that need precision — the sculpt, paint and scatter brushes,
-measuring, moving vertices or faces — show **Pick up a controller** next to your hand instead.
+it, or pinch a card and pinch again to place it. Tools that need precision (the sculpt, paint and scatter brushes,
+measuring, moving vertices or faces) show **Pick up a controller** next to your hand instead.
 
 !!! note "Limits"
     - Hands cannot turn the ghost (there is no stick); pick up a controller for that.

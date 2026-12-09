@@ -66,7 +66,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "On Hit", "url": "https://docs.theprototype.app/nodes/onhit/", "description": "Fires a pulse when a hand or a player knocks the connected object — the trigger half of the knock.", "dateModified": "2026-09-17"}</script>
+        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "On Hit", "url": "https://docs.theprototype.app/nodes/onhit/", "description": "Fires a pulse when a hand or a player knocks the connected object: the trigger half of the knock.", "dateModified": "2026-12-09"}</script>
 </head>
   
   
@@ -7752,17 +7752,17 @@
 
 
 <h1 id="on-hit">On Hit</h1>
-<p>Fires a pulse when a hand or a player <strong>knocks</strong> the connected object — the trigger half of
+<p>Fires a pulse when a hand or a player <strong>knocks</strong> the connected object: the trigger half of
 <a href="../../physics/#the-knock">the knock</a>.</p>
 <p><strong>Outputs:</strong> event (wire into a <a href="../particle/">Particles</a> trigger, a <a href="../counter/">Counter</a>,
-or an <a href="../objectselector/">Object Selector</a>), plus two named value outputs — <code>speed</code> <em>(number)</em>
+or an <a href="../objectselector/">Object Selector</a>), plus two named value outputs: <code>speed</code> <em>(number)</em>
 and <code>by me</code> <em>(boolean)</em>.</p>
 <h2 id="how-it-works">How it works</h2>
 <p>While a simulation runs and the scene's <strong>Knock</strong> block is on, an open VR hand or the desktop
 camera hitting a dynamic body sends one <code>hit</code> message. Every peer pulses this node from that
 message's own timestamp, so the pulse happens at the same moment on every screen.</p>
 <p>The card shows <em>hit!</em> while it is pulsing and <em>idle</em> the rest of the time, with the last
-accepted hit's <code>speed</code> and <code>by me</code> beside it. Those two hold their value until the next hit —
+accepted hit's <code>speed</code> and <code>by me</code> beside it. Those two hold their value until the next hit,
 a burst scaled by <code>speed</code> reads the speed of the hit that fired it.</p>
 <p>The scene needs the knock switched on: <strong>Configure Scene ▸ Physics ▸ Knock</strong>. Without it
 nothing knocks anything and this node never fires. See <a href="../../physics/#the-knock">the knock</a>.</p>
@@ -7789,7 +7789,7 @@ nothing knocks anything and this node never fires. See <a href="../../physics/#t
 </tbody>
 </table>
 <p><strong>who</strong> is read separately on each peer, against whoever sent the hit. So <em>me</em> pulses on one
-screen only — the hitter's — which is what makes a per-player count work: wire it into a
+screen only (the hitter's) which is what makes a per-player count work: wire it into a
 <strong>Set Variable</strong> with <strong>scope</strong> <em>player</em>, and each person counts their own touches with no
 second writer.</p>
 <h2 id="targeting">Targeting</h2>
@@ -7804,14 +7804,14 @@ to target that object.</p>
 <li>In its flow: <strong>On Hit → Particles</strong> (<code>trigger</code> input, emission <em>burst</em>), and <strong>On Hit</strong>'s
    <code>speed</code> output → a <a href="../maprange/">Map Range</a> → the emitter's count, so a hard hit throws
    more sparks than a nudge.</li>
-<li>Press <kbd>P</kbd>, enter play mode, and walk into it — or put a hand through it in VR.</li>
+<li>Press <kbd>P</kbd>, enter play mode, and walk into it, or put a hand through it in VR.</li>
 </ol>
 <p>Score only your own touches: <strong>On Hit</strong> with <em>who</em> set to <strong>me</strong> → <a href="../counter/">Counter</a>.</p>
 <h2 id="see-also">See also</h2>
 <ul>
-<li><a href="../onimpact/">On Impact</a> — the object hitting <em>something else</em>, rather than being hit by a person</li>
-<li><a href="../../physics/#the-knock">Physics &amp; Simulation</a> — the scene block that arms all of this</li>
-<li><a href="../../module-sdk/#the-knock">Module SDK</a> — <code>api.onHit</code> and <code>api.hitLog</code>, the same feed for a module</li>
+<li><a href="../onimpact/">On Impact</a>: the object hitting <em>something else</em>, rather than being hit by a person</li>
+<li><a href="../../physics/#the-knock">Physics &amp; Simulation</a>: the scene block that arms all of this</li>
+<li><a href="../../module-sdk/#the-knock">Module SDK</a>: <code>api.onHit</code> and <code>api.hitLog</code>, the same feed for a module</li>
 </ul>
 
 
@@ -7833,7 +7833,7 @@ to target that object.</p>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    2026-09-17
+    2026-12-09
   </span>
 
     

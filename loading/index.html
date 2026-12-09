@@ -66,7 +66,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Loading Placeholders", "url": "https://docs.theprototype.app/loading/", "description": "When you open a level built from kit pieces (Castle Courtyard, the Tavern, …) — or a peer sends you one — each piece first appears as a placeholder box where it will stand, and the real model…", "dateModified": "2026-11-03", "about": {"@type": "SoftwareApplication", "name": "ThePrototype", "softwareVersion": "1.71.0"}, "image": [{"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/loading/modern-loading.webp", "caption": "A Modern placeholder filling from the bottom as its model downloads."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/loading/modern-failed.webp", "caption": "A failed placeholder."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/loading/back-to-start-view.webp", "caption": "The Back to start view button under the connection bar after Tavern Interior has loaded."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/loading/hold-setting.webp", "caption": "Configure Scene ▸ Camera with Hold camera until loaded ticked under Start view."}]}</script>
+        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Loading Placeholders", "url": "https://docs.theprototype.app/loading/", "description": "When you open a level built from kit pieces (Castle Courtyard, the Tavern, …), or a peer sends you one, each piece first appears as a placeholder box where it will stand, and the real model…", "dateModified": "2026-12-09", "about": {"@type": "SoftwareApplication", "name": "ThePrototype", "softwareVersion": "1.71.0"}, "image": [{"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/loading/modern-loading.webp", "caption": "A Modern placeholder filling from the bottom as its model downloads."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/loading/modern-failed.webp", "caption": "A failed placeholder."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/loading/back-to-start-view.webp", "caption": "The Back to start view button under the connection bar after Tavern Interior has loaded."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/loading/hold-setting.webp", "caption": "Configure Scene ▸ Camera with Hold camera until loaded ticked under Start view."}]}</script>
 </head>
   
   
@@ -7796,7 +7796,7 @@
 
 
 <h1 id="loading-placeholders">Loading Placeholders</h1>
-<p>When you open a level built from kit pieces (Castle Courtyard, the Tavern, …) — or a peer sends you one — each piece
+<p>When you open a level built from kit pieces (Castle Courtyard, the Tavern, …), or a peer sends you one, each piece
 first appears as a <strong>placeholder box</strong> where it will stand, and the real model replaces it as its file arrives. Since
 1.21 those boxes tell you what is happening, and you can work with them while you wait. Since 1.22 the camera starts on
 the scene's <a href="#start-view">start view</a> the moment the load begins, and you can look around while it builds.</p>
@@ -7814,7 +7814,7 @@ the scene's <a href="#start-view">start view</a> the moment the load begins, and
 <tbody>
 <tr>
 <td><strong>Modern</strong> (default)</td>
-<td>a translucent blue hologram box with a glowing rim, a slow pulse and a scan line sweeping up. It <strong>fills from the bottom as that object's file downloads</strong> — the fill level is the real download progress. An optional prototype <strong>grid texture</strong>, sized in world metres, shows the piece's scale</td>
+<td>a translucent blue hologram box with a glowing rim, a slow pulse and a scan line sweeping up. It <strong>fills from the bottom as that object's file downloads</strong>. The fill level is the real download progress. An optional prototype <strong>grid texture</strong>, sized in world metres, shows the piece's scale</td>
 </tr>
 <tr>
 <td><strong>Colored boxes</strong></td>
@@ -7839,14 +7839,14 @@ boxes</strong> in 1.21, you keep it.</p>
 <h2 id="working-while-it-loads">Working while it loads</h2>
 <p>A placeholder is a real object: click it to select it, drag it with the gizmo, type a position, rotation or scale in the
 Properties panel, <kbd>Shift</kbd>-click to select several. When the model arrives it lands exactly where the box is
-<strong>now</strong> — your edit is kept, and everyone else in the session sees it like any other move.</p>
+<strong>now</strong>. Your edit is kept, and everyone else in the session sees it like any other move.</p>
 <h2 id="when-a-piece-is-stuck-or-fails">When a piece is stuck or fails</h2>
 <ul>
-<li><strong>Amber</strong> — no data for 10 seconds (the <em>Stuck after</em> setting), or the app is waiting to retry.</li>
+<li><strong>Amber</strong>: no data for 10 seconds (the <em>Stuck after</em> setting), or the app is waiting to retry.</li>
 <li>The app <strong>retries by itself</strong> three times (after 1, 3 and 9 seconds) when that can help: a dropped connection, a server
-  error, a download that stopped half-way, or a site that refused the request. A <em>file not found</em> (404) goes red at once —
+  error, a download that stopped half-way, or a site that refused the request. A <em>file not found</em> (404) goes red at once because
   retrying would not fix it.</li>
-<li><strong>Red</strong> — it gave up. Hover it to see the file address, the HTTP status and the reason.</li>
+<li><strong>Red</strong>: it gave up. Hover it to see the file address, the HTTP status and the reason.</li>
 </ul>
 <figure>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../img/loading/modern-failed.webp" data-desc-position="bottom"><img alt="A failed placeholder, red, with the pointer over it: its tooltip says Duck failed, file not found (HTTP 404), the address, and how to retry or replace it; the toast above says 1 object failed to load, with Retry all. 1: the tooltip. 2: Retry all." class="shot" height="652" loading="lazy" src="../img/loading/modern-failed.webp" width="686"></a></p>
@@ -7856,7 +7856,7 @@ Properties panel, <kbd>Shift</kbd>-click to select several. When the model arriv
 </figure>
 <div class="shot-key">
 <ol>
-<li>Hover a red placeholder: <strong>why it failed</strong> — the status, the reason and the file's address.</li>
+<li>Hover a red placeholder: <strong>why it failed</strong>: the status, the reason and the file's address.</li>
 <li><strong>Retry all</strong> tries every failed file again.</li>
 </ol>
 </div>
@@ -7866,8 +7866,8 @@ Properties panel, <kbd>Shift</kbd>-click to select several. When the model arriv
 <li>Selected, a placeholder shows a <strong>Loading</strong> section in the Properties panel: the progress, the file, and <strong>Retry</strong>,
   <strong>Replace model…</strong> and <strong>Remove</strong> buttons.</li>
 <li>When anything is red, a toast says <em>“N objects failed to load”</em> with <strong>Retry all</strong>.</li>
-<li><strong>Replace model…</strong> opens a picker of pack items and your library models. A <strong>pack item</strong> replaces the piece in place —
-  the same object, so its flows, notes and links keep working — on every peer. A <strong>library model</strong> is added as a new
+<li><strong>Replace model…</strong> opens a picker of pack items and your library models. A <strong>pack item</strong> replaces the piece in place (the
+  same object, so its flows, notes and links keep working) on every peer. A <strong>library model</strong> is added as a new
   object at the same position, rotation and scale.</li>
 </ul>
 <p>Retrying one box retries its <strong>file</strong>, so every copy of the same piece comes back together.</p>
@@ -7914,7 +7914,7 @@ same way.</p>
 <p><strong>It never traps you.</strong> The hold ends at the first of:</p>
 <ul>
 <li>everything has loaded;</li>
-<li>every piece still missing is stuck (amber) or failed (red) — a broken piece never makes you wait longer;</li>
+<li>every piece still missing is stuck (amber) or failed (red), so a broken piece never makes you wait longer;</li>
 <li>the <strong>Stuck after</strong> time passes (Settings ▸ Scene ▸ Loading, 10 seconds by default);</li>
 <li>you press <kbd>Esc</kbd>, or click <strong>Take control</strong> on the note (it appears after 1.5 seconds).</li>
 </ul>
@@ -7922,7 +7922,7 @@ same way.</p>
 <p><strong>Who it affects.</strong> Only the person loading the scene; other people in the session keep their own camera. Games are not
 affected: when you press Play, the player still starts at the game's spawn point.</p>
 <p>The same Start view group has <strong>Start simulation on load</strong> (since 1.25), which starts physics by itself once the scene
-has loaded — see <a href="../physics/#start-simulation-on-load">Physics &amp; Simulation</a>.</p>
+has loaded. See <a href="../physics/#start-simulation-on-load">Physics &amp; Simulation</a>.</p>
 <h2 id="settings">Settings</h2>
 <p>All in <strong>Settings ▸ Scene ▸ Loading</strong>, and all per device:</p>
 <table>
@@ -7973,10 +7973,10 @@ has loaded — see <a href="../physics/#start-simulation-on-load">Physics &amp; 
 </table>
 <h2 id="limits">Limits</h2>
 <ul>
-<li>Placeholders are for <strong>kit pieces</strong> — models placed from a <a href="../packs/">pack</a>. A model you drag straight from the
+<li>Placeholders are for <strong>kit pieces</strong>: models placed from a <a href="../packs/">pack</a>. A model you drag straight from the
   <a href="../explorer/">Explorer</a> still shows the loading toast while it downloads.</li>
 <li>Scenes saved before 1.19 don't record a piece's size, so their placeholders are 1 m boxes.</li>
-<li>An animated pack item (a door, a chest) can't be chosen in <strong>Replace model…</strong> — it travels as a file, not a reference.</li>
+<li>An animated pack item (a door, a chest) can't be chosen in <strong>Replace model…</strong> because it travels as a file, not a reference.</li>
 <li>In VR the headset controls the view, so opening a scene does not move you to its start view. <strong>Hold camera until
   loaded</strong> only pauses movement there.</li>
 </ul>
@@ -8000,7 +8000,7 @@ has loaded — see <a href="../physics/#start-simulation-on-load">Physics &amp; 
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    2026-11-03
+    2026-12-09
   </span>
 
     

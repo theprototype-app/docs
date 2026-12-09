@@ -18,7 +18,7 @@ Circles the connected object around its resting position on the horizontal plane
 | radius | 1 | 0–5 |
 | speed | 1 | −5 to 5 (negative reverses direction) |
 
-The object's base position is the orbit's center — move the object and the whole orbit moves with it.
+The object's base position is the orbit's center. Move the object and the whole orbit moves with it.
 
 ## Practical example
 

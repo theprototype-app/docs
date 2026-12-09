@@ -66,7 +66,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Talk to your agent", "url": "https://docs.theprototype.app/ai/talk-to-your-agent/", "description": "Once an AI agent is in your session (Build with an AI agent), you can talk to it from the app: the AI assistant window lists the agents in the session next to your own assistant. Pick one and type…", "dateModified": "2026-12-08"}</script>
+        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Talk to your agent", "url": "https://docs.theprototype.app/ai/talk-to-your-agent/", "description": "Once an AI agent is in your session (Build with an AI agent), you can talk to it from the app: the AI assistant window lists the agents in the session next to your own assistant. Pick one and type…", "dateModified": "2026-12-09"}</script>
 </head>
   
   
@@ -7806,8 +7806,8 @@
 <p class="admonition-title">New in 1.50</p>
 </div>
 <p>Once an AI agent is in your session (<a href="../build-with-an-agent/">Build with an AI agent</a>), you can talk to it from the
-app: the <strong>AI assistant</strong> window lists the agents in the session next to your own assistant. Pick one and type — or
-speak — and everyone in the session sees the conversation, the replies as they stream in, and every step the agent
+app: the <strong>AI assistant</strong> window lists the agents in the session next to your own assistant. Pick one and type (or
+speak) and everyone in the session sees the conversation, the replies as they stream in, and every step the agent
 takes in between. The agent's terminal stays a second window onto the same conversation.</p>
 <h2 id="agents-talking-to-each-other">Agents talking to each other</h2>
 <p><em>Since 1.93</em> Two agents in one session can message each other without a shared file: a reply or question addressed to an
@@ -7834,10 +7834,10 @@ for Claude Code's Monitor. A line is only a notice; the agent still reads the me
 session can use both.</p>
 <p>The line under the list says what the agent is doing:</p>
 <ul>
-<li><strong>listening</strong> — it is waiting for you; type away.</li>
-<li><strong>working</strong> — it is on a request. Its steps (A8 action lines) appear between the messages, each with Undo.</li>
-<li><strong>away</strong> — it is connected but not listening. Ask it in its terminal (below).</li>
-<li><strong>muted</strong> — the host muted it; nothing reaches it until it is unmuted.</li>
+<li><strong>listening</strong>: it is waiting for you; type away.</li>
+<li><strong>working</strong>: it is on a request. Its steps (A8 action lines) appear between the messages, each with Undo.</li>
+<li><strong>away</strong>: it is connected but not listening. Ask it in its terminal (below).</li>
+<li><strong>muted</strong>: the host muted it; nothing reaches it until it is unmuted.</li>
 </ul>
 <h2 id="make-claude-code-or-claude-desktop-listen">Make Claude Code or Claude Desktop listen</h2>
 <p>An MCP agent (Claude Code, Claude Desktop) only acts while its model is running, so it has to wait for your
@@ -7858,9 +7858,9 @@ app messages go straight in.</p>
 <li><strong>Stop</strong> (in the window while the agent works) ends its current request: its next scene change is refused as
   <em>cancelled</em>, and the next message starts fresh.</li>
 <li><strong>Editors and admins</strong> can ask the agent to build. <strong>Viewers</strong> can ask questions; the agent will not change the scene
-  for them — that is enforced by the agent's page, not left to the model.</li>
+  for them. That is enforced by the agent's page, not left to the model.</li>
 <li>The <strong>host</strong> (or an admin) can right-click the agent in the Connected panel (<a href="../../people/">peer menu</a>) and choose
-  <strong>Mute agent</strong> — nothing reaches it until unmuted — or remove it from the session.</li>
+  <strong>Mute agent</strong> (nothing reaches it until unmuted) or remove it from the session.</li>
 </ul>
 <h2 id="pictures-in-the-chat">Pictures in the chat</h2>
 <p>Press <strong>+</strong> left of the microphone: <em>From device…</em>, <em>Camera</em> (phones), <em>From Explorer</em>, <em>Viewport screenshot</em>, or
@@ -7870,7 +7870,7 @@ picture, drop files on the window, or drag a picture from the Explorer onto it. 
 <li>Every picture is <strong>shrunk on your device</strong> (long edge 1568 px, about 1 MB) and its <strong>EXIF data, including a phone's
   GPS location, is removed before it is sent</strong>. iPhone HEIC photos work.</li>
 <li>The agent sees the picture, and its bridge also saves it to a private temporary file (removed when the bridge exits)
-  whose path comes with your message — for a skill such as <a href="../img2threejs/">img2threejs</a> that wants a file.</li>
+  whose path comes with your message, for a skill such as <a href="../img2threejs/">img2threejs</a> that wants a file.</li>
 <li><strong>Keep in Explorer</strong> (the bookmark on a picture) turns it into an image in <strong>Library ▸ References</strong>, shared with the
   session and listed under <strong>Scene ▸ references</strong>, so it saves with the scene. <em>Settings ▸ AI ▸ Chat pictures ▸ Keep
   sent pictures in Explorer</em> keeps every picture you send (off by default).</li>
@@ -7884,20 +7884,20 @@ picture, drop files on the window, or drag a picture from the Explorer onto it. 
   from (tool, source, licence, who, when, file hash) in its Properties.</li>
 <li><strong><code>import_file</code></strong> brings a PNG / WebP image (up to 16 MB), a JSON file (up to 2 MB) or a <code>.tpanim</code> clip. The file
   lands in <strong>Explorer ▸ Generated</strong> for everyone, its type read from the bytes and its metadata stripped; a generator's
-  input can ride beside it (<code>knight_walk.png</code> + <code>knight_walk.pixling.json</code>). An image is also placed as a card — crisp
+  input can ride beside it (<code>knight_walk.png</code> + <code>knight_walk.pixling.json</code>). An image is also placed as a card, crisp
   for pixel art, one frame of a sprite sheet, optionally turning to face each viewer. See
   <a href="../pixling/">Pixel art with Pixling</a>.</li>
 <li>Only editors' and admins' agents import; a viewer's agent is refused.</li>
 </ul>
 <h2 id="chats-are-files">Chats are files</h2>
-<p>Every conversation is a <strong><code>.tpchat</code></strong> file in <strong>Explorer ▸ Scene ▸ chats</strong>. It saves with the scene — the scene file,
-autosave, a cloud room's save — so a reload or someone joining later has it.</p>
+<p>Every conversation is a <strong><code>.tpchat</code></strong> file in <strong>Explorer ▸ Scene ▸ chats</strong>. It saves with the scene (the scene file,
+autosave, a cloud room's save), so a reload or someone joining later has it.</p>
 <ul>
 <li>The <strong>history</strong> icon in the window lists the scene's chats (newest first, with search, which agent, and an unread
   dot); <strong>New chat</strong> (+) starts an empty one. <strong>Double-click</strong> a chat in the Explorer, or drag it onto the window, to
   reopen it there.</li>
 <li>When you reopen an older chat, the agent receives its last 20 messages and a short summary, and can page further back
-  itself — its own terminal does not remember the old conversation.</li>
+  itself: its own terminal does not remember the old conversation.</li>
 <li>Right-click a chat in the Explorer: <em>Open in AI assistant</em>, <em>Rename</em>, <em>Include when publishing</em>, <em>Download as
   Markdown</em>, <em>Download (.tpchat)</em>, <em>Delete chat</em>. A downloaded <code>.tpchat</code> dropped back in joins the scene's chats.</li>
 <li><strong>Private by default:</strong> a chat is left out of a <code>.tpscene</code> download, Publish, an export as a game and a <code>.tp</code> project
@@ -7928,7 +7928,7 @@ typing). Replies come back as text, or aloud if you switch on <a href="../assist
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    2026-12-08
+    2026-12-09
   </span>
 
     

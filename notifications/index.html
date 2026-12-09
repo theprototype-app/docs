@@ -66,7 +66,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Notifications & Notes", "url": "https://docs.theprototype.app/notifications/", "description": "The top-right cluster next to your avatar holds two history surfaces — the notification center and the scene-notes drawer — plus the tools for leaving notes on objects, chatting and pinging things…", "dateModified": "2026-11-22", "about": {"@type": "SoftwareApplication", "name": "ThePrototype", "softwareVersion": "1.65.0"}, "image": [{"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/notifications/undo-toast.webp", "caption": "A toast with Undo, after clearing the scene."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/notifications/note-card.webp", "caption": "Editing a note beside the notes drawer."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/notifications/note-thread.webp", "caption": "A note with a thread of replies."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/notifications/note-page-phone.webp", "caption": "A note as a page of the notes on a folded phone."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/notifications/chat-mentions.webp", "caption": "In the chat, a line that mentions you is ringed."}]}</script>
+        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Notifications & Notes", "url": "https://docs.theprototype.app/notifications/", "description": "The top-right cluster next to your avatar holds two history surfaces: the notification center and the scene-notes drawer, plus the tools for leaving notes on objects, chatting and pinging things…", "dateModified": "2026-12-09", "about": {"@type": "SoftwareApplication", "name": "ThePrototype", "softwareVersion": "1.65.0"}, "image": [{"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/notifications/undo-toast.webp", "caption": "A toast with Undo, after clearing the scene."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/notifications/note-card.webp", "caption": "Editing a note beside the notes drawer."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/notifications/note-thread.webp", "caption": "A note with a thread of replies."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/notifications/note-page-phone.webp", "caption": "A note as a page of the notes on a folded phone."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/notifications/chat-mentions.webp", "caption": "In the chat, a line that mentions you is ringed."}]}</script>
 </head>
   
   
@@ -7844,28 +7844,28 @@
 
 
 <h1 id="notifications-notes">Notifications &amp; Notes</h1>
-<p>The top-right cluster next to your avatar holds two history surfaces — the <strong>notification center</strong> and the <strong>scene-notes drawer</strong> — plus the tools for leaving notes on objects, chatting and pinging things for everyone to see.</p>
+<p>The top-right cluster next to your avatar holds two history surfaces: the <strong>notification center</strong> and the <strong>scene-notes drawer</strong>, plus the tools for leaving notes on objects, chatting and pinging things for everyone to see.</p>
 <h2 id="notification-center">Notification center</h2>
 <p>A <strong>bell</strong> button sits in the top-right chrome. Click it to open a dropdown listing recent notifications, newest first. When it's collapsed, a red badge shows the unread count (<code>9+</code> above nine).</p>
-<p>Every toast the app shows — connection events, simulation start/stop, imports, warnings — is recorded here with a relative timestamp (<em>just now</em>, <em>5m ago</em>, <em>2h ago</em>, <em>1d ago</em>), so a message you missed while it was on screen is never lost. The list keeps the most recent <strong>50</strong> entries and survives reloads. Opening the panel clears the unread badge; <strong>Clear all</strong> empties the history.</p>
+<p>Every toast the app shows (connection events, simulation start/stop, imports, warnings) is recorded here with a relative timestamp (<em>just now</em>, <em>5m ago</em>, <em>2h ago</em>, <em>1d ago</em>), so a message you missed while it was on screen is never lost. The list keeps the most recent <strong>50</strong> entries and survives reloads. Opening the panel clears the unread badge; <strong>Clear all</strong> empties the history.</p>
 <p>Since 1.30 a message that repeats is <strong>one entry with ×N</strong> and the latest time; click it to see each time it arrived.
-Since 1.32 reconnecting to the peer server says nothing at all — only a link that stays down for about a minute leaves
+Since 1.32 reconnecting to the peer server says nothing at all; only a link that stays down for about a minute leaves
 one entry here (see <a href="../connection/#the-status-dot">The status dot</a>).</p>
-<p>The center is a read-only log — connection requests are actioned from the toast itself (see below), not from here.</p>
+<p>The center is a read-only log. Connection requests are actioned from the toast itself (see below), not from here.</p>
 <h2 id="toasts">Toasts</h2>
-<p>Toasts pop up briefly for feedback — the outcome of something you did (<em>Saved</em>, <em>Copied</em>, <em>Exported…</em>). Since 1.32 a
+<p>Toasts pop up briefly for feedback: the outcome of something you did (<em>Saved</em>, <em>Copied</em>, <em>Exported…</em>). Since 1.32 a
 question that needs your decision, such as <em>Delete flow</em> or <em>Restore previous session?</em>, is a
 <a href="../interface/#dialogs">dialog</a> instead of a toast. Two things are worth knowing:</p>
 <ul>
 <li><strong>Ordinary toasts sit <em>below</em> modals</strong>, so an open Settings or Modules dialog is never blocked by a transient message.</li>
-<li><strong>Connection requests and approvals stay on top</strong> — a peer asking to join is always visible, even over a modal.</li>
+<li><strong>Connection requests and approvals stay on top</strong>: a peer asking to join is always visible, even over a modal.</li>
 </ul>
 <p>Plain messages auto-dismiss after a few seconds; ones with a button (like a connection request) linger longer. At most <strong>three</strong> toasts stack at once (four before 1.30); when more arrive, a <strong>+N more…</strong> button under the stack
-shows how many are hidden and opens them in the Connect drawer's <strong>Toasts</strong> tab — they are in the notification center
+shows how many are hidden and opens them in the Connect drawer's <strong>Toasts</strong> tab; they are in the notification center
 too.</p>
 <h3 id="undo-after-clear-delete-remove">Undo after Clear, Delete, Remove</h3>
 <p><strong>Clear scene</strong>, <strong>deleting the selection</strong>, <strong>removing a module</strong> and <strong>Reset all settings</strong> happen at once, and a
-toast offers <strong>Undo</strong> for about 8 seconds — a thin bar shows the time left. Undo puts back exactly what was there: for
+toast offers <strong>Undo</strong> for about 8 seconds; a thin bar shows the time left. Undo puts back exactly what was there: for
 everyone in the session (the scene and its objects), or on this device (modules, settings).</p>
 <figure>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../img/notifications/undo-toast.webp" data-desc-position="bottom"><img alt="The toast after clearing the scene: 3 objects cleared., with Undo, and the thin bar along its bottom draining for the time the offer lasts. 1: Undo." class="shot" height="82" loading="lazy" src="../img/notifications/undo-toast.webp" width="416"></a></p>
@@ -7880,7 +7880,7 @@ everyone in the session (the scene and its objects), or on this device (modules,
 </div>
 <p>After the 8 seconds, <kbd>Ctrl</kbd>+<kbd>Z</kbd> still undoes a delete; a <strong>Clear scene</strong> can no longer be undone.</p>
 <h2 id="scene-notes">Scene notes</h2>
-<p>Notes are little pinned comments you can attach to any object — feedback, TODOs, labels — and they're visible to everyone in the session.</p>
+<p>Notes are little pinned comments you can attach to any object (feedback, TODOs, labels) and they're visible to everyone in the session.</p>
 <h3 id="adding-a-note">Adding a note</h3>
 <p>Right-click an object ▸ <strong>Add note</strong>. The note is pinned <strong>exactly where you clicked</strong> on the object and follows it as it
 moves. The card that opens has:</p>
@@ -7906,7 +7906,7 @@ moves. The card that opens has:</p>
 <tbody>
 <tr>
 <td><strong>Name</strong></td>
-<td>optional — a short title shown in the drawer, on the card and in the marker's hover tip</td>
+<td>optional: a short title shown in the drawer, on the card and in the marker's hover tip</td>
 </tr>
 <tr>
 <td><strong>Description</strong></td>
@@ -7918,11 +7918,11 @@ moves. The card that opens has:</p>
 </tr>
 <tr>
 <td><strong>Pin shape</strong></td>
-<td>round, star or square — used by the pins in VR; on a desktop every note is a badge in its colour</td>
+<td>round, star or square (used by the pins in VR; on a desktop every note is a badge in its colour)</td>
 </tr>
 <tr>
 <td><strong>Label</strong></td>
-<td>a group name such as <em>mechanics</em> or <em>art</em> — suggestions come from the labels already in the scene; the drawer groups notes by it</td>
+<td>a group name such as <em>mechanics</em> or <em>art</em>; suggestions come from the labels already in the scene; the drawer groups notes by it</td>
 </tr>
 <tr>
 <td><strong>Camera ▸ Save camera view</strong></td>
@@ -7945,7 +7945,7 @@ moves. The card that opens has:</p>
 <p><strong>Save</strong> keeps it, <strong>Delete</strong> removes it. Notes replicate to every peer with your name attached.</p>
 <p><strong>Replies.</strong> An open note has a <strong>Reply</strong> box under it; replies show as a thread, each with its author and time, and
 you can delete your own reply (<strong>×</strong>). Adding, editing or deleting a note and replying are each one
-<kbd>Ctrl</kbd>+<kbd>Z</kbd> — and the undo reaches everyone in the session.</p>
+<kbd>Ctrl</kbd>+<kbd>Z</kbd>, and the undo reaches everyone in the session.</p>
 <figure>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../img/notifications/note-thread.webp" data-desc-position="bottom"><img alt="The note Is this door too narrow? with a thread of three replies from Mia and Alex, each with its author and time, the Reply box, then Delete, Follow and Edit. 1: the replies. 2: the Reply box." class="shot" height="299" loading="lazy" src="../img/notifications/note-thread.webp" width="396"></a></p>
 <figcaption>
@@ -7961,21 +7961,21 @@ you can delete your own reply (<strong>×</strong>). Adding, editing or deleting
 <p>Clicking a saved note's marker opens it to read: its text, label, author and date, with <strong>Delete</strong>, <strong>Follow</strong> (fly to
 the pin and keep following it) and <strong>Edit</strong>, which brings back the card above.</p>
 <p>Since 1.32 an open note has <strong>‹ ›</strong> in its header that step through <strong>all</strong> the scene's notes in pin order (wrapping
-round), with <em>n/N</em> showing where you are — on a computer and on a phone.</p>
+round), with <em>n/N</em> showing where you are, on a computer and on a phone.</p>
 <p><strong>Markers.</strong> On a desktop a note is a small badge beside its exact spot, joined to it by a thin leader line. A note that
 is behind something stays visible but faded, with a dashed leader. When several notes crowd together they merge into one
-badge with a count — click it and they spread out. In VR, note pins stay on their objects while you grab and move the
+badge with a count. Click it and they spread out. In VR, note pins stay on their objects while you grab and move the
 world.</p>
 <h3 id="the-scene-notes-drawer">The scene-notes drawer</h3>
 <p>The <strong>Notes</strong> button in the top-right chrome (just left of the bell) opens a right-docked drawer listing <strong>every note in the scene</strong>, grouped by <strong>label</strong>:</p>
 <ul>
-<li>Each group can be collapsed, and has <strong>‹ ›</strong> arrows to step through its notes one at a time — a review tour.</li>
+<li>Each group can be collapsed, and has <strong>‹ ›</strong> arrows to step through its notes one at a time, a review tour.</li>
 <li>Each row shows the note's name and text, which object it is on, and who wrote it. <strong>Click a row</strong> to fly to the note
   and open it; the pencil edits it and the bin deletes it.</li>
 <li>The eye button in the header <strong>shows or hides the note pins</strong> in the viewport (on your screen only).
 <strong>On a phone</strong> the notes are the <strong>Notes</strong> tab of the bottom dock (<strong>More ▸ Notes</strong>; see
 <a href="../interface/#the-dock-on-a-phone">The dock on a phone</a>), and the dock's grab bar resizes it. Opening a note shows it as a
-<strong>page of the Notes tab</strong>: its ‹ › step through the notes, and closing it — ✕, or swiping it down — returns to the list
+<strong>page of the Notes tab</strong>: its ‹ › step through the notes, and closing it (✕, or swiping it down) returns to the list
 exactly where you left it. The note page and the list share one height, and neither covers <strong>Play</strong>.</li>
 </ul>
 <figure>
@@ -7989,13 +7989,13 @@ exactly where you left it. The note page and the list share one height, and neit
 <li><strong>‹ ›</strong> step through all the scene's notes; closing the page returns to the list.</li>
 </ol>
 </div>
-<p><strong>Settings ▸ Controls ▸ Double-click to open notes</strong> makes a single click on a marker — and the ‹ › arrows — only fly the
+<p><strong>Settings ▸ Controls ▸ Double-click to open notes</strong> makes a single click on a marker (and the ‹ › arrows) only fly the
 camera to the note, with the card opening on a double click: handy for walking through a scene full of notes without a
 card in the way.</p>
 <p>If there are no notes yet, the drawer tells you to select an object and add one from its context menu.</p>
 <h3 id="info-points-for-visitors">Info points for visitors</h3>
 <p><em>New in 1.74.</em> A note can be an <strong>info point</strong>: a short text, with a picture if you like, for people who visit your
-scene in Play — a museum label, a stop on a tour, a hint in a level.</p>
+scene in Play: a museum label, a stop on a tour, a hint in a level.</p>
 <ol>
 <li>Write a note on any object as usual: name, text and, if you like, <strong>Save camera view</strong>.</li>
 <li>Switch on <strong>Show to visitors in Play</strong>.</li>
@@ -8020,14 +8020,14 @@ window. Since 1.65 the <a href="../ai/assistant/">AI assistant</a> is the window
 the other tab, the button switches to its tab; if its own tab is showing, the button closes the window. A dot on a tab
 means something new arrived there while you were on the other tab.</p>
 <ul>
-<li><strong>@mentions</strong> — type <code>@</code> and a name; <kbd>Tab</kbd> takes the first suggestion. The name shows in that person's
+<li><strong>@mentions</strong>: type <code>@</code> and a name; <kbd>Tab</kbd> takes the first suggestion. The name shows in that person's
   colour, a line that mentions <em>you</em> is ringed, and the chat button's badge turns to the accent colour.</li>
-<li><strong>Emoji shortcodes</strong> — <code>:tada:</code>, <code>:+1:</code>, <code>:fire:</code> … turn into emoji when you send. Type <code>:</code> and a few letters for
+<li><strong>Emoji shortcodes</strong>: <code>:tada:</code>, <code>:+1:</code>, <code>:fire:</code> … turn into emoji when you send. Type <code>:</code> and a few letters for
   suggestions (<kbd>Tab</kbd> picks one); unknown codes are left as typed.</li>
-<li><strong>Unread badge</strong> — the chat button counts the messages that arrived while the chat was closed.</li>
-<li><strong>History</strong> — someone who joins the session sees the conversation so far. A session saved in the
+<li><strong>Unread badge</strong>: the chat button counts the messages that arrived while the chat was closed.</li>
+<li><strong>History</strong>: someone who joins the session sees the conversation so far. A session saved in the
   <a href="../saving/#sessions-manager">Sessions manager</a> keeps its chat; an exported <code>.tpscene</code> never contains it.</li>
-<li><strong>Kept on this device</strong> (<em>1.65</em>) — the session chat is kept on this device per scene and comes back after a reload.
+<li><strong>Kept on this device</strong> (<em>1.65</em>): the session chat is kept on this device per scene and comes back after a reload.
   The clock button opens <strong>History</strong>, one list for both tabs: under <strong>People</strong>, the chat of each scene you have been
   in on this device, this scene's first (a past scene's chat opens read only; <strong>Back to live chat</strong> returns); under
   <strong>AI</strong>, the assistant's chats. Filter with <strong>All | People | AI</strong>, or search. Rows this device keeps can be removed
@@ -8046,15 +8046,15 @@ means something new arrived there while you were on the other tab.</p>
 </ol>
 </div>
 <h2 id="pinging">Pinging</h2>
-<p>A ping is a momentary "look here!" pulse everyone sees at once — great for pointing during a call.</p>
+<p>A ping is a momentary "look here!" pulse everyone sees at once, great for pointing during a call.</p>
 <ul>
 <li><strong><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+click</strong> anywhere in the scene to ping that exact spot. (Before 1.25 this was
   <kbd>Alt</kbd>+click, which now <a href="../controls/#inside-and-behind-water">cycles the selection</a>.)</li>
 <li>Right-click the viewport ▸ <strong>Ping here</strong>.</li>
-<li>Right-click an object ▸ <strong>Ping this object</strong> (or <strong>Ping selection</strong> for several) — this flashes a highlight box around the object as well as the pulse.</li>
+<li>Right-click an object ▸ <strong>Ping this object</strong> (or <strong>Ping selection</strong> for several). This flashes a highlight box around the object as well as the pulse.</li>
 <li>In VR, click the right thumbstick (or <strong>Tools ▸ Ping</strong> in the radial menu) to ping where you're pointing.</li>
 </ul>
-<p>Each ping carries a color and a chime. You can set your own <strong>ping color</strong> and <strong>ping sound</strong> (Ding, Chime, Pluck, Pop or Bell) so your pings are recognizably yours — profile menu ▸ <strong>Customize Character ▸ Ping</strong>, where <strong>Preview</strong> tries it out (see <a href="../avatars/">Your Character</a>); leaving the color blank uses your peer color. The chime is spatial when spatial voice is on — it sounds like it's coming from the pinged spot.</p>
+<p>Each ping carries a color and a chime. You can set your own <strong>ping color</strong> and <strong>ping sound</strong> (Ding, Chime, Pluck, Pop or Bell) so your pings are recognizably yours. Set them under profile menu ▸ <strong>Customize Character ▸ Ping</strong>, where <strong>Preview</strong> tries it out (see <a href="../avatars/">Your Character</a>); leaving the color blank uses your peer color. The chime is spatial when spatial voice is on. It sounds like it's coming from the pinged spot.</p>
 
 
 
@@ -8075,7 +8075,7 @@ means something new arrived there while you were on the other tab.</p>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    2026-11-22
+    2026-12-09
   </span>
 
     

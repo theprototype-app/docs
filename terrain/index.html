@@ -66,7 +66,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Terrain & Sculpting", "url": "https://docs.theprototype.app/terrain/", "description": "Add ground and shape it two ways: procedurally, by dialling in hills from a handful of numbers, and by hand, with a brush that raises, lowers, smooths and flattens. Every edit replicates to your…", "dateModified": "2026-11-24", "about": {"@type": "SoftwareApplication", "name": "ThePrototype", "softwareVersion": "1.71.0"}, "image": [{"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/terrain/paint-layer.webp", "caption": "A painted layer on a terrain."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/terrain/inspector-paint.webp", "caption": "Properties of a terrain with its Terrain paint section."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/terrain/scatter-toolbox.webp", "caption": "The Scatter brush in the Sculpt toolbox."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/terrain/scatter-collider.webp", "caption": "Properties ▸ Scatter."}]}</script>
+        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Terrain & Sculpting", "url": "https://docs.theprototype.app/terrain/", "description": "Add ground and shape it two ways: procedurally, by dialling in hills from a handful of numbers, and by hand, with a brush that raises, lowers, smooths and flattens. Every edit replicates to your…", "dateModified": "2026-12-09", "about": {"@type": "SoftwareApplication", "name": "ThePrototype", "softwareVersion": "1.71.0"}, "image": [{"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/terrain/paint-layer.webp", "caption": "A painted layer on a terrain."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/terrain/inspector-paint.webp", "caption": "Properties of a terrain with its Terrain paint section."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/terrain/scatter-toolbox.webp", "caption": "The Scatter brush in the Sculpt toolbox."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/terrain/scatter-collider.webp", "caption": "Properties ▸ Scatter."}]}</script>
 </head>
   
   
@@ -7931,10 +7931,10 @@
 <p>Add ground and shape it two ways: <strong>procedurally</strong>, by dialling in hills from a handful of numbers, and <strong>by hand</strong>, with a brush that raises, lowers, smooths and flattens. Every edit replicates to your peers.</p>
 <h2 id="adding-terrain">Adding terrain</h2>
 <p>Right-click the viewport ▸ <strong>Add ▸ Ground ▸ Terrain</strong> (or the Add menu, <kbd>Shift</kbd>+<kbd>A</kbd>). This drops a flat <strong>24 m × 24 m plane</strong> at the point you click, subdivided into a 48×48 grid and tinted a soft sage green.</p>
-<p>The 48-segment resolution is deliberate: it's the densest grid that still fits the limit for streaming edited geometry, so a fully sculpted terrain always replicates cleanly. For bigger worlds, <strong>tile</strong> several terrains rather than asking for one huge one — see <a href="#bigger-worlds">Bigger worlds</a> below.</p>
+<p>The 48-segment resolution is deliberate: it's the densest grid that still fits the limit for streaming edited geometry, so a fully sculpted terrain always replicates cleanly. For bigger worlds, <strong>tile</strong> several terrains rather than asking for one huge one. See <a href="#bigger-worlds">Bigger worlds</a> below.</p>
 <p>Terrain is a normal scene object: it selects, transforms and replicates like anything else.</p>
 <h2 id="procedural-hills">Procedural hills</h2>
-<p>A fresh terrain starts flat, and its shape is <strong>parametric</strong> — select it and open Properties ▸ <strong>Geometry</strong>:</p>
+<p>A fresh terrain starts flat, and its shape is <strong>parametric</strong>. Select it and open Properties ▸ <strong>Geometry</strong>:</p>
 <table>
 <thead>
 <tr>
@@ -7957,7 +7957,7 @@
 </tr>
 <tr>
 <td><strong>Height</strong></td>
-<td>How tall the hills are. <strong>0 is flat</strong> — the starting state</td>
+<td>How tall the hills are. <strong>0 is flat</strong>, the starting state</td>
 </tr>
 <tr>
 <td><strong>Detail</strong></td>
@@ -7969,7 +7969,7 @@
 </tr>
 <tr>
 <td><strong>Ridged</strong></td>
-<td>Turns smooth hills into creased ridges — mountainous rather than rolling</td>
+<td>Turns smooth hills into creased ridges, mountainous rather than rolling</td>
 </tr>
 <tr>
 <td><strong>Warp</strong></td>
@@ -7981,18 +7981,18 @@
 </tr>
 <tr>
 <td><strong>Tile X / Tile Z</strong></td>
-<td>Which part of the landscape this tile shows — see below</td>
+<td>Which part of the landscape this tile shows. See below</td>
 </tr>
 </tbody>
 </table>
 <p>Set <strong>Height</strong> above zero and hills appear. Every row is live: scrub <strong>Seed</strong> to shop for a landscape, then raise <strong>Octaves</strong> for detail.</p>
 <div class="admonition note">
 <p class="admonition-title">Why the numbers, not the mesh</p>
-<p>Only these ~11 numbers travel to your peers, and only they are stored in a saved scene — everyone rebuilds the same hills from the same values. It also means a terrain stays fully re-shapeable: change the seed a month later and the landscape re-rolls.</p>
+<p>Only these ~11 numbers travel to your peers, and only they are stored in a saved scene, so everyone rebuilds the same hills from the same values. It also means a terrain stays fully re-shapeable: change the seed a month later and the landscape re-rolls.</p>
 </div>
 <h3 id="bigger-worlds">Bigger worlds</h3>
 <p>Use several tiles with the <strong>same Seed</strong> and different <strong>Tile X / Tile Z</strong>, offset by exactly one <strong>Size</strong> each. All tiles then sample one continuous landscape, so their edges meet seamlessly.</p>
-<p>Use those two rows — never a <em>move</em> — to choose which part of the landscape a tile shows. Dragging a tile with the gizmo slides its mesh but not the landscape it was cut from, so the join stops matching.</p>
+<p>Use those two rows (never a <em>move</em>) to choose which part of the landscape a tile shows. Dragging a tile with the gizmo slides its mesh but not the landscape it was cut from, so the join stops matching.</p>
 <p>Four tiles of a 24 m world:</p>
 <table>
 <thead>
@@ -8025,11 +8025,11 @@
 </tr>
 </tbody>
 </table>
-<p>(Place each tile in the scene as usual — the offsets only decide which slice of the landscape it draws.)</p>
+<p>(Place each tile in the scene as usual. The offsets only decide which slice of the landscape it draws.)</p>
 <h3 id="edges-making-a-ring-of-mountains">Edges: making a ring of mountains</h3>
-<p><strong>Edges ▸ bowl</strong> raises each tile toward its rim, so a grid of bowl tiles gives a basin ringed by high ground — the classic arena. <strong>island</strong> does the opposite for a single tile meant to sit in water or void.</p>
+<p><strong>Edges ▸ bowl</strong> raises each tile toward its rim, so a grid of bowl tiles gives a basin ringed by high ground, the classic arena. <strong>island</strong> does the opposite for a single tile meant to sit in water or void.</p>
 <h2 id="sculpting-by-hand">Sculpting by hand</h2>
-<p>Right-click the terrain ▸ <strong>Sculpt terrain</strong>. This selects the object (which locks it so peers can't edit it at the same time) and opens the <strong>Sculpt toolbar</strong> — a floating tool palette you can drag anywhere.</p>
+<p>Right-click the terrain ▸ <strong>Sculpt terrain</strong>. This selects the object (which locks it so peers can't edit it at the same time) and opens the <strong>Sculpt toolbar</strong>, a floating tool palette you can drag anywhere.</p>
 <p>Drag on the terrain surface to sculpt. A ring cursor follows your pointer, hugging the surface, to show the brush footprint.</p>
 <h3 id="the-sculpt-toolbar">The Sculpt toolbar</h3>
 <table>
@@ -8050,7 +8050,7 @@
 </tr>
 <tr>
 <td><strong>Smooth</strong></td>
-<td>Relaxes bumps toward the local average — softens what you've made.</td>
+<td>Relaxes bumps toward the local average. It softens what you've made.</td>
 </tr>
 <tr>
 <td><strong>▭ Flatten</strong></td>
@@ -8070,14 +8070,14 @@
 </tr>
 </tbody>
 </table>
-<p>Each brush stroke — from pressing down to lifting the pointer — is <strong>one undo step</strong> (<kbd>Ctrl</kbd>+<kbd>Z</kbd>). While you drag, peers see a live preview several times a second; when you release, the final shape is committed and synced.</p>
+<p>Each brush stroke (from pressing down to lifting the pointer) is <strong>one undo step</strong> (<kbd>Ctrl</kbd>+<kbd>Z</kbd>). While you drag, peers see a live preview several times a second; when you release, the final shape is committed and synced.</p>
 <p>Since 1.28 you can sculpt terrain from a VR headset too: radial menu ▸ <strong>Add ▸ Terrain</strong>, or select a terrain and
-pick <strong>Selected ▸ Sculpt terrain</strong> — see <a href="../vr/#sculpting-terrain-in-vr">Sculpting terrain in VR</a>.</p>
+pick <strong>Selected ▸ Sculpt terrain</strong>. See <a href="../vr/#sculpting-terrain-in-vr">Sculpting terrain in VR</a>.</p>
 <h3 id="sculpting-any-mesh">Sculpting any mesh</h3>
-<p>The same brush works on <strong>any</strong> mesh, not just terrain: right-click an object ▸ <strong>Sculpt mesh</strong>. The difference is which way the brush pushes — on terrain it moves the surface straight up and down, on a mesh it moves along the surface's own normals, so you can bulge and dent a shape from any angle. <strong>Flatten</strong> pulls toward the plane you first touched and <strong>Smooth</strong> relaxes the surface toward its local average, exactly as on terrain.</p>
+<p>The same brush works on <strong>any</strong> mesh, not just terrain: right-click an object ▸ <strong>Sculpt mesh</strong>. The difference is which way the brush pushes: on terrain it moves the surface straight up and down, on a mesh it moves along the surface's own normals, so you can bulge and dent a shape from any angle. <strong>Flatten</strong> pulls toward the plane you first touched and <strong>Smooth</strong> relaxes the surface toward its local average, exactly as on terrain.</p>
 <div class="admonition note">
 <p class="admonition-title">Under the hood</p>
-<p>Sculpting only moves the surface up and down, never sideways, so the grid stays watertight and normals are re-smoothed after every edit — no faceted seams. The result travels to peers as a geometry snapshot on the same channel used by mesh editing.</p>
+<p>Sculpting only moves the surface up and down, never sideways, so the grid stays watertight and normals are re-smoothed after every edit, with no faceted seams. The result travels to peers as a geometry snapshot on the same channel used by mesh editing.</p>
 </div>
 <h2 id="painting-layers">Painting layers</h2>
 <p>Since 1.38 a Terrain can be <strong>painted with four texture layers</strong>. Select it ▸ right-click ▸ <strong>Sculpt terrain</strong> (or
@@ -8119,8 +8119,8 @@ Inspector ▸ <strong>Terrain paint ▸ Paint…</strong>) and pick the <strong>
 </ol>
 </div>
 <h2 id="scatter">Scatter</h2>
-<p>The <strong>Scatter</strong> brush paints instances of a primitive, a Library model, a pack item or a prefab's look — trees, rocks,
-grass tufts — onto the terrain. Since 1.43 a set can also <strong>fill</strong> the terrain by count or density with slope, height
+<p>The <strong>Scatter</strong> brush paints instances of a primitive, a Library model, a pack item or a prefab's look (trees, rocks,
+grass tufts) onto the terrain. Since 1.43 a set can also <strong>fill</strong> the terrain by count or density with slope, height
 and painted-layer masks, mix several models, and be edited instance by instance: see <a href="../scatter/">Scatter</a>, which also
 covers scatter on any other object.</p>
 <figure>
@@ -8152,7 +8152,7 @@ covers scatter on any other object.</p>
 </tr>
 <tr>
 <td><strong>Density</strong></td>
-<td>Instances per m² — painting over a patch fills it up to that density and never past it.</td>
+<td>Instances per m². Painting over a patch fills it up to that density and never past it.</td>
 </tr>
 <tr>
 <td><strong>Scale min – max</strong></td>
@@ -8168,22 +8168,22 @@ covers scatter on any other object.</p>
 </tr>
 </tbody>
 </table>
-<p>Instances follow the ground — sculpting the terrain later moves them with it. Inspector ▸ <strong>Scatter</strong> lists each
+<p>Instances follow the ground. Sculpting the terrain later moves them with it. Inspector ▸ <strong>Scatter</strong> lists each
 scattered model with its count, an Align toggle and <strong>Remove</strong>, plus the Fill, mix, Tint and Sink rows
 (<a href="../scatter/">Scatter</a>). Scatter is counted by
 <a href="../performance/#judge-for-will-it-fit-on-a-quest">Judge for</a> (the budget percent in the Preview pill) on the terrain's row, and a dense model (300
-triangles or more) switches to lighter <a href="../lod/">levels of detail</a> with distance — instances far away draw fewer
+triangles or more) switches to lighter <a href="../lod/">levels of detail</a> with distance. Instances far away draw fewer
 triangles.</p>
 <div class="admonition note">
 <p class="admonition-title">Limits</p>
 <p>Up to 8,000 instances and 8 scattered models per terrain. For a Quest, keep it near 2,000 instances of a low-poly
-model (≤ 150 triangles each): each scattered model is one draw call (a dense one, a few — it is drawn in patches so
+model (≤ 150 triangles each): each scattered model is one draw call (a dense one, a few, because it is drawn in patches so
 its levels of detail can switch), plus one per shadow-casting light; far instances
 <a href="../scatter/#distant-scatter-each-device">thin out per device</a>. Instances are solid only when their model has a
 <a href="#scatter-collider">Collider</a>. Older versions open a painted or scattered terrain as the plain terrain.</p>
 </div>
 <h3 id="scatter-collider">Scatter ▸ Collider</h3>
-<p><em>New in 1.39.</em> A scattered model — a rock, a tree trunk, a primitive — can be <strong>solid</strong> in a simulation. Each scattered
+<p><em>New in 1.39.</em> A scattered model (a rock, a tree trunk, a primitive) can be <strong>solid</strong> in a simulation. Each scattered
 model has a <strong>Collider</strong>:</p>
 <table>
 <thead>
@@ -8195,7 +8195,7 @@ model has a <strong>Collider</strong>:</p>
 <tbody>
 <tr>
 <td><strong>None</strong> (the default)</td>
-<td>No collider — the instances are scenery you pass through.</td>
+<td>No collider. The instances are scenery you pass through.</td>
 </tr>
 <tr>
 <td><strong>Box</strong></td>
@@ -8207,12 +8207,12 @@ model has a <strong>Collider</strong>:</p>
 </tr>
 <tr>
 <td><strong>Mesh hull</strong></td>
-<td>The model's convex hull — the closest fit for a rock (a flat model falls back to its box).</td>
+<td>The model's convex hull, the closest fit for a rock (a flat model falls back to its box).</td>
 </tr>
 </tbody>
 </table>
 <p><strong>Where:</strong> select the terrain ▸ Properties ▸ <strong>Scatter</strong> ▸ the model's row ▸ <strong>Collider</strong>. The Sculpt toolbox's
-Scatter brush has a <strong>Collider</strong> pick too: it is what a <em>newly</em> scattered model starts with — painting more rocks into
+Scatter brush has a <strong>Collider</strong> pick too: it is what a <em>newly</em> scattered model starts with. Painting more rocks into
 an existing set never changes that set's collider.</p>
 <figure>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../img/terrain/scatter-collider.webp" data-desc-position="bottom"><img alt="Properties ▸ Scatter on a terrain with two models: the Dodecahedron rocks with Collider set to Mesh hull, and the cones left at None, with the instance total and the Scatter… button under them." class="shot" height="478" loading="lazy" src="../img/terrain/scatter-collider.webp" width="303"></a></p>
@@ -8221,12 +8221,12 @@ an existing set never changes that set's collider.</p>
 </figcaption>
 </figure>
 <ul>
-<li>While a <a href="../physics/">simulation</a> runs, every instance of that model is a <strong>static</strong> collider — a thrown ball bounces
+<li>While a <a href="../physics/">simulation</a> runs, every instance of that model is a <strong>static</strong> collider, so a thrown ball bounces
   off the rocks and stops on top of one. The colliders follow each instance's position, rotation, scale and <em>Align to
   slope</em> tilt, and the terrain's own transform; a terrain moving mid-run does not drag them along.</li>
 <li>The choice is part of the scene: saved, one undo step per change, and <strong>every player</strong> gets the same colliders,
   whoever runs the simulation.</li>
-<li>A hit on a scattered rock counts as a hit on the terrain — <a href="../nodes/onimpact/">On Impact</a> and friends name the
+<li>A hit on a scattered rock counts as a hit on the terrain: <a href="../nodes/onimpact/">On Impact</a> and friends name the
   terrain.</li>
 </ul>
 <div class="admonition tip">
@@ -8235,7 +8235,7 @@ an existing set never changes that set's collider.</p>
 Give colliders to the rocks and trunks a player can actually touch, not to grass.</p>
 </div>
 <h2 id="hand-edits-lock-the-parametric-rows">Hand edits lock the parametric rows</h2>
-<p>The moment you sculpt a terrain — or carve a road into it, or edit it in mesh mode — the Geometry rows <strong>lock</strong>, and the panel says so.</p>
+<p>The moment you sculpt a terrain (or carve a road into it, or edit it in mesh mode), the Geometry rows <strong>lock</strong>, and the panel says so.</p>
 <p>That's deliberate. Those rows rebuild the terrain from its numbers, which would throw the hand work away, and nudging a seed by accident should not cost you an afternoon of sculpting.</p>
 <p>When you <em>do</em> want the parametric shape back, press <strong>Regenerate (discards the sculpt)</strong> and confirm. The rows return and the ground goes back to what the numbers say.</p>
 <div class="admonition warning">
@@ -8247,10 +8247,10 @@ Give colliders to the rocks and trunks a player can actually touch, not to grass
 <h2 id="sculpting-vs-mesh-editing">Sculpting vs. mesh editing</h2>
 <p>Sculpting is its own mode, separate from the vertex/edge/face <strong>mesh edit</strong> mode (<kbd>Tab</kbd>):</p>
 <ul>
-<li><strong>Sculpt</strong> is brush-based and reached from the <em>Sculpt terrain</em> / <em>Sculpt mesh</em> menu entry — for organic shaping, where you don't care which vertex is which.</li>
+<li><strong>Sculpt</strong> is brush-based and reached from the <em>Sculpt terrain</em> / <em>Sculpt mesh</em> menu entry, for organic shaping, where you don't care which vertex is which.</li>
 <li><strong><a href="../mesh-editing/">Mesh edit</a></strong> is precise: it selects and moves individual vertices, edges and faces, and it's where extrude, bevel, knife and the loop tools live.</li>
 </ul>
-<p>They never overlap — entering one doesn't affect the other. Sculpting never changes the number of vertices, so shape a mesh first and sculpt it after.</p>
+<p>They never overlap. Entering one doesn't affect the other. Sculpting never changes the number of vertices, so shape a mesh first and sculpt it after.</p>
 <div class="admonition note">
 <p class="admonition-title">In a headset</p>
 <p>Terrain sculpting works in VR too (since 1.28): see <a href="../vr/#sculpting-terrain-in-vr">Sculpting terrain in VR</a>.
@@ -8276,7 +8276,7 @@ Sculpting any other mesh is a desktop feature.</p>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    2026-11-24
+    2026-12-09
   </span>
 
     

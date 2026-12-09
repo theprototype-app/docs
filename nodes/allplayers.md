@@ -1,16 +1,16 @@
 # All Players
 
-Fires a pulse once **every player in Play** answers yes to a condition — the group gate that
+Fires a pulse once **every player in Play** answers yes to a condition: the group gate that
 makes sure nobody is left behind ("everyone is at the portal", "everyone has three laps").
 
-**Output:** event — wire it into a [Travel to scene](https://docs.theprototype.app/nodes/travel.md) node's trigger,
+**Output:** event. Wire it into a [Travel to scene](https://docs.theprototype.app/nodes/travel.md) node's trigger,
 a [Set Game State](https://docs.theprototype.app/nodes/setgamestate.md), or anything else a pulse drives
 
 ## Inputs
 
 | Handle | Type | Meaning |
 |---|---|---|
-| condition | boolean | each player answers for themselves — a [Compare](https://docs.theprototype.app/nodes/compare.md), a [Latch](https://docs.theprototype.app/nodes/latch.md), anything true/false |
+| condition | boolean | each player answers for themselves: a [Compare](https://docs.theprototype.app/nodes/compare.md), a [Latch](https://docs.theprototype.app/nodes/latch.md), anything true/false |
 
 Unwired, the answer is no, and the node never fires.
 

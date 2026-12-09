@@ -1,6 +1,6 @@
 # Wind Sway
 
-Bends the connected object in the wind — plants and grass from their roots, a flag from its pole — in gusts. A shader effect: the object's position, physics and picking keep their rest pose. It adds to other shader effects ([Body Wave](https://docs.theprototype.app/nodes/bodywave.md), [Jiggle](https://docs.theprototype.app/nodes/jiggle.md), Flowing Water) on the same object instead of replacing them.
+Bends the connected object in the wind (plants and grass from their roots, a flag from its pole) in gusts. A shader effect: the object's position, physics and picking keep their rest pose. It adds to other shader effects ([Body Wave](https://docs.theprototype.app/nodes/bodywave.md), [Jiggle](https://docs.theprototype.app/nodes/jiggle.md), Flowing Water) on the same object instead of replacing them.
 
 *Since 1.64.*
 

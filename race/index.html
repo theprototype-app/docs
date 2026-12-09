@@ -66,7 +66,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Race", "url": "https://docs.theprototype.app/race/", "description": "A racing game for up to four players: a circuit in a valley of mountains, four cars, three laps. The first driver across the line after every lap wins; everyone else gets 30 seconds to finish. It…", "dateModified": "2026-11-03", "about": {"@type": "SoftwareApplication", "name": "ThePrototype", "softwareVersion": "1.71.0"}, "image": [{"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/race/menu.webp", "caption": "The Race start screen."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/race/start.webp", "caption": "Lap 1 of 3: the countdown has just ended."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/race/phone-pedals.webp", "caption": "Race on a phone."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/race/vr-seat.webp", "caption": "The view from the driver's seat in a headset."}]}</script>
+        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Race", "url": "https://docs.theprototype.app/race/", "description": "A racing game for up to four players: a circuit in a valley of mountains, four cars, three laps. The first driver across the line after every lap wins; everyone else gets 30 seconds to finish. It…", "dateModified": "2026-12-09", "about": {"@type": "SoftwareApplication", "name": "ThePrototype", "softwareVersion": "1.71.0"}, "image": [{"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/race/menu.webp", "caption": "The Race start screen."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/race/start.webp", "caption": "Lap 1 of 3: the countdown has just ended."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/race/phone-pedals.webp", "caption": "Race on a phone."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/race/vr-seat.webp", "caption": "The view from the driver's seat in a headset."}]}</script>
 </head>
   
   
@@ -7750,7 +7750,7 @@
 <h1 id="race">Race</h1>
 <p>A racing game for up to four players: a circuit in a valley of mountains, four cars, three laps. The first driver
 across the line after every lap wins; everyone else gets 30 seconds to finish. It works with one player too.</p>
-<p><strong>Templates ▸ Games ▸ Race.</strong> Race is built into the app — it needs no module.</p>
+<p><strong>Templates ▸ Games ▸ Race.</strong> Race is built into the app, so it needs no module.</p>
 <figure>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../img/race/menu.webp" data-desc-position="bottom"><img alt="The Race start screen over the start line: the title RACE, click a car to take the wheel then Start, 3 laps, the Start button, the keys W / S drive, A / D steer, R back on the road, and In the car — press Start. 1: the Start button. 2: the line that says you are in a car." class="shot fade-t fade-b" height="440" loading="lazy" src="../img/race/menu.webp" width="640"></a></p>
 <figcaption>
@@ -7835,8 +7835,8 @@ progress along the road, not the line alone.</p>
 the <strong>left stick</strong> drives and steers. Walking, snap turn and teleport are off while you drive. When the race ends (or
 you leave Interact) you step out beside the driver's door.</p>
 <p>The game's comfort vignette (<strong>Game settings ▸ Comfort</strong>) also applies while driving.</p>
-<p><strong>Shadows in the headset</strong> (1.37). Race keeps its sun's shadows in VR: one sun casts (the scene's own — the sky
-preset's sun stops casting), and its shadow covers the 45 m around you instead of the whole valley — sharper shadows
+<p><strong>Shadows in the headset</strong> (1.37). Race keeps its sun's shadows in VR: one sun casts (the scene's own; the sky
+preset's sun stops casting), and its shadow covers the 45 m around you instead of the whole valley, so sharper shadows
 near you, none far away. That brings the start line from 142 to 89 draw calls and from 306k to 153k triangles, inside
 the Quest budget. If the headset cannot hold its frame rate, <a href="../performance/#the-quality-governor">adaptive quality</a>
 still turns shadows off.</p>
@@ -7847,13 +7847,13 @@ still turns shadows off.</p>
 </figcaption>
 </figure>
 <h2 id="make-it-yours">Make it yours</h2>
-<p>Everything the race runs on is on the <strong>Main graph</strong> (node editor, <kbd>N</kbd> — see <a href="../main-graph/">Main graph</a>):</p>
+<p>Everything the race runs on is on the <strong>Main graph</strong> (node editor, <kbd>N</kbd>; see <a href="../main-graph/">Main graph</a>):</p>
 <ul>
 <li><strong>Race rules</strong> node: laps, countdown seconds, top speed, acceleration, braking, turn rate and grip. Change a number and
   the next race uses it.</li>
 <li><strong>The road is a spline</strong> (<code>Race road</code>): move its points with the <a href="../splines/">spline tool</a> and the starting grid, the
   lap counting and the "back on the road" reset all follow. There are no gates to re-place.</li>
-<li><strong>Finish line</strong> is a sensor: its <strong>On Enter</strong> node beeps; wire it to anything — particles, a sound.</li>
+<li><strong>Finish line</strong> is a sensor: its <strong>On Enter</strong> node beeps; wire it to anything: particles, a sound.</li>
 <li><strong>Race info</strong> nodes feed the HUD texts (lap, clock, lap clock, position, best, countdown, status, standings, result);
   the <strong>Leaderboard</strong> node shows the laps on the results screen.</li>
 <li>The mountains are one parametric <a href="../terrain/">Terrain</a> (Inspector ▸ Geometry: seed, height, detail…), painted grass,
@@ -7885,7 +7885,7 @@ still turns shadows off.</p>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    2026-11-03
+    2026-12-09
   </span>
 
     

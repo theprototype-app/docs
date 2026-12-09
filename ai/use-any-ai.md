@@ -22,7 +22,7 @@ for everyone in your session and can be undone, like your own edits.
 What every app needs:
 
 - a theprototype account, signed in on theprototype.app;
-- a theprototype tab that **stays open and in front** while the app works — the tools run there;
+- a theprototype tab that **stays open and in front** while the app works, because the tools run there;
 - **AI building** switched on in that tab: the switch at the top of the AI window (the same control is the
   **Connect AI** button in **Settings ▸ AI ▸ AI apps that work in your scene**). It works for every app you allowed:
   the window then reads, for example, **On in this tab · ChatGPT is connected**, and the top-bar chip
@@ -144,10 +144,10 @@ one and ends this tab's link. **Settings ▸ Account ▸ Connected apps** leads 
 The app's own assistant, voice typing and Generate 3D model run with **your** key or server, set up in
 **Settings ▸ AI ▸ AI inside the app (your key)**:
 
-- **Chat providers**: Grok, Gemini or any OpenAI-compatible server — see [Providers](https://docs.theprototype.app/ai/providers.md)
+- **Chat providers**: Grok, Gemini or any OpenAI-compatible server (see [Providers](https://docs.theprototype.app/ai/providers.md))
   and [Local & small models](https://docs.theprototype.app/ai/local-models.md);
 - **Voice typing**: a speech-to-text server for the assistant's mic;
-- **Mesh providers**: Meshy or a self-hosted ComfyUI — see [3D generation](https://docs.theprototype.app/ai/generation.md).
+- **Mesh providers**: Meshy or a self-hosted ComfyUI (see [3D generation](https://docs.theprototype.app/ai/generation.md)).
 
 Keys are stored in this browser only and sent only to the provider you set up.
 

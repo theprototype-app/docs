@@ -1,6 +1,6 @@
 # AI Providers
 
-The assistant needs a model to talk to. You supply one — a hosted provider like Grok or
+The assistant needs a model to talk to. You supply one: a hosted provider like Grok or
 Gemini, or your own self-hosted endpoint. Configure it once in **Settings ▸ AI**.
 
 Most providers speak the **OpenAI chat-completions** dialect. **Anthropic (Claude)** has its own preset, which
@@ -9,7 +9,7 @@ talks to the Anthropic API (*since 1.97*).
 ## Adding a provider
 
 1. Open **Settings ▸ AI** and click **Add chat provider**.
-2. Pick a preset — it fills in the base URL and a default model:
+2. Pick a preset; it fills in the base URL and a default model:
 
     | Preset | Base URL | Notes |
     |---|---|---|
@@ -23,11 +23,11 @@ talks to the Anthropic API (*since 1.97*).
    and says what is wrong (see Troubleshooting below).
 5. Select the provider (the radio button) to make it active.
 
-**Signed in on theprototype.app?** The cloud plugin may add a **hosted** provider row for you — no key, URL or model to
+**Signed in on theprototype.app?** The cloud plugin may add a **hosted** provider row for you, with no key, URL or model to
 type. It is experimental and appears only while the hosted hardware is reachable. A provider you configured yourself
 always stays the selected one; the hosted row sits beside it for you to switch to.
 
-You can keep several providers side by side — for example Grok plus two self-hosted boxes —
+You can keep several providers side by side (for example Grok plus two self-hosted boxes)
 and switch the active one from the assistant window or Settings.
 
 ## Anthropic (Claude)
@@ -66,10 +66,10 @@ or **Full**.
 Point the **Custom** preset at your server's OpenAI-compatible base (the URL that ends in
 `/v1`), set the model id to whatever your server serves, and add a bearer token if it
 requires one. An address typed without `https://`, or pasted with `/chat/completions` on the end, is fixed up for
-you — **Will call …** under the field shows the exact address the app will use.
+you. **Will call …** under the field shows the exact address the app will use.
 
 !!! warning "Allow browser origins (CORS)"
-    The app runs entirely in your browser and calls the endpoint directly — there is no
+    The app runs entirely in your browser and calls the endpoint directly, with no
     backend proxy. A self-hosted server must therefore send permissive CORS headers, or
     the browser blocks the request. For vLLM, start it with:
 
@@ -96,13 +96,13 @@ you — **Will call …** under the field shows the exact address the app will u
 |---|---|
 | **Invalid API key or unauthorized** | Wrong or expired key (HTTP 401/403). |
 | **Rate limited** | Too many requests / quota exhausted (HTTP 429). |
-| **Endpoint not found** | The base URL is wrong (HTTP 404) — check the `/v1` path. |
-| **The server answered, but does not allow this site (CORS)** | The server is up but blocks the browser — see the CORS note above (the message names the setting for vLLM / Ollama / LM Studio). |
-| **Could not reach …** | Wrong address or port, the server is down, or (self-signed HTTPS) the browser does not trust its certificate yet — open `<base URL>/models` in a new tab, accept it, then test again. |
+| **Endpoint not found** | The base URL is wrong (HTTP 404). Check the `/v1` path. |
+| **The server answered, but does not allow this site (CORS)** | The server is up but blocks the browser. See the CORS note above (the message names the setting for vLLM / Ollama / LM Studio). |
+| **Could not reach …** | Wrong address or port, the server is down, or (self-signed HTTPS) the browser does not trust its certificate yet. Open `<base URL>/models` in a new tab, accept it, then test again. |
 | **The browser blocks an http:// address on this https page** | Use `https://`, or `http://127.0.0.1` for a server on this computer. |
 | **No answer … within 10 s** | The server is slow or unreachable. |
 | **Key rejected** | The provider refused the key (also Google's `API_KEY_INVALID`). |
-| **Unknown model** | Use an id from the model list — on vLLM it is the `--served-model-name` value. |
+| **Unknown model** | Use an id from the model list. On vLLM it is the `--served-model-name` value. |
 | **The server is not set up for tool calls** | Start vLLM with `--enable-auto-tool-choice --tool-call-parser <parser>` (Qwen3: `qwen3_xml`; many others: `hermes`). |
 | **The conversation is longer than the model's context** | Start a new chat, or raise `--max-model-len` on the server. |
-| **Provider server error** | The provider returned a 5xx — try again later. |
+| **Provider server error** | The provider returned a 5xx. Try again later. |

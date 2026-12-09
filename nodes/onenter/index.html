@@ -66,7 +66,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "On Enter", "url": "https://docs.theprototype.app/nodes/onenter/", "description": "Fires a pulse when something enters a trigger volume — the checkpoint, doorway and pressure-plate node. The player counts too: whoever walks in, on any peer, fires it.", "dateModified": "2026-11-10"}</script>
+        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "On Enter", "url": "https://docs.theprototype.app/nodes/onenter/", "description": "Fires a pulse when something enters a trigger volume: the checkpoint, doorway and pressure-plate node. The player counts too: whoever walks in, on any peer, fires it.", "dateModified": "2026-12-09"}</script>
 </head>
   
   
@@ -7770,7 +7770,7 @@
 
 
 <h1 id="on-enter">On Enter</h1>
-<p>Fires a pulse when something <strong>enters</strong> a trigger volume — the checkpoint, doorway and pressure-plate node. The player
+<p>Fires a pulse when something <strong>enters</strong> a trigger volume: the checkpoint, doorway and pressure-plate node. The player
 counts too: whoever walks in, on any peer, fires it.</p>
 <p><strong>Output:</strong> event (wire into a <a href="../particle/">Particles</a> trigger, a <a href="../counter/">Counter</a>, a <a href="../setcolor/">Set Color</a>, or an <a href="../objectselector/">Object Selector</a>)</p>
 <h2 id="setting-up-a-trigger-volume">Setting up a trigger volume</h2>
@@ -7781,10 +7781,10 @@ counts too: whoever walks in, on any peer, fires it.</p>
 </ul>
 <p>Scale a box over your doorway, make it a sensor, and hide it (Inspector ▸ visibility) if you don't want it seen.</p>
 <h2 id="how-it-works">How it works</h2>
-<p>While a simulation runs, the peer stepping the physics detects the overlap starting and pulses the node for <strong>everyone</strong> (the same replicated trigger stamp <a href="../onclick/">On Click</a> uses). Each pair fires once per entry — re-entering fires again.</p>
+<p>While a simulation runs, the peer stepping the physics detects the overlap starting and pulses the node for <strong>everyone</strong> (the same replicated trigger stamp <a href="../onclick/">On Click</a> uses). Each pair fires once per entry. Re-entering fires again.</p>
 <p><em>Since 1.64:</em></p>
 <ul>
-<li><strong>The player counts.</strong> A player walking into the volume fires it, on whichever peer they play — joiners too — with
+<li><strong>The player counts.</strong> A player walking into the volume fires it, on whichever peer they play (joiners too) with
   <strong>other</strong> = <code>player</code>. Use <strong>who</strong> to narrow it.</li>
 <li><strong>A level of walls and floors works in Play.</strong> A scene made only of static objects starts its physics world when Play
   starts, so you do not need to run a simulation for a doorway to notice you.</li>
@@ -7816,7 +7816,7 @@ counts too: whoever walks in, on any peer, fires it.</p>
 <p>Like On Click, the node acts on the object it <em>reaches</em> in the graph: wire it into an <a href="../objectselector/">Object Selector</a>, or drop it unwired inside an object's own flow to target that object.</p>
 <h2 id="only-with-and-other">Only with, and other</h2>
 <p>Wire an <a href="../objectselector/">Object Selector</a> into <strong>only with</strong> and the node fires only when the <em>other</em> body is that
-object (or a spawned copy of it). The <strong>other</strong> output carries the body it touched — wire it into <a href="../lookat/">Look At</a>,
+object (or a spawned copy of it). The <strong>other</strong> output carries the body it touched. Wire it into <a href="../lookat/">Look At</a>,
 <a href="../distance/">Distance</a> and the like. The other body travels with the trigger, so every peer reads the same object. A
 contact with the ground plane reports an empty <em>other</em>. Since 1.22 the node sits in the palette's <strong>Physics</strong> group. See
 <a href="../../colliders/#contact-filters-only-with-and-other">Contact filters</a>.</p>
@@ -7829,12 +7829,12 @@ contact with the ground plane reports an empty <em>other</em>. Since 1.22 the no
 </ol>
 <div class="admonition tip">
 <p class="admonition-title">Tip</p>
-<p>Pair with <a href="../onexit/">On Exit</a> to know when the object leaves again — e.g. a door that opens on enter and closes on exit.
+<p>Pair with <a href="../onexit/">On Exit</a> to know when the object leaves again, e.g. a door that opens on enter and closes on exit.
 The <a href="../../recipe-walk-up-door/">walk-up door recipe</a> builds exactly that around a door in one step.</p>
 </div>
 <div class="admonition tip">
 <p class="admonition-title">It does not fire?</p>
-<p>The card's live line says why — <em>blocked: not the player</em>, <em>won't fire: physics is not running</em>… — and the Flow
+<p>The card's live line says why (<em>blocked: not the player</em>, <em>won't fire: physics is not running</em>…) and the Flow
 debugger says it in full. See <a href="../../debugger/#why-did-this-not-fire">Why did this not fire?</a>.</p>
 </div>
 
@@ -7857,7 +7857,7 @@ debugger says it in full. See <a href="../../debugger/#why-did-this-not-fire">Wh
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    2026-11-10
+    2026-12-09
   </span>
 
     

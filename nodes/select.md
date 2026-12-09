@@ -30,7 +30,7 @@ The index is **capped at the highest slot the node uses**: with only **a** and *
 Sneak mode for a patrolling guard:
 
 1. Add a **Toggle** ("sneak") and wire it into a **Select** node's **index**.
-2. Wire two **Number** nodes into **a** (2 — normal) and **b** (0.5 — sneaky).
+2. Wire two **Number** nodes into **a** (2, normal) and **b** (0.5, sneaky).
 3. Wire Select → a **Path patrol** node's **speed** input, and Path patrol → an **Object Selector** targeting the guard.
 4. Flip the toggle: the guard's walking speed switches instantly.
 

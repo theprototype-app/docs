@@ -63,10 +63,10 @@ the camera, and the chip at the top says **Walking ×1** (the scale). If Walk wa
 
 The pill's sheet has a **While walking** part:
 
-- **Passthrough** — what you see behind the scene: **Off** (the scene's own sky, the default), **On** (the scene over
+- **Passthrough**: what you see behind the scene: **Off** (the scene's own sky, the default), **On** (the scene over
   your room) or **Dimmed** (the room faint behind it). Only the live view changes, never the recorded take or its
   export.
-- **Walking scale** — how far the camera moves for each metre you walk: **×0.5**, **×1**, **×2** or **×5**, and
+- **Walking scale**: how far the camera moves for each metre you walk: **×0.5**, **×1**, **×2** or **×5**, and
   **Fine scale** from ×0.1 (a miniature set) to ×20 (a city in a few steps). Tap the **Walking** chip at the top to
   change it quickly while you walk.
 
@@ -79,8 +79,8 @@ The stick, **Recentre** and the mini-map keep working while you walk. Press **�
 #### If tracking is lost
 
 If Walk cannot start (AR was not allowed, or could not start) or the phone loses track of the room while you film, Film
-does not leave you with a frozen view. The take **pauses at a mark**, a short message says why — for example *Tracking
-was lost — the take paused at a mark. Filming with the thumbstick now.* — and Film carries on with the stick and phone
+does not leave you with a frozen view. The take **pauses at a mark**, a short message says why, for example *Tracking
+was lost — the take paused at a mark. Filming with the thumbstick now.*, and Film carries on with the stick and phone
 tilt. The message has a **Recentre** button. Your choice stays Walk, so you can start it again from the pill.
 
 ## The lens
@@ -150,13 +150,13 @@ you rename it), its length, and how it was cut: *Cut*, or *Cut + 2 moves* when y
 *Figure: The shots sheet (shown here as it looked in 1.58).*
 - **Tap a row** to preview the shot, with play / pause and a scrub bar. **Done** goes back to the list.
 - **⋯** on a row opens its actions:
-    - **Preview** — the same as tapping the row.
-    - **Trim** — the preview with **In** and **Out** handles. They stop at the shot as it was recorded, so trimming
+    - **Preview**: the same as tapping the row.
+    - **Trim**: the preview with **In** and **Out** handles. They stop at the shot as it was recorded, so trimming
       back out brings the cut part back.
-    - **Rename** — type a name and press <kbd>Enter</kbd>.
-    - **Retake** — records the shot again. A retake that runs long trims the start of the next shot.
-    - **Delete** — removes the shot; the message that confirms it has **Undo**.
-    - **Edit in timeline** — closes Film and opens the take in the [Timeline](https://docs.theprototype.app/timeline.md) at that shot, where you can trim it and
+    - **Rename**: type a name and press <kbd>Enter</kbd>.
+    - **Retake**: records the shot again. A retake that runs long trims the start of the next shot.
+    - **Delete**: removes the shot; the message that confirms it has **Undo**.
+    - **Edit in timeline**: closes Film and opens the take in the [Timeline](https://docs.theprototype.app/timeline.md) at that shot, where you can trim it and
       **Smooth keys** (the track menu ⋯ of a property track) to take the handheld shake out.
 - At the bottom: **Edit in timeline** for the whole take, and **Export all (N)**. Tick shots in the list and it
   becomes **Export K selected**.
@@ -178,7 +178,7 @@ the camera goes back to where it stands.
 
 ## On a phone without motion sensors, and on a computer
 
-Film works everywhere: where there is no gyroscope (or you decline motion access), it uses **Touch** — drag the
+Film works everywhere: where there is no gyroscope (or you decline motion access), it uses **Touch**: drag the
 picture to look. On a computer it starts on **Keyboard + mouse**: **W A S D** and **E / Q** move the camera.
 
 ## Limits

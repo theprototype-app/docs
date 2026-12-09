@@ -66,7 +66,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Units", "url": "https://docs.theprototype.app/units/", "description": "The scene is metres and radians underneath, always. Units change how numbers are shown to you and typed by you — nothing else. That makes them a local preference: you can work in inches while a…", "dateModified": "2026-08-18"}</script>
+        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Units", "url": "https://docs.theprototype.app/units/", "description": "The scene is metres and radians underneath, always. Units change how numbers are shown to you and typed by you, nothing else. That makes them a local preference: you can work in inches while a…", "dateModified": "2026-12-09"}</script>
 </head>
   
   
@@ -7730,7 +7730,7 @@
 
 
 <h1 id="units">Units</h1>
-<p>The scene is metres and radians underneath, always. Units change how numbers are <strong>shown to you and typed by you</strong> — nothing else. That makes them a <strong>local preference</strong>: you can work in inches while a peer works in centimetres, and you are both editing the same scene.</p>
+<p>The scene is metres and radians underneath, always. Units change how numbers are <strong>shown to you and typed by you</strong>, nothing else. That makes them a <strong>local preference</strong>: you can work in inches while a peer works in centimetres, and you are both editing the same scene.</p>
 <h2 id="choosing-your-units">Choosing your units</h2>
 <p><em>Settings ▸ Scene ▸ Units</em>:</p>
 <table>
@@ -7754,7 +7754,7 @@
 </tr>
 </tbody>
 </table>
-<p>Fields that are not a distance or an angle are deliberately left alone — a roughness of 0.4, a duration in seconds, a texture pixel and a subdivision count are not measurements, and a unit picker on them would be noise.</p>
+<p>Fields that are not a distance or an angle are deliberately left alone: a roughness of 0.4, a duration in seconds, a texture pixel and a subdivision count are not measurements, and a unit picker on them would be noise.</p>
 <h2 id="typing-a-unit">Typing a unit</h2>
 <p>You do not have to change the setting to enter a value in another unit. Any of these fields accepts a <strong>suffix</strong>, whatever is currently on display, and converts it as you type:</p>
 <table>
@@ -7803,12 +7803,12 @@
 <h2 id="what-does-not-change">What does not change</h2>
 <ul>
 <li><strong>Stored values.</strong> Switching from metres to centimetres re-renders the fields and moves nothing. A box at 1.5 m reads <code>150</code> in cm and is still at 1.5 m.</li>
-<li><strong>The feel of a drag.</strong> Scrubbing a field covers the same real distance in every unit — only the number under your cursor is written differently.</li>
+<li><strong>The feel of a drag.</strong> Scrubbing a field covers the same real distance in every unit. Only the number under your cursor is written differently.</li>
 <li><strong>What your peers see.</strong> Units are never replicated and never saved into a scene, so opening someone's file does not change your setup, and yours does not change theirs.</li>
 </ul>
 <h2 id="precision">Precision</h2>
-<p>The number of decimals follows the unit, so the field keeps roughly the precision it had. A position showing <code>1.50</code> m shows <code>150</code> in centimetres — the same centimetre of control, just written without a fractional part. Inches and feet keep a decimal place for the same reason: a whole inch is a coarser step than a centimetre, so the field does not round that far.</p>
-<p>The arrow keys always step the <strong>last visible digit</strong>, with <kbd>Ctrl</kbd> for ten times that and <kbd>Shift</kbd> for a hundred — see <a href="../controls/#numeric-fields">Numeric fields</a>.</p>
+<p>The number of decimals follows the unit, so the field keeps roughly the precision it had. A position showing <code>1.50</code> m shows <code>150</code> in centimetres, the same centimetre of control, just written without a fractional part. Inches and feet keep a decimal place for the same reason: a whole inch is a coarser step than a centimetre, so the field does not round that far.</p>
+<p>The arrow keys always step the <strong>last visible digit</strong>, with <kbd>Ctrl</kbd> for ten times that and <kbd>Shift</kbd> for a hundred. See <a href="../controls/#numeric-fields">Numeric fields</a>.</p>
 
 
 
@@ -7829,7 +7829,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    2026-08-18
+    2026-12-09
   </span>
 
     

@@ -66,7 +66,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Share a Game", "url": "https://docs.theprototype.app/share-a-game/", "description": "Publish a scene (Menu ▸ Publish / Export ▸ Publish, see Publish & Export) and you get its play link, https://theprototype.app/p/‹id›, with a QR code for a phone or a headset. The community page's…", "dateModified": "2026-11-10"}</script>
+        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Share a Game", "url": "https://docs.theprototype.app/share-a-game/", "description": "Publish a scene (Menu ▸ Publish / Export ▸ Publish, see Publish & Export) and you get its play link, https://theprototype.app/p/‹id›, with a QR code for a phone or a headset. The community page's…", "dateModified": "2026-12-09"}</script>
 </head>
   
   
@@ -7766,8 +7766,8 @@
 
 
 <h1 id="share-a-game">Share a Game</h1>
-<p><em>New in 1.57.</em> Every way of sharing a game made here — a link, an embed on your own site, a pasted link that turns into
-a game, an invite to play together — opens the <strong>play view</strong>: a small player made only for playing. It loads the scene,
+<p><em>New in 1.57.</em> Every way of sharing a game made here (a link, an embed on your own site, a pasted link that turns into
+a game, an invite to play together) opens the <strong>play view</strong>: a small player made only for playing. It loads the scene,
 the game's rules, HUD and touch controls, and none of the editor, so a shared game starts noticeably faster, most of all
 on a phone.</p>
 <div class="admonition tip">
@@ -7817,20 +7817,20 @@ waits for you to press it instead of starting flat), a fullscreen button, the
 <em>Made with ThePrototype</em> badge and two links into the full app:</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../img/share-a-game/play-start-card.webp" data-desc-position="bottom"><img alt="The play view's start card over the scene: Play, Accessibility, the hint Click to look around · Esc to pause, and Sign in on theprototype.app with Playing needs no account under it; along the bottom the fullscreen button, Open in theprototype.app and Remix." class="shot" height="360" loading="lazy" src="../img/share-a-game/play-start-card.webp" width="640"></a></p>
 <ul>
-<li><strong>Open in theprototype.app ↗</strong> — the same scene in the editor, to look at how it is made.</li>
-<li><strong>Remix</strong> — the same scene in the editor as <strong>your copy</strong>: change it, then <strong>Publish</strong> it as a remix (the original
+<li><strong>Open in theprototype.app ↗</strong>: the same scene in the editor, to look at how it is made.</li>
+<li><strong>Remix</strong>: the same scene in the editor as <strong>your copy</strong>. Change it, then <strong>Publish</strong> it as a remix (the original
   author is credited on its page).</li>
 </ul>
 <p>Playing needs no account. Shared games run on a separate address, <code>play.theprototype.app</code>, where your sign-in, your
-autosaves and your AI keys do not exist — whatever a shared scene does, it cannot reach them. So the start card does not
+autosaves and your AI keys do not exist. Whatever a shared scene does, it cannot reach them. So the start card does not
 sign you in; it links to theprototype.app instead (<em>Sign in on theprototype.app ↗</em>). Likes work on the scene's page.</p>
 <h2 id="embed-it-on-your-site">Embed it on your site</h2>
 <p><strong>Embed</strong> on a public scene's page (or the <strong>Embed</strong> preset in <a href="../publish-export/#embedding-on-your-own-site">Export</a>)
 copies an <code>&lt;iframe&gt;</code> of <code>https://theprototype.app/e/‹id›</code>. It is the same play view, sized by your frame; it asks for
 fullscreen, gamepad, pointer lock and VR access, so all of them work inside the frame. Only <strong>public</strong> scenes embed.</p>
 <h2 id="paste-a-link-get-a-game-oembed">Paste a link, get a game (oEmbed)</h2>
-<p>Paste a public scene's page link (<code>https://theprototype.app/s/‹id›</code>) into a site that reads <strong>oEmbed</strong> — Notion,
-WordPress, Discourse, Ghost and the sites that use Iframely — and the game plays in place. Developers can call the
+<p>Paste a public scene's page link (<code>https://theprototype.app/s/‹id›</code>) into a site that reads <strong>oEmbed</strong> (Notion,
+WordPress, Discourse, Ghost and the sites that use Iframely) and the game plays in place. Developers can call the
 endpoint directly; it answers the same <code>/e/‹id›</code> frame:</p>
 <div class="highlight"><pre><span></span><code>https://theprototype.app/oembed?url=https://theprototype.app/s/‹id›&amp;maxwidth=800&amp;maxheight=600
 </code></pre></div>
@@ -7847,16 +7847,16 @@ endpoint directly; it answers the same <code>/e/‹id›</code> frame:</p>
 <code>loading</code>, <code>ready</code>, <code>playing</code> or <code>error</code>, mirrored on <code>&lt;html data-tp-play="…"&gt;</code> for CSS), <code>ready</code> and <code>loaded</code>
 (promises), <code>sceneId</code>, <code>openInEditorUrl()</code>, <code>remixUrl()</code> and <code>timings</code>.</p>
 <h2 id="play-together-from-a-link">Play together from a link</h2>
-<p>You can invite people straight into the play view of the session you are in — they play with you, without seeing the
+<p>You can invite people straight into the play view of the session you are in. They play with you, without seeing the
 editor:</p>
 <ol>
-<li>In the editor, open the invite sheet — the <strong>Invite</strong> button (person-plus) on the Connect pill, or <strong>Users ▸ New…</strong> — and pick
+<li>In the editor, open the invite sheet (the <strong>Invite</strong> button (person-plus) on the Connect pill, or <strong>Users ▸ New…</strong>) and pick
    the <strong>Person</strong> tab.</li>
 <li>Choose the <strong>Role</strong>, how long the invite lasts and how many people may use it, then <strong>Create invite link</strong>.</li>
 <li>Copy the <strong>Play link — opens straight into the game, no editor</strong> and send it.</li>
 </ol>
-<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../img/share-a-game/invite-play-link.webp" data-desc-position="bottom"><img alt="The Invite to this session sheet on its Person tab: Up to 5 people · expires in 30 min · View, then three fields with Copy buttons — Link, Play link — opens straight into the game, no editor, and For a chat." class="shot" height="515" loading="lazy" src="../img/share-a-game/invite-play-link.webp" width="440"></a></p>
-<p>Everyone who opens it joins your session in the play view and gets the scene from you — it does not need to be
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../img/share-a-game/invite-play-link.webp" data-desc-position="bottom"><img alt="The Invite to this session sheet on its Person tab: Up to 5 people · expires in 30 min · View, then three fields with Copy buttons: Link, Play link — opens straight into the game, no editor, and For a chat." class="shot" height="515" loading="lazy" src="../img/share-a-game/invite-play-link.webp" width="440"></a></p>
+<p>Everyone who opens it joins your session in the play view and gets the scene from you, so it does not need to be
 published. The ordinary <strong>Link</strong> above it still opens the full editor, for people who should build with you. A play
 link of a published game can carry an invite too: <code>https://theprototype.app/p/‹id›#…</code> with the part after <code>#</code> from the
 invite joins your session on that game's page.</p>
@@ -7864,7 +7864,7 @@ invite joins your session on that game's page.</p>
 (after the <code>#</code>) is never sent to a server.</p>
 <h2 id="limits">Limits</h2>
 <ul>
-<li>Building tools — the Inspector, the node editor, the AI assistant, Settings — are not in the play view. <em>Open in
+<li>Building tools (the Inspector, the node editor, the AI assistant, Settings) are not in the play view. <em>Open in
   theprototype.app</em> or <em>Remix</em> opens them.</li>
 <li>A self-hosted copy of the app has the same play view at <code>/play</code>; the community links (<code>/p/</code>, <code>/e/</code>, oEmbed) belong to
   theprototype.app's community.</li>
@@ -7891,7 +7891,7 @@ invite joins your session on that game's page.</p>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    2026-11-10
+    2026-12-09
   </span>
 
     

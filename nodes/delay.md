@@ -1,6 +1,6 @@
 # Delay
 
-Passes a pulse on after a set number of seconds — the timing of a fuse, a door that closes later, a cooldown.
+Passes a pulse on after a set number of seconds: the timing of a fuse, a door that closes later, a cooldown.
 
 **Output:** event (a pulse, `seconds` after the trigger)
 
@@ -23,9 +23,9 @@ Passes a pulse on after a set number of seconds — the timing of a fuse, a door
 
 - **Only the newest trigger counts.** A trigger that arrives while the Delay is still waiting starts the wait again from
   the new trigger; the earlier pulse never comes out. A stream of triggers faster than `seconds` therefore produces
-  nothing until it stops — then one pulse, `seconds` after the last one.
+  nothing until it stops, then one pulse, `seconds` after the last one.
 - **Cancel** drops the waiting pulse if it arrives at the same moment as the trigger or after it. A cancel *before* the
-  trigger is history and does not stop it — cancel, then trigger, still fires.
+  trigger is history and does not stop it. Cancel, then trigger, still fires.
 - **The fire time is worked out, not scheduled.** Each player computes "trigger time + seconds" on the shared clock from
   the one trigger every player received, so the pulse comes out at the same moment everywhere and nothing extra is
   sent. Changing `seconds` (or what is wired into it) while a pulse is waiting moves that pulse.

@@ -66,7 +66,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Accessibility", "url": "https://docs.theprototype.app/accessibility/", "description": "Most of it lives in Settings ▸ Accessibility (under General, right after Interface). Settings search finds the page by accessibility, a11y, zoom, low vision, contrast, colour blind, motion,…", "dateModified": "2026-11-30", "about": {"@type": "SoftwareApplication", "name": "ThePrototype", "softwareVersion": "1.71.0"}, "image": [{"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/accessibility/settings-desktop.webp", "caption": "Settings ▸ Accessibility, every row applying to this device."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/accessibility/scale-150-phone.webp", "caption": "UI scale at 150 % on a folded phone."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/accessibility/high-contrast.webp", "caption": "High contrast keeps text at 7:1 and thickens the selection edge and the handles."}]}</script>
+        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Accessibility", "url": "https://docs.theprototype.app/accessibility/", "description": "Most of it lives in Settings ▸ Accessibility (under General, right after Interface). Settings search finds the page by accessibility, a11y, zoom, low vision, contrast, colour blind, motion,…", "dateModified": "2026-12-09", "about": {"@type": "SoftwareApplication", "name": "ThePrototype", "softwareVersion": "1.71.0"}, "image": [{"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/accessibility/settings-desktop.webp", "caption": "Settings ▸ Accessibility, every row applying to this device."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/accessibility/scale-150-phone.webp", "caption": "UI scale at 150 % on a folded phone."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/accessibility/high-contrast.webp", "caption": "High contrast keeps text at 7:1 and thickens the selection edge and the handles."}]}</script>
 </head>
   
   
@@ -7802,12 +7802,12 @@
 
 
 <h1 id="accessibility">Accessibility</h1>
-<p>1.41 is an accessibility pass over the editor — for people who need bigger text, more contrast, no mouse, a screen
+<p>1.41 is an accessibility pass over the editor, for people who need bigger text, more contrast, no mouse, a screen
 reader or captions. Everything on this page is a choice <strong>for this device only</strong>: nothing is sent to the other people
 in your session, and their choices never change your screen.</p>
 <p>Most of it lives in <strong>Settings ▸ Accessibility</strong> (under General, right after Interface). Settings search finds the page
 by <em>accessibility</em>, <em>a11y</em>, <em>zoom</em>, <em>low vision</em>, <em>contrast</em>, <em>colour blind</em>, <em>motion</em>, <em>captions</em> and similar words.</p>
-<p>The games you make have their own <strong>Accessibility</strong> page for players — see
+<p>The games you make have their own <strong>Accessibility</strong> page for players; see
 <a href="../making-your-game-accessible/">Making your game accessible</a>.</p>
 <figure>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../img/accessibility/settings-desktop.webp" data-desc-position="bottom"><img alt="Settings ▸ Accessibility on a computer: UI scale with its percentage menu, the High contrast switch, Motion with Follow system, Reduce and Full, and Show captions at the bottom, each in a row of its own." class="shot fade-b" height="590" loading="lazy" src="../img/accessibility/settings-desktop.webp" width="688"></a></p>
@@ -7829,7 +7829,7 @@ by <em>accessibility</em>, <em>a11y</em>, <em>zoom</em>, <em>low vision</em>, <e
 <li><em>New in 1.63.</em> The scale also grows the panel tab strips and menus, so a touch screen can have bigger targets
   everywhere.</li>
 <li><em>New in 1.64.</em> On a touch screen, small buttons, tabs and menu rows also answer a tap a little outside their drawn
-  edge (up to about 44 px), without growing and without taking a tap meant for the control next to them — see
+  edge (up to about 44 px), without growing and without taking a tap meant for the control next to them; see
   <a href="../interface/#on-a-phone">On a phone</a>. If you want them bigger on screen too, raise the UI scale.</li>
 </ul>
 <figure>
@@ -7859,7 +7859,7 @@ every panel, window and the node editor follow it.</p>
 here goes back to the theme you had before.</p>
 <h2 id="status-colours-you-can-tell-apart">Status colours you can tell apart</h2>
 <p>In <strong>every</strong> theme, statuses use a colour set that people with red-green (protanopia, deuteranopia) or blue-yellow
-(tritanopia) colour blindness can tell apart — the scene budget (chip, object list, Statistics), connection and network
+(tritanopia) colour blindness can tell apart: the scene budget (chip, object list, Statistics), connection and network
 quality, badges, draw-call counts and the node editor's "can't connect here":</p>
 <table>
 <thead>
@@ -7895,7 +7895,7 @@ quality, badges, draw-call counts and the node editor's "can't connect here":</p
 <p><strong>Colour is never the only signal.</strong> Every status mark also has its shape, a warning toast shows a triangle and an error
 toast a crossed circle, and the draw-call count shows ▲ or ✕ before the number (on the desktop counter and in the VR
 strip).</p>
-<p>In the node editor every socket type has a colour <strong>and a shape</strong> — number disc, vector3 diamond, boolean square, color
+<p>In the node editor every socket type has a colour <strong>and a shape</strong>: number disc, vector3 diamond, boolean square, color
 hexagon, object pentagon, event arrow, effect star, anything else a capsule. The node editor's <strong>Settings</strong> (cog) panel's <strong>Socket types</strong> legend shows
 both, and while you drag a wire a socket that cannot take it becomes a red cross. See <a href="../node-system/">Node System</a>.</p>
 <h2 id="motion">Motion</h2>
@@ -7904,7 +7904,7 @@ both, and while you drag a wire a socket that cannot take it becomes a red cross
 <li><em>Follow system</em> uses your device's own setting (Windows: <em>Animation effects</em>; macOS / iOS: <em>Reduce motion</em>;
   Android: <em>Remove animations</em>). The row says which one your device asks for now.</li>
 <li><em>Reduce</em> makes these instant: sheet swipes, dock and panel slides, pop-up toasts, the camera's fly-to
-  (<kbd>F</kbd>, saved views, note jumps) and pulsing indicators — even when your device setting is off.</li>
+  (<kbd>F</kbd>, saved views, note jumps) and pulsing indicators, even when your device setting is off.</li>
 <li><em>Full</em> keeps every animation, even when your device asks for reduced motion.</li>
 </ul>
 <p>Games play normally either way: this covers the editor's own interface and camera moves. The one exception (since
@@ -7914,7 +7914,7 @@ both, and while you drag a wire a socket that cannot take it becomes a red cross
 <h2 id="keyboard-navigation">Keyboard navigation</h2>
 <p>Everything in the editor can be reached and used from the keyboard.</p>
 <ul>
-<li><kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd> move through the controls in reading order — the skip link, the main
+<li><kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd> move through the controls in reading order: the skip link, the main
   menu, the touch tools, the Connect bar, the top-right group and your profile, then the toolbar, the corner buttons,
   the Preview pill (the budget chip before 1.79) and any open panel. Every control shows a <strong>focus ring</strong> in the theme's accent.</li>
 <li><strong>Toolbars are one stop each.</strong> In the bottom toolbar, the corner stacks, the touch tools and the top-right group,
@@ -7922,7 +7922,7 @@ both, and while you drag a wire a socket that cannot take it becomes a red cross
   to the ends and <kbd>Enter</kbd> / <kbd>Space</kbd> press.</li>
 <li><strong>Skip to the 3D viewport</strong> is the first thing <kbd>Tab</kbd> reaches. With the viewport focused the 3D shortcuts
   work as usual (W A S D, 1 2 3, F, Delete, Tab = Edit Mesh on the selection), and <kbd>Esc</kbd> gives the keyboard
-  back — nothing is trapped in the canvas. <kbd>Tab</kbd> is Edit Mesh only in the 3D view; on any control it moves
+  back, so nothing is trapped in the canvas. <kbd>Tab</kbd> is Edit Mesh only in the 3D view; on any control it moves
   focus.</li>
 <li><kbd>F6</kbd> / <kbd>Shift</kbd>+<kbd>F6</kbd> jump between regions: main menu, Connect, top-right, object list,
   Properties, windows, docks, toolbar, corner buttons, viewport.</li>
@@ -7953,10 +7953,10 @@ rebound.</p>
 itself is not narrated.</p>
 <p>What is read aloud:</p>
 <ul>
-<li><strong>Toasts</strong> — every notice is spoken politely, after whatever the reader is saying; errors ("Could not …",
+<li><strong>Toasts</strong>: every notice is spoken politely, after whatever the reader is saying; errors ("Could not …",
   "… failed", "Something went wrong") interrupt. Toasts you moved into the Connect drawer are still read.</li>
-<li><strong>Connection requests</strong> — "Connection request ABC123", plus the room's label when there is one.</li>
-<li><strong>Selection</strong> — selecting an object says its name and kind ("Crate, box", "Sun, directional light",
+<li><strong>Connection requests</strong>: "Connection request ABC123", plus the room's label when there is one.</li>
+<li><strong>Selection</strong>: selecting an object says its name and kind ("Crate, box", "Sun, directional light",
   "Pillars, group"); several objects say "3 objects selected"; clearing says "Nothing selected".</li>
 </ul>
 <p><strong>The object list is a tree.</strong> Each row is announced with its name, kind and level, whether it is selected or expanded,
@@ -7966,8 +7966,8 @@ tools", "Notes, notifications and people", "Left corner buttons").</p>
 their title ("Explorer, region"), submenu rows say they open a menu, and greyed-out rows say they are unavailable.</p>
 <p>Not covered: scene narration, Play-mode announcements, and game HUDs (those are whatever the game's author built).</p>
 <h2 id="captions">Captions</h2>
-<p><strong>Settings ▸ Accessibility ▸ Hearing ▸ Show captions</strong> shows a caption line for every sound that has one — Timeline
-audio clips and Sound / Game Sound nodes — everywhere, the editor included (handy while you preview a
+<p><strong>Settings ▸ Accessibility ▸ Hearing ▸ Show captions</strong> shows a caption line for every sound that has one: Timeline
+audio clips and Sound / Game Sound nodes, everywhere, the editor included (handy while you preview a
 <a href="../timeline/">Timeline</a> sequence). Players also turn captions on in a game's pause menu ▸ Accessibility.</p>
 <p>To give a sound a caption: the <strong>Caption</strong> field of a Timeline audio clip, or the <strong>caption</strong> field of a Sound or Game
 Sound node. See <a href="../making-your-game-accessible/#captions">Making your game accessible</a>.</p>
@@ -7996,7 +7996,7 @@ focus ring and contrast this page describes.</p>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    2026-11-30
+    2026-12-09
   </span>
 
     

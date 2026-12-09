@@ -4,8 +4,8 @@ Any rigged model is a character, any clip plays on any humanoid, and the clips a
 and motions come as free CC0 packs, and a character downloads with its clips for Blender, Unity, Unreal or Godot.
 
 ## Rigged characters
-- Any model with a skeleton — a `.vrm`, a rigged `.glb` / `.fbx` (Mixamo, Meshy, UniRig, KayKit, Quaternius,
-  VRoid) — is a **character**. It reaches every peer as its original file, so its rig is exact everywhere.
+- Any model with a skeleton (a `.vrm`, a rigged `.glb` / `.fbx` (Mixamo, Meshy, UniRig, KayKit, Quaternius,
+  VRoid) is a **character**. It reaches every peer as its original file, so its rig is exact everywhere.
 - **Inspector ▸ Character** shows the rig family and how much of the VRM 1.0 humanoid it maps ("Mixamo · 52 of 55
   humanoid bones"), the clips applied to it, its licence, and three ways in: **Apply clip…**, **Skeleton…**,
   **Download…**. The same three are under the object's right-click menu ▸ Character.
@@ -13,11 +13,11 @@ and motions come as free CC0 packs, and a character downloads with its clips for
 ## Humanoid map + Apply clip…
 - Every character's bones are named onto **VRM 1.0's humanoid bone set**, detected automatically: by bone names
   (Mixamo, KayKit, Meshy, VRoid/UniRig `J_Bip_*`, Unreal `pelvis/thigh_l`, Rigify/Quaternius `DEF-*`), by the
-  hierarchy (which spine bone is the chest is read from the path between hips and head), and — for numbered
-  bones such as UniRig's `bone_0…` — by the rig's shape. A VRM brings its own map.
+  hierarchy (which spine bone is the chest is read from the path between hips and head), and, for numbered
+  bones such as UniRig's `bone_0…`, by the rig's shape. A VRM brings its own map.
 - **Apply clip…** plays a clip on any mapped humanoid: pick the clip (one another model in the scene plays, or the
   built-in avatar motions, a `.tpanim` clip file in your Explorer, listed under *Clip files*, or any clip of the Motion pack), tick the characters, Apply. The clip is fitted to
-  each character's own skeleton — rest pose and facing corrected, the hips' travel scaled to its size — on every
+  each character's own skeleton (rest pose and facing corrected, the hips' travel scaled to its size) on every
   peer for itself: **the model's file never changes**, and a late joiner computes the same clip.
   Also from the Animation window's *Imported clips* header: **Apply to…**.
 - Remove an applied clip with ✕ in Inspector ▸ Character. Undo works.
@@ -40,16 +40,16 @@ and motions come as free CC0 packs, and a character downloads with its clips for
   (its children move up to its parent, its weights go to the parent), *Mirror left → right* / *right → left*
   (bones paired by name: Left/Right, `.l/.r`, `_l/_r`, `L_/R_`).
 - **Weights**: *Automatic weights* (bone heat: every vertex starts on its nearest bone and the heat diffuses over
-  the surface — never across a gap between two legs — computed in a worker), *Smooth*, *Normalize* (≤ 4 bones per
+  the surface, never across a gap between two legs, computed in a worker), *Smooth*, *Normalize* (≤ 4 bones per
   vertex), a **weight brush** for the picked bone (radius, strength, erase; paint on the model) and a **test pose**
   slider that bends the picked bone here only.
 - Each edit rewrites the model's file and sends it to peers **once** when it ends (a brush stroke is one edit);
-  one Undo puts the old file back everywhere. Rig fix-ups edit GLB / VRM files — an FBX character must be
+  one Undo puts the old file back everywhere. Rig fix-ups edit GLB / VRM files. An FBX character must be
   downloaded as GLB and re-imported first. Full rigging stays a Blender job.
 
 ## Download…
-- Object ▸ **Download…** (or Inspector ▸ Character ▸ Download…): tick the clips and pick a layout —
-  **One GLB** (default: the model with the clips embedded — what Blender, Unity, Unreal and Godot expect),
+- Object ▸ **Download…** (or Inspector ▸ Character ▸ Download…): tick the clips and pick a layout:
+  **One GLB** (default: the model with the clips embedded; what Blender, Unity, Unreal and Godot expect),
   **Model + clips** (a zip: the model and one `.tpanim` per clip), **Model only**. Applied clips are baked onto the
   character's own skeleton. The model's bytes are its own: a GLB/VRM keeps everything it had (a VRM stays a `.vrm`).
 - **One clip** downloads as `.tpanim`, `.glb` (skeleton + clip), `.vrma` (VRM Animation, humanoids only) or
@@ -61,8 +61,8 @@ and motions come as free CC0 packs, and a character downloads with its clips for
 - Every imported, generated, rigged, retargeted or converted asset records where it came from:
   `{tool, model, version, licence, prompt?, date}` (on the object, in the scene file, and in a downloaded GLB's
   extras). Inspector ▸ Character shows the licence and the last step.
-- Licences that ask something — credit (CC-BY), non-commercial, no modification, or a VRM that says "no
-  redistribution" — show a **warning** at the top of Publish, Export, Community gallery and Download. It never
+- Licences that ask something: credit (CC-BY), non-commercial, no modification, or a VRM that says "no
+  redistribution", show a **warning** at the top of Publish, Export, Community gallery and Download. It never
   blocks: you decide. Exports write a `CREDITS.txt` for everything that carries a licence.
 
 ## Packs (CC0 only)
@@ -78,7 +78,7 @@ and motions come as free CC0 packs, and a character downloads with its clips for
 - The packs CI lints the licence of **every file**: each one needs a CC0 record, and a VRM must say CC0 in its
   own meta.
 
-![The Free assets (CC0) window on its Motion tab: a search box, All categories and the resolution, then a grid of humanoid clips from the Motion pack — Crouch_Fwd_Loop, Crouch_Idle_Loop, Dance_Loop… — each with Add to Explorer. 1: the Motion tab. 2: Add to Explorer.](https://docs.theprototype.app/img/characters-and-motion/motion-tab.webp)
+![The Free assets (CC0) window on its Motion tab: a search box, All categories and the resolution, then a grid of humanoid clips from the Motion pack — Crouch_Fwd_Loop, Crouch_Idle_Loop, Dance_Loop…, each with Add to Explorer. 1: the Motion tab. 2: Add to Explorer.](https://docs.theprototype.app/img/characters-and-motion/motion-tab.webp)
 *Figure: Asset Browser ▸ Motion lists the 87 clips of the Motion pack.*
 
 1. The **Motion** tab of the Asset Browser.
@@ -104,9 +104,9 @@ to your peers once, and every peer applies it to its own copy of the model.
 ### Which clips fit which model
 
 - **Humanoid clips** are stored on the standard VRM 1.0 humanoid bone set, so one clip plays on any
-  character whose bones are mapped (VRM characters map themselves; other rigs are mapped by name —
+  character whose bones are mapped (VRM characters map themselves; other rigs are mapped by name:
   Mixamo names out of the box, more rigs with the humanoid map from *Characters*).
-- **Other clips** (a creature, a machine, a door) play on models with the same skeleton — the same
+- **Other clips** (a creature, a machine, a door) play on models with the same skeleton: the same
   bone names. A clip made for another skeleton says so when you drop it.
 
 ## The `.tpanim` format (spec, format 1)
@@ -223,8 +223,8 @@ plays changed for everyone, and after a reload too. On a phone the clip tools ar
 ### Flow nodes
 
 - **Play Animation** gains **Crossfade (s)**: changing clip blends from the one already playing.
-- **Blend by Speed** (Animation group): blends a character's idle, walk and run clips by a speed —
-  the character's own speed when nothing is wired — so it never snaps between poses. Empty clip
+- **Blend by Speed** (Animation group): blends a character's idle, walk and run clips by a speed
+  (the character's own speed when nothing is wired), so it never snaps between poses. Empty clip
   fields pick the character's clips by name (Idle / Walk / Run). Walk and run play faster or slower
   to match the speed.
 
@@ -240,7 +240,7 @@ Animation window ▸ **Animation states…** opens the states window for the sel
 
 - **Locomotion preset**: one click builds *Move* (idle / walk / run blended by speed), *Jump* and
   *Fall* from the character's clips (a humanoid gets the ones it lacks from the Motion pack, so a fresh
-  VRM works at once), driven by how the character moves — possess it (Player), drive
+  VRM works at once), driven by how the character moves: possess it (Player), drive
   it from logic, or let an NPC wander, and it walks, runs, jumps and lands with crossfades. No wiring.
 - **States** are a clip (loop or once) or a *Blend by speed*; **transitions** go from a state (or
   *Any state*) to another when all their **conditions** hold (`speed > 2`, `grounded true`,
@@ -265,11 +265,11 @@ After that it is a rigged model like any other: the [Skeleton window](#skeleton-
 
 ## Animate imported parts
 
-A model's **named parts** (child nodes — a rotor, a door, a lid; what an img2threejs model brings)
+A model's **named parts** (child nodes: a rotor, a door, a lid; what an img2threejs model brings)
 can be animated: drop a clip on the model, or let the assistant do it with **animate_parts**
 ("make the rotor spin": one clip on the named part, saved as a `.tpanim`, one undo step).
 **Attach to Socket** (node): on a pulse, an object follows one of a model's named nodes (a sword in
-a hand, a lamp on a rotor arm) — or lets go, staying where it was.
+a hand, a lamp on a rotor arm), or lets go, staying where it was.
 
 ### `animate_parts` (assistant / agent tool)
 
@@ -294,7 +294,7 @@ preset ([the connector's list](https://docs.theprototype.app/ai/claude-connector
 ## Limits (motion)
 - Blend by Speed and the states graph blend at most the clips they name; their phases are per
   device (a walk's step can be a fraction of a cycle apart between two screens).
-- Possess (the Player) jumps with <kbd>Space</kbd> or gamepad A since 1.54.3 — a hop to the
+- Possess (the Player) jumps with <kbd>Space</kbd> or gamepad A since 1.54.3, a hop to the
   [Possess Object](https://docs.theprototype.app/nodes/possessnode.md#driving) node's **Jump height**. Any other jump comes from vertical motion (a
   physics hop, logic) or the `jump` trigger (Set Animation Parameter, the window's *Fire*).
 - A part clip binds by node name: renaming a part in the model breaks the clip for that part.

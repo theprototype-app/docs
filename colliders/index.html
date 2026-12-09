@@ -66,7 +66,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Colliders", "url": "https://docs.theprototype.app/colliders/", "description": "Physics never collides your triangles. It collides a simple stand-in — a collider — that is fast to test and forgiving: a box, a sphere, a capsule, a convex skin, a handful of convex pieces you…", "dateModified": "2026-11-22", "about": {"@type": "SoftwareApplication", "name": "ThePrototype", "softwareVersion": "1.71.0"}, "image": [{"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/colliders/physics-section.webp", "caption": "The Physics section of an object's properties."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/colliders/exact-mesh.webp", "caption": "An arch with an exact mesh collider."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/colliders/decomposed.webp", "caption": "The same arch decomposed into convex pieces."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/colliders/contact-filter.webp", "caption": "On Impact and On Enter nodes with only with wired to Object Selectors."}]}</script>
+        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Colliders", "url": "https://docs.theprototype.app/colliders/", "description": "Physics never collides your triangles. It collides a simple stand-in (a collider) that is fast to test and forgiving: a box, a sphere, a capsule, a convex skin, a handful of convex pieces you…", "dateModified": "2026-12-09", "about": {"@type": "SoftwareApplication", "name": "ThePrototype", "softwareVersion": "1.71.0"}, "image": [{"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/colliders/physics-section.webp", "caption": "The Physics section of an object's properties."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/colliders/exact-mesh.webp", "caption": "An arch with an exact mesh collider."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/colliders/decomposed.webp", "caption": "The same arch decomposed into convex pieces."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/colliders/contact-filter.webp", "caption": "On Impact and On Enter nodes with only with wired to Object Selectors."}]}</script>
 </head>
   
   
@@ -7946,9 +7946,9 @@
 
 
 <h1 id="colliders">Colliders</h1>
-<p>Physics never collides your triangles. It collides a simple stand-in — a <strong>collider</strong> — that is fast to test and
-forgiving: a box, a sphere, a capsule, a convex skin, a handful of convex pieces you build yourself — or, for scenery
-that never moves, the object's own triangles. Picking the right
+<p>Physics never collides your triangles. It collides a simple stand-in (a <strong>collider</strong>) that is fast to test and
+forgiving: a box, a sphere, a capsule, a convex skin, a handful of convex pieces you build yourself, or (for scenery
+that never moves) the object's own triangles. Picking the right
 one is the difference between a ball that rolls and a ball that slides like a crate. This page covers every collider
 setting; for running a simulation, gravity, joints and grabbing see <a href="../physics/">Physics &amp; Simulation</a>.</p>
 <h2 id="where-the-settings-are">Where the settings are</h2>
@@ -8008,12 +8008,12 @@ setting; for running a simulation, gravity, joints and grabbing see <a href="../
 <tr>
 <td><strong>Decompose</strong></td>
 <td>max pieces 2 – 16 · <strong>Run</strong></td>
-<td>— see <a href="#decompose-concave-dynamic-bodies">Decompose</a></td>
+<td>See <a href="#decompose-concave-dynamic-bodies">Decompose</a></td>
 </tr>
 <tr>
 <td><strong>Group</strong></td>
 <td>Default · A · B · C · D · Water</td>
-<td>Default — see <a href="#collision-groups">Collision groups</a></td>
+<td>Default. See <a href="#collision-groups">Collision groups</a></td>
 </tr>
 <tr>
 <td><strong>Collides with</strong></td>
@@ -8038,22 +8038,22 @@ setting; for running a simulation, gravity, joints and grabbing see <a href="../
 <tr>
 <td><strong>Gravity scale</strong> (Dynamic only)</td>
 <td>−5 – 5</td>
-<td>1 — how strongly gravity pulls this body: 0 floats in place, below 0 rises</td>
+<td>1. How strongly gravity pulls this body: 0 floats in place, below 0 rises</td>
 </tr>
 <tr>
 <td><strong>Drag</strong> (Dynamic only)</td>
 <td>0 – 5</td>
-<td>the scene's drag — slows its movement over time</td>
+<td>the scene's drag. It slows its movement over time</td>
 </tr>
 <tr>
 <td><strong>Spin drag</strong> (Dynamic only)</td>
 <td>0 – 5</td>
-<td>the scene's spin drag — slows its spinning over time</td>
+<td>the scene's spin drag. It slows its spinning over time</td>
 </tr>
 <tr>
 <td><strong>Floats</strong> (Dynamic only)</td>
 <td>Auto · Foam · Cork · Wood · Ice · Rubber · Stone · Metal · From mass ÷ volume · Off</td>
-<td>Auto — see <a href="../physics/#things-float">Things float</a></td>
+<td>Auto. See <a href="../physics/#things-float">Things float</a></td>
 </tr>
 <tr>
 <td><strong>Show collider — this device</strong></td>
@@ -8063,8 +8063,8 @@ setting; for running a simulation, gravity, joints and grabbing see <a href="../
 </tbody>
 </table>
 <p>With several objects selected, every change applies to all of them as <strong>one undo step</strong>. Everything here replicates and
-saves with the scene — except <em>Show collider</em>, which is only for you.</p>
-<p><strong>Body</strong>: <em>Auto (scenery)</em> and <em>Static</em> never move — things land on them and bounce off them. <em>Dynamic</em> falls and
+saves with the scene, except <em>Show collider</em>, which is only for you.</p>
+<p><strong>Body</strong>: <em>Auto (scenery)</em> and <em>Static</em> never move. Things land on them and bounce off them. <em>Dynamic</em> falls and
 collides. An Auto or Static object that the flow graph animates (a <a href="../nodes/pathpatrol/">Path Patrol</a> platform, a
 <a href="../nodes/spin/">Spin</a> paddle) becomes a <strong>moving platform</strong> automatically: it pushes dynamic bodies, and a player
 standing on it is carried along.</p>
@@ -8079,7 +8079,7 @@ standing on it is carried along.</p>
 <tbody>
 <tr>
 <td><strong>Box</strong></td>
-<td>crates, walls, floors, anything boxy — the fastest, and the fallback for everything</td>
+<td>crates, walls, floors, anything boxy. The fastest, and the fallback for everything</td>
 </tr>
 <tr>
 <td><strong>Sphere</strong></td>
@@ -8087,7 +8087,7 @@ standing on it is carried along.</p>
 </tr>
 <tr>
 <td><strong>Capsule</strong></td>
-<td>characters and posts — rounded ends slide off edges instead of catching</td>
+<td>characters and posts. Rounded ends slide off edges instead of catching</td>
 </tr>
 <tr>
 <td><strong>Cylinder</strong></td>
@@ -8103,15 +8103,15 @@ standing on it is carried along.</p>
 </tr>
 <tr>
 <td><strong>Exact mesh (static)</strong></td>
-<td>concave <strong>scenery</strong> — an arch, a pool, a tunnel: the object's own triangles (<a href="#exact-mesh-colliders">below</a>)</td>
+<td>concave <strong>scenery</strong> such as an arch, a pool or a tunnel: the object's own triangles (<a href="#exact-mesh-colliders">below</a>)</td>
 </tr>
 <tr>
 <td><strong>Custom</strong></td>
-<td>anything concave that moves — an L-shape, a frame, a chair: several convex pieces you build or <a href="#decompose-concave-dynamic-bodies">decompose</a> (below)</td>
+<td>anything concave that moves, such as an L-shape, a frame or a chair: several convex pieces you build or <a href="#decompose-concave-dynamic-bodies">decompose</a> (below)</td>
 </tr>
 </tbody>
 </table>
-<p>Primitive colliders are sized from the object's own extents and <strong>follow its rotation</strong> — a tilted box collides as a
+<p>Primitive colliders are sized from the object's own extents and <strong>follow its rotation</strong>. A tilted box collides as a
 tilted box, a rotated ramp is really a ramp.</p>
 <p><strong>The default is inferred from the object</strong>, so most objects need no choice at all:</p>
 <table>
@@ -8141,7 +8141,7 @@ tilted box, a rotated ramp is really a ramp.</p>
 </tbody>
 </table>
 <p>Stairs keep the ramp-like hull, so things slide up them smoothly; pick <strong>Exact mesh</strong> for real steps.</p>
-<p><strong>Limits.</strong> A convex hull works on a single mesh of up to 5000 vertices; a denser mesh — and <strong>any group</strong> — falls back
+<p><strong>Limits.</strong> A convex hull works on a single mesh of up to 5000 vertices; a denser mesh (and <strong>any group</strong>) falls back
 to a box. When a collider looks wrong, turn on <em>Show collider</em> first: a fallback box is nearly always the answer.</p>
 <h2 id="exact-mesh-colliders">Exact mesh colliders</h2>
 <p><strong>Collider ▸ Exact mesh (static)</strong> makes the object's own triangles its collider, so concave scenery behaves as it looks:
@@ -8162,7 +8162,7 @@ while <strong>Body</strong> is <em>Auto (scenery)</em> or <em>Static</em>. A gro
 <p><strong>Limits.</strong></p>
 <ul>
 <li>Static and kinematic bodies only. A <strong>Dynamic</strong> body that asks for it gets its convex hull instead, and a toast says
-  why — use <a href="#decompose-concave-dynamic-bodies">Decompose</a> for a concave object that moves.</li>
+  why. Use <a href="#decompose-concave-dynamic-bodies">Decompose</a> for a concave object that moves.</li>
 <li>Up to 20 000 triangles. A denser mesh falls back to a box, and the toast gives the reason.</li>
 <li>Contacts against a mesh are one-sided, so a very fast, thin body can pass through a thin wall. Turn on
   <strong>Configure Scene ▸ Physics ▸ Defaults (advanced) ▸ Continuous collision</strong> if that happens.</li>
@@ -8198,10 +8198,10 @@ ticks which groups, and whether the <strong>Player</strong>, it collides with. E
 everything, so existing scenes behave exactly as before.</p>
 <p>Recipes:</p>
 <ul>
-<li><strong>Ghost wall</strong> — Group <strong>A</strong>, untick <strong>Player</strong>: the player walks through it, crates do not.</li>
-<li><strong>Projectile barrier</strong> — Group <strong>B</strong>, collides with <strong>B</strong> only. Put your projectiles in <strong>B</strong> too: they stop at the
+<li><strong>Ghost wall</strong>: Group <strong>A</strong>, untick <strong>Player</strong>: the player walks through it, crates do not.</li>
+<li><strong>Projectile barrier</strong>: Group <strong>B</strong>, collides with <strong>B</strong> only. Put your projectiles in <strong>B</strong> too: they stop at the
   barrier, and everything else passes through it.</li>
-<li><strong>Water / trigger</strong> — anything in the <strong>Water</strong> group is a pass-through trigger that still fires
+<li><strong>Water / trigger</strong>: anything in the <strong>Water</strong> group is a pass-through trigger that still fires
   <a href="../nodes/onenter/">On Enter</a> and <a href="../nodes/onexit/">On Exit</a>. <a href="../water/">Water</a> volumes are in it by default, so bodies
   fall <strong>into</strong> water instead of landing on it; the floating comes from the water itself
   (<a href="../physics/#things-float">Things float</a>).</li>
@@ -8246,9 +8246,9 @@ everything, so existing scenes behave exactly as before.</p>
 </tbody>
 </table>
 <p>Move either slider afterwards and the dropdown reads <em>Custom</em>. <strong>Configure Scene ▸ Physics ▸ Defaults (advanced) ▸ Material</strong> sets
-the material of every object that does not set its own — the fastest way to make a whole scene icy.</p>
+the material of every object that does not set its own, which is the fastest way to make a whole scene icy.</p>
 <h2 id="sensors-trigger-volumes">Sensors: trigger volumes</h2>
-<p>Tick <strong>Sensor</strong> and the object stops colliding: things pass straight through it — players included. Instead, every
+<p>Tick <strong>Sensor</strong> and the object stops colliding: things pass straight through it (players included). Instead, every
 overlap fires <a href="../nodes/onenter/">On Enter</a> when something comes in and <a href="../nodes/onexit/">On Exit</a> when it leaves, once per
 entry, on every peer. Use it for a doorway that opens as you approach, a lava pit, a scoring zone, a checkpoint, a
 finish line.</p>
@@ -8257,9 +8257,9 @@ a sensor draws <strong>amber</strong> instead of green.</p>
 <h2 id="locking-axes">Locking axes</h2>
 <p>A <strong>Dynamic</strong> body can be pinned per axis:</p>
 <ul>
-<li><strong>Lock rotation</strong> X / Y / Z stops it tipping — a character capsule that must stay upright, a spinning top that only
+<li><strong>Lock rotation</strong> X / Y / Z stops it tipping, for example a character capsule that must stay upright or a spinning top that only
   turns around Y.</li>
-<li><strong>Lock position</strong> X / Y / Z keeps it on rails — a lift that only goes up and down, a puck that stays on the table.</li>
+<li><strong>Lock position</strong> X / Y / Z keeps it on rails, for example a lift that only goes up and down or a puck that stays on the table.</li>
 </ul>
 <h2 id="gravity-and-damping">Gravity and damping</h2>
 <p>Gravity is a <strong>scene</strong> setting: <strong>Configure Scene ▸ Physics ▸ World ▸ Gravity</strong>, from −20 to 5 (positive falls <em>up</em>).
@@ -8278,12 +8278,12 @@ simulation. A scene that never sets them behaves exactly as before. The agent to
 <code>gravityScale</code>, <code>linearDamping</code> and <code>angularDamping</code>.</p>
 <h2 id="seeing-the-collider">Seeing the collider</h2>
 <p><strong>Show collider — this device</strong> draws the collision shape as a wireframe over the object: <strong>green</strong> for a solid
-collider, <strong>amber</strong> for a sensor. It is local to you — peers do not see your debug wireframes — and it is hidden in the
+collider, <strong>amber</strong> for a sensor. It is local to you (peers do not see your debug wireframes) and it is hidden in the
 Wireframe render mode and in Interact and Play. <strong>Configure Scene ▸ View ▸ Show colliders</strong> shows every object's at once, and
 draws the ground plane as a translucent sheet.</p>
 <p>Turn it on when something rests oddly, hovers above the floor or falls through it.</p>
 <h2 id="custom-compound-colliders">Custom compound colliders</h2>
-<p>For a shape no single convex piece can represent, pick <strong>Collider ▸ Custom (edit…)</strong> — later, <strong>Edit collider…</strong> re-opens
+<p>For a shape no single convex piece can represent, pick <strong>Collider ▸ Custom (edit…)</strong>. Later, <strong>Edit collider…</strong> re-opens
 it. The <a href="../mesh-editing/">mesh editor</a> opens on a <strong>stand-in copy</strong> of the object, where you build the collision shape with
 the ordinary mesh tools.</p>
 <ul>
@@ -8291,18 +8291,18 @@ the ordinary mesh tools.</p>
   six.</li>
 <li>The <strong>Collider</strong> section of the toolbox has <strong>add box</strong> and <strong>add sphere</strong> buttons to drop a primitive piece straight in;
   the status bar shows how many shells (pieces) you have.</li>
-<li><strong>✓</strong> stores it; <strong>✕</strong> or <kbd>Esc</kbd> cancels — the visible mesh is never touched either way.</li>
+<li><strong>✓</strong> stores it; <strong>✕</strong> or <kbd>Esc</kbd> cancels. The visible mesh is never touched either way.</li>
 <li>A custom collider holds up to about <strong>400 vertices</strong> in all; a larger one is refused with a toast. Mass is shared evenly
   between its pieces.</li>
 </ul>
 <div class="admonition tip">
 <p class="admonition-title">Keep it rough</p>
-<p>A collider only has to be right where things touch. Three boxes that cover a sofa's seat, back and arms collide better
-— and faster — than a hull of every cushion.</p>
+<p>A collider only has to be right where things touch. Three boxes that cover a sofa's seat, back and arms collide better, and faster,
+than a hull of every cushion.</p>
 </div>
 <h2 id="changing-colliders-while-it-runs">Changing colliders while it runs</h2>
 <p>Collider settings apply <strong>live</strong>: change a shape, a material, a sensor flag, a locked axis or the mass while a simulation
-is running and the body is rebuilt in place — joints, velocity and momentum survive — so you can tune a contraption
+is running and the body is rebuilt in place (joints, velocity and momentum survive), so you can tune a contraption
 without restarting it. The one exception is <strong>Body</strong>: switching between Auto, Static and Dynamic takes effect the next
 time the simulation starts.</p>
 <h2 id="from-the-flow-graph">From the flow graph</h2>
@@ -8330,7 +8330,7 @@ empty <em>other</em>.</p>
 <div class="shot-key">
 <ol>
 <li><strong>only with</strong>: an Object Selector wired here makes the node fire only when the other body is that object.</li>
-<li><strong>other</strong> carries the body that was hit — here into a Distance node.</li>
+<li><strong>other</strong> carries the body that was hit, here into a Distance node.</li>
 </ol>
 </div>
 <h2 id="editing-a-collider-in-vr">Editing a collider in VR</h2>
@@ -8344,10 +8344,10 @@ empty <em>other</em>.</p>
 </ul>
 <p>Grip a face of the green collider to pull it. See the <a href="../vr/#selected">VR Guide</a>.</p>
 <h2 id="doors-and-other-moving-pack-items">Doors and other moving pack items</h2>
-<p>The functional pack items — doors, gates, lids, trapdoors — come with colliders that do the right thing on their own. A
+<p>The functional pack items (doors, gates, lids, trapdoors) come with colliders that do the right thing on their own. A
 door's frame becomes solid slabs with the doorway left open, and the moving leaf follows its animation while a
 simulation runs, so you can walk through an open door and not through a shut one. (Pack authors: this is the item's
-<code>collider: 'follow'</code> behaviour, the default for a door — see <a href="../packs/">Packs</a>.)</p>
+<code>collider: 'follow'</code> behaviour, the default for a door, described in <a href="../packs/">Packs</a>.)</p>
 
 
 
@@ -8368,7 +8368,7 @@ simulation runs, so you can walk through an open door and not through a shut one
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    2026-11-22
+    2026-12-09
   </span>
 
     

@@ -1,15 +1,15 @@
 # On Clap
 
-Fires a pulse when a VR player brings **both hands together** and holds them there for a moment — a clap. It carries
+Fires a pulse when a VR player brings **both hands together** and holds them there for a moment: a clap. It carries
 **where** the hands met, so a [Spawn](https://docs.theprototype.app/nodes/spawn.md) or an [Effect Burst](https://docs.theprototype.app/nodes/effectburst.md) can make something right there.
 
-**Outputs:** event, plus `point` *(vector3 — where the hands met)* and `by me` *(boolean)*
+**Outputs:** event, plus `point` *(vector3, where the hands met)* and `by me` *(boolean)*
 
 ## How it works
 
 The clap is detected from your own hands, in VR, while you are in **Interact** or **Play** (never in the editor). With
 **who** set to *anyone* the pulse is shared: every player's node fires, all with the same `point`, so a Spawn wired to it
-makes one object there for everyone. With *me* it stays on your device — a buzz in your own hands, a private effect.
+makes one object there for everyone. With *me* it stays on your device: a buzz in your own hands, a private effect.
 
 Nothing is watched for unless some graph has an On Clap node that is switched on.
 
@@ -23,7 +23,7 @@ Nothing is watched for unless some graph has an On Clap node that is switched on
 
 | Parameter | Default | Meaning |
 |---|---|---|
-| who | anyone | *anyone* — the pulse is shared with every player; *me* — it fires on your device only |
+| who | anyone | *anyone*: the pulse is shared with every player; *me*: it fires on your device only |
 | hands closer than (m) | 0.1 | how close the hands must come (0.03–0.3) |
 | held for (s) | 0.25 | how long they must stay together (0–1) |
 | at most one per (s) | 1 | a cooldown, so one clap is one pulse (0.2–5) |

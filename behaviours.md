@@ -2,7 +2,7 @@
 
 Some game logic is easier to write than to wire: a loop over waves, a rule with three
 exceptions, a timer that calls itself. A **behaviour** is that logic as **one small JavaScript
-file** inside a node — and the app draws it back as nodes, with live values, so you can still
+file** inside a node, and the app draws it back as nodes, with live values, so you can still
 *see* it run.
 
 A behaviour is built on the [game kit](https://docs.theprototype.app/game-kit.md): it listens to kit events (a round starting,
@@ -14,16 +14,16 @@ Add a **Behaviour** node from the palette's **Logic** group, to the Scene flow o
 own flow (then the behaviour knows that object as `this.object`). It has no sockets unless the
 file declares some (1.23, see [For module and game authors](https://docs.theprototype.app/module-sdk.md#for-module-and-game-authors-123)).
 Its card shows the behaviour's name and whether it is **running** (and with how many handlers),
-still loading, stopped, or in error — an error names the line.
+still loading, stopped, or in error. An error names the line.
 
 - **Open view** opens the [live node view](#the-live-node-view).
-- **Code** — or a double-click on the node — opens the file in the [code workspace](https://docs.theprototype.app/code-workspace.md);
+- **Code** (or a double-click on the node) opens the file in the [code workspace](https://docs.theprototype.app/code-workspace.md);
   <kbd>Ctrl</kbd>+<kbd>S</kbd> reloads it, and code that does not parse is not applied.
 - **Stop** / **Run** switches the behaviour off and on; its state is kept.
 - Its `params` are also in the node editor's **ⓘ Params** tab: changing one there rewrites the number
   in the code, as one undo step.
 
-Every game rebuilt in 1.23 keeps its rules in one of these — see
+Every game rebuilt in 1.23 keeps its rules in one of these. See
 [Game rules on the Main graph](https://docs.theprototype.app/game-rules.md).
 
 A new Behaviour node starts with a small working example (a countdown that loses the round when
@@ -74,17 +74,17 @@ is won. (Adapted from `static/behaviours/waves-spawner.js` in the core repo; its
 | Part | What it is |
 |---|---|
 | `params` | Numbers you want to tune: a literal (`waves: 5`) or `{value, min, max, step, unit}`. Read as `this.params.waves`. Each one becomes a knob in the node view. |
-| `state` | Plain JSON the game keeps — every peer can read it. |
-| `on` | Event handlers: `start` (once per session), `load` (1.23: once on every peer, read-only; since 1.48.1 a joiner runs it once the host's scene has arrived, and editing the behaviour releases what its last `load` registered), every kit event (`go`, `won`, `lost`, `died`, `damaged`, `spawned`, `emptied`, `scored`, `collected`, `stuck`, `grabRefused`…, or the full `'piece.event'` name), and `grabRequest` — the grab veto, see below. |
+| `state` | Plain JSON the game keeps. Every peer can read it. |
+| `on` | Event handlers: `start` (once per session), `load` (1.23: once on every peer, read-only; since 1.48.1 a joiner runs it once the host's scene has arrived, and editing the behaviour releases what its last `load` registered), every kit event (`go`, `won`, `lost`, `died`, `damaged`, `spawned`, `emptied`, `scored`, `collected`, `stuck`, `grabRefused`…, or the full `'piece.event'` name), and `grabRequest`, the grab veto, see below. |
 | `inputs` / `outputs` | (1.23, optional) Sockets on the node: event inputs that run the handler of the same name, and outputs that carry a state field or an event fired by `this.emit(name)`. Since 1.71 the handler hears who fired it, `on.pressed({by})` (a peer id, `''` when unknown), for per-person results such as a coin for the toucher; and an input fed by a held key runs once per press, so a P toggle does not pause and resume in one press. |
 | methods | Any other function in the file (`startWave` above), called as `this.startWave(…)`. |
 
 Inside the file, `this` offers:
 
 - `params`, `state`, `object` and `kit` (also available as plain `kit`);
-- `after(seconds, 'method', ...args)` and `cancel(key)` — timers on the session clock;
-- `rand()`, `randInt(a, b)`, `pick(list)` — random numbers every peer agrees on;
-- `now()`, `find(glob)` / `findAll(glob)` — scene objects by name or tag, as
+- `after(seconds, 'method', ...args)` and `cancel(key)`: timers on the session clock;
+- `rand()`, `randInt(a, b)`, `pick(list)`: random numbers every peer agrees on;
+- `now()`, `find(glob)` / `findAll(glob)`: scene objects by name or tag, as
   `{uuid, name, pos, tags}`;
 - `isAuthority()`, `me()`, `log(...)`;
 - and the helpers `dist(a, b)`, `clamp` and `lerp`.
@@ -93,8 +93,8 @@ An entity in an event's payload answers `is(glob)` and `hasTag(tag)`.
 
 ## Who runs it
 
-A behaviour's handlers run on **one** peer — the kit's [authority](https://docs.theprototype.app/game-kit.md#one-peer-decides)
-— and after each one the state is sent to everybody. A player who joins later receives it, and
+A behaviour's handlers run on **one** peer, the kit's [authority](https://docs.theprototype.app/game-kit.md#one-peer-decides).
+After each one the state is sent to everybody. A player who joins later receives it, and
 when the authority leaves the next one carries on from it. Timers survive that hand-over too, as
 long as they name a method (`this.after(3, 'startWave', 2)`); a timer given a function does not.
 
@@ -111,12 +111,12 @@ on: {
 ```
 
 Editing the code swaps the definition and the game keeps running. Deleting or stopping the node
-takes away what it set up — its kit listeners and the entities it spawned.
+takes away what it set up: its kit listeners and the entities it spawned.
 
 ## The determinism lint
 
-Every peer must reach the same result, so a file that would make them disagree — or reach outside
-the game — does not load. The lint names the line, on every peer. It refuses:
+Every peer must reach the same result, so a file that would make them disagree, or reach outside
+the game, does not load. The lint names the line, on every peer. It refuses:
 
 - `Math.random` (use `this.rand()` and friends), `Date`, `Date.now`, `performance.now`;
 - storage, the page (`window`, `document`, `globalThis`), the network;
@@ -138,10 +138,10 @@ handlers and methods → ▣ state, with ⊕ kit calls (named exactly like the *
 ◷ timers, ↦ payload actions, and ◆ params. A handler that uses `this.rand()` carries a ⚄ tag.
 
 - **Live values**, ten times a second.
-- A **glow** on whatever just fired — on every peer, not only the one running it.
+- A **glow** on whatever just fired, on every peer, not only the one running it.
 - **Timer countdowns**, and **errors** with their line.
 - **Knobs** on the params: dragging one previews the value on your device; releasing it rewrites
-  the number in the code — one edit, **one undo step** — and everybody's copy reloads with it.
+  the number in the code (one edit, **one undo step**) and everybody's copy reloads with it.
 
 Anything else is changed in the code (the view's **Code** panel, or the
 [code workspace](https://docs.theprototype.app/code-workspace.md)); **← Graph** goes back to the flow.

@@ -1,8 +1,8 @@
 # Key Press
 
-Fires a pulse while a keyboard key is pressed — the bridge from *your keyboard* into the graph.
+Fires a pulse while a keyboard key is pressed: the bridge from *your keyboard* into the graph.
 
-**Output:** event — 1 while the key is held (a short pulse per press), 0 otherwise
+**Output:** event: 1 while the key is held (a short pulse per press), 0 otherwise
 
 ## Inputs
 
@@ -12,12 +12,12 @@ None.
 
 | Parameter | Default | Meaning |
 |---|---|---|
-| key | KeyR | the key to watch — click the button on the card and press a key to capture it |
+| key | KeyR | the key to watch. Click the button on the card and press a key to capture it |
 | pulse | 0.3 s | how long a single press keeps the output at 1 |
 
 The key is stored as a physical key code (`KeyR`, `Digit1`, `Space`…), so it works the same across keyboard layouts and with <kbd>Shift</kbd> held. Presses are ignored while you are typing in a text field.
 
-Each press travels as one tiny replicated message with a shared timestamp — every peer's graph computes the same pulse, and **anyone's** key press fires the node. Holding the key re-pulses it, so the output stays at 1 for as long as the key is down.
+Each press travels as one tiny replicated message with a shared timestamp, so every peer's graph computes the same pulse, and **anyone's** key press fires the node. Holding the key re-pulses it, so the output stays at 1 for as long as the key is down.
 
 ## Practical example
 
@@ -28,7 +28,7 @@ Press <kbd>R</kbd> to spin an object:
 3. Hold <kbd>R</kbd>: the object spins while the key is down and stops when released.
 
 !!! tip
-    Inside an [object flow](https://docs.theprototype.app/object-flows.md) you can skip the Object Selector — a Key Press wired into a Spin's speed drives the flow's owner directly.
+    Inside an [object flow](https://docs.theprototype.app/object-flows.md) you can skip the Object Selector: a Key Press wired into a Spin's speed drives the flow's owner directly.
 
 ## Action (for players)
 

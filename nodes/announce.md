@@ -1,6 +1,6 @@
 # Announce
 
-A big centred banner for a moment worth celebrating — "GOAL!", "Floor 3", "Ring 2 reached". On a
+A big centred banner for a moment worth celebrating: "GOAL!", "Floor 3", "Ring 2 reached". On a
 desktop it sits over the game; in a headset it floats in front of the player.
 
 **Output:** none (a sink)
@@ -10,7 +10,7 @@ desktop it sits over the game; in a headset it floats in front of the player.
 | Handle | Type | Meaning |
 |---|---|---|
 | trigger | event | each pulse shows the banner once |
-| value | number | optional — replaces `{v}` in the text (a level, a score, a ring number) |
+| value | number | optional: replaces `{v}` in the text (a level, a score, a ring number) |
 
 ## Parameters
 
@@ -26,8 +26,8 @@ sees it at the same moment without anything extra crossing the network. A new ba
 one showing.
 
 *Since 1.64* the banner shows only in **Play** (and in a headset). In Edit the line goes to the
-[Debugger](https://docs.theprototype.app/debugger.md) panel's **Console** instead, with the time and the node that said it — press the row to
+[Debugger](https://docs.theprototype.app/debugger.md) panel's **Console** instead, with the time and the node that said it. Press the row to
 focus the node.
 
 !!! tip
-    Don't announce the end of a round over a results screen — the screen already carries the words.
+    Don't announce the end of a round over a results screen: the screen already carries the words.

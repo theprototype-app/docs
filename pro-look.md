@@ -2,12 +2,12 @@
 
 *New in 1.63.* Make a scene look like a professional lit and shot it, mostly with one press each:
 
-- **[Pro presets](#pro-presets)** — Product shot, Cinematic and Stylised set the sky, the light, the exposure and a
+- **[Pro presets](#pro-presets)**: Product shot, Cinematic and Stylised set the sky, the light, the exposure and a
   whole stack of [post effects](https://docs.theprototype.app/post-processing.md) together.
-- **[Lens and film effects](#lens-and-film-effects)** — lens flare, god rays and volumetric fog join the look stack.
-- **[Smoother edges](#anti-aliasing)** — temporal anti-aliasing (TRAA) is the new default.
-- **[Baked light](https://docs.theprototype.app/baked-light.md)** — soft corner shadows and bounced light, worked out once and saved with the scene.
-- **[Photo mode](https://docs.theprototype.app/photo-mode.md)** — a path-traced still of your view as a PNG.
+- **[Lens and film effects](#lens-and-film-effects)**: lens flare, god rays and volumetric fog join the look stack.
+- **[Smoother edges](#anti-aliasing)**: temporal anti-aliasing (TRAA) is the new default.
+- **[Baked light](https://docs.theprototype.app/baked-light.md)**: soft corner shadows and bounced light, worked out once and saved with the scene.
+- **[Photo mode](https://docs.theprototype.app/photo-mode.md)**: a path-traced still of your view as a PNG.
 
 A quick way to try all of it: open **Templates ▸ Product shot**, press **Bake light**, then **Photo…**.
 
@@ -28,7 +28,7 @@ Sunset and Night:
 | **Stylised** | Bright, saturated and punchy, for games and toy-like scenes. |
 
 ![The same pedestal with a red knot, a gold cube and a white ball under the three pro presets: Product shot (a clean grey studio with soft light), Cinematic (warm low sun, haze and a dark vignette) and Stylised (bright blue sky, saturated colours).](https://docs.theprototype.app/img/pro-look/presets.webp)
-*Figure: Product shot, Cinematic and Stylised on the same objects — one press each.*
+*Figure: Product shot, Cinematic and Stylised on the same objects, one press each.*
 One press changes the sky, the light, the exposure, the tone mapping and the post effects. **Undo** takes all of it back
 in one step. The preset is saved with the scene and everyone in the session sees it.
 
@@ -41,7 +41,7 @@ The scene keeps one look, and each device builds as much of it as it can afford:
 | Device | What it leaves out or makes lighter |
 |---|---|
 | Computer | Nothing. |
-| Phone | Volumetric fog and god rays take fewer steps; ambient occlusion runs at half size. When the phone runs short of time, [automatic quality](https://docs.theprototype.app/performance.md) first draws a lighter look — the colour grade, tone mapping, bloom and vignette stay — before it turns the look off. |
+| Phone | Volumetric fog and god rays take fewer steps; ambient occlusion runs at half size. When the phone runs short of time, [automatic quality](https://docs.theprototype.app/performance.md) first draws a lighter look (the colour grade, tone mapping, bloom and vignette stay), before it turns the look off. |
 | Headset | Volumetric fog, god rays and lens flare are left out. |
 
 So a phone and a computer in the same session look at the same scene, each at a cost that suits it. Nobody's device
@@ -75,10 +75,10 @@ Scenes that use the older *Anti-aliasing (SMAA)* entry keep working unchanged.
 
 ## Photo mode
 
-**Configure Scene ▸ Scene look ▸ Photo…** renders a path-traced still of your view — soft shadows, real reflections,
-glass — as a PNG. See [Photo Mode](https://docs.theprototype.app/photo-mode.md) for every setting, headsets and phones, and what a photo cannot show.
+**Configure Scene ▸ Scene look ▸ Photo…** renders a path-traced still of your view (soft shadows, real reflections,
+glass) as a PNG. See [Photo Mode](https://docs.theprototype.app/photo-mode.md) for every setting, headsets and phones, and what a photo cannot show.
 
-![The Photo window. 1: Samples and Time limit, whichever comes first ends the render. 2: Size — Half, View or 2x. 3: Render photo.](https://docs.theprototype.app/img/pro-look/photo-window.webp)
+![The Photo window. 1: Samples and Time limit, whichever comes first ends the render. 2: Size: Half, View or 2x. 3: Render photo.](https://docs.theprototype.app/img/pro-look/photo-window.webp)
 *Figure: Scene look ▸ Photo…: the settings of a path-traced still.*
 
 1. **Samples** and **Time limit**.

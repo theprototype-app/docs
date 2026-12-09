@@ -66,7 +66,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Build a Game Loop", "url": "https://docs.theprototype.app/build-a-game/", "description": "A complete worked example — a start menu, a walking character, collectibles that count into the HUD, a hold-to-peek map, a pause menu you can click, and a second level to travel to. Everything is…", "dateModified": "2026-12-08"}</script>
+        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Build a Game Loop", "url": "https://docs.theprototype.app/build-a-game/", "description": "A complete worked example: a start menu, a walking character, collectibles that count into the HUD, a hold-to-peek map, a pause menu you can click, and a second level to travel to. Everything is…", "dateModified": "2026-12-09"}</script>
 </head>
   
   
@@ -7886,19 +7886,19 @@
 
 
 <h1 id="example-build-a-game-loop">Example: build a game loop</h1>
-<p>A complete worked example — a start menu, a walking character, collectibles that count
+<p>A complete worked example: a start menu, a walking character, collectibles that count
 into the HUD, a hold-to-peek map, a pause menu you can click, and a second level to
-travel to. Everything is authored in the app with the HUD editor and flow nodes — no
-code, and one optional module for the collectibles.</p>
+travel to. Everything is authored in the app with the HUD editor and flow nodes, with no
+code and one optional module for the collectibles.</p>
 <p>Allow about twenty minutes. Each step works on its own, so you can stop anywhere and
 still have something playable, and every piece is visible to the people connected with
 you as you build it.</p>
 <div class="admonition tip">
 <p class="admonition-title">What you'll need</p>
 <p>A scene with some ground to walk on and a few objects to collect. A gamepad is
-optional — it works out of the box if you have one. Step 4 uses the
+optional. It works out of the box if you have one. Step 4 uses the
 <strong>Collectibles</strong> module: install it once from <strong>Menu ▸ Modules ▸ Browse</strong>, and have
-everyone you are playing with install it too — modules do not travel over the
+everyone you are playing with install it too, because modules do not travel over the
 connection.</p>
 </div>
 <hr>
@@ -7910,7 +7910,7 @@ connection.</p>
 <li>Open the HUD editor: in the bottom dock's tab strip, press <strong>＋</strong> and choose
    <strong>HUD editor</strong>.</li>
 <li>In the topbar's document picker, choose <strong>Menu cam</strong>. This HUD now appears <em>only</em>
-   while you are looking through that camera — attach a HUD to a camera and it travels
+   while you are looking through that camera. Attach a HUD to a camera and it travels
    with the shot.</li>
 <li>From the left palette, click <strong>Button</strong>. Drag it where you want it. In the properties
    pane on the right, set its label to <code>Start</code>.</li>
@@ -7969,12 +7969,12 @@ before 1.96:</p>
 </ol>
 <p>Now <strong>WASD</strong> walks, <strong>Space</strong> jumps, and gravity is real. If your scene has physics
 running you get proper collision against walls and slopes; without it you walk along the
-ground plane. A gamepad drives it too — left stick moves, right stick looks — and you can
+ground plane. A gamepad drives it too (left stick moves, right stick looks) and you can
 tune deadzone, sensitivity and invert-Y under <strong>Settings ▸ Input</strong>.</p>
 <p>Scrolling changes your speed, and because a controller node is present a <strong>Move Speed</strong>
-node can read or set that same value — so a sprint key is just a key press wired into it.</p>
+node can read or set that same value, so a sprint key is just a key press wired into it.</p>
 <p>Since 1.25 the controller card also has <strong>code</strong>: double-click it to steer speed, jump height, eye height, gravity or
-walk/fly every frame from this player's keys — see <a href="../code-workspace/#the-players-code">The Player's code</a>.</p>
+walk/fly every frame from this player's keys. See <a href="../code-workspace/#the-players-code">The Player's code</a>.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>Delete the Character Controller node and movement is exactly the default again.
@@ -7982,7 +7982,7 @@ The controller adds capability without taking the default away.</p>
 </div>
 <hr>
 <h2 id="4-collectibles-that-count">4. Collectibles that count</h2>
-<p>This step uses the <strong>Collectibles</strong> module — install it from <strong>Menu ▸ Modules ▸ Browse</strong>
+<p>This step uses the <strong>Collectibles</strong> module. Install it from <strong>Menu ▸ Modules ▸ Browse</strong>
 (and so does everyone playing with you).</p>
 <ol>
 <li>Select the objects you want to collect.</li>
@@ -7993,40 +7993,40 @@ The controller adds capability without taking the default away.</p>
 </ol>
 <p>Press Play, walk up to one and click it with the crosshair. It disappears for
 <strong>everyone</strong>, the counter goes up on every screen, and clicking the empty space where it
-was does nothing — it stays collected.</p>
+was does nothing. It stays collected.</p>
 <p>Each object got <strong>one Collectible node</strong> wired to an Object Selector naming it, in the
 scene graph, added as <strong>one undo step</strong>. Open the node editor and you can see it, change
-it, or wire something else off it — it is an ordinary graph, not a hidden feature.</p>
+it, or wire something else off it. It is an ordinary graph, not a hidden feature.</p>
 <p>The node's dials, all optional and all editable either on the card or in the Collectibles
 window's list:</p>
 <ul>
-<li><strong>Counts into</strong> — the variable, <code>gems</code> by default. Existing names are suggested; type a
+<li><strong>Counts into</strong>: the variable, <code>gems</code> by default. Existing names are suggested; type a
   new one for a second kind of pickup.</li>
-<li><strong>Scope</strong> — <code>shared</code> gives the room one score. <code>player</code> makes it <strong>personal</strong>: the
+<li><strong>Scope</strong>: <code>shared</code> gives the room one score. <code>player</code> makes it <strong>personal</strong>: the
   object vanishes only for whoever picked it up and counts into <em>their</em> number, which is
   what you want for a race or a co-op scramble. Read a personal number back with the
   <strong>Player Variable</strong> node, or show the standings with <strong>Leaderboard</strong>.</li>
-<li><strong>Trigger</strong> — <code>click</code> (mouse or VR trigger) or <code>touch</code>, which fires when a player walks
+<li><strong>Trigger</strong>: <code>click</code> (mouse or VR trigger) or <code>touch</code>, which fires when a player walks
   within <strong>Radius</strong> metres of it. Touch needs no physics: each player notices the pickup
   for themselves.</li>
-<li><strong>Hide</strong> — turn it <strong>off</strong> and you get a <em>counting checkpoint</em>: it still collects and
+<li><strong>Hide</strong>: turn it <strong>off</strong> and you get a <em>counting checkpoint</em>: it still collects and
   still counts, but it never disappears. That is a lap gate or a pressure plate.</li>
-<li><strong>Respawn</strong> — seconds until it comes back. <code>0</code> means gone for good. A re-collect after a
+<li><strong>Respawn</strong>: seconds until it comes back. <code>0</code> means gone for good. A re-collect after a
   respawn counts again.</li>
 </ul>
 <p>Two behaviours you get without wiring anything:</p>
 <ul>
 <li>Collectibles <strong>reset when a new round starts</strong> and read un-collected while the game sits
-  in its menu, derived from the shared round — so a Restart needs no extra work.</li>
+  in its menu, derived from the shared round, so a Restart needs no extra work.</li>
 <li>When <strong>you</strong> leave play mode, your collected objects come straight back on your own
-  screen, so the editor never loses an object to a running game — and hiding one from the
+  screen, so the editor never loses an object to a running game, and hiding one from the
   object list works normally again.</li>
 </ul>
 <p>The <strong>Collectibles</strong> window also lists everything in the scene grouped by variable, with
 live <em>collected / left of total</em> counts; click a row to select that object in the
 viewport.</p>
 <p><strong>Collectibles</strong> (the value node) answers "how many are left". It counts the nodes in the
-graph rather than the score — a score only goes up, so it would be wrong the first time
+graph rather than the score. A score only goes up, so it would be wrong the first time
 something respawned. <strong>Actions ▸ Show collectibles left</strong> wires it to a Text for you.</p>
 <div class="admonition note">
 <p class="admonition-title">Two things worth knowing</p>
@@ -8048,7 +8048,7 @@ or use a Restart to put everybody on the same footing.</p>
 </li>
 </ol>
 <p>Hold Tab in play mode and the map appears; let go and it's gone. The <code>edge</code> setting is
-what makes this work — <code>down</code> fires when you press, <code>up</code> when you release, and <code>held</code>
+what makes this work: <code>down</code> fires when you press, <code>up</code> when you release, and <code>held</code>
 gives you a value that stays on for as long as the key is down.</p>
 <hr>
 <h2 id="6-a-pause-menu-you-can-actually-click">6. A pause menu you can actually click</h2>
@@ -8060,7 +8060,7 @@ gives you a value that stays on for as long as the key is down.</p>
 <li>Wire <strong>Key Press</strong> (<code>KeyP</code>, edge <code>down</code>) → <strong>HUD Screen</strong> (<code>toggle</code>, Pause).</li>
 </ol>
 <p>Press P in play mode: the pointer is released, your character stops moving, and you can
-click and drag the controls. The world keeps running behind you — in a shared session
+click and drag the controls. The world keeps running behind you. In a shared session
 your menu is yours alone. Give Resume the <strong>Hide a HUD screen</strong> action and the pointer
 locks again where you left off.</p>
 <p>Want the world to stop for everybody? Add the <strong>Pause</strong> action to a button. That freezes
@@ -8076,7 +8076,7 @@ no jump.</p>
 <p>In any game, <strong>Esc</strong> (or the <strong>Menu</strong> button in the corner) opens the shared game menu:
 <strong>Resume · Restart · Levels · Settings · How to play · Main menu</strong>, plus <em>Back to editor</em>
 on the desktop. In VR it opens with <strong>X</strong> on the left controller or the <strong>Menu</strong> button
-on the game board and the wrist card. Its <strong>Settings</strong> are per game and per device —
+on the game board and the wrist card. Its <strong>Settings</strong> are per game and per device:
 music and sound effects on/off with their volumes, vibration and its strength (since 1.79 on gamepads and Android
 phones too; see <a href="../make-it-feel-like-a-real-game/#vibration">Vibration</a>), <strong>Show FPS</strong>,
 VR turning (snap / smooth / off and the snap angle), a comfort vignette and a quality
@@ -8088,21 +8088,21 @@ scene that is not a game still leaves play on Esc.</p>
 <h2 id="7-ending-and-going-round-again">7. Ending, and going round again</h2>
 <p>Add <strong>End the game</strong> to a button (or drive it from your own logic) to finish with an
 outcome, and <strong>Back to the menu</strong> to return. Because the menu screen is bound to
-<code>while: menu</code> it comes back by itself — and a <strong>Start camera</strong> node (called <em>Game Start</em> before 1.64) naming your gameplay
+<code>while: menu</code> it comes back by itself, and a <strong>Start camera</strong> node (called <em>Game Start</em> before 1.64) naming your gameplay
 camera puts a late arrival on the right view even though they never saw the transition.</p>
 <p>That's the loop: menu → play → score → pause → end → menu.</p>
 <h3 id="test-play">Test play</h3>
 <p>Once a scene has a screen bound to a game state, the editor stops showing it: a game's menu
 does not sit over your work with live buttons. A small <strong>Game · menu</strong> chip says the scene is a
 game instead. Press <strong>▶ Test play</strong> on it (or right-click the play button ▸ <em>Test play</em>) to reset
-the game to its menu, enter Play and get the Start screen in front of you — exactly what a
+the game to its menu, enter Play and get the Start screen in front of you, exactly what a
 player sees. The HUD editor's eye still previews the screens while you lay them out; the preview
 is a picture, so it never eats a click.</p>
 <p>Leaving Play on your own puts the game back on its menu at once. With other people in the
 session, the round resets when the last player has been out of Play for ten seconds.</p>
 <h3 id="remember-a-best-score">Remember a best score</h3>
-<p>The <strong>Store Value</strong> and <strong>Stored Value</strong> nodes keep a number on the player's own device — a
-best score, the level reached. Wire <strong>On Game State</strong> (<code>over</code>) and your score into a
+<p>The <strong>Store Value</strong> and <strong>Stored Value</strong> nodes keep a number on the player's own device (a
+best score, the level reached). Wire <strong>On Game State</strong> (<code>over</code>) and your score into a
 <a href="../nodes/storevalue/">Store Value</a> with mode <code>max</code> and a key of your own (<code>mygame-best</code>), and show
 it with a <a href="../nodes/storedvalue/">Stored Value</a> → HUD Text on the menu. <strong>Actions ▸ Save best
 score</strong> on a HUD button builds the chain for you.</p>
@@ -8115,69 +8115,69 @@ and the Jam Room play this way. The editor grid is hidden in Play either way.</p
 <h2 id="8-a-second-level">8. A second level</h2>
 <p>One scene is one level; a game can have many. <em>Since 1.64</em> the
 <a href="../levels-and-progress/">Levels table, portals, checkpoints and loading screens</a> do most of
-what follows for you — one list of levels that portals, the Kit: Levels nodes and Claude all
+what follows for you: one list of levels that portals, the Kit: Levels nodes and Claude all
 use, and progress an exported game remembers. The steps below are the hand-wired way.</p>
 <ol>
 <li>Build your first level, then in the <strong>Explorer</strong> right-click the file grid and
-   choose <strong>Save scene…</strong> — type the name right there in the grid and press Enter. It
+   choose <strong>Save scene…</strong>, then type the name right there in the grid and press Enter. It
    lands in a <code>Scenes</code> folder as an ordinary <code>.tpscene</code> file (a tidy default, nothing
    more: scenes are found by kind wherever they live, and a save lands in whatever
    library folder you have open). <strong>New scene…</strong> gives you an empty one to build the
    next level in.</li>
-<li>Where the first level should end — a door, a portal, a Finish button — add a
+<li>Where the first level should end (a door, a portal, a Finish button) add a
    <strong>Travel</strong> node (Game group) and pick the destination level on its card. Wire any
    trigger into it, or use <strong>Actions ▸ Level complete — travel to a level</strong> on a button.</li>
 <li>Press it and <strong>everyone travels together</strong>: each player loads the level themselves,
-   and anyone missing the file pulls it from whoever has it first. The game — state,
-   round, score variables — <strong>carries across the hop</strong>; the new level's own collectibles
+   and anyone missing the file pulls it from whoever has it first. The game (state,
+   round, score variables) <strong>carries across the hop</strong>; the new level's own collectibles
    start fresh, because their nodes live in the level file. Edits survive the
-   round trip too: leaving an edited scene saves a new version of it automatically —
-   see <a href="../projects/">Projects</a> for version history and the <code>.tp</code> project file.</li>
+   round trip too: leaving an edited scene saves a new version of it automatically.
+   See <a href="../projects/">Projects</a> for version history and the <code>.tp</code> project file.</li>
 </ol>
 <p>Two helpers that come with it:</p>
 <ul>
 <li><strong>All Players</strong> (Game group) is the group-travel gate: wire in a condition each player
   answers for themselves ("I am standing at the portal") and it fires once <strong>every</strong>
-  player in play mode says yes — spectators in the editor don't count. Feed it into the
+  player in play mode says yes. Spectators in the editor don't count. Feed it into the
   Travel node and nobody gets left behind.</li>
 <li>The <strong>Debug</strong> HUD element (Display group) is a little pill for building: game state,
-  round, elapsed time, your variables, who is playing and fps — plus a line per
+  round, elapsed time, your variables, who is playing and fps, plus a line per
   collectible variable when the Collectibles module is installed. Click it in-game to
   expand. Take it off the screen when you ship.</li>
 </ul>
 <hr>
 <h2 id="where-to-go-next">Where to go next</h2>
 <ul>
-<li><strong>Templates ▸ Games ▸ Towers</strong> — a finished game made the same way: twelve levels of
+<li><strong>Templates ▸ Games ▸ Towers</strong>: a finished game made the same way: twelve levels of
   co-op stacking with a Menu, HUD and Pause screen, Start camera and HUD Button nodes, physics
   grabbing, limited reach and 1-3 stars a level. Load it and pull it apart; it is authored
   entirely as scene data, so everything in it is editable.</li>
-<li><strong>Templates ▸ Games ▸ Stars Room</strong> — a smaller one to read: a zero-gravity room where
+<li><strong>Templates ▸ Games ▸ Stars Room</strong>: a smaller one to read: a zero-gravity room where
   twenty-four stars and two planets are <a href="../physics/#the-knock">knocked</a> about by hand.
-  It opens on a start screen — <strong>Start round</strong> (light every star within two minutes; your
-  best round is saved on this device) or <strong>Free play</strong> — so the HUD carries a <em>Free play</em>
+  It opens on a start screen with <strong>Start round</strong> (light every star within two minutes; your
+  best round is saved on this device) or <strong>Free play</strong>, so the HUD carries a <em>Free play</em>
   screen and a <em>Round</em> screen; in free play the <kbd>P</kbd> menu carries <strong>Start round: light every
   star</strong>, <strong>Restart round</strong> and <strong>More stars</strong>, and two physical pads on the floor (<em>Start</em> and
   <em>More stars</em>) do the same in VR, where a screen HUD is not there to click. An
   <a href="../nodes/onhit/">On Hit</a> per star chimes, lights it and bursts particles in proportion to
   <code>speed</code>; a second On Hit with <strong>who</strong> set to <em>me</em> counts that touch on the hitter's own row,
   which is what the leaderboard reads. It needs no module at all.</li>
-<li><strong>Templates ▸ Games ▸ Football</strong> — the same ideas with the rules in a module instead of
+<li><strong>Templates ▸ Games ▸ Football</strong>: the same ideas with the rules in a module instead of
   loose nodes. Like Waves, Untangle, Dungeon Realms and the Jam Room it needs a module, so its
   card lists the <strong>Football</strong> module it requires and loading it offers to install that module for you; see
   <a href="../football/">VR Football</a>.</li>
-<li><strong>Templates ▸ Games ▸ Untangle</strong> — a puzzle played with the mouse (a free-cursor game):
+<li><strong>Templates ▸ Games ▸ Untangle</strong>: a puzzle played with the mouse (a free-cursor game):
   drag the dots until no edges cross, on a flat board or around a <strong>3D globe</strong>. Each mode has
   30 levels that unlock as you solve them; your progress is kept on this device with
   <code>api.storage</code> (the level grid's <strong>Reset progress</strong> clears it). Every peer sees the same board.</li>
-<li><strong><a href="../levels-and-progress/">Levels and progress</a></strong> — a Levels table, portals, checkpoints,
+<li><strong><a href="../levels-and-progress/">Levels and progress</a></strong>: a Levels table, portals, checkpoints,
   loading screens and saved progress; <strong>Templates ▸ Two levels and a portal</strong> shows them all.</li>
-<li><strong><a href="../node-system/">Node System</a></strong> — the logic nodes this example leans on: Latch,
+<li><strong><a href="../node-system/">Node System</a></strong>: the logic nodes this example leans on: Latch,
   Delay, Sequence, Counter and the Game group.</li>
-<li><strong><a href="../physics/">Physics &amp; Simulation</a></strong> — grabbing, throwing and colliders for the
+<li><strong><a href="../physics/">Physics &amp; Simulation</a></strong>: grabbing, throwing and colliders for the
   objects you just made collectible.</li>
-<li><strong><a href="../saving/">Saving &amp; Sessions</a></strong> — save the whole thing as a <code>.tpscene</code> and share it.</li>
-<li><strong><a href="../module-sdk/">Module SDK</a></strong> — when a game outgrows nodes, a module can register its
+<li><strong><a href="../saving/">Saving &amp; Sessions</a></strong>: save the whole thing as a <code>.tpscene</code> and share it.</li>
+<li><strong><a href="../module-sdk/">Module SDK</a></strong>: when a game outgrows nodes, a module can register its
   own HUD elements and nodes.</li>
 </ul>
 
@@ -8200,7 +8200,7 @@ use, and progress an exported game remembers. The steps below are the hand-wired
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    2026-12-08
+    2026-12-09
   </span>
 
     

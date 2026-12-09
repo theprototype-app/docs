@@ -7,8 +7,8 @@ Everything on this page is **local**. A budget is a fact about *your* graphics c
 tab: nothing here is saved with the scene, replicated to a peer or undoable, and two people on
 different hardware are allowed to disagree about all of it.
 
-To see *what happened* over time rather than where the scene stands now — which objects draw
-most, what a stall was doing, how a headset copes — record it with the
+To see *what happened* over time rather than where the scene stands now (which objects draw
+most, what a stall was doing, how a headset copes), record it with the
 [Profiler](https://docs.theprototype.app/profiler.md).
 
 ## The meter
@@ -22,7 +22,7 @@ The object count in the status line carries a coloured dot:
 | Red | Over the second ceiling. This is what the gateway and the auto-stops below read. |
 
 Hover it and it names what is over (*Scene budget: over on draw calls / frame, triangles /
-frame*). Click it and the **Statistics** window opens — the same window as the burger
+frame*). Click it and the **Statistics** window opens. It is the same window as the burger
 menu ▸ **Statistics**. On a folded phone, **More ▸ Statistics** opens it as a tab of the bottom
 dock (see [The dock on a phone](https://docs.theprototype.app/interface.md#the-dock-on-a-phone)), and on a computer it can be
 a [sidebar tab](https://docs.theprototype.app/interface.md#any-window-in-a-sidebar) too.
@@ -30,8 +30,8 @@ a [sidebar tab](https://docs.theprototype.app/interface.md#any-window-in-a-sideb
 ## Judge for: will it fit on a Quest?
 
 *New in 1.37, in the Preview pill since 1.79.* The meter above judges what *this* device draws right now. **Judge for**
-answers a different question while you build: **does this scene fit the device you mean to ship to** — **Quest**,
-**Phone** or **PC**? The numbers are the ones the [perf gate](#budgets-in-ci) holds every Games-tab game and General-tab
+answers a different question while you build: **does this scene fit the device you mean to ship to** (**Quest**,
+**Phone** or **PC**)? The numbers are the ones the [perf gate](#budgets-in-ci) holds every Games-tab game and General-tab
 level to (Quest: 150 draw calls, 300k triangles, 2 lights, 64 MB of textures); phone and desktop have starting values
 beside them.
 
@@ -58,13 +58,13 @@ with the Quest / Phone / Desktop switch at the top of the Budget section. The ch
 ### Statistics ▸ Budget
 
 Click a device's part in the Preview pill (or **Statistics…** in its menu) and **Statistics** opens on its **Budget** section for that device: draw calls, triangles, texture memory, lights,
-shadow-casting lights and shadow draws, each against the device, and **Heaviest objects** — the objects taking the
+shadow-casting lights and shadow draws, each against the device, and **Heaviest objects**: the objects taking the
 largest share of a budget, with their triangles, calls and texture memory, and what
 [optimizing them on import](https://docs.theprototype.app/import-optimize.md) would save (≈, by your **Settings ▸ Import** numbers). Click a row to
 select that object.
 
 *Since 1.64* Statistics also has a **Baked light** line: the lightmap atlas size, its memory and how many objects are
-baked out of those shown (for example *256 px · < 0.1 MB · 3 baked / 3 shown*), or *none* for an unbaked scene — a bake
+baked out of those shown (for example *256 px · < 0.1 MB · 3 baked / 3 shown*), or *none* for an unbaked scene. A bake
 leaves draw calls and triangles as they were and only adds texture memory. See [Baked light](https://docs.theprototype.app/baked-light.md).
 
 ![Statistics ▸ Budget on Quest for six knots and four point lights: draw calls, triangles, texture memory, lights in red, shadow-casting lights and shadow draws against the budget, then the heaviest objects. 1: the share of the tightest budget.](https://docs.theprototype.app/img/performance/statistics-budget.webp)
@@ -73,7 +73,7 @@ leaves draw calls and triangles as they were and only adds texture memory. See [
 1. How much of the **tightest budget** the scene uses: over 100 % is red.
 
 **What is counted.** The scene's *content* as that device would draw it: every visible object, the environment (sky,
-sun, ground) and module content — not the editor's grid, gizmos or helpers — at full detail (the closest view), so the
+sun, ground) and module content (not the editor's grid, gizmos or helpers) at full detail (the closest view), so the
 reading does not change as you orbit. Kit pieces that instance count one call. Texture memory is counted the way the
 perf gate counts it (uncompressed, one upload per image). Shadow draws = shadow casters × shadow-casting lights (every
 mesh casts by default; switch **Cast shadow** off on small props). Under the section, *This device, this view* is what
@@ -94,12 +94,12 @@ Seven budgets, each with its own dot, its value, and its two ceilings beside it:
 | Budget | Why it is a budget |
 |---|---|
 | **Objects** | Every object is at least one draw call, one wire message per joiner, one row in the object tree and one node in every traversal. |
-| **Triangles / frame** | Vertex and fill cost, counted across every render call in a display frame — the shadow pass draws each mesh a second time, so the number is about twice a naive count. |
+| **Triangles / frame** | Vertex and fill cost, counted across every render call in a display frame. The shadow pass draws each mesh a second time, so the number is about twice a naive count. |
 | **Draw calls / frame** | CPU time per call. In a many-object scene this, not triangle count, is what binds. |
 | **Textures** | A stand-in for graphics-card bytes. The tab is *killed* on mobile, and the 3D context is lost on desktop, when it runs out. |
-| **Geometries** | Buffers held on the card. A leak shows here first — a delete that never gave its memory back. |
+| **Geometries** | Buffers held on the card. A leak shows here first, for example a delete that never gave its memory back. |
 | **Frame time p95** | An FPS average smooths a stutter away; p95 is the frame you actually feel. |
-| **Long tasks / min** | The direct measure of "the window froze" — a task over 50 ms blocks input. |
+| **Long tasks / min** | The direct measure of "the window froze". A task over 50 ms blocks input. |
 
 Hovering a row's name says why that budget exists.
 
@@ -110,7 +110,7 @@ last few seconds. The refresh button re-reads everything and resets the wire cou
 
 !!! note "Three profiles"
     The same scene is comfortable on a desktop and fatal on a headset, so the ceilings come in
-    sets. The line at the top of the window says which you are being judged against —
+    sets. The line at the top of the window says which you are being judged against:
     **desktop**, **VR** or (*since 1.64*) **phone**. A phone keeps the headset's limits for what a
     scene holds (draw calls, triangles, memory, lights) but its own for frames: a steady 30 fps is
     fine on a phone. While quality is already lowered to keep a heavy scene smooth, the dot beside
@@ -138,7 +138,7 @@ Objects are created in slices rather than all at once, the viewport is refreshed
 instead of once per object, and an object list of thousands of rows draws only the rows you can
 actually see. A scene that used to take minutes to land while the tab sat frozen now arrives
 while you watch it. Since 1.35 opening or restoring a big scene on a phone no longer freezes the window in steps
-longer than about 200 ms — the object list's icons cost far less to draw.
+longer than about 200 ms. The object list's icons cost far less to draw.
 
 ### 2. Something oversized asks before it lands
 
@@ -155,8 +155,8 @@ an autosave restore never stop at a dialog nobody is standing at.
 
 ### 3. A simulation that cannot keep up stops
 
-When a physics step takes longer than a frame lasts — over **24 ms**, for half a second of steps
-in a row — the simulation stops once and says so:
+When a physics step takes longer than a frame lasts (over **24 ms**, for half a second of steps
+in a row), the simulation stops once and says so:
 
 > **Physics stopped** — the simulation was too slow for this device (over 24ms a step). The
 > scene is intact.
@@ -173,26 +173,26 @@ When frames each take longer than a quarter of a second, for ten frames in a row
 and a panel explains it rather than leaving you looking at a tab that appears to have crashed.
 **Nothing is lost**, and autosave keeps running while the panel is open. It offers:
 
-- **Save now** — the scene is intact, because it lives in the page rather than on the graphics card.
-- **Reduce** — stop drawing the newest objects **on this device** until the scene fits the
+- **Save now**: the scene is intact, because it lives in the page rather than on the graphics card.
+- **Reduce**: stop drawing the newest objects **on this device** until the scene fits the
   budget. Peers are unaffected and nothing is deleted; **Show them again** puts them back.
-- **Resume** — carry on. The next few frames are expected to be slow, so a grace window stops it
+- **Resume**: carry on. The next few frames are expected to be slow, so a grace window stops it
   from immediately re-pausing.
 
 !!! note "A lost graphics context is a different panel"
-    If the browser takes the 3D context away — a driver update, a graphics reset, a phone under
-    memory pressure — you get its own panel instead, with a button to save the scene. The view
+    If the browser takes the 3D context away (a driver update, a graphics reset, a phone under
+    memory pressure), you get its own panel instead, with a button to save the scene. The view
     restores itself when the browser hands the context back.
 
 ## The Quality preset
 
 **Configure Scene ▸ Quality** is the first section of Configure Scene (*This device*):
 
-- **Preset** — **Auto** (full quality, lowered on its own when the scene is heavy — see
+- **Preset**: **Auto** (full quality, lowered on its own when the scene is heavy; see
   [the quality governor](#the-quality-governor)), **High**, **Medium** (shadows off, 72 % resolution) or **Low**
   (shadows, ambient occlusion and the scene look off, 50 % resolution). These are the same levels a game's own
   **Quality** setting uses; a game's setting wins while you play it.
-- **Shadow detail** (Off / Low / Medium / High; called *Shadows* before 1.79) — this device's cap on shadow-map size.
+- **Shadow detail** (Off / Low / Medium / High; called *Shadows* before 1.79): this device's cap on shadow-map size.
   *Since 1.79* it caps the scene's own [shadow quality](https://docs.theprototype.app/camera.md#shadow-quality) here.
 - **Shadow detail**, **Simplify distant models** and **Draw repeated kit pieces together** are the same switches as
   **Settings ▸ Scene ▸ Performance**, which has the **Quality preset** row too. *Since 1.64* **Reduce quality when the
@@ -211,7 +211,7 @@ Reduce quality when the scene is heavy** (on by default): when a heavy scene can
 second on this machine, quality comes down one step at a time, and each step is given back as
 soon as frames recover.
 
-**Shadows go first**, then resolution, then effects — measured rather than guessed, because the
+**Shadows go first**, then resolution, then effects, measured rather than guessed, because the
 shadow pass draws every mesh a second time and so is where the cost actually is:
 
 *Since 1.82*, if you turned [contact shadows](https://docs.theprototype.app/camera.md#contact-shadows-this-device) on, they go before anything else.
@@ -221,7 +221,7 @@ shadow pass draws every mesh a second time and so is where the cost actually is:
 3. Resolution 72%
 4. Ambient occlusion off
 5. Resolution 61%
-6. Scene look lighter — volumetric fog, god rays, lens flare, TRAA and ambient occlusion go; the colour grade, tone
+6. Scene look lighter: volumetric fog, god rays, lens flare, TRAA and ambient occlusion go; the colour grade, tone
    mapping, bloom and vignette stay *(new in 1.63)*
 7. Scene look (post-processing) off
 8. Resolution 50%
@@ -232,20 +232,20 @@ A look change (a [pro preset](https://docs.theprototype.app/pro-look.md), a new 
 while its effects get ready, are left out of the measurement *(1.63)*.
 
 While it is acting, a **Reduced quality (scene is heavy)** chip sits beside the object count, and
-its tooltip names exactly which steps are in force. Click the chip to **hold** it there — useful
-when you would rather have steady frames than watch quality breathe in and out — and click it
+its tooltip names exactly which steps are in force. Click the chip to **hold** it there (useful
+when you would rather have steady frames than watch quality breathe in and out) and click it
 again to give full quality back.
 
 **On a phone** the governor judges frames against the phone's own refresh rate (60, 90 or 120 Hz), and never lowers
-quality on a scene that is trivially light — a menu, an empty room.
+quality on a scene that is trivially light, such as a menu or an empty room.
 
 **A phone starts lighter.** A phone or small tablet is limited by how many pixels it can fill, not by how many objects
-it draws, so with automatic quality on it starts the app at step 4 — shadows off, resolution 72 %, ambient occlusion off — and climbs back up
+it draws, so with automatic quality on it starts the app at step 4 (shadows off, resolution 72 %, ambient occlusion off) and climbs back up
 by the ordinary rule when it holds its frames. The [notice](#when-quality-is-lowered-for-you) says what was lowered;
 its **Keep full quality** starts you at full detail for the rest of the visit.
 
 **In a headset** the governor judges by the headset's own refresh rate (72, 90 or 120 Hz) instead of 30 fps. With automatic quality on, a VR
-session starts with **shadows off** and keeps them off for the session — the Quest budget — and never lowers the eye
+session starts with **shadows off** and keeps them off for the session (the Quest budget) and never lowers the eye
 resolution, which would blur every panel's text; the quality you had on the desktop comes back when you leave VR. A
 game whose Settings pin a **Quality** preset (Low, Medium, High) overrides all of this.
 
@@ -254,8 +254,8 @@ a preference: it is a fact about this device right now.
 
 ### When quality is lowered for you
 
-When this device lowers quality on its own to keep frames smooth — shadows, resolution, ambient occlusion, the scene
-look, particles, [water](https://docs.theprototype.app/water.md#quality) and fluid quality — it tells you with a small toast, once per session
+When this device lowers quality on its own to keep frames smooth (shadows, resolution, ambient occlusion, the scene
+look, particles, [water](https://docs.theprototype.app/water.md#quality) and fluid quality), it tells you with a small toast, once per session
 for each thing it lowers: *Lowered water quality to keep it smooth · **Keep full quality***. The notice shows on any
 device, whether or not the object list is open. It never shows in Play or in a headset; a drop there is announced when
 you are back.
@@ -287,7 +287,7 @@ longer, once. A phone in plain **Shaded** view never downloads the ambient occlu
 ## 3D view does not start
 
 *Since 1.54.3.* If the page opens on **"This browser can't show the 3D view"** instead of the editor, the browser refused
-to give the page a **WebGL 2** context — the graphics interface every scene is drawn with. Nothing else can run without
+to give the page a **WebGL 2** context, the graphics interface every scene is drawn with. Nothing else can run without
 it, so the app stops there rather than showing a blank page. It is usually a browser setting, not your device. Try, in
 this order:
 
@@ -297,7 +297,7 @@ this order:
       *Use hardware acceleration when available*.
 2. **Update your browser** and, on a computer, your **graphics drivers** (from your graphics card's or computer
    maker's site). Browsers switch WebGL off for some old drivers.
-3. **Try another browser** — a current Chrome, Edge, Firefox or Safari. If it works there, the first browser's settings
+3. **Try another browser**: a current Chrome, Edge, Firefox or Safari. If it works there, the first browser's settings
    or an extension are the cause.
 4. Press **Reload** on the screen after each change.
 
@@ -310,7 +310,7 @@ is what the app needs; *Disabled* or *Unavailable* says the browser has switched
 
 ### "The 3D view has stopped"
 
-This card appears when the browser takes the page's graphics away while you are using it — after a graphics driver
+This card appears when the browser takes the page's graphics away while you are using it: after a graphics driver
 reset, for example. Your scene is still there: press **Save scene**, then **Reload**. Often the view comes back by
 itself. Since 1.59 the card waits until the view has stayed stopped for **3 seconds** on a page you can see, so a phone
 that hands the graphics back a moment after you return to the browser shows nothing at all.
@@ -328,8 +328,8 @@ the Quest budget on every pull request and before every release.
 | Texture memory | 64 MB (an uncompressed estimate of the visible textures) |
 
 The budgets live in `perf/budgets.json` and `node scripts/perf-games.cjs --check` is the gate. It
-measures **counts only** — draw calls, triangles, lights and texture size, taken in a
-headset-like view with the post stack, shadows and the quality governor off — because counts come
+measures **counts only**: draw calls, triangles, lights and texture size, taken in a
+headset-like view with the post stack, shadows and the quality governor off, because counts come
 out the same on a CI runner without a graphics card as on a desk. Frame time is deliberately *not*
 gated: no runner reproduces it. Measure milliseconds on the device, with the
 [Profiler](https://docs.theprototype.app/profiler.md) or [performance reports](https://docs.theprototype.app/profiler.md#send-performance-reports).
@@ -341,6 +341,6 @@ regression. The core repo's `perf/README.md` explains how to run the check local
 entry.
 
 Alongside it, `scripts/scene-lint.cjs` checks saved scenes for what a scene can get silently
-wrong — unknown node types or environment presets, a spawn inside a wall or outside the bounds,
+wrong: unknown node types or environment presets, a spawn inside a wall or outside the bounds,
 nondeterministic scripts, pack items with behaviour or LOD issues. The template authoring
 scripts run it, and so does CI.

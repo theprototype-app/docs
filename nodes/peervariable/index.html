@@ -66,7 +66,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Player Variable", "url": "https://docs.theprototype.app/nodes/peervariable/", "description": "Reads a number kept per player — laps, touches, a personal score. Each player reads their own, or you can read one named player's, the team total, or the highest.", "dateModified": "2026-11-03", "about": {"@type": "SoftwareApplication", "name": "ThePrototype", "softwareVersion": "1.71.0"}, "image": [{"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/nodes-peervariable/peervariable.webp", "caption": "Each player's own bell rings, on their own HUD."}]}</script>
+        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Player Variable", "url": "https://docs.theprototype.app/nodes/peervariable/", "description": "Reads a number kept per player: laps, touches, a personal score. Each player reads their own, or you can read one named player's, the team total, or the highest.", "dateModified": "2026-12-09", "about": {"@type": "SoftwareApplication", "name": "ThePrototype", "softwareVersion": "1.71.0"}, "image": [{"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/nodes-peervariable/peervariable.webp", "caption": "Each player's own bell rings, on their own HUD."}]}</script>
 </head>
   
   
@@ -7716,7 +7716,7 @@
 
 
 <h1 id="player-variable">Player Variable</h1>
-<p>Reads a number kept <strong>per player</strong> — laps, touches, a personal score. Each player reads their
+<p>Reads a number kept <strong>per player</strong>: laps, touches, a personal score. Each player reads their
 own, or you can read one named player's, the team total, or the highest.</p>
 <p><strong>Output:</strong> number (shown live on the card)</p>
 <h2 id="parameters">Parameters</h2>
@@ -7742,7 +7742,7 @@ own, or you can read one named player's, the team total, or the highest.</p>
 <tr>
 <td>peer</td>
 <td>(empty)</td>
-<td>a player's peer id — used only when read is <code>peer</code></td>
+<td>a player's peer id: used only when read is <code>peer</code></td>
 </tr>
 </tbody>
 </table>
@@ -7764,7 +7764,7 @@ of that name. A <a href="../leaderboard/">Leaderboard</a> lists every player's n
 <p>Count each player's own bell rings on their own HUD:</p>
 <ol>
 <li>Add an <strong>On Hit</strong> (who <code>me</code>) and an <strong>Object Selector</strong> picking the <code>Bell</code>; wire On Hit →
-   Object Selector. The bell needs a dynamic body and the scene's <strong>Knock</strong> on — see
+   Object Selector. The bell needs a dynamic body and the scene's <strong>Knock</strong> on. See
    <a href="../onhit/">On Hit</a>.</li>
 <li>Add a <strong>Set Variable</strong> (name <code>rings</code>, op <code>add</code>, scope <code>player</code>); wire On Hit → its
    <strong>trigger</strong>, and a <strong>Number</strong> (value 1) → its <strong>value</strong>.</li>
@@ -7799,7 +7799,7 @@ of that name. A <a href="../leaderboard/">Leaderboard</a> lists every player's n
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    2026-11-03
+    2026-12-09
   </span>
 
     

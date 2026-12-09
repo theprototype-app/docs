@@ -1,6 +1,6 @@
 # Recipe: a gem arena with nodes only
 
-A whole little game — walls, three gems to collect, a score on the screen and a gate that opens when you have them all —
+A whole little game (walls, three gems to collect, a score on the screen and a gate that opens when you have them all)
 made only of nodes: no module, no script. Two players can play it together; each gem is taken once, for everyone.
 *Since 1.64.*
 

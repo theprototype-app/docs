@@ -1,7 +1,7 @@
 # Rotate / Motor
 
-Turns the connected object about its own local axis — and about its [origin](https://docs.theprototype.app/controls.md#each-objects-origin), so a
-wheel turns on its hub — at a set rpm. Paddles and scoops it turns carry water from [Fluid](https://docs.theprototype.app/fluids.md) emitters. On a
+Turns the connected object about its own local axis, and about its [origin](https://docs.theprototype.app/controls.md#each-objects-origin), so a
+wheel turns on its hub, at a set rpm. Paddles and scoops it turns carry water from [Fluid](https://docs.theprototype.app/fluids.md) emitters. On a
 dynamic physics body during a simulation it becomes a real motor: torque-limited, so a load slows it.
 
 **Output:** effect (wire into an [Object Selector](https://docs.theprototype.app/nodes/objectselector.md))
@@ -10,7 +10,7 @@ dynamic physics body during a simulation it becomes a real motor: torque-limited
 
 | Handle | Type | Meaning |
 |---|---|---|
-| on | boolean | true turns it, false stops it — off rests the object at its placed pose |
+| on | boolean | true turns it, false stops it: off rests the object at its placed pose |
 | rpm, torque, spinUp | number | override the card sliders when wired |
 
 Unwired, **on** is true; you can also switch it in the **ⓘ Params** tab.
@@ -19,9 +19,9 @@ Unwired, **on** is true; you can also switch it in the **ⓘ Params** tab.
 
 | Parameter | Default | Options |
 |---|---|---|
-| axis | x | `x`, `y`, `z` — the object's **own** axis, so a tilted wheel still turns about its axle |
+| axis | x | `x`, `y`, `z`: the object's **own** axis, so a tilted wheel still turns about its axle |
 | rpm | 10 | −120 to 120 turns per minute; negative turns the other way |
-| torque | 50 | 0 to 2000 N·m — how strong the motor is (motor mode only) |
+| torque | 50 | 0 to 2000 N·m: how strong the motor is (motor mode only) |
 | spinUp | 1 | 0 to 10 seconds of ramp from standstill to full speed (see below) |
 
 ## Two ways of turning

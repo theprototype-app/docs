@@ -66,7 +66,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Assistant", "url": "https://docs.theprototype.app/ai/assistant/", "description": "Build and rearrange the scene by describing what you want. The assistant turns a prompt into real objects — primitives, lights and groups — placed, colored and named for you. Everything it does is…", "dateModified": "2026-12-08", "about": {"@type": "SoftwareApplication", "name": "ThePrototype", "softwareVersion": "1.65.0"}, "image": [{"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/ai-assistant/voice-typing-settings.webp", "caption": "The Voice typing settings, set to Groq."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/ai-assistant/assistant-mic.webp", "caption": "The assistant window with the mic button next to Send."}]}</script>
+        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Assistant", "url": "https://docs.theprototype.app/ai/assistant/", "description": "Build and rearrange the scene by describing what you want. The assistant turns a prompt into real objects (primitives, lights and groups), placed, colored and named for you. Everything it does is…", "dateModified": "2026-12-09", "about": {"@type": "SoftwareApplication", "name": "ThePrototype", "softwareVersion": "1.65.0"}, "image": [{"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/ai-assistant/voice-typing-settings.webp", "caption": "The Voice typing settings, set to Groq."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/ai-assistant/assistant-mic.webp", "caption": "The assistant window with the mic button next to Send."}]}</script>
 </head>
   
   
@@ -7917,7 +7917,7 @@
 
 <h1 id="ai-assistant">AI Assistant</h1>
 <p>Build and rearrange the scene by describing what you want. The assistant turns a prompt
-into real objects — primitives, lights and groups — placed, colored and named for you.
+into real objects (primitives, lights and groups), placed, colored and named for you.
 Everything it does is a normal edit: it <strong>replicates live to everyone in the session</strong> and
 <strong>undoes as a single step</strong>.</p>
 <div class="admonition note">
@@ -7945,7 +7945,7 @@ bar. It stays hidden until you summon it, so it never gets in the way.</p>
 <h3 id="the-assistant-tab-of-the-chat-window">The Assistant tab of the Chat window</h3>
 <p><em>Since 1.65</em> the assistant is not a window of its own: it is the <strong>Assistant</strong> tab of the one <strong>Chat</strong> window, beside
 <strong>Session</strong> (the people in this session). The window floats, docks in a sidebar or the bottom dock, and on a phone
-opens as one sheet. It keeps the conversation, so you can refine across turns — "make them taller", "now paint the
+opens as one sheet. It keeps the conversation, so you can refine across turns: "make them taller", "now paint the
 front one blue". Use <strong>Stop</strong> to cancel a run in progress.</p>
 <p>The clock button opens <strong>History</strong>: your own provider's chats kept on this device and AI agent chats saved in the
 scene, next to the session chats. Your own provider's chats stay on this device (they are never sent to the session)
@@ -7954,11 +7954,11 @@ and come back after a reload. See <a href="../../menus-and-panels/#chat-and-the-
 <h3 id="the-bottom-left-button">The bottom-left button</h3>
 <p>Once the assistant is enabled and a provider is set, a round <strong>AI assistant</strong> button (a sparkles icon) appears at the
 bottom-left of the viewport (just below the <strong>＋</strong> add button). Click it to open the Chat window on its <strong>Assistant</strong>
-tab — the same tab the quick prompt bar opens into. If the window is on <strong>Session</strong>, the button switches to
+tab, the same tab the quick prompt bar opens into. If the window is on <strong>Session</strong>, the button switches to
 <strong>Assistant</strong>; if <strong>Assistant</strong> is already showing, it closes the window.</p>
 <h3 id="in-vr">In VR</h3>
 <p>Radial menu ▸ <strong>Tools ▸ AI</strong> opens the same conversation on a panel in the headset, where you can type or hold a button
-and talk — see <a href="../../vr/#the-ai-assistant-in-vr">The AI assistant in VR</a>.</p>
+and talk. See <a href="../../vr/#the-ai-assistant-in-vr">The AI assistant in VR</a>.</p>
 <h2 id="voice-typing">Voice typing</h2>
 <p>Talk to the assistant instead of typing. Set up a speech-to-text provider in <strong>Settings ▸ AI ▸ Voice typing</strong>
 (search <em>voice</em>, <em>whisper</em> or <em>dictation</em>):</p>
@@ -7974,7 +7974,7 @@ and talk — see <a href="../../vr/#the-ai-assistant-in-vr">The AI assistant in 
 <tr>
 <td><strong>Provider</strong></td>
 <td>OpenAI</td>
-<td><strong>OpenAI</strong> (<code>whisper-1</code>), <strong>Groq</strong> (<code>whisper-large-v3</code>), or <strong>Self-hosted</strong> — any OpenAI-compatible <code>/audio/transcriptions</code> server, such as faster-whisper</td>
+<td><strong>OpenAI</strong> (<code>whisper-1</code>), <strong>Groq</strong> (<code>whisper-large-v3</code>), or <strong>Self-hosted</strong> (any OpenAI-compatible <code>/audio/transcriptions</code> server, such as faster-whisper)</td>
 </tr>
 <tr>
 <td><strong>Base URL / API key / Model</strong></td>
@@ -8065,47 +8065,47 @@ it. The server still has to be reachable from the phone and allow the site
 <li><strong>Create</strong> primitives (box, sphere, cylinder, cone, capsule, torus, plane, and the
   building-block shapes like wedge/stairs/arch) and lights, with positions, rotations,
   scales, colors and names.</li>
-<li><strong>Arrange</strong> — grids, rows, rings, stacks. It knows the ground is the <code>y=0</code> plane and
+<li><strong>Arrange</strong>: grids, rows, rings, stacks. It knows the ground is the <code>y=0</code> plane and
   seats objects on it.</li>
-<li><strong>Modify</strong> existing objects — move, recolor, rescale, change material, rename, hide.</li>
+<li><strong>Modify</strong> existing objects: move, recolor, rescale, change material, rename, hide.</li>
 <li><strong>Group</strong> objects together, or clear the scene when you want to start over.</li>
-<li><strong>Your files, screen and scenes</strong> (<em>1.81</em>) — read and write the text files in your Explorer, open a panel, move
+<li><strong>Your files, screen and scenes</strong> (<em>1.81</em>): read and write the text files in your Explorer, open a panel, move
   your view or open code at a line (it asks first), and open another scene. See
   <a href="../your-files-and-screen/">Your files, your screen and your scenes</a>.</li>
 </ul>
-<p>Good prompts are concrete: <em>"a small campfire — a ring of 6 grey rocks around an orange
+<p>Good prompts are concrete: <em>"a small campfire: a ring of 6 grey rocks around an orange
 cone flame"</em> works better than <em>"make something cozy"</em>.</p>
 <h2 id="behaviors-and-physics">Behaviors and physics</h2>
-<p><strong>Things the assistant builds stay put when you press Play</strong> (<em>1.44</em>), unless you ask for physics — <em>"make it fall"</em>,
+<p><strong>Things the assistant builds stay put when you press Play</strong> (<em>1.44</em>), unless you ask for physics, like <em>"make it fall"</em>,
 <em>"give it a mass of 5 kg"</em>. And as a <strong>viewer</strong> the assistant can read the scene and answer questions, but it tells
 you it cannot change anything instead of pretending to.</p>
-<p>The assistant can also wire up <strong>flow-node behavior</strong> — the same nodes you'd drag into
+<p>The assistant can also wire up <strong>flow-node behavior</strong>, the same nodes you'd drag into
 the node editor. Ask for motion and it adds the node to the right object's graph: <em>"make
 the crate spin"</em>, <em>"the drone should patrol between the towers"</em>, <em>"create a moving
 spider"</em> (body + legs from primitives, grouped, patrolling with bouncing legs). Follow-ups
-work too — <em>"make the spider faster"</em> edits the existing node instead of stacking a new
+work too: <em>"make the spider faster"</em> edits the existing node instead of stacking a new
 one. Everything replicates and undoes like any other edit.</p>
-<p><strong>Game rules as code.</strong> For anything bigger than a node or two — rules, waves, scoring, reach limits — the assistant can
+<p><strong>Game rules as code.</strong> For anything bigger than a node or two (rules, waves, scoring, reach limits) the assistant can
 write a <a href="../../behaviours/">behaviour</a> instead: a small JavaScript file it creates (<em>"make a behaviour that counts the
 stars lit and ends the round at 24"</em>) or edits later by name. Before anything is applied the source is checked by the
 same determinism lint you get when you write one yourself (no <code>Math.random</code>, no clock, no DOM, no timers, no loop without
-an exit); if it fails, the errors go back to the model with line numbers and it tries again — nothing broken reaches the
+an exit); if it fails, the errors go back to the model with line numbers and it tries again, so nothing broken reaches the
 scene.</p>
 <p>The assistant reads your graphs as the same <a href="../../node-system/#flow-code-the-graph-as-text">compact text</a> Flow Code shows,
 which is several times shorter than JSON, and can add nodes by writing that text.</p>
 <p><strong>Physics</strong> (bodies, welds/hinges with motors, and starting the simulation) is a
-per-provider opt-in — the <strong>Physics tools (advanced)</strong> checkbox in the provider's form (<strong>Settings ▸ AI</strong>, <strong>Set up</strong>).
+per-provider opt-in: the <strong>Physics tools (advanced)</strong> checkbox in the provider's form (<strong>Settings ▸ AI</strong>, <strong>Set up</strong>).
 It's off by default because multi-step physics is hard for small local models; see
 <a href="../local-models/">Local &amp; Small Models</a> for what the checkbox gates, model-size guidance
 and recommended vLLM flags. With it enabled, the assistant may <strong>start the simulation
-itself</strong> after a physics build. Note: undo does not stop a running simulation — stop or
+itself</strong> after a physics build. Note: undo does not stop a running simulation. Stop or
 reset it first, then one undo reverts the whole prompt.</p>
 <h2 id="how-edits-behave">How edits behave</h2>
 <ul>
 <li><strong>Replicated.</strong> Every object the assistant creates or changes appears for all connected
   peers, exactly as if you had made the edit by hand.</li>
-<li><strong>One undo per prompt.</strong> A whole prompt — even one that creates a dozen objects across
-  several steps — collapses into a single <kbd>Ctrl</kbd>+<kbd>Z</kbd>. Redo restores it.
+<li><strong>One undo per prompt.</strong> A whole prompt, even one that creates a dozen objects across
+  several steps, collapses into a single <kbd>Ctrl</kbd>+<kbd>Z</kbd>. Redo restores it.
   The window shows an "Applied N actions" note when a prompt finishes.</li>
 <li><strong>Respects locks.</strong> Objects another person currently has selected are skipped rather
   than fought over.</li>
@@ -8117,8 +8117,8 @@ reset it first, then one undo reverts the whole prompt.</p>
   but it does not paint textures from a prompt.</li>
 <li>Behavior nodes it creates come from the built-in catalog (plus validated path points and
   script code); Object Flow composition and sound nodes stay editor-only.</li>
-<li>Results depend on the model you point it at; smaller models place things more crudely —
-  see <a href="../local-models/">Local &amp; Small Models</a> for sizing guidance.</li>
+<li>Results depend on the model you point it at; smaller models place things more crudely.
+  See <a href="../local-models/">Local &amp; Small Models</a> for sizing guidance.</li>
 </ul>
 <h2 id="troubleshooting">Troubleshooting</h2>
 <table>
@@ -8139,11 +8139,11 @@ reset it first, then one undo reverts the whole prompt.</p>
 </tr>
 <tr>
 <td>"Network or CORS error"</td>
-<td>A self-hosted endpoint must allow browser origins — see <a href="../providers/">Providers</a>.</td>
+<td>A self-hosted endpoint must allow browser origins (see <a href="../providers/">Providers</a>).</td>
 </tr>
 <tr>
 <td>Objects look wrong / oversized</td>
-<td>Ask a follow-up ("half the size", "move it to the origin") — it edits in place.</td>
+<td>Ask a follow-up ("half the size", "move it to the origin"). It edits in place.</td>
 </tr>
 </tbody>
 </table>
@@ -8167,7 +8167,7 @@ reset it first, then one undo reverts the whole prompt.</p>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    2026-12-08
+    2026-12-09
   </span>
 
     

@@ -66,7 +66,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Mesh Editing", "url": "https://docs.theprototype.app/mesh-editing/", "description": "Reshape any mesh by hand: drag its vertices, slide its edges, extrude and bevel its faces, fill holes, give a surface thickness, cut it with a knife, mirror one half onto the other — or combine…", "dateModified": "2026-12-07", "about": {"@type": "SoftwareApplication", "name": "ThePrototype", "softwareVersion": "1.94.1"}, "image": [{"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/mesh-editing/knife-polyline.webp", "caption": "A polyline knife cut across a cube."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/mesh-editing/subdivision-pills.webp", "caption": "Subdivision is a property of the object; the level pills smooth it live, and Apply makes it real."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/mesh-editing/edge-marks-row.webp", "caption": "The Marks row on the Edges tab."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/mesh-editing/uv-from-seams.webp", "caption": "Unwrap, From seams."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/mesh-editing/solidify.webp", "caption": "A box made hollow with Solidify."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/mesh-editing/edge-tools-slide.webp", "caption": "The Edges tab with Slide armed and its factor option."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/mesh-editing/mitered-bevel.webp", "caption": "An octahedron edge bevelled in 4 segments."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/mesh-editing/vertex-tools-bevel.webp", "caption": "The Vertices tab with Bevel armed."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/mesh-editing/boolean-subtract.webp", "caption": "A cylinder subtracted from a box."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/mesh-editing/live-symmetry.webp", "caption": "Live symmetry on across X."}]}</script>
+        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Mesh Editing", "url": "https://docs.theprototype.app/mesh-editing/", "description": "Reshape any mesh by hand: drag its vertices, slide its edges, extrude and bevel its faces, fill holes, give a surface thickness, cut it with a knife, mirror one half onto the other, or combine two…", "dateModified": "2026-12-09", "about": {"@type": "SoftwareApplication", "name": "ThePrototype", "softwareVersion": "1.94.1"}, "image": [{"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/mesh-editing/knife-polyline.webp", "caption": "A polyline knife cut across a cube."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/mesh-editing/subdivision-pills.webp", "caption": "Subdivision is a property of the object; the level pills smooth it live, and Apply makes it real."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/mesh-editing/edge-marks-row.webp", "caption": "The Marks row on the Edges tab."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/mesh-editing/uv-from-seams.webp", "caption": "Unwrap, From seams."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/mesh-editing/solidify.webp", "caption": "A box made hollow with Solidify."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/mesh-editing/edge-tools-slide.webp", "caption": "The Edges tab with Slide armed and its factor option."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/mesh-editing/mitered-bevel.webp", "caption": "An octahedron edge bevelled in 4 segments."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/mesh-editing/vertex-tools-bevel.webp", "caption": "The Vertices tab with Bevel armed."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/mesh-editing/boolean-subtract.webp", "caption": "A cylinder subtracted from a box."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/mesh-editing/live-symmetry.webp", "caption": "Live symmetry on across X."}]}</script>
 </head>
   
   
@@ -8462,9 +8462,9 @@
 
 
 <h1 id="mesh-editing">Mesh Editing</h1>
-<p>Reshape any mesh by hand: drag its vertices, slide its edges, extrude and bevel its faces, fill holes, give a surface thickness, cut it with a knife, mirror one half onto the other — or combine two meshes with a <a href="#boolean">Boolean</a>. Every edit replicates to your peers and every step is undoable.</p>
+<p>Reshape any mesh by hand: drag its vertices, slide its edges, extrude and bevel its faces, fill holes, give a surface thickness, cut it with a knife, mirror one half onto the other, or combine two meshes with a <a href="#boolean">Boolean</a>. Every edit replicates to your peers and every step is undoable.</p>
 <h2 id="entering-and-leaving">Entering and leaving</h2>
-<p>Select a mesh, then either press <kbd>Tab</kbd> or right-click it ▸ <strong>Edit mesh</strong>. The <strong>Edit Mesh</strong> toolbox opens — a floating tool palette you can drag anywhere and resize by its right edge.</p>
+<p>Select a mesh, then either press <kbd>Tab</kbd> or right-click it ▸ <strong>Edit mesh</strong>. The <strong>Edit Mesh</strong> toolbox opens: a floating tool palette you can drag anywhere and resize by its right edge.</p>
 <table>
 <thead>
 <tr>
@@ -8479,11 +8479,11 @@
 </tr>
 <tr>
 <td><strong>Done</strong></td>
-<td><kbd>Esc</kbd> or the ✓ button — keeps your work</td>
+<td><kbd>Esc</kbd> or the ✓ button. It keeps your work</td>
 </tr>
 <tr>
 <td><strong>Cancel</strong></td>
-<td>the ✕ button — reverts <strong>everything</strong> since the session opened (it asks first)</td>
+<td>the ✕ button. It reverts <strong>everything</strong> since the session opened (it asks first)</td>
 </tr>
 <tr>
 <td><strong>Undo / redo one step</strong></td>
@@ -8493,7 +8493,7 @@
 </table>
 <div class="admonition note">
 <p class="admonition-title">Cancel is not a bigger undo</p>
-<p>↶ steps back one operation. ✕ throws the <strong>whole session</strong> away and puts the mesh back as you found it — which is why it is marked as the destructive one and asks before it acts.</p>
+<p>↶ steps back one operation. ✕ throws the <strong>whole session</strong> away and puts the mesh back as you found it. That is why it is marked as the destructive one and asks before it acts.</p>
 </div>
 <p>While you edit, the object is locked for your peers, and the usual selection outline steps out of the way so it can't hide your work.</p>
 <h3 id="the-toolbox">The toolbox</h3>
@@ -8507,7 +8507,7 @@
 <tbody>
 <tr>
 <td><strong>Tabs</strong></td>
-<td>Vertices / Edges / Faces — they stay pinned while the rest of the panel scrolls</td>
+<td>Vertices / Edges / Faces. They stay pinned while the rest of the panel scrolls</td>
 </tr>
 <tr>
 <td><strong>Header</strong></td>
@@ -8519,21 +8519,21 @@
 </tr>
 <tr>
 <td><strong>Sections</strong></td>
-<td>Gizmo &amp; pivot, Cleanup, Symmetry, Display (and Collider while you edit a <a href="../colliders/#custom-compound-colliders">custom collider</a>) — collapsible, and available from <em>every</em> element mode</td>
+<td>Gizmo &amp; pivot, Cleanup, Symmetry, Display (and Collider while you edit a <a href="../colliders/#custom-compound-colliders">custom collider</a>. They are collapsible and available from <em>every</em> element mode</td>
 </tr>
 </tbody>
 </table>
 <p>Drag the header to move it, drag its right edge to change the width (the tool grid reflows), and double-click the grip to reset it. On a phone it becomes a <strong>bottom sheet</strong> you can drag taller or shorter instead of a floating window.</p>
 <div class="admonition note">
 <p class="admonition-title">One undo step for the whole session</p>
-<p>Individual operations undo one at a time while you work. When you press <strong>Done</strong>, the whole session collapses into a <em>single</em> undo entry — so <kbd>Ctrl</kbd>+<kbd>Z</kbd> afterwards puts the mesh back the way it was before you started, not one extrude at a time.</p>
+<p>Individual operations undo one at a time while you work. When you press <strong>Done</strong>, the whole session collapses into a <em>single</em> undo entry, so <kbd>Ctrl</kbd>+<kbd>Z</kbd> afterwards puts the mesh back the way it was before you started, not one extrude at a time.</p>
 </div>
 <h2 id="the-three-element-modes">The three element modes</h2>
 <p>A mesh can be edited by <strong>vertex</strong>, <strong>edge</strong> or <strong>face</strong>. Switch with the <strong>tabs</strong> at the top of the toolbox, or press <kbd>Tab</kbd> to cycle forwards and <kbd>Shift</kbd>+<kbd>Tab</kbd> backwards.</p>
 <p>Each mode remembers its own selection, so you can hop between them without losing your pick.</p>
 <div class="admonition note">
 <p class="admonition-title"><kbd>1</kbd> / <kbd>2</kbd> / <kbd>3</kbd> stay Move / Rotate / Scale</p>
-<p>Those keys mean the same thing inside a mesh session as everywhere else in the app — they switch the <strong>gizmo</strong>, which is what you reach for mid-edit. The element modes live on <kbd>Tab</kbd>.</p>
+<p>Those keys mean the same thing inside a mesh session as everywhere else in the app. They switch the <strong>gizmo</strong>, which is what you reach for mid-edit. The element modes live on <kbd>Tab</kbd>.</p>
 </div>
 <h3 id="selecting">Selecting</h3>
 <ul>
@@ -8541,8 +8541,8 @@
 <li><strong>Ctrl+click</strong> a second element adds the <strong>shortest path</strong> to it from the last one you picked: a row of faces, an
   edge chain or a run of vertices, in all three element modes. The element you clicked becomes the new end, so you can
   keep going. With nothing picked yet, Ctrl+click starts a selection like a plain click. See <a href="#path-select">Path select</a>.</li>
-<li><strong>Shift+drag</strong> or <strong>Ctrl+drag</strong> draws a <strong>box</strong> — every vertex, edge or face inside it joins the selection. Works in all three element modes, and a box always takes whole faces (never half a quad). An empty box changes nothing, so a stray drag cannot wipe your work.</li>
-<li>Selection <strong>commands</strong> appear as words in the <em>Select</em> row — they change what is picked, never the geometry:</li>
+<li><strong>Shift+drag</strong> or <strong>Ctrl+drag</strong> draws a <strong>box</strong>: every vertex, edge or face inside it joins the selection. Works in all three element modes, and a box always takes whole faces (never half a quad). An empty box changes nothing, so a stray drag cannot wipe your work.</li>
+<li>Selection <strong>commands</strong> appear as words in the <em>Select</em> row. They change what is picked, never the geometry:</li>
 </ul>
 <table>
 <thead>
@@ -8556,12 +8556,12 @@
 <tr>
 <td><strong>Loop</strong> (<kbd>L</kbd>)</td>
 <td>all</td>
-<td>Faces: the quad ring through this face — press again for the perpendicular one. Edges: the edge chain, end to end.</td>
+<td>Faces: the quad ring through this face. Press again for the perpendicular one. Edges: the edge chain, end to end.</td>
 </tr>
 <tr>
 <td><strong>Ring</strong></td>
 <td>edges</td>
-<td>The parallel rungs a face loop crosses — the other half of the standard pair.</td>
+<td>The parallel rungs a face loop crosses, the other half of the standard pair.</td>
 </tr>
 <tr>
 <td><strong>Grow</strong> / <strong>Shrink</strong> (<kbd>Ctrl</kbd>+<kbd>+</kbd> / <kbd>-</kbd>)</td>
@@ -8601,7 +8601,7 @@ the last pick. In VR the edit menu has the same <strong>Path</strong> row.</p>
 <li>It is a selection step like any other: <kbd>Ctrl</kbd>+<kbd>Z</kbd> takes it back, and it never changes the geometry
   or sends anything to your peers.</li>
 </ul>
-<p>Selections are <strong>undoable</strong> too — <kbd>Ctrl</kbd>+<kbd>Z</kbd> steps back through your picks without touching the geometry, and a selection step can never push a real edit off the undo stack.</p>
+<p>Selections are <strong>undoable</strong> too: <kbd>Ctrl</kbd>+<kbd>Z</kbd> steps back through your picks without touching the geometry, and a selection step can never push a real edit off the undo stack.</p>
 <p>Undoing an <strong>operation</strong> puts back the selection you had just before it, so <kbd>Ctrl</kbd>+<kbd>Z</kbd> after an extrude or a bevel leaves you where you were, ready to try again; redo brings back the operation and its own pick.</p>
 <h3 id="pick-granularity-faces">Pick granularity (faces)</h3>
 <p>In face mode, a <strong>granularity</strong> switch decides how much one click picks up:</p>
@@ -8615,7 +8615,7 @@ the last pick. In VR the edit menu has the same <strong>Path</strong> row.</p>
 <tbody>
 <tr>
 <td><strong>Quad</strong> (default)</td>
-<td>The quad under the cursor — the two triangles that form it (a 3-sided face picks alone).</td>
+<td>The quad under the cursor: the two triangles that form it (a 3-sided face picks alone).</td>
 </tr>
 <tr>
 <td><strong>Face</strong></td>
@@ -8627,7 +8627,7 @@ the last pick. In VR the edit menu has the same <strong>Path</strong> row.</p>
 </tr>
 <tr>
 <td><strong>Shell</strong></td>
-<td>The connected island under the cursor — on a one-piece mesh that is the whole object.</td>
+<td>The connected island under the cursor. On a one-piece mesh that is the whole object.</td>
 </tr>
 <tr>
 <td><strong>Object</strong></td>
@@ -8637,7 +8637,7 @@ the last pick. In VR the edit menu has the same <strong>Path</strong> row.</p>
 </table>
 <div class="admonition tip">
 <p class="admonition-title">Tip</p>
-<p><strong>Quad</strong> is what you want almost always. A model is made of triangles underneath, but you think in quads — and so do the loop tools.</p>
+<p><strong>Quad</strong> is what you want almost always. A model is made of triangles underneath, but you think in quads, and so do the loop tools.</p>
 </div>
 <h3 id="parts">Parts</h3>
 <p>The faces tab has a <strong>Parts</strong> list: picks you save on the mesh under a name, so you can come back to them. Pick some faces, type a name in <strong>Name the pick…</strong> and press <strong>Save</strong> (or <kbd>Enter</kbd>).</p>
@@ -8651,14 +8651,14 @@ the last pick. In VR the edit menu has the same <strong>Path</strong> row.</p>
 <p>A part is not a material: a face can be in several parts. Each change is one undo step, and your peers see it.</p>
 <p>Parts follow your edits. Faces made by an extrude, inset, bevel, loop cut or subdivide join the part they grew from, and a delete leaves the rest of the part. A part is lost only after an edit that cannot carry parts (a <a href="#boolean">Boolean</a> or a simplify), or an edit from a peer on an older version. The list then says which parts were lost; pick the faces and save them again.</p>
 <h2 id="apply-then-adjust">Apply, then adjust</h2>
-<p>Most operations run the moment you press them and then let you <strong>tune the result</strong>: the options pane becomes an <em>Adjusting</em> panel, and changing a value re-runs the operation from the original shape rather than piling a second one on top. Nudge the width until it looks right, then carry on — or press <strong>✕</strong> to take the whole thing back.</p>
+<p>Most operations run the moment you press them and then let you <strong>tune the result</strong>: the options pane becomes an <em>Adjusting</em> panel, and changing a value re-runs the operation from the original shape rather than piling a second one on top. Nudge the width until it looks right, then carry on, or press <strong>✕</strong> to take the whole thing back.</p>
 <ul>
 <li>If an operation's <strong>preconditions are met</strong> (Bridge with two matching pieces selected, Bevel with a bordered selection), pressing it applies immediately.</li>
 <li>If they are not, nothing happens to your mesh and the toolbox says <strong>why</strong>, with an <strong>Apply</strong> button once you have fixed it.</li>
 <li>It is <strong>one undo step</strong> either way, however long you spend adjusting.</li>
 </ul>
 <h2 id="tools-and-operations">Tools and operations</h2>
-<p>The face tab splits its grid in two. <strong>Tools</strong> are armed — they change what a viewport click does, and stay armed until you pick another. <strong>Operations</strong> act on the selection you already have, once.</p>
+<p>The face tab splits its grid in two. <strong>Tools</strong> are armed: they change what a viewport click does, and stay armed until you pick another. <strong>Operations</strong> act on the selection you already have, once.</p>
 <p>Icons are for tools; commands that act immediately read as words. Whichever tool you select, its parameters appear right underneath it.</p>
 <table>
 <thead>
@@ -8677,7 +8677,7 @@ the last pick. In VR the edit menu has the same <strong>Path</strong> row.</p>
 <tr>
 <td><strong>Inset</strong></td>
 <td><kbd>I</kbd></td>
-<td>Shrink a copy inside a stitched ring — the cap ends up selected, ready for the next step.</td>
+<td>Shrink a copy inside a stitched ring. The cap ends up selected, ready for the next step.</td>
 </tr>
 <tr>
 <td><strong>Move</strong></td>
@@ -8687,7 +8687,7 @@ the last pick. In VR the edit menu has the same <strong>Path</strong> row.</p>
 <tr>
 <td><strong>Subdivide</strong></td>
 <td><kbd>S</kbd></td>
-<td>Split the selection into a finer grid, 2×2 per quad. Tick <strong>smooth</strong> to round it off as well — see <a href="#smooth-subdivide">Smooth subdivide</a>.</td>
+<td>Split the selection into a finer grid, 2×2 per quad. Tick <strong>smooth</strong> to round it off as well. See <a href="#smooth-subdivide">Smooth subdivide</a>.</td>
 </tr>
 <tr>
 <td><strong>Bridge</strong></td>
@@ -8702,12 +8702,12 @@ the last pick. In VR the edit menu has the same <strong>Path</strong> row.</p>
 <tr>
 <td><strong>Knife</strong></td>
 <td><kbd>K</kbd></td>
-<td>Cut across the mesh on screen, in a straight line or a polyline — see <a href="#knife">below</a>.</td>
+<td>Cut across the mesh on screen, in a straight line or a polyline. See <a href="#knife">below</a>.</td>
 </tr>
 <tr>
 <td><strong>Bisect</strong></td>
 <td></td>
-<td>Cut the selection, or the whole mesh, with a flat plane you place and adjust — see <a href="#bisect">below</a>.</td>
+<td>Cut the selection, or the whole mesh, with a flat plane you place and adjust. See <a href="#bisect">below</a>.</td>
 </tr>
 <tr>
 <td><strong>Flip normals</strong></td>
@@ -8717,17 +8717,17 @@ the last pick. In VR the edit menu has the same <strong>Path</strong> row.</p>
 <tr>
 <td><strong>Duplicate</strong></td>
 <td></td>
-<td>Copy the selected faces in place. They start exactly on top of the originals — drag them off with the gizmo.</td>
+<td>Copy the selected faces in place. They start exactly on top of the originals. Drag them off with the gizmo.</td>
 </tr>
 <tr>
 <td><strong>Solidify</strong></td>
 <td></td>
-<td>Give the selected surface thickness — see <a href="#solidify">below</a>.</td>
+<td>Give the selected surface thickness. See <a href="#solidify">below</a>.</td>
 </tr>
 <tr>
 <td><strong>Shear</strong></td>
 <td></td>
-<td>Lean the selection — see <a href="#shear">below</a>.</td>
+<td>Lean the selection. See <a href="#shear">below</a>.</td>
 </tr>
 <tr>
 <td><strong>Separate</strong></td>
@@ -8743,7 +8743,7 @@ the last pick. In VR the edit menu has the same <strong>Path</strong> row.</p>
 </table>
 <div class="admonition note">
 <p class="admonition-title">Move is the default, deliberately</p>
-<p>With auto-apply on, a plain click commits whatever is armed — so the armed tool starts as <strong>Move</strong>. Clicking a face to look at it should never extrude it.</p>
+<p>With auto-apply on, a plain click commits whatever is armed, so the armed tool starts as <strong>Move</strong>. Clicking a face to look at it should never extrude it.</p>
 </div>
 <h3 id="tool-parameters">Tool parameters</h3>
 <table>
@@ -8756,7 +8756,7 @@ the last pick. In VR the edit menu has the same <strong>Path</strong> row.</p>
 <tbody>
 <tr>
 <td><strong>Extrude</strong></td>
-<td><em>distance</em>, and <strong>individual</strong> — extrude each face along its own normal instead of the selection's average</td>
+<td><em>distance</em>, and <strong>individual</strong>: extrude each face along its own normal instead of the selection's average</td>
 </tr>
 <tr>
 <td><strong>Inset</strong></td>
@@ -8764,11 +8764,11 @@ the last pick. In VR the edit menu has the same <strong>Path</strong> row.</p>
 </tr>
 <tr>
 <td><strong>Bevel</strong></td>
-<td><em>width</em> (in world units), <em>segments</em>, <em>profile</em> — and the direction, in or out</td>
+<td><em>width</em> (in world units), <em>segments</em>, <em>profile</em>, and the direction, in or out</td>
 </tr>
 <tr>
 <td><strong>Loop cut</strong></td>
-<td><em>cuts</em>, <em>position</em> along the ring, and which of the two directions to run — <strong>Along</strong> or <strong>Across</strong>. Drag the value to preview where the cut lands; it cuts when you let go. Typing a value cuts straight away.</td>
+<td><em>cuts</em>, <em>position</em> along the ring, and which of the two directions to run: <strong>Along</strong> or <strong>Across</strong>. Drag the value to preview where the cut lands; it cuts when you let go. Typing a value cuts straight away.</td>
 </tr>
 <tr>
 <td><strong>Bridge</strong></td>
@@ -8776,7 +8776,7 @@ the last pick. In VR the edit menu has the same <strong>Path</strong> row.</p>
 </tr>
 <tr>
 <td><strong>Subdivide</strong></td>
-<td><em>levels</em> — each one splits every quad 2×2 again; <strong>smooth</strong> (Catmull-Clark, levels 1-3)</td>
+<td><em>levels</em>: each one splits every quad 2×2 again; <strong>smooth</strong> (Catmull-Clark, levels 1-3)</td>
 </tr>
 <tr>
 <td><strong>Bisect</strong></td>
@@ -8794,7 +8794,7 @@ the last pick. In VR the edit menu has the same <strong>Path</strong> row.</p>
 </table>
 <h3 id="knife">Knife</h3>
 <p>Pick <strong>Knife</strong>, click one end of the cut and then the other. A dashed band follows your cursor between the two clicks so you can see where the blade will land; every face the line crosses is split. <kbd>Esc</kbd> drops a cut in progress without leaving the session.</p>
-<p>The cut is a line <em>on screen</em>, so it slices straight through the model from your point of view — every layer under the line, front and back — and the result is always watertight. Orbit first to line up the angle you want.</p>
+<p>The cut is a line <em>on screen</em>, so it slices straight through the model from your point of view (every layer under the line, front and back), and the result is always watertight. Orbit first to line up the angle you want.</p>
 <h4 id="polyline-cuts">Polyline cuts</h4>
 <p>Since 1.28 the knife cuts along a <strong>polyline</strong>, not only a straight line:</p>
 <ul>
@@ -8805,7 +8805,7 @@ the last pick. In VR the edit menu has the same <strong>Path</strong> row.</p>
 <li>A plain click on the last point ends the cut. <kbd>Enter</kbd> ends it at the last corner you placed.</li>
 <li><kbd>Backspace</kbd> takes the last corner back; <kbd>Esc</kbd> drops the whole cut.</li>
 <li>While a cut is pending, the toolbox's <strong>Knife options</strong> show how many points you have placed, with <strong>Back</strong> and
-  <strong>Cut</strong> buttons — the way to finish a cut on a touch screen.</li>
+  <strong>Cut</strong> buttons, the way to finish a cut on a touch screen.</li>
 </ul>
 <figure>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../img/mesh-editing/knife-polyline.webp" data-desc-position="bottom"><img alt="A polyline knife cut across a cube: a first click and two Shift+click corners placed, the dashed last leg following the cursor, and the toolbox's Knife options showing 3 points with Back and Cut. 1: the pending cut. 2: Knife options." class="shot fade-b" height="700" loading="lazy" src="../img/mesh-editing/knife-polyline.webp" width="688"></a></p>
@@ -8985,7 +8985,7 @@ marks on edges, <code>derive_marks</code> fills them in, and a <code>select</cod
 marked edges.</p>
 <h3 id="solidify">Solidify</h3>
 <p><strong>Solidify</strong> gives the selected surface thickness: a copy behind it plus a rim joining the two. A positive <strong>thickness</strong>
-goes <em>into</em> the surface, a negative one grows outward. It works on an <strong>open</strong> surface or on a whole piece — a closed box
+goes <em>into</em> the surface, a negative one grows outward. It works on an <strong>open</strong> surface or on a whole piece: a closed box
 becomes hollow. A patch of a closed mesh is refused: select the whole piece (<strong>Shell</strong>) or delete a face first.</p>
 <figure>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../img/mesh-editing/solidify.webp" data-desc-position="bottom"><img alt="A box with its top face deleted, made hollow with Solidify at thickness 0.1: the walls now have a visible thickness, and the toolbox shows Solidify options with the thickness. 1: the wall thickness. 2: thickness." class="shot fade-b" height="640" loading="lazy" src="../img/mesh-editing/solidify.webp" width="688"></a></p>
@@ -9005,7 +9005,7 @@ becomes hollow. A patch of a closed mesh is refused: select the whole piece (<st
 <p>The axes are the gizmo's, and the lean turns about the gizmo's point. With the gizmo on <strong>World</strong> they are the world's axes; on <strong>Local</strong> they are the picked element's own frame.</p>
 <p>Shear works on faces, edges and vertices. Each press is one undo step, and your peers see it.</p>
 <h3 id="bridge">Bridge</h3>
-<p>Select <strong>two</strong> separate pieces and press Bridge. Their boundaries have to have the <strong>same number of edges</strong> — the toolbox prints both counts next to the selection so you can check. Bridging two faces of one solid punches a hole through it; bridging two separate shells builds a tube between them, and the walls are wound correctly either way.</p>
+<p>Select <strong>two</strong> separate pieces and press Bridge. Their boundaries have to have the <strong>same number of edges</strong>. The toolbox prints both counts next to the selection so you can check. Bridging two faces of one solid punches a hole through it; bridging two separate shells builds a tube between them, and the walls are wound correctly either way.</p>
 <h2 id="edge-tools">Edge tools</h2>
 <figure>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../img/mesh-editing/edge-tools-slide.webp" data-desc-position="bottom"><img alt="The Edit Mesh toolbox on its Edges tab with Slide armed: the edge tools grid, and under it the Edge slide options with the factor. 1: Slide. 2: factor." class="shot fade-b" height="440" loading="lazy" src="../img/mesh-editing/edge-tools-slide.webp" width="322"></a></p>
@@ -9041,12 +9041,12 @@ becomes hollow. A patch of a closed mesh is refused: select the whole piece (<st
 <tr>
 <td><strong>Slide</strong></td>
 <td></td>
-<td>Move the selected edges along the faces on either side, keeping the shape — see <a href="#slide-edges">below</a>.</td>
+<td>Move the selected edges along the faces on either side, keeping the shape. See <a href="#slide-edges">below</a>.</td>
 </tr>
 <tr>
 <td><strong>Fill</strong></td>
 <td><kbd>F</kbd></td>
-<td>Close the hole the selected border edges go around with one new face — see <a href="#fill-a-hole">below</a>.</td>
+<td>Close the hole the selected border edges go around with one new face. See <a href="#fill-a-hole">below</a>.</td>
 </tr>
 <tr>
 <td><strong>Bevel</strong></td>
@@ -9061,12 +9061,12 @@ becomes hollow. A patch of a closed mesh is refused: select the whole piece (<st
 <tr>
 <td><strong>Subdivide</strong></td>
 <td></td>
-<td>Split every face along the selected edge at its midpoint — both sides split at the same point, so no crack appears.</td>
+<td>Split every face along the selected edge at its midpoint. Both sides split at the same point, so no crack appears.</td>
 </tr>
 <tr>
 <td><strong>Shear</strong></td>
 <td></td>
-<td>Lean the selected edges in the gizmo's frame — see <a href="#shear">Shear</a>.</td>
+<td>Lean the selected edges in the gizmo's frame. See <a href="#shear">Shear</a>.</td>
 </tr>
 <tr>
 <td><strong>Dissolve</strong></td>
@@ -9083,14 +9083,14 @@ becomes hollow. A patch of a closed mesh is refused: select the whole piece (<st
 <h3 id="slide-edges">Slide edges</h3>
 <p>Pick a whole line first (<strong>Select ▸ Loop</strong>), then press <strong>Slide</strong>. The options pane shows <strong>factor</strong>: 0 is where the
 edges are now, +1 and −1 are all the way onto the neighbouring line on either side. Scrub it and watch the edges move;
-<strong>✕ Revert</strong> undoes. A vertex with no single edge to run along (a box corner) stays put — the toast says how many.</p>
+<strong>✕ Revert</strong> undoes. A vertex with no single edge to run along (a box corner) stays put. The toast says how many.</p>
 <h3 id="fill-a-hole">Fill a hole</h3>
 <p>Select a <strong>border</strong> edge and press <strong>Fill</strong> (<kbd>F</kbd>): the hole it goes around is closed with one new face. One edge
 of the rim is enough to fill the whole hole. The cap is wound to match the faces around it. A flat, convex hole becomes a
 clean polygon; any other outline is fanned from its centre. Fill closes one rim at a time.</p>
 <h3 id="mitered-corners">Mitered corners</h3>
-<p>Since 1.24 an end where <strong>four or more</strong> faces meet is bevelled with a <strong>mitered corner</strong> — a small cap joining the
-chamfer to every face there — instead of being refused. (Before, each end needed exactly three faces.)</p>
+<p>Since 1.24 an end where <strong>four or more</strong> faces meet is bevelled with a <strong>mitered corner</strong> (a small cap joining the
+chamfer to every face there) instead of being refused. (Before, each end needed exactly three faces.)</p>
 <figure>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../img/mesh-editing/mitered-bevel.webp" data-desc-position="bottom"><img alt="An octahedron with one edge bevelled in 4 segments: a rounded strip along the edge, closed at each end by a mitered corner where four faces meet. 1: a mitered corner." class="shot vignette" height="520" loading="lazy" src="../img/mesh-editing/mitered-bevel.webp" width="760"></a></p>
 <figcaption>
@@ -9140,7 +9140,7 @@ chamfer to every face there — instead of being refused. (Before, each end need
 <tr>
 <td><strong>Smooth</strong></td>
 <td></td>
-<td>Relax the selected vertices toward their neighbours — <em>factor</em> sets how far each pass moves them, <em>iterations</em> how many passes.</td>
+<td>Relax the selected vertices toward their neighbours: <em>factor</em> sets how far each pass moves them, <em>iterations</em> how many passes.</td>
 </tr>
 <tr>
 <td><strong>Slide</strong></td>
@@ -9150,7 +9150,7 @@ chamfer to every face there — instead of being refused. (Before, each end need
 <tr>
 <td><strong>Shear</strong></td>
 <td></td>
-<td>Lean the selected vertices in the gizmo's frame — see <a href="#shear">Shear</a>.</td>
+<td>Lean the selected vertices in the gizmo's frame. See <a href="#shear">Shear</a>.</td>
 </tr>
 <tr>
 <td><strong>Delete</strong></td>
@@ -9190,7 +9190,7 @@ chamfer to every face there — instead of being refused. (Before, each end need
 <tbody>
 <tr>
 <td><strong>Width</strong></td>
-<td>How far the chamfer reaches, in <strong>world units</strong> — the same 0.1 means the same size on a small prop and a large wall. Clamped per edge, so two bevels can never cross.</td>
+<td>How far the chamfer reaches, in <strong>world units</strong>. The same 0.1 means the same size on a small prop and a large wall. Clamped per edge, so two bevels can never cross.</td>
 </tr>
 <tr>
 <td><strong>Segments</strong></td>
@@ -9206,7 +9206,7 @@ chamfer to every face there — instead of being refused. (Before, each end need
 </tr>
 </tbody>
 </table>
-<p>Tool values — the slide factor, the solidify thickness, the bevel segments — are remembered for the session, like the
+<p>Tool values (the slide factor, the solidify thickness, the bevel segments) are remembered for the session, like the
 other tool options.</p>
 <h2 id="boolean">Boolean</h2>
 <p>Combine two meshes into one. Select exactly <strong>two</strong> meshes (<kbd>Ctrl</kbd>+click), then right-click the <strong>first</strong> one ▸
@@ -9259,14 +9259,14 @@ other tool options.</p>
 </ul>
 </div>
 <h2 id="proportional-editing">Proportional editing</h2>
-<p>Switch <strong>Proportional</strong> on and moving one element drags its neighbourhood along, fading off with distance — smooth bulges and dips instead of a single crease. It works in <strong>all three modes</strong>: vertices, edges and faces.</p>
+<p>Switch <strong>Proportional</strong> on and moving one element drags its neighbourhood along, fading off with distance: smooth bulges and dips instead of a single crease. It works in <strong>all three modes</strong>: vertices, edges and faces.</p>
 <p>A <strong>ring</strong> on the model shows how far the influence reaches. Roll the <strong>wheel while dragging</strong> to resize it and watch the shape respond; the ring always faces you, so it stays readable from any angle.</p>
 <p>It works for <strong>rotate and scale</strong> as well as move. The falloff blends the turn and the scale
 toward doing nothing as it fades out, so a rotation twists the surrounding surface instead of
 leaving it behind: a vertex halfway through the falloff turns halfway, which is what makes a
 straight edge through the radius come out as a spiral.</p>
 <p><strong>Your peers see the whole neighbourhood</strong>, not just the vertices you had selected. A
-proportional drag lands on every other screen in <strong>one step, when you let go</strong> — the bulge and
+proportional drag lands on every other screen in <strong>one step, when you let go</strong>: the bulge and
 the crease arrive together, as a single geometry change that undoes as one. During the drag,
 peers see what they always saw: the live preview if the mesh is under the streaming limit,
 and otherwise the result at the end. (The commit obeys the same <a href="#how-big-a-model-can-you-edit">size limits</a> as any
@@ -9274,7 +9274,7 @@ other topology change; past them the drag stands.)</p>
 <h2 id="pivot-and-gizmo">Pivot and gizmo</h2>
 <p>The <em>Gizmo &amp; pivot</em> section decides what the gizmo turns around:</p>
 <ul>
-<li>With <strong>several elements selected</strong>, transforms happen about the <strong>centre of the selection</strong> — rotate a whole patch and it turns as one piece.</li>
+<li>With <strong>several elements selected</strong>, transforms happen about the <strong>centre of the selection</strong>. Rotate a whole patch and it turns as one piece.</li>
 <li><strong>Place the pivot</strong> yourself by dragging the gizmo: the mesh stays put and only the pivot moves, so the next rotation or scale happens exactly where you want it.</li>
 <li>The gizmo's <strong>orientation</strong> (local or world) and whether it is shown at all are session-wide, and apply to every element mode.</li>
 </ul>
@@ -9285,13 +9285,13 @@ them always says which one is in force.</p>
 <div class="admonition note">
 <p class="admonition-title">Slide stands down while a pivot is placed</p>
 <p><strong>Slide</strong> measures along the vertex's own edges <em>from the gizmo</em>, and a placed pivot has
-moved the gizmo off the vertex — so with one in place slide would do nothing. It now says
+moved the gizmo off the vertex, so with one in place slide would do nothing. It now says
 so instead of going quiet: <em>Vertex slide is off while a custom pivot is placed — the slide
 measures from the gizmo, and the pivot moved it off the vertex. Reset the pivot to slide.</em>
 Press <strong>Clear</strong> in the Pivot row and slide comes back.</p>
 </div>
 <h2 id="clean-up">Clean-up</h2>
-<p>The <em>Cleanup</em> and <em>Symmetry</em> sections act on the whole object, not on your selection (Cleanup's commands are icon buttons — hover one for its name):</p>
+<p>The <em>Cleanup</em> and <em>Symmetry</em> sections act on the whole object, not on your selection (Cleanup's commands are icon buttons. Hover one for its name):</p>
 <table>
 <thead>
 <tr>
@@ -9302,7 +9302,7 @@ Press <strong>Clear</strong> in the Pivot row and slide comes back.</p>
 <tbody>
 <tr>
 <td><strong>Recalculate normals</strong></td>
-<td>Rewind every face to point outward — the cure for patches that render dark or inside-out.</td>
+<td>Rewind every face to point outward, the cure for patches that render dark or inside-out.</td>
 </tr>
 <tr>
 <td><strong>Merge by distance</strong></td>
@@ -9318,7 +9318,7 @@ Press <strong>Clear</strong> in the Pivot row and slide comes back.</p>
 </tr>
 <tr>
 <td><strong>Tris to quads</strong></td>
-<td>Pair triangles back up into quads — the loop tools work in quads, so this is how you make an imported triangle soup workable again.</td>
+<td>Pair triangles back up into quads. The loop tools work in quads, so this is how you make an imported triangle soup workable again.</td>
 </tr>
 <tr>
 <td><strong>Symmetrize</strong></td>
@@ -9332,7 +9332,7 @@ Press <strong>Clear</strong> in the Pivot row and slide comes back.</p>
 </div>
 <h3 id="live-symmetry">Live symmetry</h3>
 <p>Since 1.28 the <strong>Symmetry</strong> section has a <strong>live symmetry</strong> switch. While it is on, every edit you make is mirrored
-across the chosen axis — the same <strong>X / Y / Z</strong> buttons as Symmetrize — from the side you edited:</p>
+across the chosen axis (the same <strong>X / Y / Z</strong> buttons as Symmetrize) from the side you edited:</p>
 <ul>
 <li>Extrude a face on the left and the right gets the same extrusion.</li>
 <li>In <strong>Vertices</strong> mode, dragging a vertex moves its mirror twin with it, live. A vertex on the mirror plane slides along
@@ -9352,7 +9352,7 @@ across the chosen axis — the same <strong>X / Y / Z</strong> buttons as Symmet
 <li>The <strong>live symmetry</strong> switch; X / Y / Z pick the axis.</li>
 </ol>
 </div>
-<p>Turning it on does not change the mesh. If the mesh is not symmetric yet, press <strong>Symmetrize</strong> first — a vertex with no
+<p>Turning it on does not change the mesh. If the mesh is not symmetric yet, press <strong>Symmetrize</strong> first. A vertex with no
 twin moves alone.</p>
 <ul>
 <li>Only your own edits are mirrored, and only while the switch is on. Undo, redo, <strong>Cancel</strong> and edits that arrive from
@@ -9383,7 +9383,7 @@ twin moves alone.</p>
 </tr>
 <tr>
 <td><strong>Show triangulation</strong></td>
-<td>Draw the raw triangles instead — the diagonals inside a quad are an artifact of triangulation, not edges of your model.</td>
+<td>Draw the raw triangles instead. The diagonals inside a quad are an artifact of triangulation, not edges of your model.</td>
 </tr>
 <tr>
 <td><strong>Selection outline</strong></td>
@@ -9399,22 +9399,22 @@ twin moves alone.</p>
 </tr>
 </tbody>
 </table>
-<p>The overlay <strong>colours</strong> — wireframe, selection outline and the edit overlay — are yours to set in <em>Settings ▸ Scene ▸ Wireframe &amp; outline</em> (<strong>Wireframe color</strong>, <strong>Selection outline color</strong>, <strong>Edit Mesh wireframe</strong> — <em>Auto</em> by default — and <strong>Reset line colors</strong>); the edit overlay defaults to picking a colour that contrasts with the material you are editing. Since 1.26 it
+<p>The overlay <strong>colours</strong> (wireframe, selection outline and the edit overlay) are yours to set in <em>Settings ▸ Scene ▸ Wireframe &amp; outline</em> (<strong>Wireframe color</strong>, <strong>Selection outline color</strong>, <strong>Edit Mesh wireframe</strong> (<em>Auto</em> by default) and <strong>Reset line colors</strong>); the edit overlay defaults to picking a colour that contrasts with the material you are editing. Since 1.26 it
 re-tints the moment the object's colour changes, so faces and vertices never disappear into a new material colour.</p>
 <h2 id="snapping-while-you-edit">Snapping while you edit</h2>
-<p>Element <a href="../snapping/">snapping</a> applies to the mesh gizmo too — switch on the <strong>Vertex</strong> target and a dragged vertex bites onto another one, which is how you close a seam by hand without nudging.</p>
+<p>Element <a href="../snapping/">snapping</a> applies to the mesh gizmo too. Switch on the <strong>Vertex</strong> target and a dragged vertex bites onto another one, which is how you close a seam by hand without nudging.</p>
 <h2 id="your-mesh-remembers-its-faces">Your mesh remembers its faces</h2>
 <p>Older versions worked out what a "face" was every time you clicked, by looking for triangles lying flat against each other. That guess falls apart as soon as you edit: rotate an extruded band a few degrees and its wall quads twist just enough to look like real creases, at which point the loop tools quietly stop working.</p>
-<p>The face structure is <strong>stored with the mesh</strong> now. Operations describe the faces they create, so quads survive being rotated, subdivided and bridged, the loop tools keep working after any edit, and a face can have more than four corners — dissolving an edge leaves one real n-gon rather than a fan of triangles.</p>
+<p>The face structure is <strong>stored with the mesh</strong> now. Operations describe the faces they create, so quads survive being rotated, subdivided and bridged, the loop tools keep working after any edit, and a face can have more than four corners: dissolving an edge leaves one real n-gon rather than a fan of triangles.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>One exception: an <strong>autosave</strong> snapshot is stored as GLTF, which cannot carry the face structure, so a restored autosave falls back to deriving it. Saved <code>.tpscene</code> files and sessions keep it.</p>
 </div>
 <h2 id="converting-to-a-mesh">Converting to a mesh</h2>
 <p>Right-click a group or a multi-selection ▸ <strong>Convert to mesh</strong> merges it into a single editable mesh, materials and all, as one undo step. Use it when you've assembled a shape from primitives and want to treat it as one piece.</p>
-<p>The materials survive as <strong>slots</strong> on the merged mesh — see <a href="../uv-editor/">UV &amp; Textures</a> for assigning faces between them.</p>
+<p>The materials survive as <strong>slots</strong> on the merged mesh. See <a href="../uv-editor/">UV &amp; Textures</a> for assigning faces between them.</p>
 <h2 id="sculpting">Sculpting</h2>
-<p>For organic shaping there's a brush instead: right-click a mesh ▸ <strong>Sculpt mesh</strong> (or <strong>Sculpt terrain</strong> on terrain) — raise, lower, smooth and flatten with a round brush. See <a href="../terrain/">Terrain &amp; Sculpting</a>.</p>
+<p>For organic shaping there's a brush instead: right-click a mesh ▸ <strong>Sculpt mesh</strong> (or <strong>Sculpt terrain</strong> on terrain): raise, lower, smooth and flatten with a round brush. See <a href="../terrain/">Terrain &amp; Sculpting</a>.</p>
 <h2 id="keyboard-reference">Keyboard reference</h2>
 <p>The same list lives behind the <strong>?</strong> button in the toolbox.</p>
 <table>
@@ -9451,7 +9451,7 @@ re-tints the moment the object's colour changes, so faces and vertices never dis
 </tr>
 <tr>
 <td><kbd>Esc</kbd></td>
-<td>Done — leave the session</td>
+<td>Done: leave the session</td>
 </tr>
 <tr>
 <td><kbd>E</kbd> / <kbd>I</kbd> / <kbd>G</kbd></td>
@@ -9517,14 +9517,14 @@ its own row. <strong>Bisect</strong> and the <strong>Path</strong> toggle have r
 <p>Mesh editing works in VR too: the radial menu's <strong>Selected ▸ Edit mesh</strong> covers face select, extrude, inset, move and stretch, with the amount adjusted live by moving your controller. Its <strong>Path</strong> row makes each trigger pick add the shortest path from your last pick. See the <a href="../vr/">VR Guide</a>.</p>
 <h2 id="collaboration">Collaboration</h2>
 <ul>
-<li>Editing an object <strong>locks it</strong> — your peers can see it but not edit it at the same time.</li>
+<li>Editing an object <strong>locks it</strong>. Your peers can see it but not edit it at the same time.</li>
 <li>Live gestures stream a preview to peers several times a second; the final shape is committed when you let go.</li>
 <li><strong>Separate</strong> keeps the new object's face grouping (quads and n-gons) for everyone in the session, but a peer who joins
-  <em>later</em> re-derives it — the same rule as for every edited mesh.</li>
+  <em>later</em> re-derives it, the same rule as for every edited mesh.</li>
 <li><em>Since 1.95</em> two people editing one mesh at the same moment end up with the same mesh: the edit of the person holding the
   edit lock is kept, and the other person is told. An undo of a mesh that a peer has touched since is refused, with a
   message saying why, rather than undoing their work.</li>
-<li>A topology change travels as a full geometry snapshot. That has a ceiling, but a generous one — roughly half a million vertices, which is about thirty times what earlier versions allowed.</li>
+<li>A topology change travels as a full geometry snapshot. That has a ceiling, but a generous one: roughly half a million vertices, which is about thirty times what earlier versions allowed.</li>
 </ul>
 <h3 id="how-big-a-model-can-you-edit">How big a model can you edit?</h3>
 <p>Three separate limits, and they are different questions:</p>
@@ -9542,7 +9542,7 @@ its own row. <strong>Bisect</strong> and the <strong>Path</strong> toggle have r
 </tr>
 <tr>
 <td><strong>Live preview</strong> (~15k vertices)</td>
-<td>What streams to peers <em>during</em> a gesture. Above it your edit still works and still replicates — peers just see the result when you let go instead of watching it move.</td>
+<td>What streams to peers <em>during</em> a gesture. Above it your edit still works and still replicates. Peers just see the result when you let go instead of watching it move.</td>
 </tr>
 <tr>
 <td><strong>Edit Mesh entry</strong> (2500 triangles)</td>
@@ -9574,7 +9574,7 @@ Edit Mesh may ask you to try again in a moment while the mesh tools finish loadi
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    2026-12-07
+    2026-12-09
   </span>
 
     

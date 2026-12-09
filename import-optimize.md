@@ -11,7 +11,7 @@ When you import a model with **more than 50,000 triangles** or a **texture large
 [Image editor](https://docs.theprototype.app/image-editor.md#in-the-dock)):
 
 - **Textures** are resized to at most 2048 px and given a **GPU-compressed copy (KTX2 / Basis)**. Your scene, saves and
-  peers still get an ordinary picture; the graphics card holds the compressed copy — about a sixth to an eighth of the
+  peers still get an ordinary picture; the graphics card holds the compressed copy, about a sixth to an eighth of the
   memory (on a Quest, 0.5–1 byte per pixel instead of 4).
 - A **level-of-detail chain** is added: lighter versions of the model (by default 50 %, 25 % and 10 % of the triangles)
   that take over as the model gets smaller on screen. Up close you always see the full model. See
@@ -35,7 +35,7 @@ Measured on a test model (65,024 triangles, one 4096 px JPEG texture):
 | Triangles as it gets smaller on screen | 65,024 | 32,512 / 16,255 / 6,502 (LOD 1 / 2 / 3) |
 
 Texture resize and compression need a `.glb` or `.gltf`; OBJ, STL and FBX imports get the LOD chain only. Skinned
-(animated character) models keep full detail — a lighter level cannot carry its bone weights — and get the texture
+(animated character) models keep full detail, because a lighter level cannot carry its bone weights, and get the texture
 work.
 
 A model that is *far* too heavy for this device still [asks before it lands](https://docs.theprototype.app/explorer.md#when-a-model-is-too-heavy).
@@ -49,7 +49,7 @@ The defaults for every new import, under **Settings ▸ Import ▸ Import defaul
 | Optimize big models automatically | on | off = imports arrive exactly as they are |
 | Triangle threshold | 50,000 | a model above this gets its LOD chain |
 | Texture threshold | 2048 | a texture above this (long side, px) is resized and compressed |
-| Max texture size | 2048 | 512 / 1024 / 2048 / 4096 — the long side a resized texture gets |
+| Max texture size | 2048 | 512 / 1024 / 2048 / 4096 (the long side a resized texture gets) |
 | Compress textures (KTX2) | on | the GPU-compressed copy |
 | LOD levels | 3 | Off / 2 / 3 / 4, with **LOD 1 keeps**, **LOD 2 keeps**… for each level's share of the triangles |
 
@@ -78,11 +78,11 @@ LOD chain.
 
 The other half of the pipeline is on the way out: **Optimize for: For Quest / web** in
 [Save options](https://docs.theprototype.app/saving.md#save-options) and **Settings ▸ Export** writes compressed textures, compressed geometry and the
-LOD chain into a GLTF or a Scene file — see [Publish & Export](https://docs.theprototype.app/publish-export.md#optimize-for-quest-web).
+LOD chain into a GLTF or a Scene file. See [Publish & Export](https://docs.theprototype.app/publish-export.md#optimize-for-quest-web).
 
 ## Simplify one model by hand
 
-*New in 1.75.* To make one model lighter for good — not just at a distance — select it and press
+*New in 1.75.* To make one model lighter for good (not just at a distance), select it and press
 <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>D</kbd> (**Mesh ▸ Simplify…**): pick how much to keep, preview it, apply it in one
 undo step. To take a model to a 3D printer or to AR on an iPhone, use **Save as… ▸ 3D print** or **AR**. See
 [Simplify and export for print or AR](https://docs.theprototype.app/simplify-and-export.md).
@@ -93,7 +93,7 @@ A new version of a model does not have to be a new object: [Replace model…](ht
 
 ## Limits
 
-- After an undo, or opening a `.tpscene` saved with **Full quality**, a texture is the plain (resized) picture again —
-  the size saving stays; the GPU compression comes back on the next import or a **For Quest / web** save.
+- After an undo, or opening a `.tpscene` saved with **Full quality**, a texture is the plain (resized) picture again.
+  The size saving stays; the GPU compression comes back on the next import or a **For Quest / web** save.
 - The original is kept in the Library even when it is larger than the 25 MB sharing limit; it is not shared with peers
   in that case.

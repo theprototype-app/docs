@@ -1,10 +1,10 @@
 # Controls
 
-How to move the camera, select and transform objects, and find every keyboard shortcut — on desktop and in VR.
+How to move the camera, select and transform objects, and find every keyboard shortcut, on desktop and in VR.
 
 ## Viewport navigation
 
-![The editor with three objects on the floor grid. 1: the selected crate with the Move gizmo on it. 2: the transform tools on the bottom bar — Move, Rotate, Scale and Pivot. 3: the floor grid.](https://docs.theprototype.app/img/controls/viewport-overview.webp)
+![The editor with three objects on the floor grid. 1: the selected crate with the Move gizmo on it. 2: the transform tools on the bottom bar: Move, Rotate, Scale and Pivot. 3: the floor grid.](https://docs.theprototype.app/img/controls/viewport-overview.webp)
 *Figure: The 3D view with one object selected.*
 
 1. The **selected** object, with the transform gizmo on it.
@@ -13,11 +13,11 @@ How to move the camera, select and transform objects, and find every keyboard sh
 
 [Try it](https://theprototype.app/)
 
-- **Orbit** — drag with the left mouse button (right-drag also orbits; a quick right-click *tap* opens the context menu instead, when you let go, so a right-drag never opens it).
-- **Zoom** — mouse wheel. A two-finger swipe on a trackpad pans instead; see [The mouse wheel](#the-mouse-wheel) if yours does the wrong thing.
-- **Fly** — hold <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> to pan on the camera's horizontal plane, <kbd>Q</kbd>/<kbd>E</kbd> to fly down/up, hold <kbd>Shift</kbd> for 3× speed. These keys fly only while the 3D view has the keyboard — if a panel has it, click the 3D view first (see [Keys follow the panel you are in](#keys-follow-the-panel-you-are-in)). *Since 1.79* two settings shape it, in **Settings ▸ Shortcuts ▸ Keymap** and in the viewport menu ▸ **View**: **Fly with WASD** — **Always** (the default) or **Only while holding the right mouse button** — and **Fly direction** — **Level** (the default: W / S stay on the horizontal plane) or **Where I look** (W / S follow the view; Q / E still go straight down and up). The fly direction toggle can be given a key in **Settings ▸ Shortcuts**.
-- **Focus** — <kbd>F</kbd> frames the selected object.
-- **Camera bookmarks** — save the current view from the right-click menu (**Camera bookmarks ▸ Save current view**), recall with <kbd>Shift</kbd>+<kbd>1</kbd>…<kbd>5</kbd>.
+- **Orbit**: drag with the left mouse button (right-drag also orbits; a quick right-click *tap* opens the context menu instead, when you let go, so a right-drag never opens it).
+- **Zoom**: mouse wheel. A two-finger swipe on a trackpad pans instead; see [The mouse wheel](#the-mouse-wheel) if yours does the wrong thing.
+- **Fly**: hold <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> to pan on the camera's horizontal plane, <kbd>Q</kbd>/<kbd>E</kbd> to fly down/up, hold <kbd>Shift</kbd> for 3× speed. These keys fly only while the 3D view has the keyboard. If a panel has it, click the 3D view first (see [Keys follow the panel you are in](#keys-follow-the-panel-you-are-in)). *Since 1.79* two settings shape it, in **Settings ▸ Shortcuts ▸ Keymap** and in the viewport menu ▸ **View**: **Fly with WASD**: **Always** (the default) or **Only while holding the right mouse button**, and **Fly direction**: **Level** (the default: W / S stay on the horizontal plane) or **Where I look** (W / S follow the view; Q / E still go straight down and up). The fly direction toggle can be given a key in **Settings ▸ Shortcuts**.
+- **Focus**: <kbd>F</kbd> frames the selected object.
+- **Camera bookmarks**: save the current view from the right-click menu (**Camera bookmarks ▸ Save current view**), recall with <kbd>Shift</kbd>+<kbd>1</kbd>…<kbd>5</kbd>.
 
 [Loop: A short loop: dragging on the 3D view orbits the camera around the scene, the mouse wheel zooms in, and pressing F with the ball selected frames it.](https://docs.theprototype.app/img/controls/orbit-zoom-focus.mp4)
 
@@ -25,39 +25,39 @@ How to move the camera, select and transform objects, and find every keyboard sh
 
 ### The mouse wheel
 
-A scroll over the viewport is classified by **what the device is**, not by how big one tick was: a mouse wheel zooms, a two-finger swipe pans, and a pinch zooms. High-resolution wheels — a Steam Deck trackpad in wheel mode, a hi-res mouse on Linux — send tiny ticks that used to be mistaken for a swipe; they zoom now.
+A scroll over the viewport is classified by **what the device is**, not by how big one tick was: a mouse wheel zooms, a two-finger swipe pans, and a pinch zooms. High-resolution wheels (a Steam Deck trackpad in wheel mode, a hi-res mouse on Linux) send tiny ticks that used to be mistaken for a swipe; they zoom now.
 
 If the guess is still wrong on your hardware, pick it yourself: right-click the viewport ▸ **View ▸ Mouse wheel** and choose **Zoom (mouse wheel)**, **Pan (trackpad swipe)** or **Auto-detect**. The same switch is **Settings ▸ Controls ▸ Trackpad gestures**, next to the two-finger pan, pinch zoom and reverse-pan toggles. The first time a scroll pans, a one-time toast points you at that menu.
 
-**Settings ▸ Controls ▸ Wheel diagnostics** shows the last eight wheel events over the viewport — the delta on each axis, the browser's wheel value, and how each one was classified and why. It is there for the odd machine: if a wheel refuses to zoom, copy those rows into a bug report.
+**Settings ▸ Controls ▸ Wheel diagnostics** shows the last eight wheel events over the viewport: the delta on each axis, the browser's wheel value, and how each one was classified and why. It is there for the odd machine: if a wheel refuses to zoom, copy those rows into a bug report.
 
 ## Selection
 
-- **Click** an object to select it — the transform gizmo attaches.
+- **Click** an object to select it. The transform gizmo attaches.
 - **Double-click** it to open its properties (right-click ▸ *Properties* and the object list do the same). Once open, Properties follows every selection, without pulling its tab over another one you picked, and keeps the last object when you deselect.
 - **New objects do not open the properties.** Adding a primitive, placing a pack item or prefab, or pasting selects the new object but leaves the properties panel closed; if the panel is already open, it switches to the new object.
 - **Click empty space** to deselect.
 - **Shift+click** adds or removes objects from a multi-selection (the last-picked object is the primary).
 - **Shift+drag** on empty space draws a box-select marquee.
-- **Alt+click** cycles through everything under the cursor, front to back — see [Inside and behind water](#inside-and-behind-water).
-- **Ctrl+A** selects everything in the scene. Inside a mesh editing session it keeps its other meaning — select every face, edge or vertex — so the two never collide.
-- **Ctrl+D** duplicates the selection — see [Duplicating](#duplicating) for what a copy brings with it.
+- **Alt+click** cycles through everything under the cursor, front to back; see [Inside and behind water](#inside-and-behind-water).
+- **Ctrl+A** selects everything in the scene. Inside a mesh editing session it keeps its other meaning (select every face, edge or vertex), so the two never collide.
+- **Ctrl+D** duplicates the selection; see [Duplicating](#duplicating) for what a copy brings with it.
 - Selecting an object **locks it for other peers**; a locked object shows who holds it, and its right-click menu offers **Request control** to ask for a handover (see [Locks and drafts](https://docs.theprototype.app/locks-and-drafts.md)).
 
 ### Edit and Interact
 
 The editor has two click modes. Switch with the **Interact mode** cell on the bottom bar (it sits
-between the transform tools and Play — the default order is Move, Rotate, Scale, Pivot, Interact, Play,
+between the transform tools and Play. The default order is Move, Rotate, Scale, Pivot, Interact, Play,
 Object list, Node editor, Explorer, Animation), or press **I**:
 
-- **Edit** (the default) — every click selects, so every object, module pieces included, can
+- **Edit** (the default): every click selects, so every object, module pieces included, can
   be picked and moved.
-- **Interact** — clicks and drags work the way they do in play, without starting the game:
+- **Interact**: clicks and drags work the way they do in play, without starting the game:
   piano keys play, buttons press, On Click nodes fire, and a press on a crate
   [carries it](https://docs.theprototype.app/physics.md#carrying-things-in-interact) while a simulation runs. Nothing gets selected.
 
-**Interact keeps your selection for later.** Turning Interact on clears the selection — no outline, no gizmo: you are
-playing, not editing — and turning it off brings back what was selected, minus anything deleted meanwhile. If you
+**Interact keeps your selection for later.** Turning Interact on clears the selection: no outline, no gizmo, you are
+playing, not editing. Turning it off brings back what was selected, minus anything deleted meanwhile. If you
 picked something else while in Interact (from the Objects list, say), that newer choice is kept instead. On a phone the
 [selection toolbar](https://docs.theprototype.app/interface.md#the-selection-toolbar) stays up while Interact is on, so you can turn it off again.
 
@@ -66,7 +66,7 @@ picked something else while in Interact (from the Objects list, say), that newer
 In **Edit inside a running game**, every object can be moved: a body you drop stays where you put
 it (it is parked out of the simulation) until you leave Edit.
 
-**FPS and draw calls** — *Settings ▸ Interface ▸ Viewport* shows a small counter in any mode:
+**FPS and draw calls**: *Settings ▸ Interface ▸ Viewport* shows a small counter in any mode:
 frames per second, frame time, draw calls and triangles. Draw calls turn amber above 120 and red
 above 150, the budget of a Quest headset; in VR the same counter is a strip in front of you.
 
@@ -75,12 +75,12 @@ above 150, the budget of a Quest headset; in VR the same counter is a strip in f
 A see-through wall no longer steals the click from what is behind it: shells that are nearly
 transparent, or marked **Click-through in the viewport** (Properties ▸ Object), are skipped. To
 reach something that is still covered, **click the same spot again** (a moment after the first
-click, so it is not a double-click) — each repeat selects the next object down under the cursor,
+click, so it is not a double-click). Each repeat selects the next object down under the cursor,
 and wraps round.
 
 ### Inside and behind water
 
-Since 1.25 a click selects what is **inside or behind** a water volume — the fish in the Aquarium, the duck in the Fluid
+Since 1.25 a click selects what is **inside or behind** a water volume: the fish in the Aquarium, the duck in the Fluid
 tank toy, the stones on the seabed. With nothing behind it (the open ocean, the very edge of a surface) the click takes
 the water itself.
 
@@ -123,19 +123,19 @@ distance along the ray, and objects nested inside a group are picked as the grou
 
 Things a module builds outside the scene (the Untangle board, a piano, a generated dungeon) are
 listed in the object list's **Module content** section. Click a row to frame it; its menu hides
-it on your screen or opens the module's toolbox. The rows are read-only — the module rebuilds
+it on your screen or opens the module's toolbox. The rows are read-only, and the module rebuilds
 that content itself.
 
 ### The object list from the keyboard
 
-*Since 1.79* the object list takes the keyboard as soon as you bring it forward — opened, its toolbar button, <kbd>O</kbd>, or a press on its header — so the arrow keys work straight away (it never takes the keys from a text field you are typing in). The [Explorer](https://docs.theprototype.app/explorer.md) does the same. Clicking anywhere in the list gives it focus too, and the tree walks from the keyboard:
+*Since 1.79* the object list takes the keyboard as soon as you bring it forward (opened, its toolbar button, <kbd>O</kbd>, or a press on its header), so the arrow keys work straight away (it never takes the keys from a text field you are typing in). The [Explorer](https://docs.theprototype.app/explorer.md) does the same. Clicking anywhere in the list gives it focus too, and the tree walks from the keyboard:
 
 | Keys | Does |
 |---|---|
 | <kbd>↑</kbd> / <kbd>↓</kbd> | Move through the visible rows, selecting as you go |
 | <kbd>Shift</kbd>+<kbd>↑</kbd> / <kbd>↓</kbd> | Extend the selection |
-| <kbd>→</kbd> | Expand a group — or step into its first child if it is already open |
-| <kbd>←</kbd> | Collapse a group — or jump to the parent if it is already closed |
+| <kbd>→</kbd> | Expand a group, or step into its first child if it is already open |
+| <kbd>←</kbd> | Collapse a group, or jump to the parent if it is already closed |
 | <kbd>Home</kbd> / <kbd>End</kbd> | First / last row |
 | <kbd>Enter</kbd> | Open the object's Properties |
 | <kbd>F2</kbd> | Rename inline (<kbd>Enter</kbd> commits, <kbd>Esc</kbd> cancels) |
@@ -168,11 +168,11 @@ game export leave them out and say how many ("1 local object was not included").
 
 Opening properties is the default, but it is a setting: **Settings ▸ Scene ▸ Selection ▸ Double-click action** offers *Open properties*, *Edit mesh*, *Focus and isolate* and *Select same type*.
 
-**Isolate** hides everything else rather than fading it — fading would mean writing to materials that other people are sharing.
+**Isolate** hides everything else rather than fading it, because fading would mean writing to materials that other people are sharing.
 
 ### Very small objects
 
-An object scaled — or animated — down to almost nothing has no surface left to click. It gets a small dot drawn at its origin so there is something to aim at, and a click near that dot selects it.
+An object scaled (or animated) down to almost nothing has no surface left to click. It gets a small dot drawn at its origin so there is something to aim at, and a click near that dot selects it.
 
 !!! note
     At *exactly* zero scale the viewport click does not reach it yet; select it from the object list instead. That one is a known gap.
@@ -181,7 +181,7 @@ An object scaled — or animated — down to almost nothing has no surface left 
 
 On a phone or tablet there is no <kbd>Shift</kbd> to hold and no right-click, so the same
 two gestures are available as a **mode**. *Settings ▸ Interface ▸ Touch tools* puts round
-**Undo**, **Redo** and **Multi-select** buttons beside the logo — on by default on phones
+**Undo**, **Redo** and **Multi-select** buttons beside the logo. They are on by default on phones
 and narrow windows, off by default with a mouse. With a mouse, [Edit positions](#edit-positions) arranges that row too,
 and its menu's **Show cluster** turns it on.
 
@@ -205,44 +205,44 @@ else already has a touch path: long-press the viewport for the right-click menu,
 
 ### Duplicating
 
-**Ctrl+D** (or right-click ▸ *Duplicate*) makes a working copy of what is selected — right after you create something,
+**Ctrl+D** (or right-click ▸ *Duplicate*) makes a working copy of what is selected. Right after you create something,
 that is the new object. With nothing selected, Ctrl+D says so and creates nothing. A copy is a copy of
 everything that belongs to the object, not just its shape:
 
 | Comes along | |
 |---|---|
 | geometry, transform, children | always |
-| material and its texture slots | its own detached copy — unless you ask them to be [shared](#sharing-one-material) |
+| material and its texture slots | its own detached copy, unless you ask them to be [shared](#sharing-one-material) |
 | physics, origin, camera settings | always |
-| **animation clips** | yes — the copy plays its own |
+| **animation clips** | yes, the copy plays its own |
 | **object flow graph** | yes, with fresh node ids |
-| **shader graph** | yes — otherwise the copy would render frozen |
+| **shader graph** | yes, otherwise the copy would render frozen |
 
 An embedded **Object Flow** node inside a copied graph keeps pointing at the object it
 referenced. Re-aiming it at the copy is a decision only you can make, so it is left alone.
 
 Each of the last three can be switched off in *Settings ▸ Scene ▸ Duplicate* if you would
 rather a copy came out bare. An object that inherits the **scene default** shader keeps
-inheriting it — it does not get a private snapshot.
+inheriting it. It does not get a private snapshot.
 
 ### Sharing one material
 
-*Settings ▸ Scene ▸ Duplicate ▸ **Share materials*** changes what a copy gets. Off — the
-default — a duplicate gets its own copy of the material, so editing one leaves the other
+*Settings ▸ Scene ▸ Duplicate ▸ **Share materials*** changes what a copy gets. Off (the
+default), a duplicate gets its own copy of the material, so editing one leaves the other
 alone. On, the copy and the original are **one material**: an edit to either changes both,
 for everyone in the session. Geometry is always copied either way.
 
 It is your setting, not the scene's: two people in one session can reasonably disagree
-about how *they* duplicate. What it produces — the link itself — is scene data, and
+about how *they* duplicate. What it produces (the link itself) is scene data, and
 replicates like anything else.
 
 An object whose material is shared says so in its **Material** section: *This material is
-shared with N other objects — editing it here changes them too, for everyone.* **Unlink**
+shared with N other objects. Editing it here changes them too, for everyone.* **Unlink**
 beside it gives that one object its own copy back and leaves the rest sharing.
 
 The link survives everything a copy normally survives: saving and reloading the scene,
 undo, a peer duplicating the object again, and a late joiner arriving afterwards. The one
-thing that cannot share is an object with **more than one material slot** — it is left
+thing that cannot share is an object with **more than one material slot**, so it is left
 copying, rather than half-linked.
 
 ### Editing a multi-selection
@@ -254,7 +254,7 @@ panel says **Editing N objects**, and every row applies to all of them.
 *Figure: Properties with three objects selected: every value below applies to all of them.*
 - **Shared values show; differing values show a dash.** A slider, number or list whose objects disagree reads **—**, a
   checkbox shows the in-between state, and a material or emission colour says *(mixed)* under the picker.
-- **Setting a dashed row sets every object** to the new value — type into a dashed Roughness, tick an in-between
+- **Setting a dashed row sets every object** to the new value. Type into a dashed Roughness, tick an in-between
   **Cast shadow**, pick any entry in a dashed list.
 - **One edit is one undo step** for the whole selection, and <kbd>Ctrl</kbd>+<kbd>Z</kbd> puts each object back to
   *its own* previous value. Since 1.26 **Visible**, **Cast / Receive shadow**, **Render order**, **Frustum culled** and
@@ -264,7 +264,7 @@ panel says **Editing N objects**, and every row applies to all of them.
 - Your peers see the change **in one step**: the whole selection's edit travels as one message.
 
 Name, uuid, LOD, Water and particle emitters stay single-object, and **Geometry** reaches only the objects of one shape
-type (the panel says which) — click the one object for those. Transform rows on a multi-selection move, turn and scale
+type (the panel says which). Click the one object for those. Transform rows on a multi-selection move, turn and scale
 the **set** about its [pivot](#the-pivot-of-a-multi-selection) rather than each object's own numbers: typing a value
 moves the set as a whole instead of collapsing it onto one plane.
 
@@ -275,7 +275,7 @@ the default; it stops at half the shortest side), and **Corner segs** (1 – 6, 
 how smooth the rounding is. While a box is rounded, the Width / Height / Depth segment rows are hidden: the rounding
 builds its own grid.
 
-- The file keeps the box as its size plus these two numbers, not as every vertex — a rounded crate is a few hundred
+- The file keeps the box as its size plus these two numbers, not as every vertex. A rounded crate is a few hundred
   bytes instead of about 270 KB, and you can still change its size or radius later.
 - **Convert to a rounded Box**: select a mesh that is *exactly* a rounded box made elsewhere (a baked one, as older
   templates and some imports carry) and its Geometry section offers the button. It looks the same afterwards, saves
@@ -293,7 +293,7 @@ builds its own grid.
 | <kbd>3</kbd> | Scale |
 
 ![The same crate three times: with the Move gizmo (three arrows), the Rotate gizmo (three rings) and the Scale gizmo (three handles with cubes on their ends).](https://docs.theprototype.app/img/controls/gizmo-modes.webp)
-*Figure: <kbd>1</kbd> Move, <kbd>2</kbd> Rotate, <kbd>3</kbd> Scale in the **Separate** gizmo style — the same buttons are on the bottom bar.*
+*Figure: <kbd>1</kbd> Move, <kbd>2</kbd> Rotate, <kbd>3</kbd> Scale in the **Separate** gizmo style. The same buttons are on the bottom bar.*
 ### Gizmo styles
 
 *New in 1.79.* The handles come in four styles. **Settings ▸ Controls ▸ Gizmo ▸ Gizmo style** (*since 1.90*; the
@@ -313,8 +313,8 @@ you do not want in the style you use. These are settings of **this device**: nob
 does exactly what it did before (one undo step, the same live update for everyone in the session). The gizmo is not
 shown in VR.
 
-**Press a tool again to step its handles.** Pressing <kbd>1</kbd> / <kbd>2</kbd> / <kbd>3</kbd> — or the Move, Rotate
-or Scale button — on the tool that is already active steps it: **that tool's handles → all in one → hidden** → that
+**Press a tool again to step its handles.** Pressing <kbd>1</kbd> / <kbd>2</kbd> / <kbd>3</kbd> (or the Move, Rotate
+or Scale button) on the tool that is already active steps it: **that tool's handles → all in one → hidden** → that
 tool's handles again. The button shows small corner ticks while it is on all in one and is dimmed while hidden; picking
 another tool always lands on that tool's own handles. In the All in one, Puck and Box styles the buttons filter
 the handles by tool, and these styles start on all in one.
@@ -385,33 +385,33 @@ or pick the Blender style [keymap](#keymap-presets), which puts them on <kbd>G</
 <kbd>Alt</kbd>+<kbd>S</kbd>. The axis locks are <kbd>X</kbd> / <kbd>Y</kbd> / <kbd>Z</kbd> in every keymap and act only
 while one of these runs, so <kbd>Z</kbd> still cycles the view mode the rest of the time.
 
-Snapping is configured from the right-click menu under **Snapping** — grid steps and snap-to-surface, plus snapping onto real geometry: vertices, edges, faces and other objects, optionally turning the object onto the surface it lands on. See [Snapping](https://docs.theprototype.app/snapping.md).
+Snapping is configured from the right-click menu under **Snapping**. Options include grid steps and snap-to-surface, plus snapping onto real geometry: vertices, edges, faces and other objects, optionally turning the object onto the surface it lands on. See [Snapping](https://docs.theprototype.app/snapping.md).
 
 ### Hiding the gizmo, and getting the selection back
 
-Pressing the key of the mode that is **already active** steps it to all in one, and pressing it once more hides the gizmo and the selection (see [Gizmo styles](#gizmo-styles)), so you can look at the object with nothing in the way. Pressing **any** mode key brings the same selection back in that mode — a multi-selection comes back whole, with the origin you placed by hand, and inside [Edit Mesh](https://docs.theprototype.app/mesh-editing.md) the face, edge or vertex you had picked comes back too. The gizmo button under **Gizmo & pivot** in the Edit Mesh toolbox does the same thing as the key, and <kbd>G</kbd> counts as a mode key, so it recalls as well.
+Pressing the key of the mode that is **already active** steps it to all in one, and pressing it once more hides the gizmo and the selection (see [Gizmo styles](#gizmo-styles)), so you can look at the object with nothing in the way. Pressing **any** mode key brings the same selection back in that mode. A multi-selection comes back whole, with the origin you placed by hand, and inside [Edit Mesh](https://docs.theprototype.app/mesh-editing.md) the face, edge or vertex you had picked comes back too. The gizmo button under **Gizmo & pivot** in the Edit Mesh toolbox does the same thing as the key, and <kbd>G</kbd> counts as a mode key, so it recalls as well.
 
 An object that was deleted, or that a peer locked in the meantime, is left out and a toast says how many were skipped.
 
 !!! note "Inside mesh edit"
-    <kbd>1</kbd>/<kbd>2</kbd>/<kbd>3</kbd> keep meaning Move / Rotate / Scale inside an [Edit Mesh](https://docs.theprototype.app/mesh-editing.md) session — they are what you reach for mid-edit. The element modes (vertices, edges, faces) are on <kbd>Tab</kbd> and <kbd>Shift</kbd>+<kbd>Tab</kbd>.
+    <kbd>1</kbd>/<kbd>2</kbd>/<kbd>3</kbd> keep meaning Move / Rotate / Scale inside an [Edit Mesh](https://docs.theprototype.app/mesh-editing.md) session. They are what you reach for mid-edit. The element modes (vertices, edges, faces) are on <kbd>Tab</kbd> and <kbd>Shift</kbd>+<kbd>Tab</kbd>.
 
 ### Each object's origin
 
-Every object carries its own **origin** — the point it rotates, scales and hinges around. The properties panel's Transform section has one-click presets — **Bottom**, **Centre**, **Median**, **World 0**, and **Children** for a group — or you can place it by hand:
+Every object carries its own **origin**, the point it rotates, scales and hinges around. The properties panel's Transform section has one-click presets: **Bottom**, **Centre**, **Median**, **World 0**, and **Children** for a group, or you can place it by hand:
 
 - **Move origin** switches the gizmo to the pivot: drag it (or type coordinates) and the mesh stays put. Grid and surface snapping still apply. Press **Done** when it's where you want it.
-- **Pick from mesh…** opens [Edit Mesh](https://docs.theprototype.app/mesh-editing.md) so you can put the origin on real geometry: click a vertex — or Ctrl+click both ends of an edge to hinge on it — then press **Set origin here**.
+- **Pick from mesh…** opens [Edit Mesh](https://docs.theprototype.app/mesh-editing.md) so you can put the origin on real geometry: click a vertex (or Ctrl+click both ends of an edge to hinge on it), then press **Set origin here**.
 - **Bottom** puts the pivot on the footprint, so the object sits on the ground.
-- Flow **Spin** and **Orbit**, and physics joints, all turn about the origin you set — that is how you hinge a door.
+- Flow **Spin** and **Orbit**, and physics joints, all turn about the origin you set. That is how you hinge a door.
 
 The origin travels with the object: it replicates, saves, undoes, and is baked in on GLTF export.
 
-**Typing a rotation honours it.** Once an object has an origin, a rotation or scale typed into the Transform rows turns it about that origin — the same thing a gizmo drag does — instead of about its own local zero. That matters most for a **group**: a group made by dragging objects together, or with `/group`, sits at world zero, so its origin is one right-click away — **Origin ▸ Centre of children**, **World zero** or **Reset origin** on the group's right-click menu. Lights have an origin too: give a sun one and Rotate swings it around that point (see [Lights](https://docs.theprototype.app/camera.md#lights)).
+**Typing a rotation honours it.** Once an object has an origin, a rotation or scale typed into the Transform rows turns it about that origin (the same thing a gizmo drag does) instead of about its own local zero. That matters most for a **group**: a group made by dragging objects together, or with `/group`, sits at world zero, so its origin is one right-click away: **Origin ▸ Centre of children**, **World zero** or **Reset origin** on the group's right-click menu. Lights have an origin too: give a sun one and Rotate swings it around that point (see [Lights](https://docs.theprototype.app/camera.md#lights)).
 
 ### The pivot of a multi-selection
 
-With several objects selected, what the set rotates and scales about is a choice — one setting, in three places:
+With several objects selected, what the set rotates and scales about is a choice: one setting, in three places:
 
 - the **Pivot** button on the [toolbar](#the-toolbar), next to Scale: its icon and tooltip name the current mode, and a
   click steps to the next one;
@@ -427,22 +427,22 @@ With several objects selected, what the set rotates and scales about is a choice
 | Mode | Turns about |
 |---|---|
 | **Median point** | the centre of the selection (the default) |
-| **Active object** | the origin of the object you picked last — in VR, the one you grip |
+| **Active object** | the origin of the object you picked last (in VR, the one you grip) |
 | **Individual origins** | each object's own origin, so a row of doors all swing on their own hinges |
-| **Parent origin** | the origin of the parent they all share — offered only when they share one |
+| **Parent origin** | the origin of the parent they all share. Offered only when they share one |
 
 The gizmo drag, the typed rows and a VR grip all obey it. Moving is never per-object: a translation moves the set as
 one. An origin you placed by hand with **Move origin** overrides the mode until you select again.
 
 ### Numeric fields
 
-Every number in the app is the same control: **drag** it to scrub, or **type** into it for live updates. <kbd>↑</kbd>/<kbd>↓</kbd> step by one unit — hold <kbd>Ctrl</kbd> for ×10, <kbd>Shift</kbd> for ×100 — and <kbd>Esc</kbd> reverts what you typed.
+Every number in the app is the same control: **drag** it to scrub, or **type** into it for live updates. <kbd>↑</kbd>/<kbd>↓</kbd> step by one unit. Hold <kbd>Ctrl</kbd> for ×10, <kbd>Shift</kbd> for ×100, and <kbd>Esc</kbd> reverts what you typed.
 
 That includes the numbers inside **node editor cards**, **shader nodes** and the
-**animation window** — dragging one of those scrubs the value without dragging the card.
+**animation window**. Dragging one of those scrubs the value without dragging the card.
 Scrubbing an animation key or a shader parameter is **one undo step**, not one per pixel.
 
-Since 1.25 that holds for **every slider and number field inside a node** — every node type, and the knobs in a
+Since 1.25 that holds for **every slider and number field inside a node**, every node type, and the knobs in a
 behaviour's [Open view](https://docs.theprototype.app/behaviours.md#the-live-node-view): a drag changes the value, never the node and never the whole
 graph, and the behaviour view no longer flickers the cursor.
 
@@ -452,7 +452,7 @@ graph, and the behaviour view no longer flickers the cursor.
 1. A **param knob**: **drag it** to change the value (it writes the source), never the graph.
 
 Fields that hold a distance or an angle also accept a typed **unit** (`12cm`, `4in`,
-`90deg`) — see [Units](https://docs.theprototype.app/units.md).
+`90deg`); see [Units](https://docs.theprototype.app/units.md).
 
 #### Maths in number fields
 
@@ -466,8 +466,8 @@ keys; use a hardware keyboard for maths.
 
 #### Number fields and undo
 
-Since 1.27 every number field you can drag — the Inspector's **Position** / **Rotation** / **Scale** and its other
-values, shader-node vectors, and the [Animation window](https://docs.theprototype.app/animation.md)'s length, speed, fps, step and key fields — works
+Since 1.27 every number field you can drag (the Inspector's **Position** / **Rotation** / **Scale** and its other
+values, shader-node vectors, and the [Animation window](https://docs.theprototype.app/animation.md)'s length, speed, fps, step and key fields) works
 the same way with undo:
 
 - **One drag is one undo step.** However far you scrub, one <kbd>Ctrl</kbd>+<kbd>Z</kbd> puts the value back where the
@@ -478,7 +478,7 @@ the same way with undo:
 - **<kbd>Esc</kbd> cancels typing.** It puts back the value the field had before you started, as it already did for
   arrow-key steps, and leaves nothing on the undo stack.
 - **Undo shows at once.** After <kbd>Ctrl</kbd>+<kbd>Z</kbd> the Position / Rotation / Scale rows show the restored
-  numbers straight away — before, they kept the old number until you clicked something, and dragging from it made the
+  numbers straight away. Before, they kept the old number until you clicked something, and dragging from it made the
   object jump.
 - The Animation window's playback **Speed** is undoable now too.
 - **Selecting a shader node is not an edit.** Clicking a node in the [Shader editor](https://docs.theprototype.app/shader-graph.md) selects it on your
@@ -486,7 +486,7 @@ the same way with undo:
 
 ### Copy, paste and reset values
 
-Since 1.34 every value in the **Properties** panel and in **Configure Scene** can be copied, pasted and reset — one
+Since 1.34 every value in the **Properties** panel and in **Configure Scene** can be copied, pasted and reset: one
 number, a whole vector (Position / Rotation / Scale), a colour, a choice, an on/off switch, or a whole section (all of
 Transform, all of Material…). What you copy is plain text, so you can paste it into a notepad or a code editor, edit it
 there, and paste it back.
@@ -517,7 +517,7 @@ there, and paste it back.
 | a choice | `Median point` (the label you see) |
 | a section | `{"transform":{"position":[1.25,0,-3],"rotation":[0,90,0],"scale":[1,1,1]}}` |
 
-Numbers are in the units the panel shows ([Settings ▸ Units](https://docs.theprototype.app/units.md)) — metres, centimetres… — and rotations in
+Numbers are in the units the panel shows ([Settings ▸ Units](https://docs.theprototype.app/units.md)) (metres, centimetres…) and rotations in
 degrees.
 
 **What you can paste:** a number; `1, 2, 3`; `1 2 3`; `Vector3(1, 2, 3)`; `new THREE.Vector3(1, 2, 3)`; `[1, 2, 3]`;
@@ -529,7 +529,7 @@ degrees.
 - A section paste applies only the keys that section has.
 - If the clipboard holds the wrong kind of thing, the paste is refused with a short reason (*Expected x, y, z — the
   clipboard holds one number*) and nothing changes.
-- **Every paste is one undo step** — one value, a vector, a section or a paste to all selected; one
+- **Every paste is one undo step**: one value, a vector, a section or a paste to all selected; one
   <kbd>Ctrl</kbd>+<kbd>Z</kbd> puts it back.
 
 *Reset to default* is greyed out where a row has no known default. The first **Paste** from a menu may ask the browser
@@ -551,7 +551,7 @@ only).
 
 ### The menu on a phone
 
-The logo menu fits a short screen — a landscape phone, or a docked Connect bar — and scrolls with a finger, with no
+The logo menu fits a short screen (a landscape phone, or a docked Connect bar) and scrolls with a finger, with no
 visible scrollbar. On a folding phone it stays right through folding and unfolding with the page open.
 
 ### Phones and tablets (1.63)
@@ -566,29 +566,29 @@ visible scrollbar. On a folding phone it stays right through folding and unfoldi
 
 ### Floating windows
 
-The toolboxes, the Explorer, the flow and animation windows and the panels all behave the same way: drag the header (or, since 1.35, any empty part of the window) to move, drag the bottom-right corner to resize. A window can never be sized past the edge of the screen — the resize corner always stays reachable — and **double-clicking** the corner resets it to its default size while leaving it where you parked it. Size and position are remembered per window. *Since 1.64* Chat and the AI assistant (one Chat window since 1.65) resize the same way and keep their size, the text viewer and the 3D preview keep theirs, the corner is easier to grab with a finger, and a window that opens while a sidebar is open appears beside it rather than under it.
+The toolboxes, the Explorer, the flow and animation windows and the panels all behave the same way: drag the header (or, since 1.35, any empty part of the window) to move, drag the bottom-right corner to resize. A window can never be sized past the edge of the screen (the resize corner always stays reachable) and **double-clicking** the corner resets it to its default size while leaving it where you parked it. Size and position are remembered per window. *Since 1.64* Chat and the AI assistant (one Chat window since 1.65) resize the same way and keep their size, the text viewer and the 3D preview keep theirs, the corner is easier to grab with a finger, and a window that opens while a sidebar is open appears beside it rather than under it.
 
-A window also **keeps its header**: it cannot be dragged so far down that the header hides under the Controls pill, the bottom band on a touch or narrow screen, the dock, or a browser overlay — there is always something left to grab. A tall toolbox parked near the bottom scrolls its body instead of losing its head.
+A window also **keeps its header**: it cannot be dragged so far down that the header hides under the Controls pill, the bottom band on a touch or narrow screen, the dock, or a browser overlay. There is always something left to grab. A tall toolbox parked near the bottom scrolls its body instead of losing its head.
 
-A **right-click while you drag a window** — by its title bar, a resize corner or a tab — no longer pops up the browser's
+A **right-click while you drag a window** (by its title bar, a resize corner or a tab) no longer pops up the browser's
 menu; a normal right-click elsewhere behaves as before. Tabs that sit in a window's title bar, like the undocked
 [Code](https://docs.theprototype.app/code-workspace.md) window's, can be clicked, while the title bar around them still drags the window.
 
 **Move a window by any empty part of it** (since 1.35): press and drag anywhere on a floating window that is not a
-control — the filter row's padding, the empty space under a list, the space around a table — and the window moves,
+control (the filter row's padding, the empty space under a list, the space around a table) and the window moves,
 with a mouse or a finger. A plain click or tap still does what it always did: buttons press, filters toggle, rows
 select. Lists that scroll, text fields, sliders, graphs and 3D views keep their own drag. A window that is a tab of a
 group moves by its tab strip, as before.
 
 **Dock it by dragging.** Drag a floating window (by its header or its body) onto the dock's tab strip to make it a dock
 tab at that spot, onto the bottom edge to add it at the end, or to the left or right edge (or over an open sidebar) to
-make it a sidebar tab. A highlight shows where it will land before you let go. This works on a touch screen too — on an
+make it a sidebar tab. A highlight shows where it will land before you let go. This works on a touch screen too. On an
 unfolded phone or a tablet the same targets are there.
 
 #### Moving a floating window
 
 A floating window dragged by its header over a sidebar, the dock's tab strip, the bottom edge or another window's header
-**docks there by default** — the target lights up and says what will happen (*Add as tab*, *Move to dock*, a marker
+**docks there by default**: the target lights up and says what will happen (*Add as tab*, *Move to dock*, a marker
 between dock tabs, a highlighted header). Under the target a second line reads **Hold Ctrl to place without docking**
 (<kbd>Cmd</kbd> on a Mac).
 
@@ -610,7 +610,7 @@ window's tab and pick **Undock into a floating window** to take it out as a floa
 
 #### The window menu
 
-Right-click a floating window's header — or press and hold it on a touch screen — for:
+Right-click a floating window's header (or press and hold it on a touch screen) for:
 
 | Entry | What it does |
 |---|---|
@@ -626,14 +626,14 @@ Right-click a floating window's header — or press and hold it on a touch scree
 The same menu opens on a tab of a [floating window with tabs](https://docs.theprototype.app/interface.md#floating-windows-with-tabs). The header itself
 is unchanged.
 
-**Double-click the header** — or double-tap it on a touch screen — to step through **Half**, **Full** and **Small**. The
+**Double-click the header** (or double-tap it on a touch screen) to step through **Half**, **Full** and **Small**. The
 Objects list and the Flow, Explorer, Profiler, Timeline, Animation, UV, Shader, HUD and Code editors size themselves:
 their **Size** row is greyed for now.
 
 ![The floating Objects window's header right-clicked: Dock to bottom, Move to left sidebar, Move to right sidebar, Float (undock) greyed because it already floats, Group with… greyed with no other window open, Bring to front, Reset size, Size greyed because the Objects list sizes itself, and Close.](https://docs.theprototype.app/img/controls/window-menu.webp)
 *Figure: A floating window's header menu.*
-For the bottom dock's own buttons — **Undock**, **Split**, closing a view from its tab, **Dock all tabs** on a floating
-window — and for docking a window into an exact slot by dropping it on the dock's tab bar, see
+For the bottom dock's own buttons (**Undock**, **Split**, closing a view from its tab, **Dock all tabs** on a floating
+window) and for docking a window into an exact slot by dropping it on the dock's tab bar, see
 [Windows and tabs](https://docs.theprototype.app/interface.md#windows-and-tabs).
 
 ### Docking to a screen edge
@@ -642,7 +642,7 @@ Drag a window's header to the **left or right edge** of the screen and a blue st
 let go and it docks on that side, out of the way of the viewport. Drag its header back into the
 middle and it floats again, where it was before.
 
-Since 1.33 each side has **one sidebar**, and every window docked there is a **tab** of it — next
+Since 1.33 each side has **one sidebar**, and every window docked there is a **tab** of it, next
 to Configure Scene / Properties and the Objects list. Drop a window on a side that already has a
 sidebar (*Add as tab* lights up) and it joins as a tab; a second window on an edge no longer
 splits the column. A layout saved with two windows stacked on one edge comes back as two tabs.
@@ -657,8 +657,8 @@ finger drags a window onto the same targets. On a folded phone the panels are ta
 
 ### Workspace layouts
 
-Save the windows you have open — which panels, docked or floating, their sizes, the sidebars and the bottom dock, tab
-groups — and **the toolbar** under a name, and switch between arrangements in one click.
+Save the windows you have open (which panels, docked or floating, their sizes, the sidebars and the bottom dock, tab
+groups) and **the toolbar** under a name, and switch between arrangements in one click.
 
 - **Where:** **Menu ▸ Layouts**, or **Settings ▸ Interface ▸ Windows & chrome ▸ Workspace layouts**.
 - **Save:** arrange the windows, type a name, press **Save**. Saving under a name you already have (in any case)
@@ -666,7 +666,7 @@ groups — and **the toolbar** under a name, and switch between arrangements in 
 - **Use:** click a saved layout to apply it. Rename or delete it from the same list.
 
 **Menu ▸ Layouts** opens the list as a regular dialog; <kbd>Esc</kbd>, its **✕** or a click outside closes it. On a folded
-phone it is the **Layouts** tab of the bottom dock instead (also on the dock's **+**) — see
+phone it is the **Layouts** tab of the bottom dock instead (also on the dock's **+**); see
 [The dock on a phone](https://docs.theprototype.app/interface.md#the-dock-on-a-phone).
 
 Layouts are kept on this device. A reload still starts with a clean slate: a layout is applied only when you pick one.
@@ -686,22 +686,22 @@ it is.
 Since 1.30 the toolbar is one glass bar where the accent marks the armed tool or an open window and **Play** is the
 only orange button; on a touch screen its buttons are 44 px. See [The Interface](https://docs.theprototype.app/interface.md#the-main-hud).
 
-Pressing a toolbar button never takes the keyboard: the keys stay with whatever had them — this holds for the bottom
+Pressing a toolbar button never takes the keyboard: the keys stay with whatever had them. This holds for the bottom
 toolbar, the Connect bar, the touch tools, the draw, sculpt, spline and mesh-edit toolboxes and module toolboxes. So
 "press Move, then <kbd>F</kbd>" still frames the selection from the 3D view.
 
 The bar at the bottom of the screen is yours to arrange. **Right-click** (or long-press) any of its buttons. Since 1.34
-a right-click **anywhere** on the toolbar — between two buttons, on its edge — opens the toolbar's menu (Edit
+a right-click **anywhere** on the toolbar (between two buttons, on its edge) opens the toolbar's menu (Edit
 positions, Move toolbar, Always on top, Customize toolbar…), never the browser's; so do the round corner buttons. A
 button's own menu has:
 
 | Entry | What it does |
 |---|---|
 | **Swap with ▸** | exchange this button for one that is not on the bar |
-| **Edit positions** | drag every button into place on the bar itself — see [Edit positions](#edit-positions) |
-| **Move left / Move right** | one place along the bar — past the play button when it is next |
+| **Edit positions** | drag every button into place on the bar itself; see [Edit positions](#edit-positions) |
+| **Move left / Move right** | one place along the bar, past the play button when it is next |
 | **Hide button** | take it off the bar (Customize toolbar brings it back) |
-| **Move toolbar** | move the whole bar: with a mouse it follows the pointer — click to place it, the arrow keys nudge, <kbd>Esc</kbd> puts it back; on a touch screen drag the bar with your finger and lift to place it, or press **Cancel** above the bar. Disabled on a screen too narrow to move it |
+| **Move toolbar** | move the whole bar: with a mouse it follows the pointer. Click to place it, the arrow keys nudge, <kbd>Esc</kbd> puts it back; on a touch screen drag the bar with your finger and lift to place it, or press **Cancel** above the bar. Disabled on a screen too narrow to move it |
 | **Reset toolbar position** | back to the middle |
 | **Always on top** | paint the bar over the dock and floating windows (by default they cover it) |
 | **Lift toolbar above docked panels** | on by default: while the Node editor or the Explorer is docked at the bottom, the toolbar moves up above the dock |
@@ -712,15 +712,15 @@ button's own menu has:
 The two **Lift** switches are also in a corner button's right-click menu, next to *Always on top*, and in **Settings ▸
 Interface ▸ Windows & chrome**.
 
-**Animate in editor** (*since 1.64*) is an optional toolbar button — add it from **Customize toolbar…**. Off, every
+**Animate in editor** (*since 1.64*) is an optional toolbar button. Add it from **Customize toolbar…**. Off, every
 object moved by a flow (Spin, Bounce, Orbit, Path patrol, Wander…) rests at its authored pose while you edit; Play runs
 everything as before. It is your own setting, on by default; the same switch is in the node editor's controls
 ([Animate in editor](https://docs.theprototype.app/node-system.md#animate-in-editor)).
 
 ### One banner for click-to-place tools
 
-*Since 1.64.* Tools that take your next click in the scene — placing Path points or waypoints, measuring, drawing or
-placing a spline, picking a flatten point — share **one banner** at the top of the viewport. It names the tool that owns
+*Since 1.64.* Tools that take your next click in the scene (placing Path points or waypoints, measuring, drawing or
+placing a spline, picking a flatten point) share **one banner** at the top of the viewport. It names the tool that owns
 your next click and what is still armed underneath: only the newest tool takes clicks; the others wait underneath.
 <kbd>Esc</kbd> leaves only the top tool, so a second <kbd>Esc</kbd> leaves the next one.
 
@@ -734,11 +734,11 @@ right-click menu.
 
 ### When the buttons do not fit
 
-When there is not room for every button — you switched them all on, or a pinned sidebar takes part of the bottom edge —
+When there is not room for every button (you switched them all on, or a pinned sidebar takes part of the bottom edge),
 the buttons that do not fit move into a **»** button at the end of the bar. They leave from the right end first (in the
 order you arranged them), and **Play never moves**. Click **»** for the hidden buttons: they work exactly as on the bar,
 and the list ends with *Customize toolbar…*. Make the sidebar narrower (or unpin it) and the buttons come back by
-themselves — nothing is switched off, and *Customize toolbar…* still lists them as on the bar. **Edit positions** always
+themselves. Nothing is switched off, and *Customize toolbar…* still lists them as on the bar. **Edit positions** always
 shows every button, wrapping onto more rows when it needs to.
 
 ### The toolbar and sidebars
@@ -755,7 +755,7 @@ shows every button, wrapping onto more rows when it needs to.
 
 ### Edit positions
 
-Right-click any button on the bottom toolbar — or press and hold it on a touch screen — and pick **Edit positions**.
+Right-click any button on the bottom toolbar (or press and hold it on a touch screen) and pick **Edit positions**.
 Every place you can arrange switches to edit mode at once.
 
 #### Moving the clusters
@@ -765,50 +765,50 @@ Since 1.35 the screen has six **clusters** you can place anywhere: the **toolbar
 logo and your profile picture stay where they are.) In **Edit positions** every cluster has a small **grip**:
 
 - **Drag the grip** to move the whole cluster anywhere. It snaps to the screen's edges and centre lines, the sidebar
-  edges and the other clusters — a dashed guide line shows what it snapped to. Clusters never overlap each other, the
+  edges and the other clusters. A dashed guide line shows what it snapped to. Clusters never overlap each other, the
   logo or the profile: dropped on top of something, a cluster moves to the nearest free spot.
 - **Tap the grip** (or right-click / long-press any button of the cluster) for its menu: **Move**, **Rotate to
   vertical** / **Rotate to horizontal** (the toolbar stands on the left edge; corner buttons lie in a row), **Reset
-  position**, **Reset all positions**, **Hide cluster** / **Show all** (the toolbar cannot be hidden — Play lives
+  position**, **Reset all positions**, **Hide cluster** / **Show all** (the toolbar cannot be hidden; Play lives
   there). The Connect bar does not rotate; its menu has **Pin to top row** / **Float** instead.
-- **The Connect bar's menu works outside Edit positions too** (since 1.36): right-click the Connect bar — or press and
-  hold it on a touch screen — for **Move**, **Pin to top row** / **Float**, **Reset position** and **Reset all**. A moved
+- **The Connect bar's menu works outside Edit positions too** (since 1.36): right-click the Connect bar (or press and
+  hold it on a touch screen) for **Move**, **Pin to top row** / **Float**, **Reset position** and **Reset all**. A moved
   Connect bar stays where you put it.
 - **The buttons beside the logo** are hidden by default on a computer. In **Edit positions** their menu's **Show
   cluster** turns them on (it switches on **Settings ▸ Interface ▸ Touch tools**), and their grip moves them like every
   other cluster.
 - **The Preview pill** (top right of the 3D view, *since 1.79*; it replaced the budget chip and the Cinematic switch,
   see [Cinematic view](https://docs.theprototype.app/cinematic-view.md)) is a cluster too. Drag its grip anywhere; it snaps like the others and keeps
-  its place in your layouts. A place or a hide you gave the old budget chip carries over to the pill. Right-click it —
-  or press and hold it on a touch screen — for **Hide this button**, **Show buttons** and **Customize buttons**.
+  its place in your layouts. A place or a hide you gave the old budget chip carries over to the pill. Right-click it (
+  or press and hold it on a touch screen) for **Hide this button**, **Show buttons** and **Customize buttons**.
 - **✓** applies, <kbd>Esc</kbd> cancels. A cluster keeps its *relative* place: on a smaller window, after folding or
   unfolding a phone, beside a pinned sidebar or above the dock. [Workspace layouts](#workspace-layouts) carry the places
   and rotations.
 
-![Edit positions: every cluster has a small grip under it — the Undo, Redo and Multi-select row beside the logo, the Connect bar, the top-right group, the bottom toolbar and both corner stacks — and every button carries a red −.](https://docs.theprototype.app/img/controls/edit-positions-clusters.webp)
+![Edit positions: every cluster has a small grip under it (the Undo, Redo and Multi-select row beside the logo, the Connect bar, the top-right group, the bottom toolbar and both corner stacks) and every button carries a red −.](https://docs.theprototype.app/img/controls/edit-positions-clusters.webp)
 *Figure: Edit positions, in a small window: every cluster has a grip, every button a red −.*
 ![After Rotate to vertical on the toolbar and Rotate to horizontal on the bottom-left buttons: the toolbar stands on the left edge with Play in its middle, and the bottom-left corner buttons lie in a row.](https://docs.theprototype.app/img/controls/clusters-rotated.webp)
 *Figure: Clusters after Rotate to vertical and Rotate to horizontal.*
-![Edit positions with a mouse: the buttons beside the logo are drawn faint (hidden by default on a computer) and their grip menu is open — Move, Rotate to vertical, Reset position, Reset all positions, Show cluster and Show all. 1: Show cluster.](https://docs.theprototype.app/img/controls/touch-tools-show-cluster.webp)
+![Edit positions with a mouse: the buttons beside the logo are drawn faint (hidden by default on a computer) and their grip menu is open: Move, Rotate to vertical, Reset position, Reset all positions, Show cluster and Show all. 1: Show cluster.](https://docs.theprototype.app/img/controls/touch-tools-show-cluster.webp)
 *Figure: A cluster's grip menu, with Show cluster and Show all.*
 
-1. **Show cluster** brings back the buttons beside the logo — **show it**.
+1. **Show cluster** brings back the buttons beside the logo. Use **show it** for that.
 
 #### Arranging the buttons
 
 Single buttons move between the clusters as before. The places that take buttons:
 
 - **The bottom toolbar** and **the two bottom corners**.
-- **The top-right group** — Scene notes, Notifications and Connected peers, left of your profile picture. Notifications
+- **The top-right group**: Scene notes, Notifications and Connected peers, left of your profile picture. Notifications
   and Connected peers always stay in this group, because their panels open from that corner; Scene notes can go
   anywhere. Connected peers only shows while someone is connected, but in edit mode its place is always drawn so you
-  can move it. Remove every button from this group and it disappears completely — no empty box; in **Edit positions**
+  can move it. Remove every button from this group and it disappears completely, with no empty box; in **Edit positions**
   it shows again, with a **+** to put buttons back.
-- **The row beside the logo** (the touch tools: Undo, Redo and Multi-select) — since 1.34 with a mouse too, not only on
+- **The row beside the logo** (the touch tools: Undo, Redo and Multi-select), since 1.34 with a mouse too, not only on
   a touch screen. Reorder them, drag one onto the bottom toolbar or into a corner, remove them, or put other buttons
   beside the logo. Once you change that row it stays shown (this switches on **Settings ▸ Interface ▸ Touch tools**); an
   empty row shows nothing. Workspace layouts keep it.
-- **The Connect bar** at the top carries a red **−** to hide it — see [The Connect bar](#the-connect-bar).
+- **The Connect bar** at the top carries a red **−** to hide it; see [The Connect bar](#the-connect-bar).
 - The main menu button and your **profile** picture stay where they are.
 
 Then:
@@ -818,7 +818,7 @@ Then:
 - The small red **−** on a button removes it.
 - A stack shows **one** green **+** for its next place; it opens a list of every button from *Customize toolbar…* that is
   not placed yet (Play is never in it). Pick one to put it there.
-- Each corner — and the top-right group and the row beside the logo — holds up to **four** buttons; once a stack holds
+- Each corner (and the top-right group and the row beside the logo) holds up to **four** buttons; once a stack holds
   four, its **+** is gone. By default the left corner has the AI assistant and the **+** (add) button, the right corner
   Chat and the microphone.
 - With the keyboard: <kbd>Tab</kbd> to a button, then the **arrow keys** move it (<kbd>←</kbd> / <kbd>→</kbd> along the
@@ -832,30 +832,30 @@ Then:
 *Figure: Edit positions reaching the top right of the screen.*
 ![The top of the screen in Edit positions with a mouse: the Connect bar has its own red − and a grip under it.](https://docs.theprototype.app/img/controls/edit-positions-connect-bar.webp)
 *Figure: The Connect bar in Edit positions.*
-The menus name buttons by their short name — **Pivot**, **Microphone**; the toolbar's own tooltips still tell you the
+The menus name buttons by their short name: **Pivot**, **Microphone**; the toolbar's own tooltips still tell you the
 pivot mode and how to talk.
 
 The layout is saved on this device, like *Customize toolbar…*. **Reset toolbar** (in Customize) or **Settings ▸ Reset
 window positions** puts everything back. A custom button order no longer shows the wrong icons after a reload. On a
-folded phone the app shows its own phone bar instead — arrange it by dragging items between **More** and the bar; there
+folded phone the app shows its own phone bar instead. Arrange it by dragging items between **More** and the bar; there
 **More** can come off the bar and **Play** can move along it (see [The phone bar and More](https://docs.theprototype.app/interface.md#the-phone-bar-and-more)).
 
-The **play button**'s right-click menu chooses how you play — **Play (desktop)**, **Enter VR**, **Enter AR passthrough**
-(greyed out where the device cannot) — and, in a scene that is a game, **Test play (start from the menu)**, which resets the
+The **play button**'s right-click menu chooses how you play: **Play (desktop)**, **Enter VR**, **Enter AR passthrough**
+(greyed out where the device cannot), and, in a scene that is a game, **Test play (start from the menu)**, which resets the
 game to its menu and starts from the Start screen. See [Build a Game Loop](https://docs.theprototype.app/build-a-game.md#test-play). On a folded phone,
-press and hold Play for the phone's version of this menu — *Play as*, *Test play*, **Move left / Move right** and
+press and hold Play for the phone's version of this menu: *Play as*, *Test play*, **Move left / Move right** and
 **Arrange the bar…**; see [On a phone](https://docs.theprototype.app/interface.md#on-a-phone).
 
 ### The Connect bar
 
 Since 1.35 the Connect bar is either **pinned** or **floating**. Open its drawer (the chevron) and use the **Pinned /
 Float** button (the lock in the drawer's header), or right-click the Connect bar (press and hold it on a touch screen)
-— since 1.36 in or out of [Edit positions](#moving-the-clusters) — for **Move**, **Pin to top row** / **Float**,
+since 1.36 in or out of [Edit positions](#moving-the-clusters), for **Move**, **Pin to top row** / **Float**,
 **Reset position** and **Reset all**:
 
-- **Pinned to the top row** — a full-width bar along the top; the corner buttons drop below it. The default on a touch
+- **Pinned to the top row**: a full-width bar along the top; the corner buttons drop below it. The default on a touch
   screen (an unfolded phone). With a sidebar open below it, the bar's corner on that side is square.
-- **Float** — the centred pill, the default with a mouse. When the top row is too full for it, it shrinks to its
+- **Float**: the centred pill, the default with a mouse. When the top row is too full for it, it shrinks to its
   **compact** form (the status dot and the chevron); tap the dot for the full bar, and it grows back by itself when room
   returns.
 
@@ -867,15 +867,15 @@ chip in the phone's top bar, unchanged.
 - **Hide or show it**: in **Edit positions** the Connect bar at the top has a red **−**; press it to hide the bar. A
   **+ Connect** stays in its place until you press **✓**, and brings it back whenever you edit again. Or untick
   **Connect bar** in *Customize toolbar…* (section *Top*). On a folded phone the Connect chip stays.
-- **Hidden stays hidden**: buttons you hide (for example **Notifications**) stay hidden everywhere — after a reload and
+- **Hidden stays hidden**: buttons you hide (for example **Notifications**) stay hidden everywhere, even after a reload and
   on the folded phone as well.
 
 See also [The Connect panel](https://docs.theprototype.app/connection.md#the-connect-panel).
 
 ## The Settings window
 
-**Settings** (logo menu ▸ Settings) is a window with a grouped menu of categories on the left — on a phone, a list you
-tap into — a search box in the header, and one row per setting. Changes save as you make them. Since 1.26 it has its
+**Settings** (logo menu ▸ Settings) is a window with a grouped menu of categories on the left (on a phone, a list you
+tap into), a search box in the header, and one row per setting. Changes save as you make them. Since 1.26 it has its
 own page: see [Settings](https://docs.theprototype.app/settings.md).
 
 ## Keyboard shortcuts
@@ -885,25 +885,25 @@ windows, menus and every setting.
 
 Shortcuts are inert while you type in a text field and while play mode owns the keyboard. The same list is shown in **Settings ▸ Shortcuts** (<kbd>Ctrl</kbd>+<kbd>/</kbd> opens it directly), where a click on a shortcut's keys rebinds it and **Reset all** puts the defaults back.
 
-The keys in the table are the **3D view's**: they fire while the 3D view has focus. A panel you click in gets its own keys — see [Keys follow the panel you are in](#keys-follow-the-panel-you-are-in).
+The keys in the table are the **3D view's**: they fire while the 3D view has focus. A panel you click in gets its own keys; see [Keys follow the panel you are in](#keys-follow-the-panel-you-are-in).
 
 **On a Mac** (*since 1.91*) shortcut labels read as macOS writes them: <kbd>⌘</kbd> <kbd>⇧</kbd> <kbd>⌥</kbd>
 <kbd>⌃</kbd> in menus, tooltips, the shortcut sheet, **Settings ▸ Shortcuts** and the command palette, and sentences
 say Cmd and Option. Windows and Linux labels are unchanged.
 
-**Every keyboard layout works.** A letter shortcut is matched by the letter printed on the key when there is one — AZERTY, Dvorak and QWERTZ keep their own labels — and by the key's **physical position** otherwise, so <kbd>G</kbd>, <kbd>F</kbd>, <kbd>Ctrl</kbd>+<kbd>Z</kbd> and <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> work on Russian, Greek, Hebrew, Arabic and CJK layouts without switching. Where the browser can tell, **Settings ▸ Shortcuts** shows your layout's own label beside each letter (*п on your layout*); where it cannot, a note says letter shortcuts follow the QWERTY position.
+**Every keyboard layout works.** A letter shortcut is matched by the letter printed on the key when there is one (AZERTY, Dvorak and QWERTZ keep their own labels) and by the key's **physical position** otherwise, so <kbd>G</kbd>, <kbd>F</kbd>, <kbd>Ctrl</kbd>+<kbd>Z</kbd> and <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> work on Russian, Greek, Hebrew, Arabic and CJK layouts without switching. Where the browser can tell, **Settings ▸ Shortcuts** shows your layout's own label beside each letter (*п on your layout*); where it cannot, a note says letter shortcuts follow the QWERTY position.
 
 !!! tip "Finding a setting"
     Settings is grouped into **General** (Interface, Controls, Input, Touch controls, Shortcuts), **Workspace** (Scene,
     Explorer, Node types, Export) and **Devices & services** (VR, AI, Connection, Privacy), with **About & what's new** at the
     bottom. If you don't know which one holds what you want, type in the search box: it matches names, descriptions and
-    the words people use — **dark** finds the theme, **southpaw** finds Swap sticks. See
+    the words people use: **dark** finds the theme, **southpaw** finds Swap sticks. See
     [Finding your way](https://docs.theprototype.app/settings.md#finding-your-way).
 
 | Keys | Action |
 |---|---|
 | <kbd>1</kbd> / <kbd>2</kbd> / <kbd>3</kbd> | Gizmo: move / rotate / scale (again on the active mode: [all in one, then hidden](#gizmo-styles); any mode key: bring the selection back) |
-| <kbd>G</kbd> | Move (grab) — same as <kbd>1</kbd> |
+| <kbd>G</kbd> | Move (grab). Same as <kbd>1</kbd> |
 | <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> | Fly the camera (horizontal) |
 | <kbd>Q</kbd> / <kbd>E</kbd> | Fly down / up |
 | <kbd>Shift</kbd> (hold) | Fly 3× faster |
@@ -914,13 +914,13 @@ say Cmd and Option. Windows and Linux labels are unchanged.
 | <kbd>Alt</kbd>+click | Cycle the selection through everything under the cursor ([inside and behind water](#inside-and-behind-water)) |
 | <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+click | [Ping](https://docs.theprototype.app/notifications.md#pinging) a spot for everyone |
 | <kbd>Esc</kbd> | Leave isolation; leave [focus mode](https://docs.theprototype.app/interface.md#focus-mode) while it is on |
-| <kbd>Ctrl</kbd>+<kbd>Space</kbd> | [Focus mode](https://docs.theprototype.app/interface.md#focus-mode) — maximize the area under the pointer (the 3D view alone, or a docked window filling the whole window with the [viewport picture-in-picture](https://docs.theprototype.app/interface.md#the-viewport-picture-in-picture)); again to restore |
+| <kbd>Ctrl</kbd>+<kbd>Space</kbd> | [Focus mode](https://docs.theprototype.app/interface.md#focus-mode): maximize the area under the pointer (the 3D view alone, or a docked window filling the whole window with the [viewport picture-in-picture](https://docs.theprototype.app/interface.md#the-viewport-picture-in-picture)); again to restore |
 | <kbd>Z</kbd> | Cycle the [render mode](https://docs.theprototype.app/camera.md#render-mode-view): Shaded → Shaded + AO → Wireframe |
 | <kbd>X</kbd> / <kbd>Y</kbd> / <kbd>Z</kbd> | While [Move / Rotate / Resize now](#move-now-rotate-now-resize-now) runs: lock that axis (two keys lock a plane) |
-| <kbd>Tab</kbd> | Enter [mesh edit](https://docs.theprototype.app/mesh-editing.md) mode — inside it <kbd>Tab</kbd> cycles Vertices / Edges / Faces; <kbd>Esc</kbd> exits |
-| <kbd>I</kbd> | [Edit / Interact](#edit-and-interact) mode — in Interact, clicks play with the scene instead of selecting |
+| <kbd>Tab</kbd> | Enter [mesh edit](https://docs.theprototype.app/mesh-editing.md) mode. Inside it <kbd>Tab</kbd> cycles Vertices / Edges / Faces; <kbd>Esc</kbd> exits |
+| <kbd>I</kbd> | [Edit / Interact](#edit-and-interact) mode: in Interact, clicks play with the scene instead of selecting |
 | <kbd>M</kbd> | Toggle element [snapping](https://docs.theprototype.app/snapping.md) |
-| <kbd>B</kbd> (hold) | While moving: snap the nearest corner onto a corner or edge middle — see [Corner to corner](https://docs.theprototype.app/snapping.md#corner-to-corner-hold-b) |
+| <kbd>B</kbd> (hold) | While moving: snap the nearest corner onto a corner or edge middle; see [Corner to corner](https://docs.theprototype.app/snapping.md#corner-to-corner-hold-b) |
 | <kbd>O</kbd> | Toggle the object list |
 | <kbd>N</kbd> | Toggle the node editor |
 | <kbd>T</kbd> | Show / hide the tool dock (with nothing docked it opens [empty](https://docs.theprototype.app/interface.md#docked-windows), ready for a drop) |
@@ -941,10 +941,10 @@ say Cmd and Option. Windows and Linux labels are unchanged.
 | <kbd>Ctrl</kbd>+<kbd>/</kbd> | Show the shortcut list |
 | <kbd>?</kbd> | Keyboard cheat sheet (every panel, the focused one first) |
 
-Inside an Edit Mesh session the bare letters <kbd>E</kbd> <kbd>I</kbd> <kbd>G</kbd> <kbd>S</kbd> <kbd>B</kbd> <kbd>F</kbd> <kbd>X</kbd> / <kbd>W</kbd> <kbd>J</kbd> and the loop keys (<kbd>L</kbd>, <kbd>Ctrl</kbd>+<kbd>+</kbd>/<kbd>-</kbd>, <kbd>Ctrl</kbd>+<kbd>I</kbd>) belong to the mesh tools — see [Mesh Editing](https://docs.theprototype.app/mesh-editing.md). That is why the panel shortcuts above use <kbd>Alt</kbd>: they keep working while a mesh session is open. Since 1.23 the mesh tools' keys can be rebound too, in their own *Mesh edit* group of **Settings ▸ Shortcuts**.
+Inside an Edit Mesh session the bare letters <kbd>E</kbd> <kbd>I</kbd> <kbd>G</kbd> <kbd>S</kbd> <kbd>B</kbd> <kbd>F</kbd> <kbd>X</kbd> / <kbd>W</kbd> <kbd>J</kbd> and the loop keys (<kbd>L</kbd>, <kbd>Ctrl</kbd>+<kbd>+</kbd>/<kbd>-</kbd>, <kbd>Ctrl</kbd>+<kbd>I</kbd>) belong to the mesh tools; see [Mesh Editing](https://docs.theprototype.app/mesh-editing.md). That is why the panel shortcuts above use <kbd>Alt</kbd>: they keep working while a mesh session is open. Since 1.23 the mesh tools' keys can be rebound too, in their own *Mesh edit* group of **Settings ▸ Shortcuts**.
 
-**In the viewport picture-in-picture** — the small 3D view shown while a docked window is maximized (see
-[The viewport picture-in-picture](https://docs.theprototype.app/interface.md#the-viewport-picture-in-picture)) — these keys work while the pointer is
+**In the viewport picture-in-picture**: the small 3D view shown while a docked window is maximized (see
+[The viewport picture-in-picture](https://docs.theprototype.app/interface.md#the-viewport-picture-in-picture)). These keys work while the pointer is
 over it. They have their own *Viewport picture-in-picture* group in **Settings ▸ Shortcuts**:
 
 | Keys | In the viewport picture-in-picture |
@@ -954,7 +954,7 @@ over it. They have their own *Viewport picture-in-picture* group in **Settings �
 | <kbd>1</kbd> / <kbd>2</kbd> / <kbd>3</kbd>, <kbd>G</kbd>, <kbd>Delete</kbd>, <kbd>Ctrl</kbd>+<kbd>D</kbd>… | as in the 3D view |
 
 **Over a field in Properties or Configure Scene**, <kbd>Ctrl</kbd>+<kbd>C</kbd> / <kbd>Ctrl</kbd>+<kbd>V</kbd> copy and
-paste that value (or a whole section over its header) — see [Copy, paste and reset values](#copy-paste-and-reset-values).
+paste that value (or a whole section over its header); see [Copy, paste and reset values](#copy-paste-and-reset-values).
 
 ### Keymap presets
 
@@ -965,7 +965,7 @@ another program:
 |---|---|
 | **ThePrototype** (the default) | the keys on this page: <kbd>1</kbd> / <kbd>2</kbd> / <kbd>3</kbd> pick the tool, <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> fly, <kbd>G</kbd> picks Move |
 | **Blender style** | <kbd>G</kbd> / <kbd>R</kbd> start [Move now / Rotate now](#move-now-rotate-now-resize-now), <kbd>Alt</kbd>+<kbd>S</kbd> Resize now (a bare <kbd>S</kbd> when **Fly with WASD** waits for the right mouse button); the same in the [UV editor](https://docs.theprototype.app/uv-editor.md#keys) and [Edit Mesh](https://docs.theprototype.app/mesh-editing.md), plus the UV editor's tool keys <kbd>W</kbd> / <kbd>B</kbd> / <kbd>C</kbd> / <kbd>P</kbd> |
-| **Unity / Maya style** | <kbd>W</kbd> / <kbd>E</kbd> / <kbd>R</kbd> pick Move / Rotate / Scale — once **Fly with WASD** is set to *Only while holding the right mouse button*, which frees those letters |
+| **Unity / Maya style** | <kbd>W</kbd> / <kbd>E</kbd> / <kbd>R</kbd> pick Move / Rotate / Scale, once **Fly with WASD** is set to *Only while holding the right mouse button*, which frees those letters |
 
 Nothing changes until you pick one, and **your own key changes always win**: a preset key that lands on a key you set
 yourself is left unbound. <kbd>1</kbd> / <kbd>2</kbd> / <kbd>3</kbd> stay the tool keys in every preset.
@@ -984,7 +984,7 @@ The <kbd>?</kbd> sheet lists the new keys once they are bound.
 
 ### Keys follow the panel you are in
 
-A shortcut fires only in the panel that has focus — the one you last clicked. The table above is the 3D view's, and the
+A shortcut fires only in the panel that has focus, the one you last clicked. The table above is the 3D view's, and the
 node editor has its own set: see [Node editor: keyboard, groups and notes](https://docs.theprototype.app/node-editor.md). Press <kbd>?</kbd> anywhere
 for a cheat sheet of every panel's keys, the focused panel first.
 
@@ -997,12 +997,12 @@ shows an outline.
   and the 3D view's own letters (<kbd>C</kbd> chat, <kbd>1</kbd>/<kbd>2</kbd>/<kbd>3</kbd>, <kbd>P</kbd>, <kbd>M</kbd>…)
   do nothing there. Click the 3D view to give it the keys back.
 - **<kbd>T</kbd>, <kbd>N</kbd> and <kbd>O</kbd>** (the tool dock, the node editor, the object list) are window management,
-  so they also work from a panel. So do <kbd>Ctrl</kbd>+<kbd>B</kbd> / <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>B</kbd> —
+  so they also work from a panel. So do <kbd>Ctrl</kbd>+<kbd>B</kbd> / <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>B</kbd>,
   except inside the [code workspace](https://docs.theprototype.app/code-workspace.md#sidebars), where they toggle its own sidebars.
 - **Global keys work everywhere**: <kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Ctrl</kbd>+<kbd>Y</kbd> (also with a checkbox
   or slider focused, and inside the Profiler timeline), <kbd>Ctrl</kbd>+<kbd>S</kbd>, <kbd>Ctrl</kbd>+<kbd>Enter</kbd>,
   the <kbd>Alt</kbd>+letter panel toggles, <kbd>?</kbd> and <kbd>V</kbd> (push to talk).
-- **The object list** keeps its own keys and the scene's selection keys — see
+- **The object list** keeps its own keys and the scene's selection keys; see
   [The object list from the keyboard](#the-object-list-from-the-keyboard).
 - A panel that has no keys of its own simply ignores the 3D view's letters: click the 3D view first to fly. Inside a
   text field or the code editor, typing is always typing.
@@ -1012,35 +1012,35 @@ places keys belong to.
 
 ## Right-click menus
 
-**Empty viewport** — a quick right-click opens the scene menu:
+**Empty viewport**: a quick right-click opens the scene menu:
 
-- **Search objects…** — find an object in the scene by name (off by default: **Settings ▸ Interface ▸ Lists & menus ▸ Object search in menu**).
-- **Add** — the full primitive catalog (meshes, building blocks, [architecture](https://docs.theprototype.app/architecture.md) — walls, doors, windows and stairs — cameras, lights, [water](https://docs.theprototype.app/water.md), [effects](https://docs.theprototype.app/particles.md), a [fluid tank](https://docs.theprototype.app/simulation.md#fluid-tank)) plus empty groups; objects spawn at the clicked point.
+- **Search objects…**: find an object in the scene by name (off by default: **Settings ▸ Interface ▸ Lists & menus ▸ Object search in menu**).
+- **Add**: the full primitive catalog (meshes, building blocks, [architecture](https://docs.theprototype.app/architecture.md) (walls, doors, windows and stairs), cameras, lights, [water](https://docs.theprototype.app/water.md), [effects](https://docs.theprototype.app/particles.md), a [fluid tank](https://docs.theprototype.app/simulation.md#fluid-tank)) plus empty groups; objects spawn at the clicked point.
 - **Undo / Redo**, **Ping here**.
-- **Selected ▸** — the selected object's own menu (shown only while something is selected).
-- **Tools** — Node editor, Draw mode (drag 3D strokes on surfaces, or click out an editable [spline](https://docs.theprototype.app/splines.md)), Measure distance, Simulate physics (and *Reset simulation* while one runs), [Recording…](https://docs.theprototype.app/recording.md) (export a Timeline, turntable or flythrough as MP4, WebM, GIF, WebP or PNG frames).
-- **Snapping** — position / rotation / scale steps, snap to surface, element snapping, *More snapping settings…* (see [Snapping](https://docs.theprototype.app/snapping.md)).
-- **View** — Show grid, Grid & axes settings…, Show helpers in Play (debug), the Mouse wheel mode, Scene look…, Screenshot.
-- **Module tools** — the toolboxes of installed modules.
-- **Camera bookmarks** — Save current view, the saved views, *Manage saved views…*, Clear bookmarks.
+- **Selected ▸**: the selected object's own menu (shown only while something is selected).
+- **Tools**: Node editor, Draw mode (drag 3D strokes on surfaces, or click out an editable [spline](https://docs.theprototype.app/splines.md)), Measure distance, Simulate physics (and *Reset simulation* while one runs), [Recording…](https://docs.theprototype.app/recording.md) (export a Timeline, turntable or flythrough as MP4, WebM, GIF, WebP or PNG frames).
+- **Snapping**: position / rotation / scale steps, snap to surface, element snapping, *More snapping settings…* (see [Snapping](https://docs.theprototype.app/snapping.md)).
+- **View**: Show grid, Grid & axes settings…, Show helpers in Play (debug), the Mouse wheel mode, Scene look…, Screenshot.
+- **Module tools**: the toolboxes of installed modules.
+- **Camera bookmarks**: Save current view, the saved views, *Manage saved views…*, Clear bookmarks.
 
-**An object** (viewport or object list) — Focus camera, Duplicate, Group selection / Ungroup, Origin and Pivot point, Convert to mesh, Transform ▸ ([Drop to ground, Align, Distribute](https://docs.theprototype.app/measure-align.md#align-distribute-and-drop-to-ground)), Preview camera (on a [camera](https://docs.theprototype.app/camera.md#camera-objects)); **Edit**: Properties, Rename, Edit shader, [Edit mesh](https://docs.theprototype.app/mesh-editing.md), Edit spline, Sculpt mesh; **Physics & effects**: Physics ▸ Weld / Hinge, Effects, Enable / Disable flow effects; **Share**: Add note, Ping this object, [Save as…](https://docs.theprototype.app/prefabs.md); and Delete. <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+click pings anywhere in the scene (since 1.25; <kbd>Alt</kbd>+click now [cycles the selection](#inside-and-behind-water)).
+**An object** (viewport or object list): Focus camera, Duplicate, Group selection / Ungroup, Origin and Pivot point, Convert to mesh, Transform ▸ ([Drop to ground, Align, Distribute](https://docs.theprototype.app/measure-align.md#align-distribute-and-drop-to-ground)), Preview camera (on a [camera](https://docs.theprototype.app/camera.md#camera-objects)); **Edit**: Properties, Rename, Edit shader, [Edit mesh](https://docs.theprototype.app/mesh-editing.md), Edit spline, Sculpt mesh; **Physics & effects**: Physics ▸ Weld / Hinge, Effects, Enable / Disable flow effects; **Share**: Add note, Ping this object, [Save as…](https://docs.theprototype.app/prefabs.md); and Delete. <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+click pings anywhere in the scene (since 1.25; <kbd>Alt</kbd>+click now [cycles the selection](#inside-and-behind-water)).
 
 **Every right-click menu can be typed into.** Start typing and the menu turns into a filtered list of every entry in it,
 submenus included; <kbd>↑</kbd>/<kbd>↓</kbd> walk the rows, <kbd>Enter</kbd> runs one, and with nothing typed
-<kbd>→</kbd> opens a submenu and <kbd>←</kbd> goes back. <kbd>Esc</kbd> unwinds one step at a time — the text, then
+<kbd>→</kbd> opens a submenu and <kbd>←</kbd> goes back. <kbd>Esc</kbd> unwinds one step at a time: the text, then
 the search, then the submenu, then the menu. Rows show their keyboard shortcut on the right. The search list's height
 can be dragged, and each kind of menu remembers it. On a touch screen nothing pops a keyboard up unless you tap the
 search row.
 
-With **several objects** selected, the menu acts on the whole set — the entries are counted ("Delete 4 objects") — and adds **Group selection**, **Convert to mesh** (merge them into one editable mesh, materials kept) and the Physics ▸ Weld / Hinge pair. With exactly two meshes selected, right-click the first one for **Boolean** (union, subtract, intersect — see [Mesh Editing](https://docs.theprototype.app/mesh-editing.md#boolean)).
+With **several objects** selected, the menu acts on the whole set (the entries are counted, "Delete 4 objects") and adds **Group selection**, **Convert to mesh** (merge them into one editable mesh, materials kept) and the Physics ▸ Weld / Hinge pair. With exactly two meshes selected, right-click the first one for **Boolean** (union, subtract, intersect; see [Mesh Editing](https://docs.theprototype.app/mesh-editing.md#boolean)).
 
 ## VR basics
 
 Enter VR from the headset button (WebXR). The essentials below get you started; the [VR Guide](https://docs.theprototype.app/vr.md) has the full control and radial-menu map.
 
-- **Radial menu** — press <kbd>B</kbd>/<kbd>Y</kbd> on your menu hand to toggle it (or, in hold mode, hold the button and release over a sector). Its first ring is Objects, Add, Scene, Tools, Redo, Undo, Chat and Settings (every VR setting, the microphone, exit VR); the hub is **Selected** when something is selected.
-- **Hand tracking** — hands have no <kbd>B</kbd>/<kbd>Y</kbd>, so **pinch and hold** (about half a second) on the menu hand to toggle the radial menu; a quick pinch stays a normal click.
+- **Radial menu**: press <kbd>B</kbd>/<kbd>Y</kbd> on your menu hand to toggle it (or, in hold mode, hold the button and release over a sector). Its first ring is Objects, Add, Scene, Tools, Redo, Undo, Chat and Settings (every VR setting, the microphone, exit VR); the hub is **Selected** when something is selected.
+- **Hand tracking**: hands have no <kbd>B</kbd>/<kbd>Y</kbd>, so **pinch and hold** (about half a second) on the menu hand to toggle the radial menu; a quick pinch stays a normal click.
 - **Trigger** points and selects; **grip** grabs and moves objects; gripping with **both hands** grabs the world itself to reposition yourself.
 - Floating panels (menu, objects, properties, keyboard, chat…) can be grabbed and repositioned with the grip.
 

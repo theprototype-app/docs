@@ -8,17 +8,17 @@ Counts trigger pulses and outputs the running total.
 
 | Handle | Type | Meaning |
 |---|---|---|
-| pulse | event | each pulse applies the operation once — wire an [On Click](https://docs.theprototype.app/nodes/onclick.md) here |
-| reset | event | a pulse here sets the count back to 0, whatever `op` is — a new round, a restart button |
+| pulse | event | each pulse applies the operation once. Wire an [On Click](https://docs.theprototype.app/nodes/onclick.md) here |
+| reset | event | a pulse here sets the count back to 0, whatever `op` is: a new round, a restart button |
 
 ## Parameters
 
 | Parameter | Default | Options |
 |---|---|---|
-| op | count up | `count up`, `count down`, `reset to 0` — applied per pulse |
+| op | count up | `count up`, `count down`, `reset to 0`: applied per pulse |
 | step | 1 | how much each pulse adds/subtracts |
 
-The count rides the shared trigger log, so all peers hold the same number — including peers who join later.
+The count rides the shared trigger log, so all peers hold the same number, including peers who join later.
 
 ## Practical example
 
@@ -30,4 +30,4 @@ A three-hit piñata:
 4. Three clicks from *anyone* in the session and the candy appears.
 
 !!! tip
-    The operation applies to every pulse the Counter receives — use `count down` with a starting logic chain for countdowns, and `step` to move in bigger increments.
+    The operation applies to every pulse the Counter receives. Use `count down` with a starting logic chain for countdowns, and `step` to move in bigger increments.

@@ -1,8 +1,8 @@
 # Colliders
 
-Physics never collides your triangles. It collides a simple stand-in — a **collider** — that is fast to test and
-forgiving: a box, a sphere, a capsule, a convex skin, a handful of convex pieces you build yourself — or, for scenery
-that never moves, the object's own triangles. Picking the right
+Physics never collides your triangles. It collides a simple stand-in (a **collider**) that is fast to test and
+forgiving: a box, a sphere, a capsule, a convex skin, a handful of convex pieces you build yourself, or (for scenery
+that never moves) the object's own triangles. Picking the right
 one is the difference between a ball that rolls and a ball that slides like a crate. This page covers every collider
 setting; for running a simulation, gravity, joints and grabbing see [Physics & Simulation](https://docs.theprototype.app/physics.md).
 
@@ -25,22 +25,22 @@ Select an object and open **Properties ▸ Physics**:
 | **Bounciness** | 0 – 1 | 0.3 |
 | **Friction** | 0 – 2 | 0.5 |
 | **Collider** | Box · Sphere · Capsule · Cylinder · Cone · Convex hull · Exact mesh (static) · Custom (edit…) | inferred from the shape (below) |
-| **Decompose** | max pieces 2 – 16 · **Run** | — see [Decompose](#decompose-concave-dynamic-bodies) |
-| **Group** | Default · A · B · C · D · Water | Default — see [Collision groups](#collision-groups) |
+| **Decompose** | max pieces 2 – 16 · **Run** | See [Decompose](#decompose-concave-dynamic-bodies) |
+| **Group** | Default · A · B · C · D · Water | Default. See [Collision groups](#collision-groups) |
 | **Collides with** | the same groups + Player | all |
 | **Sensor** | no collision, fires On Enter / On Exit | off |
 | **Lock rotation** (Dynamic only) | X · Y · Z | off |
 | **Lock position** (Dynamic only) | X · Y · Z | off |
-| **Gravity scale** (Dynamic only) | −5 – 5 | 1 — how strongly gravity pulls this body: 0 floats in place, below 0 rises |
-| **Drag** (Dynamic only) | 0 – 5 | the scene's drag — slows its movement over time |
-| **Spin drag** (Dynamic only) | 0 – 5 | the scene's spin drag — slows its spinning over time |
-| **Floats** (Dynamic only) | Auto · Foam · Cork · Wood · Ice · Rubber · Stone · Metal · From mass ÷ volume · Off | Auto — see [Things float](https://docs.theprototype.app/physics.md#things-float) |
+| **Gravity scale** (Dynamic only) | −5 – 5 | 1. How strongly gravity pulls this body: 0 floats in place, below 0 rises |
+| **Drag** (Dynamic only) | 0 – 5 | the scene's drag. It slows its movement over time |
+| **Spin drag** (Dynamic only) | 0 – 5 | the scene's spin drag. It slows its spinning over time |
+| **Floats** (Dynamic only) | Auto · Foam · Cork · Wood · Ice · Rubber · Stone · Metal · From mass ÷ volume · Off | Auto. See [Things float](https://docs.theprototype.app/physics.md#things-float) |
 | **Show collider — this device** | draws the collider as a wireframe | off |
 
 With several objects selected, every change applies to all of them as **one undo step**. Everything here replicates and
-saves with the scene — except *Show collider*, which is only for you.
+saves with the scene, except *Show collider*, which is only for you.
 
-**Body**: *Auto (scenery)* and *Static* never move — things land on them and bounce off them. *Dynamic* falls and
+**Body**: *Auto (scenery)* and *Static* never move. Things land on them and bounce off them. *Dynamic* falls and
 collides. An Auto or Static object that the flow graph animates (a [Path Patrol](https://docs.theprototype.app/nodes/pathpatrol.md) platform, a
 [Spin](https://docs.theprototype.app/nodes/spin.md) paddle) becomes a **moving platform** automatically: it pushes dynamic bodies, and a player
 standing on it is carried along.
@@ -49,16 +49,16 @@ standing on it is carried along.
 
 | Shape | Best for |
 |---|---|
-| **Box** | crates, walls, floors, anything boxy — the fastest, and the fallback for everything |
+| **Box** | crates, walls, floors, anything boxy. The fastest, and the fallback for everything |
 | **Sphere** | balls; they roll |
-| **Capsule** | characters and posts — rounded ends slide off edges instead of catching |
+| **Capsule** | characters and posts. Rounded ends slide off edges instead of catching |
 | **Cylinder** | barrels, columns, wheels |
 | **Cone** | cones and spikes |
 | **Convex hull** | irregular shapes: a skin shrink-wrapped around the mesh. Exact for ramps, gems and rocks; it seals over any opening (a bowl becomes a lump) |
-| **Exact mesh (static)** | concave **scenery** — an arch, a pool, a tunnel: the object's own triangles ([below](#exact-mesh-colliders)) |
-| **Custom** | anything concave that moves — an L-shape, a frame, a chair: several convex pieces you build or [decompose](#decompose-concave-dynamic-bodies) (below) |
+| **Exact mesh (static)** | concave **scenery** such as an arch, a pool or a tunnel: the object's own triangles ([below](#exact-mesh-colliders)) |
+| **Custom** | anything concave that moves, such as an L-shape, a frame or a chair: several convex pieces you build or [decompose](#decompose-concave-dynamic-bodies) (below) |
 
-Primitive colliders are sized from the object's own extents and **follow its rotation** — a tilted box collides as a
+Primitive colliders are sized from the object's own extents and **follow its rotation**. A tilted box collides as a
 tilted box, a rotated ramp is really a ramp.
 
 **The default is inferred from the object**, so most objects need no choice at all:
@@ -72,7 +72,7 @@ tilted box, a rotated ramp is really a ramp.
 
 Stairs keep the ramp-like hull, so things slide up them smoothly; pick **Exact mesh** for real steps.
 
-**Limits.** A convex hull works on a single mesh of up to 5000 vertices; a denser mesh — and **any group** — falls back
+**Limits.** A convex hull works on a single mesh of up to 5000 vertices; a denser mesh (and **any group**) falls back
 to a box. When a collider looks wrong, turn on *Show collider* first: a fallback box is nearly always the answer.
 
 ## Exact mesh colliders
@@ -90,7 +90,7 @@ while **Body** is *Auto (scenery)* or *Static*. A group (an imported model) is m
 **Limits.**
 
 - Static and kinematic bodies only. A **Dynamic** body that asks for it gets its convex hull instead, and a toast says
-  why — use [Decompose](#decompose-concave-dynamic-bodies) for a concave object that moves.
+  why. Use [Decompose](#decompose-concave-dynamic-bodies) for a concave object that moves.
 - Up to 20 000 triangles. A denser mesh falls back to a box, and the toast gives the reason.
 - Contacts against a mesh are one-sided, so a very fast, thin body can pass through a thin wall. Turn on
   **Configure Scene ▸ Physics ▸ Defaults (advanced) ▸ Continuous collision** if that happens.
@@ -125,10 +125,10 @@ everything, so existing scenes behave exactly as before.
 
 Recipes:
 
-- **Ghost wall** — Group **A**, untick **Player**: the player walks through it, crates do not.
-- **Projectile barrier** — Group **B**, collides with **B** only. Put your projectiles in **B** too: they stop at the
+- **Ghost wall**: Group **A**, untick **Player**: the player walks through it, crates do not.
+- **Projectile barrier**: Group **B**, collides with **B** only. Put your projectiles in **B** too: they stop at the
   barrier, and everything else passes through it.
-- **Water / trigger** — anything in the **Water** group is a pass-through trigger that still fires
+- **Water / trigger**: anything in the **Water** group is a pass-through trigger that still fires
   [On Enter](https://docs.theprototype.app/nodes/onenter.md) and [On Exit](https://docs.theprototype.app/nodes/onexit.md). [Water](https://docs.theprototype.app/water.md) volumes are in it by default, so bodies
   fall **into** water instead of landing on it; the floating comes from the water itself
   ([Things float](https://docs.theprototype.app/physics.md#things-float)).
@@ -147,11 +147,11 @@ The [Collider](https://docs.theprototype.app/nodes/collider.md) node has a `grou
 | **Metal** | 0.3 | 0.1 | slick and heavy |
 
 Move either slider afterwards and the dropdown reads *Custom*. **Configure Scene ▸ Physics ▸ Defaults (advanced) ▸ Material** sets
-the material of every object that does not set its own — the fastest way to make a whole scene icy.
+the material of every object that does not set its own, which is the fastest way to make a whole scene icy.
 
 ## Sensors: trigger volumes
 
-Tick **Sensor** and the object stops colliding: things pass straight through it — players included. Instead, every
+Tick **Sensor** and the object stops colliding: things pass straight through it (players included). Instead, every
 overlap fires [On Enter](https://docs.theprototype.app/nodes/onenter.md) when something comes in and [On Exit](https://docs.theprototype.app/nodes/onexit.md) when it leaves, once per
 entry, on every peer. Use it for a doorway that opens as you approach, a lava pit, a scoring zone, a checkpoint, a
 finish line.
@@ -163,9 +163,9 @@ a sensor draws **amber** instead of green.
 
 A **Dynamic** body can be pinned per axis:
 
-- **Lock rotation** X / Y / Z stops it tipping — a character capsule that must stay upright, a spinning top that only
+- **Lock rotation** X / Y / Z stops it tipping, for example a character capsule that must stay upright or a spinning top that only
   turns around Y.
-- **Lock position** X / Y / Z keeps it on rails — a lift that only goes up and down, a puck that stays on the table.
+- **Lock position** X / Y / Z keeps it on rails, for example a lift that only goes up and down or a puck that stays on the table.
 
 ## Gravity and damping
 
@@ -190,7 +190,7 @@ simulation. A scene that never sets them behaves exactly as before. The agent to
 ## Seeing the collider
 
 **Show collider — this device** draws the collision shape as a wireframe over the object: **green** for a solid
-collider, **amber** for a sensor. It is local to you — peers do not see your debug wireframes — and it is hidden in the
+collider, **amber** for a sensor. It is local to you (peers do not see your debug wireframes) and it is hidden in the
 Wireframe render mode and in Interact and Play. **Configure Scene ▸ View ▸ Show colliders** shows every object's at once, and
 draws the ground plane as a translucent sheet.
 
@@ -198,7 +198,7 @@ Turn it on when something rests oddly, hovers above the floor or falls through i
 
 ## Custom compound colliders
 
-For a shape no single convex piece can represent, pick **Collider ▸ Custom (edit…)** — later, **Edit collider…** re-opens
+For a shape no single convex piece can represent, pick **Collider ▸ Custom (edit…)**. Later, **Edit collider…** re-opens
 it. The [mesh editor](https://docs.theprototype.app/mesh-editing.md) opens on a **stand-in copy** of the object, where you build the collision shape with
 the ordinary mesh tools.
 
@@ -206,18 +206,18 @@ the ordinary mesh tools.
   six.
 - The **Collider** section of the toolbox has **add box** and **add sphere** buttons to drop a primitive piece straight in;
   the status bar shows how many shells (pieces) you have.
-- **✓** stores it; **✕** or <kbd>Esc</kbd> cancels — the visible mesh is never touched either way.
+- **✓** stores it; **✕** or <kbd>Esc</kbd> cancels. The visible mesh is never touched either way.
 - A custom collider holds up to about **400 vertices** in all; a larger one is refused with a toast. Mass is shared evenly
   between its pieces.
 
 !!! tip "Keep it rough"
-    A collider only has to be right where things touch. Three boxes that cover a sofa's seat, back and arms collide better
-    — and faster — than a hull of every cushion.
+    A collider only has to be right where things touch. Three boxes that cover a sofa's seat, back and arms collide better, and faster,
+    than a hull of every cushion.
 
 ## Changing colliders while it runs
 
 Collider settings apply **live**: change a shape, a material, a sensor flag, a locked axis or the mass while a simulation
-is running and the body is rebuilt in place — joints, velocity and momentum survive — so you can tune a contraption
+is running and the body is rebuilt in place (joints, velocity and momentum survive), so you can tune a contraption
 without restarting it. The one exception is **Body**: switching between Auto, Static and Dynamic takes effect the next
 time the simulation starts.
 
@@ -245,7 +245,7 @@ empty *other*.
 *Figure: On Impact and On Enter nodes with only with wired to Object Selectors.*
 
 1. **only with**: an Object Selector wired here makes the node fire only when the other body is that object.
-2. **other** carries the body that was hit — here into a Distance node.
+2. **other** carries the body that was hit, here into a Distance node.
 
 ## Editing a collider in VR
 
@@ -261,7 +261,7 @@ Grip a face of the green collider to pull it. See the [VR Guide](https://docs.th
 
 ## Doors and other moving pack items
 
-The functional pack items — doors, gates, lids, trapdoors — come with colliders that do the right thing on their own. A
+The functional pack items (doors, gates, lids, trapdoors) come with colliders that do the right thing on their own. A
 door's frame becomes solid slabs with the doorway left open, and the moving leaf follows its animation while a
 simulation runs, so you can walk through an open door and not through a shut one. (Pack authors: this is the item's
-`collider: 'follow'` behaviour, the default for a door — see [Packs](https://docs.theprototype.app/packs.md).)
+`collider: 'follow'` behaviour, the default for a door, described in [Packs](https://docs.theprototype.app/packs.md).)

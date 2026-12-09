@@ -1,6 +1,6 @@
 # Sequence
 
-Fires its four outputs one after another from a single trigger — a step-by-step timeline: "light 1, then light 2 half a
+Fires its four outputs one after another from a single trigger: a step-by-step timeline: "light 1, then light 2 half a
 second later, then the door".
 
 **Outputs:**
@@ -22,7 +22,7 @@ second later, then the door".
 
 | Parameter | Default | Options |
 |---|---|---|
-| wait (step 1) | 0 | seconds before step 1 — 0 fires it at once |
+| wait (step 1) | 0 | seconds before step 1: 0 fires it at once |
 | wait (step 2) | 0.5 | seconds between step 1 and step 2 |
 | wait (step 3) | 0.5 | seconds between step 2 and step 3 |
 | wait (step 4) | 0.5 | seconds between step 3 and step 4 |
@@ -32,7 +32,7 @@ Each row on the card reads *wait N … stepK*: drag the number to change it. A s
 
 ## How it behaves
 
-- **The waits add up.** Each one is the gap since the step before it, not a time from the start — so with the
+- **The waits add up.** Each one is the gap since the step before it, not a time from the start, so with the
   defaults the steps fire at 0, 0.5, 1 and 1.5 seconds.
 - **One trigger runs all four steps.** It does not advance one step per pulse; leave a step unwired if you need fewer.
 - **A new trigger starts over.** Steps that had not fired yet from the previous trigger are dropped, and the sequence
@@ -44,7 +44,7 @@ Each row on the card reads *wait N … stepK*: drag the number to change it. A s
 
 ## Practical example
 
-Count one, two, three — and back to zero:
+Count one, two, three, and back to zero:
 
 1. Add a **Key Press** (capture <kbd>G</kbd>) and a **Sequence**; wire Key Press → Sequence's **trigger**.
 2. On the Sequence, set the waits to 0, 1, 1, 1.
@@ -55,5 +55,5 @@ Count one, two, three — and back to zero:
 ![A Key Press triggering a Sequence (waits 0, 1, 1, 1) whose steps 1 to 3 wire into a Counter's pulse and whose step 4 wires into its reset](https://docs.theprototype.app/img/nodes-sequence/sequence.webp)
 *Figure: A Key Press triggering a Sequence whose first three steps count up a Counter and whose fourth step resets it.*
 !!! tip
-    Steps are ordinary pulses, so each one can drive anything an event drives — a [Latch](https://docs.theprototype.app/nodes/latch.md) set, a Spawn, a
+    Steps are ordinary pulses, so each one can drive anything an event drives: a [Latch](https://docs.theprototype.app/nodes/latch.md) set, a Spawn, a
     sound, another Sequence for more than four steps.

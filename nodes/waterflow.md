@@ -1,6 +1,6 @@
 # Flowing Water
 
-Makes the connected surface flow like water — the ripples scroll in one direction and the surface swells gently. Pair it with the **Water** material preset. A shader effect: it composes with other shader effects on the same object.
+Makes the connected surface flow like water: the ripples scroll in one direction and the surface swells gently. Pair it with the **Water** material preset. A shader effect: it composes with other shader effects on the same object.
 
 *Since 1.64.*
 

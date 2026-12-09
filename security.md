@@ -3,20 +3,20 @@
 theprototype.app lets people share scenes that carry code: Script nodes, Behaviour files, a Character Controller's
 **Player** code and **Custom (code)** HUD elements. This page says where that code runs, what it can and cannot reach,
 what is trusted, and what a self-hosted copy needs to send. To report a problem, see
-[SECURITY.md](https://github.com/theprototype-app/core/blob/main/SECURITY.md) — please do not open a public issue.
+[SECURITY.md](https://github.com/theprototype-app/core/blob/main/SECURITY.md). Please do not open a public issue.
 
 ## Scene code runs in a sandbox
 
 *Since 1.43.1.* Code that travels with a scene runs in a **separate JavaScript engine** (QuickJS, compiled to
-WebAssembly), not in the app page. It has exactly the scene API it is given — the object it drives, variables,
-events, raycasts, the game kit — and nothing else:
+WebAssembly), not in the app page. It has exactly the scene API it is given (the object it drives, variables,
+events, raycasts, the game kit) and nothing else:
 
 | Scene code can | Scene code cannot |
 |---|---|
-| move, turn, scale, show and hide objects; change their colour and other material values | read `localStorage`, cookies or IndexedDB — so no AI keys, no sign-in, no autosaves |
+| move, turn, scale, show and hide objects; change their colour and other material values | read `localStorage`, cookies or IndexedDB (so no AI keys, no sign-in, no autosaves) |
 | read and write variables, fire and handle events, call the game kit | reach `document`, `window` or the app's own DOM |
 | raycast, look up objects, spawn objects (host only) | send anything over the network (`fetch`, WebSocket, WebRTC, images by URL) |
-| draw a Custom (code) HUD element: text, boxes, styles, SVG, a 2D canvas | load other code (`import()`), use timers, or run forever — each call has a time limit |
+| draw a Custom (code) HUD element: text, boxes, styles, SVG, a 2D canvas | load other code (`import()`), use timers, or run forever. Each call has a time limit |
 
 A **Custom (code)** HUD element draws into a small document of its own. What it builds is cleaned before it is
 shown: no scripts, no event handlers, no addresses except embedded `data:` images. It re-renders when its values

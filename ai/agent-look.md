@@ -67,7 +67,7 @@ holds per slot: a slot with its own shader refuses it, the others take it.
 
 The maps are the same ones as the Inspector's [Maps](https://docs.theprototype.app/materials.md#maps) rows. `update_objects` can set them too,
 through `materialParams`: the slots `map`, `normalMap`, `roughnessMap`, `metalnessMap`, `emissiveMap` and `aoMap` (a
-library image hash, or `null` to clear) and `texTransform` — `{repeat: [u, v], offset: [u, v], rotation}` (radians)
+library image hash, or `null` to clear) and `texTransform`: `{repeat: [u, v], offset: [u, v], rotation}` (radians)
 for the tiling, offset and rotation of all the material's maps.
 
 ### list_materials and get_material: read what is there
@@ -132,7 +132,7 @@ camera's own look instead of the scene's.
 `set_post` and `create_post_graph` always ask first, including for a camera's own look.
 
 *Since 1.61* `set_post` and `get_post` say whether **this screen** draws the effects (`shownHere`). When it does not,
-`reason` says why: `quality tier` (a phone switched post effects off to stay smooth — by design), `switched off here`,
+`reason` says why: `quality tier` (a phone switched post effects off to stay smooth, by design), `switched off here`,
 `browser`, `wireframe` or `no effects`, and `how` says where to change it. `screenshot` with `postEffects: true` draws
 the picture through the same effects and answers `postEffects: "applied"`, or `"unavailable"` with the reason.
 

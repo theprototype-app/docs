@@ -66,7 +66,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Flow Input", "url": "https://docs.theprototype.app/nodes/flowinput/", "description": "Declares a public input socket for an object flow — the way the Scene flow feeds a value into an object's own graph.", "dateModified": "2026-08-01"}</script>
+        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Flow Input", "url": "https://docs.theprototype.app/nodes/flowinput/", "description": "Declares a public input socket for an object flow: the way the Scene flow feeds a value into an object's own graph.", "dateModified": "2026-12-09"}</script>
 </head>
   
   
@@ -7716,7 +7716,7 @@
 
 
 <h1 id="flow-input">Flow Input</h1>
-<p>Declares a <strong>public input socket</strong> for an <a href="../../object-flows/">object flow</a> — the way the Scene flow feeds a value into an object's own graph.</p>
+<p>Declares a <strong>public input socket</strong> for an <a href="../../object-flows/">object flow</a>: the way the Scene flow feeds a value into an object's own graph.</p>
 <p><strong>Output:</strong> the declared type (number / boolean / vector3 / color)</p>
 <p>Only meaningful <strong>inside an object flow</strong>. In the Scene flow it has nothing to feed it and simply outputs its fallback.</p>
 <h2 id="parameters">Parameters</h2>
@@ -7737,7 +7737,7 @@
 <tr>
 <td>vtype</td>
 <td>number</td>
-<td>value type — number, boolean, vector3 or color</td>
+<td>value type: number, boolean, vector3 or color</td>
 </tr>
 <tr>
 <td>fallback</td>
@@ -7748,7 +7748,7 @@
 </table>
 <p>Changing the type resets the fallback to a sensible default for that type.</p>
 <h2 id="how-it-behaves">How it behaves</h2>
-<p>Think of the object flow as a function and Flow Input as one of its parameters. Whatever the Scene wires into the matching socket of the embedded <a href="../objectflow/">Object Flow</a> node arrives here <strong>on the same tick</strong>. Unconnected, you get the fallback — so the object still behaves sensibly on its own.</p>
+<p>Think of the object flow as a function and Flow Input as one of its parameters. Whatever the Scene wires into the matching socket of the embedded <a href="../objectflow/">Object Flow</a> node arrives here <strong>on the same tick</strong>. Unconnected, you get the fallback, so the object still behaves sensibly on its own.</p>
 <p>Renaming or deleting the node updates the embedded card's sockets everywhere and disconnects any stale wire cleanly.</p>
 <h2 id="practical-example">Practical example</h2>
 <p>A lamp whose brightness the Scene controls:</p>
@@ -7756,7 +7756,7 @@
 <li>Select a lamp object and create its flow.</li>
 <li>Add <strong>Flow Input</strong> (name <em>brightness</em>, type number, fallback 1) and wire it into whatever drives the light.</li>
 <li>In the Scene flow, right-click the lamp ▸ <strong>Add flow to Scene graph</strong>, then wire a <a href="../slider/">Slider</a> into the card's new <em>brightness</em> socket.</li>
-<li>Drag the slider — the lamp reacts, and so does every peer's.</li>
+<li>Drag the slider: the lamp reacts, and so does every peer's.</li>
 </ol>
 
 
@@ -7778,7 +7778,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    2026-08-01
+    2026-12-09
   </span>
 
     

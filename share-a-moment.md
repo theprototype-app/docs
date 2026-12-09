@@ -1,7 +1,7 @@
 # Share a Moment
 
 *New in 1.68.* While you play, the app keeps the **last 10 seconds** of the game view. When something worth
-showing happens — the jump you finally made, the tower falling over — press **F8** and turn those seconds into a
+showing happens (the jump you finally made, the tower falling over), press **F8** and turn those seconds into a
 **GIF** or an **MP4** you can download, share or keep.
 
 Nothing is sent anywhere: the moment stays in your browser tab until you make a file of it.
@@ -104,7 +104,7 @@ Turn it on and the app keeps the last 10 seconds as before, for **F8** and the c
 
 ## Published games
 
-Players of a **published game** — a play link, an embed on another site, or an exported game — can share moments
+Players of a **published game** (a play link, an embed on another site, or an exported game) can share moments
 only when the game's author allows it. It is **off** by default.
 
 To allow it: open **Configure Scene ▸ Play** and tick

@@ -1,6 +1,6 @@
 # Hover Animate
 
-Swings, wobbles or pops its object when its trigger pulses — wire an [On Hover](https://docs.theprototype.app/nodes/onhover.md) in. A bell that rings out
+Swings, wobbles or pops its object when its trigger pulses. Wire an [On Hover](https://docs.theprototype.app/nodes/onhover.md) in. A bell that rings out
 when you point at it, a sign that wobbles, a button that pops. Every player sees the same motion: each peer works it out
 from the same shared pulses.
 
@@ -19,7 +19,7 @@ from the same shared pulses.
 | Parameter | Default | Meaning |
 |---|---|---|
 | style | swing | **swing** (rocks about an axis, like a bell), **wobble** (a quick shiver) or **pop** (grows and settles) |
-| mode | energy | how repeats behave — see below |
+| mode | energy | how repeats behave. See below |
 | amount | 20 | degrees for swing and wobble, % for pop (0 – 90) |
 | axis | z | the axis it swings about: z, x or y |
 | swings per second | 1.2 | 0.2 – 6 |
@@ -30,7 +30,7 @@ from the same shared pulses.
 
 | Mode | What a new pulse does |
 |---|---|
-| energy | adds a swing on top of what is moving — hover again and a bell swings higher |
+| energy | adds a swing on top of what is moving: hover again and a bell swings higher |
 | once | plays once; pulses while it moves are ignored |
 | restart | starts again from rest |
 | while | moves for as long as the trigger stays high (On Hover *over*) |

@@ -66,7 +66,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Store Value", "url": "https://docs.theprototype.app/nodes/storevalue/", "description": "Saves a value on this device when a pulse arrives — a best score, the tallest tower, the level a player reached — so it survives a reload. It is never sent to other players and never written into…", "dateModified": "2026-09-23"}</script>
+        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Store Value", "url": "https://docs.theprototype.app/nodes/storevalue/", "description": "Saves a value on this device when a pulse arrives: a best score, the tallest tower, the level a player reached. It survives a reload. It is never sent to other players and never written into the…", "dateModified": "2026-12-09"}</script>
 </head>
   
   
@@ -7734,8 +7734,8 @@
 
 
 <h1 id="store-value">Store Value</h1>
-<p>Saves a value <strong>on this device</strong> when a pulse arrives — a best score, the tallest tower, the
-level a player reached — so it survives a reload. It is never sent to other players and never
+<p>Saves a value <strong>on this device</strong> when a pulse arrives: a best score, the tallest tower, the
+level a player reached. It survives a reload. It is never sent to other players and never
 written into the scene file.</p>
 <p><strong>Output:</strong> none (a sink)</p>
 <h2 id="inputs">Inputs</h2>
@@ -7751,12 +7751,12 @@ written into the scene file.</p>
 <tr>
 <td>trigger</td>
 <td>event</td>
-<td>each pulse writes once — wire <a href="../#game">On Game State</a> (<code>over</code>), a <a href="../hudbutton/">HUD Button</a> or a Counter</td>
+<td>each pulse writes once. Wire <a href="../#game">On Game State</a> (<code>over</code>), a <a href="../hudbutton/">HUD Button</a> or a Counter</td>
 </tr>
 <tr>
 <td>value</td>
 <td>number</td>
-<td>what to save — wire a <a href="../counter/">Counter</a>, a Get Variable, a Measure</td>
+<td>what to save. Wire a <a href="../counter/">Counter</a>, a Get Variable, a Measure</td>
 </tr>
 </tbody>
 </table>
@@ -7773,18 +7773,18 @@ written into the scene file.</p>
 <tr>
 <td>key</td>
 <td><code>best</code></td>
-<td>the name it is saved under — give each game its own (<code>towers-best</code>, not <code>best</code>)</td>
+<td>the name it is saved under. Give each game its own (<code>towers-best</code>, not <code>best</code>)</td>
 </tr>
 <tr>
 <td>mode</td>
 <td>max</td>
-<td><code>set</code> (overwrite), <code>max</code> (keep the highest), <code>min</code> (keep the lowest — a best time), <code>add</code> (a running total)</td>
+<td><code>set</code> (overwrite), <code>max</code> (keep the highest), <code>min</code> (keep the lowest: a best time), <code>add</code> (a running total)</td>
 </tr>
 </tbody>
 </table>
 <h2 id="how-it-is-stored">How it is stored</h2>
 <p>Values live in the browser's local storage under <code>tp:scene:&lt;scene name&gt;:&lt;key&gt;</code>. A game loaded
-from the Games tab has no scene name yet, so it uses <code>untitled</code> — which is why every game should
+from the Games tab has no scene name yet, so it uses <code>untitled</code>, which is why every game should
 use a <strong>game-specific key</strong>, or two games' bests would share one slot.</p>
 <p>Each player keeps their own copy. A trigger that fires for everyone (a shared Game State) saves
 on every device; a per-player trigger saves only for the player who earned it.</p>
@@ -7823,7 +7823,7 @@ every hit.</p>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    2026-09-23
+    2026-12-09
   </span>
 
     

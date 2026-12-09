@@ -66,7 +66,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Material Presets", "url": "https://docs.theprototype.app/materials/", "description": "A material preset is a named look for an object's surface — colour, roughness, metalness, glow, transparency and its image maps (a colour texture and the maps below) — that you apply with one…", "dateModified": "2026-11-24", "about": {"@type": "SoftwareApplication", "name": "ThePrototype", "softwareVersion": "1.65.0"}, "image": [{"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/materials/presets-wood.webp", "caption": "The Presets row with Wood applied."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/materials/presets-edit.webp", "caption": "Editing your presets."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/materials/maps.webp", "caption": "The Maps rows in the Material section."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/materials/explorer-picker.webp", "caption": "The Explorer picker, opened from the colour map's folder button."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/materials/fill-with-noise.webp", "caption": "Fill with noise on an empty Roughness row asks for the size first."}]}</script>
+        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Material Presets", "url": "https://docs.theprototype.app/materials/", "description": "A material preset is a named look for an object's surface: colour, roughness, metalness, glow, transparency and its image maps (a colour texture and the maps below). You apply it with one click.…", "dateModified": "2026-12-09", "about": {"@type": "SoftwareApplication", "name": "ThePrototype", "softwareVersion": "1.65.0"}, "image": [{"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/materials/presets-wood.webp", "caption": "The Presets row with Wood applied."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/materials/presets-edit.webp", "caption": "Editing your presets."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/materials/maps.webp", "caption": "The Maps rows in the Material section."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/materials/explorer-picker.webp", "caption": "The Explorer picker, opened from the colour map's folder button."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/materials/fill-with-noise.webp", "caption": "Fill with noise on an empty Roughness row asks for the size first."}]}</script>
 </head>
   
   
@@ -7898,8 +7898,8 @@
 
 
 <h1 id="material-presets">Material Presets</h1>
-<p>A <strong>material preset</strong> is a named look for an object's surface — colour, roughness, metalness, glow, transparency and
-its image maps (a colour texture and the <a href="#maps">maps</a> below) — that you apply with one click. Eight come built in: <strong>Wood</strong>, <strong>Metal</strong>,
+<p>A <strong>material preset</strong> is a named look for an object's surface: colour, roughness, metalness, glow, transparency and
+its image maps (a colour texture and the <a href="#maps">maps</a> below). You apply it with one click. Eight come built in: <strong>Wood</strong>, <strong>Metal</strong>,
 <strong>Plastic</strong>, <strong>Glass</strong>, <strong>Stone</strong>, <strong>Rubber</strong>, <strong>Fish scales</strong> and <strong>Neon</strong>. You can save your own, rename and delete them, and everyone
 in your session sees your presets and can use them.</p>
 <p><strong>Where:</strong> select an object and open its properties (double-click it, or right-click ▸ <strong>Properties</strong>). In the
@@ -7918,15 +7918,15 @@ in your session sees your presets and can use them.</p>
 </div>
 <h2 id="using-presets">Using presets</h2>
 <ul>
-<li><strong>Apply</strong> — click a swatch. With <a href="../controls/#editing-a-multi-selection">several objects selected</a> it applies to all
+<li><strong>Apply</strong>: click a swatch. With <a href="../controls/#editing-a-multi-selection">several objects selected</a> it applies to all
   of them (the row says <em>applies to all N</em>), and one <strong>Undo</strong> puts every object's previous material back. The swatch of
   the preset an object is wearing is outlined.</li>
-<li><strong>Save the current look</strong> — press <strong>+</strong>, type a name and press <kbd>Enter</kbd>. The name must be new: if it is taken,
+<li><strong>Save the current look</strong>: press <strong>+</strong>, type a name and press <kbd>Enter</kbd>. The name must be new: if it is taken,
   the preset is saved as <em>Name 2</em>.</li>
-<li><strong>Rename, delete, export</strong> — press the <strong>pencil</strong>. Your own swatches grow three small buttons: rename, download as a
+<li><strong>Rename, delete, export</strong>: press the <strong>pencil</strong>. Your own swatches grow three small buttons: rename, download as a
   <code>.matpreset.json</code> file, and delete (it asks first). <strong>Import</strong> loads a <code>.matpreset.json</code> file into your library. Press
   the tick to finish.</li>
-<li><strong>A friend's presets</strong> — when someone in the session has saved presets, they appear under <strong>From ‹name›</strong>. Click one
+<li><strong>A friend's presets</strong>: when someone in the session has saved presets, they appear under <strong>From ‹name›</strong>. Click one
   to apply it; while editing (pencil), the copy button saves it into your own library.</li>
 </ul>
 <figure>
@@ -7988,14 +7988,14 @@ Lambert and Toon have Normal, Emission and AO, and Basic has only AO.</p>
   You can also drop an image from the <a href="../explorer/">Explorer</a> or from your computer onto a row. Large images are
   scaled to 1024 pixels on the long side.</li>
 <li>The <strong>folder button</strong> beside <strong>Set texture…</strong> and on every map row (<em>since 1.79</em>) picks the image from your
-  Explorer instead — see <a href="#textures-from-the-explorer">Textures from the Explorer</a>.</li>
+  Explorer instead; see <a href="#textures-from-the-explorer">Textures from the Explorer</a>.</li>
 <li>The <strong>wand button</strong>, <strong>Fill with noise</strong> (<em>since 1.79</em>), on the texture row and on every map row fills that map
-  with generated noise — see <a href="#fill-with-noise">Fill with noise</a>.</li>
+  with generated noise; see <a href="#fill-with-noise">Fill with noise</a>.</li>
 <li>Once a map is set, its <strong>thumbnail</strong> replaces Set…: click it to choose another image, or press <strong>Remove</strong>. A map
   that came with an imported model says <em>From the model</em>.</li>
 <li><strong>Normal strength</strong> (0 to 10, default 1) appears under Normal once it has a map, and <strong>AO strength</strong> (0 to 1) under
   AO.</li>
-<li><strong>Tiling</strong> — <strong>Tile U</strong>, <strong>Tile V</strong>, <strong>Offset U</strong>, <strong>Offset V</strong> and <strong>Rotation °</strong> — appears once the material has
+<li><strong>Tiling</strong> (<strong>Tile U</strong>, <strong>Tile V</strong>, <strong>Offset U</strong>, <strong>Offset V</strong> and <strong>Rotation °</strong>) appears once the material has
   any map. It applies to all of the material's maps together, the colour image included. A negative tile mirrors
   the image.</li>
 </ul>
@@ -8051,13 +8051,13 @@ is named in a message, so you can set it on its own row. The whole set is one un
   file) cannot be undone: there is no image to put back.</li>
 </ul>
 <h2 id="material-slots">Material slots</h2>
-<p><em>New in 1.79.</em> An object can wear several materials, one per <strong>slot</strong> — an imported model with several materials, or
+<p><em>New in 1.79.</em> An object can wear several materials, one per <strong>slot</strong>, such as an imported model with several materials, or
 a mesh you gave slots in the <a href="../uv-editor/#material-slots">UV editor</a>. When it has two or more, <strong>Inspector ▸ Material</strong>
 starts with a <strong>slot list</strong>: a swatch, the slot's name, badges (<em>Shader</em>, <em>Off</em>, <em>Shared · used by N</em>), an eye and a
 <strong>⋯</strong> menu per row.</p>
 <ul>
-<li><strong>Tap a row</strong> to edit that slot: its faces flash on the model, and every row of the Material section below — type,
-  colour, maps, roughness — edits that slot.</li>
+<li><strong>Tap a row</strong> to edit that slot: its faces flash on the model, and every row of the Material section below (type,
+  colour, maps, roughness) edits that slot.</li>
 <li><strong>The eye</strong> switches a slot <strong>off</strong>: it draws a plain grey, and its own material is kept (saves, undo, duplicates and
   exports keep it). The eye again shows it.</li>
 <li><strong>⋯</strong> has <strong>Rename</strong>, <strong>Switch material…</strong>, <strong>Select its faces</strong>, <strong>Assign selected faces</strong>, <strong>Make unique</strong>,
@@ -8123,7 +8123,7 @@ at 1024 (it still tiles).</p>
 silver-blue flash of a turning fish), over a procedural relief of overlapping scales, with a light clear coat and a hint
 of see-through (transmission) so a fin reads thin. Recolour it in the Inspector for any fish, snake, dragon or beetle
 shell. The Aquarium's fish wear it.</p>
-<p>Some of that costs more than every device can pay, so each device draws a material at its own <strong>look tier</strong> — decided
+<p>Some of that costs more than every device can pay, so each device draws a material at its own <strong>look tier</strong>, decided
 the way water quality is (from the headset and the automatic quality level), never written into the scene:</p>
 <table>
 <thead>
@@ -8139,11 +8139,11 @@ the way water quality is (from the headset and the automatic quality level), nev
 </tr>
 <tr>
 <td>Phone (or a lowered quality level)</td>
-<td>everything but transmission — it renders the whole scene a second time</td>
+<td>everything but transmission. It renders the whole scene a second time</td>
 </tr>
 <tr>
 <td>Headset (or the lowest levels)</td>
-<td>no transmission, no thin film, no sheen — the plain lit surface</td>
+<td>no transmission, no thin film, no sheen: the plain lit surface</td>
 </tr>
 </tbody>
 </table>
@@ -8154,11 +8154,11 @@ material, so saving on a headset and opening on a desktop shows the full look ag
 <li>Your presets live <strong>on this device</strong> (browser storage). They are not part of the scene file. An object that wears a
   preset keeps that look in the scene, for everyone, like any other material edit.</li>
 <li>Your library is shared with the people in your session while you are connected, and leaves with you. Since 1.39 that
-  includes large presets — a <a href="../free-assets/">free CC0 material</a> with megabytes of maps arrives in their <strong>From ‹name›</strong>
+  includes large presets: a <a href="../free-assets/">free CC0 material</a> with megabytes of maps arrives in their <strong>From ‹name›</strong>
   row in the background a few seconds after they connect, in the same order as your own row, and is sent only once.
   Saving a preset is quicker too when your library already holds big ones.</li>
-<li>The <a href="../explorer/#storage">Storage breakdown</a> — the disk chip in the Explorer header, the Explorer's background menu, or
-  <strong>Settings ▸ Explorer</strong> — lists your saved presets under <strong>Material presets</strong>, and can delete them.</li>
+<li>The <a href="../explorer/#storage">Storage breakdown</a> (the disk chip in the Explorer header, the Explorer's background menu, or
+  <strong>Settings ▸ Explorer</strong>) lists your saved presets under <strong>Material presets</strong>, and can delete them.</li>
 </ul>
 <h2 id="limits">Limits</h2>
 <ul>
@@ -8195,7 +8195,7 @@ material, so saving on a headset and opening on a desktop shows the full look ag
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    2026-11-24
+    2026-12-09
   </span>
 
     

@@ -26,7 +26,7 @@ keeps its place, flows, physics and clips. There is nothing to install.
 ![The Edit "Crate" in Blender card: Crate.glb is in your downloads, then four numbered steps with Blender's glTF export settings, and Watch the exported file…, Download again, Guide and Close along the bottom. 1: Watch the exported file. 2: Guide, which opens this page.](https://docs.theprototype.app/img/edit-in-blender/card.webp)
 *Figure: The Edit in Blender card, after the model downloads.*
 
-1. **Watch the exported file…**: pick what Blender saves, and every save updates the object — **watch it**.
+1. **Watch the exported file…**: pick what Blender saves, and every save updates the object: **watch it**.
 2. **Guide** opens **this guide**.
 
 ## Watch the file

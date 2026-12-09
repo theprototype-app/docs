@@ -3,39 +3,39 @@
 Your first visit asks one question and walks you through making a game in three steps (the **first-game quest**). After
 that, short tours show you around when you want them: **Welcome to ThePrototype VR mode** in the headset, and the
 **editor tour** on a screen. Every tour has **Skip**, **Back**, **Next** and **Don't show again**. A tour you leave
-half-way — you take the headset off, or reload the page — picks up where you stopped.
+half-way (you take the headset off, or reload the page) picks up where you stopped.
 
 ## Your first visit
 
 The first time you open the app, the Welcome card asks **What do you want to do?**
 
-![The Welcome card on a first visit: the question What do you want to do? over four answers — Play a game, Remix a game, Start from a template and Describe it — with the Empty scene link under them. 1: the question. 2: Empty scene.](https://docs.theprototype.app/img/tours/welcome-question.webp)
+![The Welcome card on a first visit: the question What do you want to do? over four answers (Play a game, Remix a game, Start from a template and Describe it) with the Empty scene link under them. 1: the question. 2: Empty scene.](https://docs.theprototype.app/img/tours/welcome-question.webp)
 *Figure: The Welcome card asks one question on your first visit.*
 
-1. The one question, **What do you want to do?** — **pick one** of the four answers: **Play a game**, **Remix a game**, **Start from a template** or **Describe it**.
+1. The one question, **What do you want to do?** **Pick one** of the four answers: **Play a game**, **Remix a game**, **Start from a template** or **Describe it**.
 2. **Empty scene** skips the question, **or empty** to start from nothing.
 
-- **Play a game** — pick a game and it opens straight in Play. When you leave it, the app offers to make it yours.
-- **Remix a game** / **Start from a template** — pick one from the list and it opens in the editor. **All games…** /
+- **Play a game**: pick a game and it opens straight in Play. When you leave it, the app offers to make it yours.
+- **Remix a game** / **Start from a template**: pick one from the list and it opens in the editor. **All games…** /
   **All templates…** open the full Templates window.
-- **Describe it** — type what you want and the AI assistant builds it, or pick one of the example prompts. It needs an
+- **Describe it**: type what you want and the AI assistant builds it, or pick one of the example prompts. It needs an
   AI provider first (your own key, see [AI Providers](https://docs.theprototype.app/ai/providers.md)); without one the card says so and offers **Set up in
   Settings ▸ AI** or **Start from a template instead**.
-- **Empty scene** — the link under the answers.
+- **Empty scene**: the link under the answers.
 
 ### The first-game quest
 
 Every answer except Play (and Play once you leave the game) starts three short steps:
 
-1. **Make it yours** — change anything: add something with **+** or a right-click, or move an object by its arrows. A
+1. **Make it yours**: change anything: add something with **+** or a right-click, or move an object by its arrows. A
    game or template can carry its own suggestion, such as *Add a cover block to the level*.
-2. **Now play it** — press Play to try your change (Esc, or Back on a phone, returns to editing).
-3. **You made a game!** — invite a friend: copy your link (click or tap your ID); a friend joining counts too.
+2. **Now play it**: press Play to try your change (Esc, or Back on a phone, returns to editing).
+3. **You made a game!** Invite a friend: copy your link (click or tap your ID); a friend joining counts too.
 
 ![Step 1 of the first-game quest in the lower left of the editor: a card headed Your first game, 1 / 3, Make it yours, with Skip, Don't show again and Next, above the + button. 1: the step counter, three steps. 2: the + button the step points at.](https://docs.theprototype.app/img/tours/first-game-quest.webp)
 *Figure: Step 1 of 3 of the first-game quest.*
 
-1. The step counter: the quest has **3 steps** — make it yours, play it, invite a friend.
+1. The step counter: the quest has **3 steps**: make it yours, play it, invite a friend.
 2. The **+** button, where step 1 points: **add here**, or right-click the view.
 
 Each step completes when you do it; a ring marks where to look and the scene stays usable. **Skip** and **Don't show
@@ -43,7 +43,7 @@ again** close it. When all three are done, a toast offers **Tour the interface**
 
 ### Fewer buttons until your first Play
 
-On that first visit the advanced buttons — the node editor, Animation, Pivot and the click mode — wait in the bottom
+On that first visit the advanced buttons (the node editor, Animation, Pivot and the click mode) wait in the bottom
 bar's **»** menu, and **Modules** and **Layouts** wait under **More** in the logo menu. Your first Play brings them all
 back. **Settings ▸ Interface ▸ Show everything** does it at any time (and turning it off hides them again). If you used
 the app before this release, nothing is hidden.
@@ -66,8 +66,8 @@ It has eight steps:
 7. Play a game
 8. Leaving VR
 
-Each step shows a drawing of your controllers with the button to use lit up. The step moves on when you do that thing —
-push a thumbstick, pull a trigger, squeeze a grip, press **B**… — or when you press **Next**.
+Each step shows a drawing of your controllers with the button to use lit up. The step moves on when you do that thing:
+push a thumbstick, pull a trigger, squeeze a grip, press **B**…, or when you press **Next**.
 
 The drawing matches your controllers: **Quest 2** Touch controllers (with the ring) or **Quest 3 / 3S** Touch Plus. The
 app reads which pair you have from the browser. The text and the lit buttons follow your own button layout, so if you
@@ -76,7 +76,7 @@ app reads which pair you have from the browser. The text and the lit buttons fol
 ## The editor tour
 
 Six steps on the screen: adding things, looking around, your tools, Play, building together, and the logo menu. It no
-longer starts by itself — the first-game quest does that job — so start it from the logo menu ▸ **Tour the interface**
+longer starts by itself (the first-game quest does that job), so start it from the logo menu ▸ **Tour the interface**
 whenever you like (the quest's last toast offers it too).
 
 ![Step 1 of the editor tour: a card that says Welcome! Start by adding something, with a highlight on the + button at the lower left of the window.](https://docs.theprototype.app/img/tours/editor-tour.webp)
@@ -116,6 +116,6 @@ Search Settings for *tour*, *welcome*, *tutorial*, *quest*, *show everything* or
 - The VR welcome starts on its own only the **first** time you enter VR on a device, after a short delay so your
   controllers can be recognised. After that, replay it from the menu.
 - On a page opened from an invite or a scene link, the Welcome card does not appear, so the first-game quest does not
-  start either — you came for the session.
+  start either. You came for the session.
 - The drawing cannot tell a Quest 3 from a Quest 3S: both use the same Touch Plus controllers. Hand tracking, or a
   headset the app does not know, gets a generic drawing.

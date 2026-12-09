@@ -1,6 +1,6 @@
 # On Play stop
 
-Fires once when Play ends — by default when the **last** player leaves Play (every peer pulses), or with *who: me* when
+Fires once when Play ends, by default when the **last** player leaves Play (every peer pulses), or with *who: me* when
 **you** leave.
 
 *Since 1.64.*

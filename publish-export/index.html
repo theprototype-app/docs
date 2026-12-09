@@ -66,7 +66,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Publish & Export", "url": "https://docs.theprototype.app/publish-export/", "description": "Publishing works as before — sign in, title, tags, license, visibility, contest (see Community). When it is done you get two links:", "dateModified": "2026-11-26", "about": {"@type": "SoftwareApplication", "name": "ThePrototype", "softwareVersion": "1.65.0"}, "image": [{"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/publish-export/itch-mini-golf.webp", "caption": "Mini Golf exported for itch.io."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/publish-export/export-tab.webp", "caption": "The Export tab with the itch.io preset selected."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/publish-export/gallery-tab.webp", "caption": "The Community gallery tab after Build submission zip."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/publish-export/save-options-optimize-for.webp", "caption": "Save options with Optimize for."}]}</script>
+        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Publish & Export", "url": "https://docs.theprototype.app/publish-export/", "description": "Publishing works as before: sign in, title, tags, license, visibility, contest (see Community). When it is done you get two links:", "dateModified": "2026-12-09", "about": {"@type": "SoftwareApplication", "name": "ThePrototype", "softwareVersion": "1.65.0"}, "image": [{"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/publish-export/itch-mini-golf.webp", "caption": "Mini Golf exported for itch.io."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/publish-export/export-tab.webp", "caption": "The Export tab with the itch.io preset selected."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/publish-export/gallery-tab.webp", "caption": "The Community gallery tab after Build submission zip."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/publish-export/save-options-optimize-for.webp", "caption": "Save options with Optimize for."}]}</script>
 </head>
   
   
@@ -7867,11 +7867,11 @@ what the check rows mean, updating an upload and taking a game down. The window 
 </tr>
 <tr>
 <td><strong>Export</strong></td>
-<td>builds the game as a <strong>zip of plain HTML</strong> you can host anywhere — itch.io, your own site, any static host — or an <code>&lt;iframe&gt;</code> snippet</td>
+<td>builds the game as a <strong>zip of plain HTML</strong> you can host anywhere (itch.io, your own site, any static host) or an <code>&lt;iframe&gt;</code> snippet</td>
 </tr>
 <tr>
 <td><strong>Community gallery</strong></td>
-<td>builds a submission for the open <a href="#the-community-gallery-tab">community gallery</a> on GitHub — no sign-in needed</td>
+<td>builds a submission for the open <a href="#the-community-gallery-tab">community gallery</a> on GitHub. No sign-in needed</td>
 </tr>
 <tr>
 <td><strong>Settings</strong></td>
@@ -7882,30 +7882,30 @@ what the check rows mean, updating an upload and taking a game down. The window 
 <!-- 36-docs: images are the 36-export lane's e2e captures; re-shoot from the 1.21 preview before release -->
 
 <h2 id="publish-the-play-link">Publish: the play link</h2>
-<p>Publishing works as before — sign in, title, tags, license, visibility, contest (see <a href="../community/#publish">Community</a>).
+<p>Publishing works as before: sign in, title, tags, license, visibility, contest (see <a href="../community/#publish">Community</a>).
 When it is done you get two links:</p>
 <ul>
-<li><strong>Play link</strong> — <code>https://theprototype.app/p/‹id›</code>: opens straight into the game, with no editor around it. <strong>Copy</strong> it,
+<li><strong>Play link</strong>: <code>https://theprototype.app/p/‹id›</code> opens straight into the game, with no editor around it. <strong>Copy</strong> it,
   or scan its <strong>QR code</strong> with a phone or a headset. Unlisted scenes have a play link too; only people with the link can
   open it.</li>
-<li><strong>Scene page</strong> — <code>https://theprototype.app/s/‹id›</code>: likes, comments, remix, download. Its <strong>Play</strong> button now uses the
+<li><strong>Scene page</strong>: <code>https://theprototype.app/s/‹id›</code> has likes, comments, remix and download. Its <strong>Play</strong> button now uses the
   play link.</li>
 </ul>
 <p>In a self-hosted copy of the app the Publish tab only says where publishing lives. <strong>Export works everywhere.</strong></p>
 <h2 id="what-a-player-sees">What a player sees</h2>
 <p>A play link, an embed and an exported game all open the same <strong>player</strong>:</p>
 <ul>
-<li>Before play starts (and after <kbd>Esc</kbd>) a start card offers <strong>▶ Play</strong> — and, in a headset's browser,
-  <strong>Enter VR</strong> — with the hint <em>Click to look around · Esc to pause</em>. The click is needed: a browser only locks the
+<li>Before play starts (and after <kbd>Esc</kbd>) a start card offers <strong>▶ Play</strong>, and, in a headset's browser,
+  <strong>Enter VR</strong>, with the hint <em>Click to look around · Esc to pause</em>. The click is needed: a browser only locks the
   pointer, goes fullscreen or enters VR after a real click.</li>
 <li>A <strong>fullscreen</strong> button sits in the bottom-left corner where the page may go fullscreen.</li>
 <li>An <strong>Info points</strong> button sits beside it when the author left <a href="../notifications/#info-points-for-visitors">info points</a>
   for visitors (<em>1.74</em>).</li>
 <li>While the game plays, the screen does not dim or lock (<a href="../physics/#the-screen-stays-awake">the screen stays awake</a>, <em>1.74</em>).</li>
 <li>A play link or embed also has <em>Open in theprototype.app ↗</em>, which opens the same scene in the full editor, and
-  <em>Remix</em>, which opens it as your copy (<em>1.57</em>). Since 1.57 play links and embeds open the slim <strong>play view</strong> — see
+  <em>Remix</em>, which opens it as your copy (<em>1.57</em>). Since 1.57 play links and embeds open the slim <strong>play view</strong>. See
   <a href="../share-a-game/">Share a Game</a>.</li>
-<li>The <strong>Made with ThePrototype</strong> badge — a small, semi-transparent TP logo with solid dark-grey accents, so a game's colours never tint it — sits in the bottom-right corner; hovering
+<li>The <strong>Made with ThePrototype</strong> badge (a small, semi-transparent TP logo with solid dark-grey accents, so a game's colours never tint it) sits in the bottom-right corner; hovering
   shows <em>Made with ThePrototype</em>, clicking opens theprototype.app in a new tab. It moves up out of the way of a game's
   touch buttons and is not drawn inside a VR headset.</li>
 </ul>
@@ -7916,8 +7916,8 @@ When it is done you get two links:</p>
 </figcaption>
 </figure>
 <p>The badge is <strong>always on</strong> in play links, embeds and exports. An exported file is yours to edit, so this is a request,
-not a lock — please keep it: it is how other people find the tool you made your game with. Clicks on the badge are
-counted per game, with no personal data, so we can see how many people arrive from games made here — and you can see
+not a lock. Please keep it: it is how other people find the tool you made your game with. Clicks on the badge are
+counted per game, with no personal data, so we can see how many people arrive from games made here, and you can see
 yours in <a href="../community/#your-games-stats">Your games &amp; stats</a>.</p>
 <h2 id="export-a-game-in-a-zip">Export: a game in a zip</h2>
 <figure>
@@ -7953,7 +7953,7 @@ yours in <a href="../community/#your-games-stats">Your games &amp; stats</a>.</p
 </tr>
 <tr>
 <td><strong>Static host</strong></td>
-<td>the same zip plus a <code>.nojekyll</code> file — Netlify, Cloudflare Pages, GitHub Pages, any web server</td>
+<td>the same zip plus a <code>.nojekyll</code> file, for example Netlify, Cloudflare Pages, GitHub Pages, any web server</td>
 </tr>
 <tr>
 <td><strong>Embed</strong></td>
@@ -7963,7 +7963,7 @@ yours in <a href="../community/#your-games-stats">Your games &amp; stats</a>.</p
 </table>
 </li>
 <li>
-<p>Set the <strong>Title</strong> (the page title and the zip's name) and the <strong>Viewport size</strong> (the size of the game's frame — for itch.io, the numbers you type into its
+<p>Set the <strong>Title</strong> (the page title and the zip's name) and the <strong>Viewport size</strong> (the size of the game's frame: for itch.io, the numbers you type into its
    <em>Viewport dimensions</em>).</p>
 </li>
 <li>Options: <strong>Cover image</strong> (a <code>thumbnail.png</code>, 630 × 500, taken from your current view) and <strong>Use CDN for packs</strong>
@@ -7971,7 +7971,7 @@ yours in <a href="../community/#your-games-stats">Your games &amp; stats</a>.</p
    scene uses is copied into the zip).</li>
 <li><strong>Made for phones too</strong> (<em>1.83</em>): for a game meant for phones; the checks then look for touch controls.</li>
 <li>The panel shows how big the engine is and estimates the zip, and <strong>Checks</strong> lists what would trip a player or the
-   preset's limits — the same scene rows as <a href="../publish-your-game/#before-you-publish">Before you publish</a>, plus the
+   preset's limits: the same scene rows as <a href="../publish-your-game/#before-you-publish">Before you publish</a>, plus the
    preset's size rows. A red row stops the download; a yellow one is a warning. Press <strong>Build &amp; download zip</strong>.</li>
 </ol>
 <p>The build is <strong>checked before it downloads</strong> (relative paths only, the file limits of the preset); the result line names
@@ -7983,7 +7983,7 @@ sky size the game offers, and sends no error reports: it plays with no internet 
 13 MB, almost all of it the engine. After the build, the result lists the <strong>15 biggest files and what uses them</strong>;
 exporting the same scene again keeps the zip's <strong>name and export id</strong>, so an upload replaces the old build.</p>
 <p>Some web hosts add their own scripts to the pages they serve. The exporter copies the app from the site you are on, so
-it removes any script or link that points at another site before the check — an exported game loads nothing from the
+it removes any script or link that points at another site before the check. An exported game loads nothing from the
 internet:</p>
 <ul>
 <li>the host's own <strong>analytics script</strong> (Cloudflare Pages Web Analytics) is removed quietly, and listed under <strong>Details</strong>
@@ -7992,13 +7992,13 @@ internet:</p>
   that one.</li>
 </ul>
 <h3 id="hosting-it-elsewhere">Hosting it elsewhere</h3>
-<p>Unzip it into any folder of any static host — a subfolder works too. It does <strong>not</strong> run from <code>file://</code> (browsers refuse
+<p>Unzip it into any folder of any static host. A subfolder works too. It does <strong>not</strong> run from <code>file://</code> (browsers refuse
 module scripts there); for a quick local look, run <code>npx serve .</code> in the folder.</p>
 <h3 id="limits">Limits</h3>
 <ul>
 <li>Exporting needs a built copy of the app (theprototype.app, a preview, or <code>npm run build</code>); a development server cannot
   export.</li>
-<li>An exported game is <strong>single player</strong> — multiplayer is off.</li>
+<li>An exported game is <strong>single player</strong>: multiplayer is off.</li>
 <li>Models the scene loads from absolute web addresses (the Khronos sample models, for example) still load from there.</li>
 <li>Textures go into the zip exactly as authored, unless <strong>Optimize for</strong> is <strong>For Quest / web</strong>
   (<a href="#optimize-for-quest-web">below</a>): then they are resized and a compressed KTX2 copy of each rides along.</li>
@@ -8009,12 +8009,12 @@ module scripts there); for a quick local look, run <code>npx serve .</code> in t
 <li>On <a href="https://itch.io">itch.io</a>, open <strong>Upload new project</strong> (the menu under your name, or <em>Dashboard</em>).</li>
 <li>Give it a title, and set <strong>Kind of project</strong> to <strong>HTML</strong>.</li>
 <li>Under <strong>Uploads</strong>, upload the zip <strong>as it is</strong>, and tick <strong>This file will be played in the browser</strong>.</li>
-<li>Under <strong>Embed options</strong>, type the export's <strong>Viewport size</strong> into <em>Viewport dimensions</em>, tick <strong>Fullscreen button</strong> —
+<li>Under <strong>Embed options</strong>, type the export's <strong>Viewport size</strong> into <em>Viewport dimensions</em>, tick <strong>Fullscreen button</strong>,
    and <strong>Mobile friendly</strong> if your game has <a href="../touch-controls/">touch controls</a>. Leave <strong>SharedArrayBuffer support</strong> off;
    the engine does not use it.</li>
 <li>Save as a <strong>Draft</strong>, open the page and play it once; then set <strong>Visibility</strong> to <em>Public</em>.</li>
 </ol>
-<p>itch.io's limits — at most 1,000 files, 500 MB unzipped, 200 MB per file and 240 characters per file path — are checked
+<p>itch.io's limits (at most 1,000 files, 500 MB unzipped, 200 MB per file and 240 characters per file path) are checked
 by the export before it downloads. From the command line, <code>butler push mygame-itch.zip ‹user›/‹game›:html5</code> uploads it.</p>
 <div class="admonition tip">
 <p class="admonition-title">Updating the game</p>
@@ -8022,10 +8022,10 @@ by the export before it downloads. From the command line, <code>butler push myga
 same project page, so the link people have keeps working.</p>
 </div>
 <h2 id="embedding-on-your-own-site">Embedding on your own site</h2>
-<p>Choose the <strong>Embed</strong> preset and paste the game's address into <strong>Game URL</strong> — a play link from the Publish tab (it is
+<p>Choose the <strong>Embed</strong> preset and paste the game's address into <strong>Game URL</strong>: a play link from the Publish tab (it is
 filled in for you once you have published), or the address where you host a static export. The panel shows the
 <code>&lt;iframe&gt;</code> snippet, sized from the <strong>Viewport size</strong>; <strong>Copy snippet</strong> and paste it into your page.</p>
-<p>A public community scene also has an <strong>Embed</strong> button on its page — see <a href="../community/#embedding-a-scene">Embedding a scene</a>.</p>
+<p>A public community scene also has an <strong>Embed</strong> button on its page. See <a href="../community/#embedding-a-scene">Embedding a scene</a>.</p>
 <h2 id="the-community-gallery-tab">The Community gallery tab</h2>
 <p>The community gallery (shown in <strong>Templates ▸ Community</strong>) is a public GitHub repository, and a submission is a pull
 request a maintainer reviews before anyone sees it. <strong>Publish / Export ▸ Community gallery</strong> builds
@@ -8070,7 +8070,7 @@ characters and a description of at most 300.</p>
 <tr>
 <td>Show Made with ThePrototype badge</td>
 <td>on (always)</td>
-<td>cannot be switched off — see above</td>
+<td>cannot be switched off. See above</td>
 </tr>
 <tr>
 <td>Start fullscreen</td>
@@ -8085,7 +8085,7 @@ characters and a description of at most 300.</p>
 <tr>
 <td>Quality</td>
 <td>Auto</td>
-<td>the quality a player starts at — Auto, High, Medium, Low. Auto steps down by itself when frames run slow</td>
+<td>the quality a player starts at: Auto, High, Medium, Low. Auto steps down by itself when frames run slow</td>
 </tr>
 <tr>
 <td>Include VR button</td>
@@ -8100,7 +8100,7 @@ characters and a description of at most 300.</p>
 <tr>
 <td>Optimize for</td>
 <td>Full quality</td>
-<td><strong>For Quest / web</strong> compresses textures and adds LOD chains to the exported scene — <a href="#optimize-for-quest-web">below</a></td>
+<td><strong>For Quest / web</strong> compresses textures and adds LOD chains to the exported scene (see <a href="#optimize-for-quest-web">below</a>)</td>
 </tr>
 </tbody>
 </table>
@@ -8134,7 +8134,7 @@ for: Full quality / For Quest / web</strong>. Your last choice is remembered on 
 </figure>
 <div class="shot-key">
 <ol>
-<li><strong>Optimize for</strong>: <strong>Full quality</strong>, or <strong>For Quest / web</strong> — KTX2 textures at most 2048 px and an LOD chain, much smaller.</li>
+<li><strong>Optimize for</strong>: <strong>Full quality</strong>, or <strong>For Quest / web</strong>. That gives KTX2 textures at most 2048 px and an LOD chain, much smaller.</li>
 </ol>
 </div>
 <p>Measured on a 65,024-triangle model with a 4096 px texture:</p>
@@ -8185,7 +8185,7 @@ for: Full quality / For Quest / web</strong>. Your last choice is remembered on 
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    2026-11-26
+    2026-12-09
   </span>
 
     

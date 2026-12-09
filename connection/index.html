@@ -66,7 +66,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Connection", "url": "https://docs.theprototype.app/connection/", "description": "How peers find each other, how to invite someone into your scene, and how to point the app at a signaling server you trust.", "dateModified": "2026-12-03", "about": {"@type": "SoftwareApplication", "name": "ThePrototype", "softwareVersion": "1.71.0"}, "image": [{"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/connection/status-dot-phone.webp", "caption": "A folded phone's top bar: the chip keeps the connection dot."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/connection/peers-panel-desktop.webp", "caption": "The Connected panel on a computer."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/connection/public-rooms-phone.webp", "caption": "Public rooms under their own heading, apart from your session."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/connection/guests-see.webp", "caption": "Connect ▸ ▾ ▸ Info, where the host picks what guests see."}]}</script>
+        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Connection", "url": "https://docs.theprototype.app/connection/", "description": "How peers find each other, how to invite someone into your scene, and how to point the app at a signaling server you trust.", "dateModified": "2026-12-09", "about": {"@type": "SoftwareApplication", "name": "ThePrototype", "softwareVersion": "1.71.0"}, "image": [{"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/connection/status-dot-phone.webp", "caption": "A folded phone's top bar: the chip keeps the connection dot."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/connection/peers-panel-desktop.webp", "caption": "The Connected panel on a computer."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/connection/public-rooms-phone.webp", "caption": "Public rooms under their own heading, apart from your session."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/connection/guests-see.webp", "caption": "Connect ▸ ▾ ▸ Info, where the host picks what guests see."}]}</script>
 </head>
   
   
@@ -8217,30 +8217,30 @@
 
 <h1 id="connection">Connection</h1>
 <p>How peers find each other, how to invite someone into your scene, and how to point the app at a signaling server you trust.</p>
-<p>ThePrototype is peer-to-peer: once two browsers connect they talk <strong>directly</strong> over WebRTC, and the whole scene replicates between them. The only shared infrastructure is a small <strong>signaling server</strong> (PeerJS) used to introduce peers to each other — it never sees your scene data.</p>
+<p>ThePrototype is peer-to-peer: once two browsers connect they talk <strong>directly</strong> over WebRTC, and the whole scene replicates between them. The only shared infrastructure is a small <strong>signaling server</strong> (PeerJS) used to introduce peers to each other. It never sees your scene data.</p>
 <h2 id="the-connect-panel">The Connect panel</h2>
-<p>The Connect panel is the bar at the top of the screen. Since 1.35 it is either <strong>pinned</strong> — a full-width bar along the top edge, the default on a touch screen — or <strong>floating</strong> — the centred pill, the default with a mouse; switch with the <strong>Pinned / Float</strong> button in its drawer's header (see <a href="../controls/#the-connect-bar">The Connect bar</a>). A floating bar with no room on the top row shrinks to a compact dot and chevron, and grows back when room returns. You can move it anywhere and hide it in <a href="../controls/#the-connect-bar">Edit positions</a> or by unticking <strong>Connect bar</strong> in <em>Customize toolbar…</em>; on a folded phone the Connect chip stays.</p>
+<p>The Connect panel is the bar at the top of the screen. Since 1.35 it is either <strong>pinned</strong> (a full-width bar along the top edge, the default on a touch screen) or <strong>floating</strong> (the centred pill, the default with a mouse); switch with the <strong>Pinned / Float</strong> button in its drawer's header (see <a href="../controls/#the-connect-bar">The Connect bar</a>). A floating bar with no room on the top row shrinks to a compact dot and chevron, and grows back when room returns. You can move it anywhere and hide it in <a href="../controls/#the-connect-bar">Edit positions</a> or by unticking <strong>Connect bar</strong> in <em>Customize toolbar…</em>; on a folded phone the Connect chip stays.</p>
 <p>Since 1.65 it shows your ID, then two verbs, <strong>Invite</strong> and <strong>Join…</strong>:</p>
 <ul>
-<li><strong>Your ID</strong> — the button on the left shows your own peer ID. Click it to <strong>copy your invite link</strong> (your app URL with your ID attached, e.g. <code>https://theprototype.app/#AB12CD</code>) to the clipboard. Until the connection to the signaling server is ready it reads <em>Generating…</em>.</li>
-<li><strong>Invite</strong> — opens the invite sheet on <strong>Person</strong>, with <strong>AI agent</strong> as its second tab (it replaces the robot
+<li><strong>Your ID</strong>: the button on the left shows your own peer ID. Click it to <strong>copy your invite link</strong> (your app URL with your ID attached, e.g. <code>https://theprototype.app/#AB12CD</code>) to the clipboard. Until the connection to the signaling server is ready it reads <em>Generating…</em>.</li>
+<li><strong>Invite</strong>: opens the invite sheet on <strong>Person</strong>, with <strong>AI agent</strong> as its second tab (it replaces the robot
   <em>Request AI</em> button). See <a href="../invites/">Invite people and agents</a>.</li>
-<li><strong>Join…</strong> — opens the join field. Paste an <strong>invite link</strong> or type a <strong>peer id</strong>, and press <strong>Connect</strong>. <kbd>Esc</kbd>
+<li><strong>Join…</strong>: opens the join field. Paste an <strong>invite link</strong> or type a <strong>peer id</strong>, and press <strong>Connect</strong>. <kbd>Esc</kbd>
   in an empty field, or the <strong>✕</strong>, folds it back. The field no longer shows all the time.</li>
 </ul>
 <p>Before you connect, the bar says <strong>Ready</strong> beside the status dot while the peer server answers (not <em>Offline</em>).</p>
-<p>Since 1.30, once you are connected the bar <strong>collapses to a compact chip</strong> — the status dot, the avatars of who is here
+<p>Since 1.30, once you are connected the bar <strong>collapses to a compact chip</strong>: the status dot, the avatars of who is here
 and your mic; click it to open the full bar again (its collapse button folds it back). On a phone the bar is always the
-chip — tap it for your ID, the join field, Info and Toasts. The signaling link's attempt count is in the drawer's
+chip. Tap it for your ID, the join field, Info and Toasts. The signaling link's attempt count is in the drawer's
 <strong>Info</strong> tab.</p>
 <p><em>New in 1.64:</em> the drawer says the state once, in words: <strong>Ready · not in a session</strong>, <strong>Hosting · 2 people</strong> or <strong>In a
 session · 3 people</strong> (it no longer says <em>Offline</em> while the connection works). The signaling server and relay details
 are folded under one <strong>Network</strong> row, which opens by itself when the connection has trouble.</p>
 <h3 id="the-status-dot">The status dot</h3>
 <p>Since 1.32 the connection status is a <strong>coloured dot</strong>. On a computer the full bar keeps your invite ID, <strong>Invite</strong> and
-<strong>Join…</strong>, with the dot at its left end. On a phone the chip at the top of the screen says the state beside the dot —
+<strong>Join…</strong>, with the dot at its left end. On a phone the chip at the top of the screen says the state beside the dot:
 <strong>Connect</strong> (not connected yet), <strong>Connecting…</strong>, <strong>Connected</strong> or <strong>Offline</strong> (the peer
-server cannot be reached) — whenever the top bar has room. When the bar is crowded (people are
+server cannot be reached), whenever the top bar has room. When the bar is crowded (people are
 connected and you are in a call, so the peers button and the microphone take the space) it shrinks back to the dot and
 a ▾ (and the microphone while you are in a call).</p>
 <table>
@@ -8269,7 +8269,7 @@ a ▾ (and the microphone while you are in a call).</p>
 </tr>
 </tbody>
 </table>
-<p>Point at the dot — or press and hold it on a touch screen — for the full sentence, such as <em>Connected to 2 peers</em>;
+<p>Point at the dot (or press and hold it on a touch screen) for the full sentence, such as <em>Connected to 2 peers</em>;
 while the signaling link is down it also says how long it has been trying. On a phone a tap on the chip opens the full
 connection details.</p>
 <figure>
@@ -8285,8 +8285,8 @@ connection details.</p>
 </div>
 <h3 id="who-is-here-the-peers-panel">Who is here: the peers panel</h3>
 <p>The peers button in the top bar (beside the bell, with the number of people) opens the <strong>Connected</strong> panel. Its header
-matches the notification centre's, and each person is <strong>one row</strong>: their avatar, their name (shortened with … — point
-at it for the full name), a second line with where they are and their role, and their actions on the right — <strong>Watch</strong>,
+matches the notification centre's, and each person is <strong>one row</strong>: their avatar, their name (shortened with …, so point
+at it for the full name), a second line with where they are and their role, and their actions on the right: <strong>Watch</strong>,
 <strong>Go to</strong> or the role list. On a computer the panel is 320–420 px wide and grows with long names, so nothing wraps or
 breaks. On a phone it opens as a sheet like the notifications: a grab bar on top, and a swipe down closes it.</p>
 <figure>
@@ -8311,10 +8311,10 @@ whose view would open on top of someone arrives a step to the side. <em>New in 1
 start playing at the same time arrive apart too: at the spawn or a free spot around it, at least a metre from anyone
 else and never inside a wall. This works on a computer and in VR.</p>
 <p>Right-click a person (long-press on touch, <kbd>Shift</kbd>+<kbd>F10</kbd> from the keyboard) for the <strong>peer menu</strong>:
-their profile, Go to, Watch, Mute, Hide — and, for the host or an admin, <strong>Remove from session</strong> and <strong>Remove and
+their profile, Go to, Watch, Mute, Hide, and, for the host or an admin, <strong>Remove from session</strong> and <strong>Remove and
 block</strong>. See <a href="../people/">Users and moderation</a>. An AI agent shows a robot and "AI" instead of a character.</p>
 <p><strong>Public rooms in the panel</strong> (<em>since 1.57</em>). On theprototype.app the panel also lists the live <a href="#public-rooms-theprototypeapp">public rooms</a>
-and who is in them, under their own <strong>Public rooms</strong> heading below your session — <em>live rooms anyone can join, not part
+and who is in them, under their own <strong>Public rooms</strong> heading below your session: <em>live rooms anyone can join, not part
 of your session</em>. The people listed there are not connected to you; <strong>Watch</strong> beside them is greyed with the reason.</p>
 <figure>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../img/connection/public-rooms-phone.webp" data-desc-position="bottom"><img alt="The Connected panel on a folded phone: Peer (you) in an Untitled scene, then the Public rooms heading with the line Live rooms anyone can join — not part of your session, a room called Atrium and Someone Else in it, Playing, with Watch." class="shot" height="206" loading="lazy" src="../img/connection/public-rooms-phone.webp" width="390"></a></p>
@@ -8326,7 +8326,7 @@ of your session</em>. The people listed there are not connected to you; <strong>
 <ol>
 <li><strong>Copy your invite link</strong> (the <strong>Your ID</strong> button) and send it to a friend.</li>
 <li>When they open the link, their app automatically sends <strong>you</strong> a connection request.</li>
-<li>You get a <strong>Connection request</strong> toast — press <strong>Approve</strong> and you are connected.</li>
+<li>You get a <strong>Connection request</strong> toast. Press <strong>Approve</strong> and you are connected.</li>
 </ol>
 <p>Or do it by ID: they press <strong>Join…</strong>, type your ID and press <strong>Connect</strong>; the same approval toast appears on your side.</p>
 <p>To skip the approval card, send an <strong>invite link</strong> instead (<strong>Connect ▸ Invite</strong>, a <em>Person</em> or an <em>AI agent</em>
@@ -8371,7 +8371,7 @@ join, a working invite link included, becomes an approval card, and you decide e
 <a href="../account-and-data/#blocked-people">Block this account</a> on theprototype.app.</p>
 <h3 id="what-guests-see">What guests see</h3>
 <figure>
-<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../img/connection/guests-see.webp" data-desc-position="bottom"><img alt="The Connect drawer's Info tab on a computer: the Session rows — State, Your ID, Guests see with its list, Host — and the Signaling server rows under them. 1: Guests see, which of your files a guest sees in the Explorer." class="shot" height="204" loading="lazy" src="../img/connection/guests-see.webp" width="445"></a></p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../img/connection/guests-see.webp" data-desc-position="bottom"><img alt="The Connect drawer's Info tab on a computer: the Session rows (State, Your ID, Guests see with its list, Host) and the Signaling server rows under them. 1: Guests see, which of your files a guest sees in the Explorer." class="shot" height="204" loading="lazy" src="../img/connection/guests-see.webp" width="445"></a></p>
 <figcaption>
 <p>Connect ▸ ▾ ▸ Info, where the host picks what guests see.</p>
 </figcaption>
@@ -8414,7 +8414,7 @@ currently showing that guest, so narrowing the setting also stops downloads of f
 <p>Your edits land in the host's scene. <strong>Save on host</strong> (Explorer, on the session's row) saves it into the host's
 library; <strong>Copy to my library</strong> brings a file to yours. A view-only guest can copy, not save on host.</p>
 <h3 id="reloading-while-joined">Reloading while joined</h3>
-<p><em>Since 1.48.1.</em> A guest who reloads the page — or whose phone reloads it — goes straight back into the session it was
+<p><em>Since 1.48.1.</em> A guest who reloads the page (or whose phone reloads it) goes straight back into the session it was
 in, on the same seat and with no new approval card, instead of being asked <em>Restore previous session?</em>. The restore
 offer still appears when there is no live session to go back to. A phone whose screen turns off, or that switches to
 another app, keeps its link for up to a minute.</p>
@@ -8422,19 +8422,19 @@ another app, keeps its link for up to a minute.</p>
 <p>You do not have to reload to follow an invite. Paste the link into the <strong>address bar</strong> of the tab that is already running the app and press <kbd>Enter</kbd>: the app dials that session on the spot, with your scene and your session id intact. (Since 1.65 you can also paste it into <strong>Connect bar ▸ Join…</strong>, which takes a peer ID or an invite link.)</p>
 <p>A few cases ask first, or refuse with a message:</p>
 <ul>
-<li><strong>Already in a session</strong> — <em>You're in a session with Ada (75F41). Leave it and join 3B0C2?</em> with <strong>Leave &amp; join</strong> and <strong>Stay</strong>.</li>
-<li><strong>Your own link</strong> — <em>That's your own invite link — send it to somebody else to have them join you.</em></li>
-<li><strong>Someone you are already with</strong> — <em>Already connected to Ada (75F41).</em></li>
-<li><strong>A link that names another signaling server</strong> — <em>Join 3B0C2 on peerjs.example.com?</em> with <strong>Join</strong> and <strong>Cancel</strong>; joining switches server without a reload, exactly like <strong>Apply</strong> below. If that server cannot be reached you are back online on your previous server within a second, with the same session id, so the invite link you shared keeps working.</li>
+<li><strong>Already in a session</strong>: <em>You're in a session with Ada (75F41). Leave it and join 3B0C2?</em> with <strong>Leave &amp; join</strong> and <strong>Stay</strong>.</li>
+<li><strong>Your own link</strong>: <em>That's your own invite link — send it to somebody else to have them join you.</em></li>
+<li><strong>Someone you are already with</strong>: <em>Already connected to Ada (75F41).</em></li>
+<li><strong>A link that names another signaling server</strong>: <em>Join 3B0C2 on peerjs.example.com?</em> with <strong>Join</strong> and <strong>Cancel</strong>; joining switches server without a reload, exactly like <strong>Apply</strong> below. If that server cannot be reached you are back online on your previous server within a second, with the same session id, so the invite link you shared keeps working.</li>
 </ul>
 <h3 id="the-request-and-how-it-ends">The request, and how it ends</h3>
 <p>A connection request waits for the host. Three things can end it, and each one says so on both sides:</p>
 <ul>
-<li><strong>Approve</strong> — you are connected. The card offers <strong>View only</strong> and <strong>Editor access</strong> where roles are in use, and a plain <strong>Approve</strong> where they are not. Since 1.40 a <strong>View only</strong> joiner gets the room's HUD, HUD values, shader graphs, animation, look and room anchor straight away, and an <strong>Editor access</strong> joiner is an editor on their own screen as soon as the connection opens.</li>
-<li><strong>Reject</strong> — the request ends and the person is told: <em>AB12CD declined your connection request.</em> At the session's ceiling the card also offers <strong>Tell them it's full</strong>, which answers with <em>AB12CD's session is full (16 people). Try again when someone leaves.</em> and a <strong>Try again</strong> button.</li>
-<li><strong>Nobody answers</strong> — after <strong>90 seconds</strong> the request cancels itself on both sides and offers <strong>Try again</strong>, instead of sitting on <em>Requesting</em> for ever.</li>
+<li><strong>Approve</strong>: you are connected. The card offers <strong>View only</strong> and <strong>Editor access</strong> where roles are in use, and a plain <strong>Approve</strong> where they are not. Since 1.40 a <strong>View only</strong> joiner gets the room's HUD, HUD values, shader graphs, animation, look and room anchor straight away, and an <strong>Editor access</strong> joiner is an editor on their own screen as soon as the connection opens.</li>
+<li><strong>Reject</strong>: the request ends and the person is told: <em>AB12CD declined your connection request.</em> At the session's ceiling the card also offers <strong>Tell them it's full</strong>, which answers with <em>AB12CD's session is full (16 people). Try again when someone leaves.</em> and a <strong>Try again</strong> button.</li>
+<li><strong>Nobody answers</strong>: after <strong>90 seconds</strong> the request cancels itself on both sides and offers <strong>Try again</strong>, instead of sitting on <em>Requesting</em> for ever.</li>
 </ul>
-<p>While it is open the requester sees a countdown beside <em>Requesting</em>, and your card says how long that person has been waiting (<em>asked 34s ago</em>). An expired card can still be approved — approving simply dials them back. Dialling somebody who is not online ends the request too, rather than leaving it up beside a toast saying they are unreachable. If a connection is stuck, the panel offers a <strong>Retry</strong> that closes the stale link and reconnects.</p>
+<p>While it is open the requester sees a countdown beside <em>Requesting</em>, and your card says how long that person has been waiting (<em>asked 34s ago</em>). An expired card can still be approved. Approving simply dials them back. Dialling somebody who is not online ends the request too, rather than leaving it up beside a toast saying they are unreachable. If a connection is stuck, the panel offers a <strong>Retry</strong> that closes the stale link and reconnects.</p>
 <p><strong>Viewers can play</strong> (<em>since 1.90</em>). While you are in Play, people you let in as viewers can collect pickups, score
 and set off trigger zones; they still cannot edit, and per-player zones and clicks do not count for them yet.</p>
 <p><strong>Answering while you play</strong> (<em>since 1.90</em>). In a scene that is not a game, press <kbd>Esc</kbd> while you play: a
@@ -8450,7 +8450,7 @@ made names that guest; the host is then asked by its own settings in the same wa
 <p class="admonition-title">Waiting requests are capped</p>
 <p>A rush of joiners folds into the Connect drawer rather than burying the screen, and when the queue is full the expired cards are dropped before the live ones.</p>
 </div>
-<p>Once connected, everything replicates automatically — objects, transforms, materials, the node graph, chat, pings, notes and voice.</p>
+<p>Once connected, everything replicates automatically: objects, transforms, materials, the node graph, chat, pings, notes and voice.</p>
 <h2 id="selection-locks">Selection locks</h2>
 <p>Selecting an object <strong>locks it</strong> so two people can't fight over the same thing:</p>
 <ul>
@@ -8460,10 +8460,10 @@ made names that guest; the host is then asked by its own settings in the same wa
 <li>The host can switch the room to <strong>Only while editing</strong>: selecting then takes nothing, and an object is held from your
   first change until about 3 seconds after the last.</li>
 </ul>
-<p>If a peer disconnects, their locks are released and their avatar, cursor and hands are cleaned up automatically — only
+<p>If a peer disconnects, their locks are released and their avatar, cursor and hands are cleaned up automatically. Only
 <em>their</em> locks; everyone else keeps theirs. More in <a href="../locks-and-drafts/">Locks and drafts</a>.</p>
 <h2 id="rooms-one-session-several-scenes">Rooms: one session, several scenes</h2>
-<p>A <strong>session</strong> is the connection — the people you are linked to, and the project you
+<p>A <strong>session</strong> is the connection: the people you are linked to, and the project you
 share. A <strong>room</strong> is simply everyone standing in the same scene, and the peer list
 shows which scene each person is in.</p>
 <p>Because a peer in another scene is looking at a different world:</p>
@@ -8473,7 +8473,7 @@ shows which scene each person is in.</p>
   that scene to watch them"),</li>
 <li>and if they travel away while you are watching them, watching stops and says so.</li>
 </ul>
-<p>Open the same scene and all of it comes back. Nothing is lost by being apart — their
+<p>Open the same scene and all of it comes back. Nothing is lost by being apart. Their
 work is in the project, and travelling to their scene picks it up.</p>
 <div class="admonition note">
 <p class="admonition-title">Before anyone names a scene</p>
@@ -8483,7 +8483,7 @@ are standing in your content without knowing its name yet, so they are never
 hidden on a guess.</p>
 </div>
 <h2 id="public-rooms-theprototypeapp">Public rooms (theprototype.app)</h2>
-<p>On theprototype.app, the <strong>Rooms</strong> button in the top bar lists <strong>public rooms</strong> — sessions their hosts chose to list —
+<p>On theprototype.app, the <strong>Rooms</strong> button in the top bar lists <strong>public rooms</strong> (sessions their hosts chose to list)
 and lets you list your own. Browsing is open to everyone; listing a room needs you to be signed in (profile menu).</p>
 <p>Your room's panel has a <strong>Room name</strong>, a <strong>Short description</strong> and these switches:</p>
 <table>
@@ -8516,8 +8516,8 @@ and lets you list your own. Browsing is open to everyone; listing a room needs y
 </tr>
 </tbody>
 </table>
-<p><strong>When someone joins automatically</strong> (<em>new in 1.44</em>) — a guest through <em>Allow guests to join automatically</em>, or
-anyone with the room code — you get a notice saying who came in, with <strong>Turn off</strong> (stops automatic joining) and
+<p><strong>When someone joins automatically</strong> (<em>new in 1.44</em>): a guest through <em>Allow guests to join automatically</em>, or
+anyone with the room code. You get a notice saying who came in, with <strong>Turn off</strong> (stops automatic joining) and
 <strong>Remove</strong>, and the same notice stays in the notification centre. While a listed room lets guests in, the Connect bar
 reads <strong>Public · guests join</strong>. <strong>Remove</strong> takes them out and keeps them out while your tab stays open.</p>
 <p><strong>AI agents ask first</strong> (<em>new in 1.48</em>). A dial that says it is an AI agent never rides <em>Allow guests to join
@@ -8527,7 +8527,7 @@ carries. "AI agent" is what the joining app says about itself, so this is about 
 agent that hides it is just a guest, view-only like any other.</p>
 <p>Joining a coded room asks for the code (<em>"‹room› needs a code"</em>, with a lock). The right code goes straight in; a wrong one is
 refused, and five wrong codes lock that person out for ten minutes. If the room also requires approval, <strong>Ask the host
-instead</strong> sends an ordinary request. The code itself is never stored on the server or sent in the clear — only your
+instead</strong> sends an ordinary request. The code itself is never stored on the server or sent in the clear. Only your
 device can check it, so a code set on another device of yours has to be set again here.</p>
 <h2 id="bigger-sessions">Bigger sessions</h2>
 <p>Everyone in a session connects to everyone else, directly. A room of ten is the tested target: joining takes roughly a third of a second, and every peer really does end up linked to every other peer.</p>
@@ -8537,11 +8537,11 @@ device can check it, so a code set on another device of yours has to be set agai
 <ul>
 <li>Below your number, nothing changes.</li>
 <li>Past it, an approval still works but the card warns you first.</li>
-<li>At 16 the <strong>Approve</strong> buttons are disabled and the card reads <em>this session is full (16)</em> — beyond that point the mesh degrades for everyone rather than only for whoever joined last.</li>
+<li>At 16 the <strong>Approve</strong> buttons are disabled and the card reads <em>this session is full (16)</em>. Beyond that point the mesh degrades for everyone rather than only for whoever joined last.</li>
 </ul>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>How many peers work for you depends on your uplink, since each one sends to every other. Voice chat and live gestures are the bandwidth-hungry parts — a large scene is sent once per joiner, not continuously.</p>
+<p>How many peers work for you depends on your uplink, since each one sends to every other. Voice chat and live gestures are the bandwidth-hungry parts. A large scene is sent once per joiner, not continuously.</p>
 </div>
 <h3 id="versions-in-a-session">Versions in a session</h3>
 <p>When someone joins, their app and yours first agree that they speak the same session version, before any scene data is exchanged. Most updates do not change it, so people on different app versions keep working together as before. When an update does change it, the two apps do not connect: the person on the older version sees <em>This session uses a newer version. Reload to update.</em> with a <strong>Reload</strong> button, and people on the newer version see that person in <strong>People</strong> as needing to reload. After reloading, join again as usual.</p>
@@ -8573,9 +8573,9 @@ the first objects show almost at once, and the rest follows quickly.</p>
 </ul>
 <h2 id="smoother-movement-on-a-bad-connection">Smoother movement on a bad connection</h2>
 <p><em>New in 1.44.</em> Avatars, VR hands, objects being dragged or held, possessed rides and physics bodies travel on a
-second, <strong>fast</strong> connection between each pair of players. It never waits for a lost packet to be sent again — the
+second, <strong>fast</strong> connection between each pair of players. It never waits for a lost packet to be sent again: the
 next position, a twentieth of a second later, simply replaces it. Scene edits (adding, deleting, renaming, finishing
-a move — every change you make) stay on the <strong>reliable</strong> connection, so they still arrive complete and in order.</p>
+a move; every change you make) stay on the <strong>reliable</strong> connection, so they still arrive complete and in order.</p>
 <p>Nothing to switch on: it opens by itself when both players run 1.44 or newer, and with someone on an older version
 the session uses the reliable connection for everything, as before. Measured on a simulated lossy link (two peers,
 20 updates a second), 95 % of the gaps between updates were at most:</p>
@@ -8611,18 +8611,18 @@ last position is re-sent reliably a quarter of a second later, so nothing is lef
 Users list on their own within about half a minute (it used to keep a "ghost"), and leaving a session no longer shows
 <em>Connection error</em>.</p>
 <h2 id="when-the-signaling-link-drops">When the signaling link drops</h2>
-<p>The link to the signaling server is not the link to your peers — losing it does not end a session you are already in, it only stops new people finding you. When it drops the app reconnects on its own, backing off a little further between tries and <strong>never giving up</strong>, and the <a href="#the-status-dot">status dot</a> pulses yellow while it is retrying so a dead link does not read as a dead app. Coming back online, or returning to the tab, retries immediately instead of waiting out the backoff — and since 1.32 it does so <strong>silently</strong>: switching apps on a phone and coming back no longer toasts. If the server stays unreachable for about a minute, the dot turns red and <strong>one</strong> entry appears in the notification centre; the retries carry on. A peer connection that closed is rebuilt rather than abandoned.</p>
+<p>The link to the signaling server is not the link to your peers: losing it does not end a session you are already in, it only stops new people finding you. When it drops the app reconnects on its own, backing off a little further between tries and <strong>never giving up</strong>, and the <a href="#the-status-dot">status dot</a> pulses yellow while it is retrying so a dead link does not read as a dead app. Coming back online, or returning to the tab, retries immediately instead of waiting out the backoff, and since 1.32 it does so <strong>silently</strong>: switching apps on a phone and coming back no longer toasts. If the server stays unreachable for about a minute, the dot turns red and <strong>one</strong> entry appears in the notification centre; the retries carry on. A peer connection that closed is rebuilt rather than abandoned.</p>
 <h3 id="when-the-connection-drops">When the connection drops</h3>
 <p>After a short network drop (a Wi-Fi hop, a closed lid) or a signaling-server blip heals, a person who joined your room
 keeps the role you gave them: the role in <strong>Users</strong> stays as it was and their edits keep arriving. Before 1.45, on the
-hosted site, an Editor came back from such a drop as View-only — their edits stayed on their own screen and you never
+hosted site, an Editor came back from such a drop as View-only. Their edits stayed on their own screen and you never
 saw them. There is nothing to set.</p>
 <p>A drop longer than the reconnect window (about 15 seconds, plus a dial already in flight) still ends the session for
 that person; they rejoin with the invite link.</p>
 <h2 id="diagnostics-you-can-copy">Diagnostics you can copy</h2>
 <p><strong>Settings ▸ About ▸ Copy diagnostics</strong> puts a bundle on your clipboard: the version, this session's peer and scene counts, the scene's <a href="../performance/">budget numbers</a>, the last uncaught error and the last 300 log lines. A toast confirms <em>Diagnostics copied to the clipboard</em>.</p>
-<p>Since 1.35 a line that repeats back-to-back is written <strong>once with a count</strong> — <code>WARN [console] … (×180, last 10:42:07.311)</code> — so a burst of one warning can no longer push the useful lines out of the log.</p>
-<p>It goes to your clipboard and nowhere else — paste it into a bug report, so a problem arrives with something in it.</p>
+<p>Since 1.35 a line that repeats back-to-back is written <strong>once with a count</strong>: <code>WARN [console] … (×180, last 10:42:07.311)</code>, so a burst of one warning can no longer push the useful lines out of the log.</p>
+<p>It goes to your clipboard and nowhere else. Paste it into a bug report, so a problem arrives with something in it.</p>
 <h2 id="hide-my-ip">Hide my IP</h2>
 <p><em>New in 1.76.</em> A direct connection lets the people in your session see your IP address. To keep it from them, turn on
 <strong>Settings ▸ Privacy ▸ Hide my IP</strong>. New connections then go only through a relay server, so people see the relay's
@@ -8639,7 +8639,7 @@ address instead of yours.</p>
 <p>On theprototype.app the relay is ours. A build with no relay server set up (see the TURN fields
 <a href="#choosing-a-signaling-server">below</a>) cannot connect while Hide my IP is on.</p>
 <h2 id="choosing-a-signaling-server">Choosing a signaling server</h2>
-<p>Which signaling server you use decides <em>which world you can meet people in</em> — two people must be on the same server for their invite links to connect. Set this in <strong>Settings ▸ Connection</strong>.</p>
+<p>Which signaling server you use decides <em>which world you can meet people in</em>: two people must be on the same server for their invite links to connect. Set this in <strong>Settings ▸ Connection</strong>.</p>
 <table>
 <thead>
 <tr>
@@ -8664,11 +8664,11 @@ address instead of yours.</p>
 </table>
 <p><strong>Custom server</strong> reveals these fields:</p>
 <ul>
-<li><strong>Host</strong> — your PeerJS host, no <code>https://</code> and no path (e.g. <code>peer.example.com</code>).</li>
-<li><strong>Port</strong> and <strong>Path</strong> — TLS defaults are <code>443</code> and <code>/peerjs</code>.</li>
-<li><strong>Secure (wss)</strong> — leave on unless you're testing a plain-<code>ws</code> server.</li>
-<li><strong>TURN URLs / username / credential</strong> — a TURN relay for peers behind strict NATs. Blank means STUN-only (direct connections only).</li>
-<li><strong>STUN URLs</strong> — optional extra STUN servers.</li>
+<li><strong>Host</strong>: your PeerJS host, no <code>https://</code> and no path (e.g. <code>peer.example.com</code>).</li>
+<li><strong>Port</strong> and <strong>Path</strong>: TLS defaults are <code>443</code> and <code>/peerjs</code>.</li>
+<li><strong>Secure (wss)</strong>: leave on unless you're testing a plain-<code>ws</code> server.</li>
+<li><strong>TURN URLs / username / credential</strong>: a TURN relay for peers behind strict NATs. Blank means STUN-only (direct connections only).</li>
+<li><strong>STUN URLs</strong>: optional extra STUN servers.</li>
 </ul>
 <p>Press <strong>Apply</strong> (the <strong>Apply changes</strong> row) to switch now: the app leaves any open session, reconnects to the server you chose and <strong>keeps your session id</strong>, so an invite link you already sent stays valid. A toast confirms <em>Connected to … — your session id is unchanged.</em> If the new server cannot be reached within a few seconds you are put back on the previous one and told so; the <strong>Reload</strong> link beside the button is the fallback if anything looks stuck.</p>
 <div class="admonition tip">
@@ -8680,7 +8680,7 @@ address instead of yours.</p>
 <blockquote>
 <p>It looks like you are running a local build of theprototype. Configure a peer signaling server in Settings for reliable connections — the public PeerJS cloud is not recommended for real use.</p>
 </blockquote>
-<p>It carries an <strong>Open Settings</strong> button that jumps straight to <strong>Settings ▸ Connection</strong>, and it appears only once per browser. The default public cloud keeps a fresh install working with zero configuration, but for anything real you'll want your own server — the app repository ships Terraform + a PeerJS + Caddy + coturn setup for exactly this.</p>
+<p>It carries an <strong>Open Settings</strong> button that jumps straight to <strong>Settings ▸ Connection</strong>, and it appears only once per browser. The default public cloud keeps a fresh install working with zero configuration, but for anything real you'll want your own server. The app repository ships Terraform + a PeerJS + Caddy + coturn setup for exactly this.</p>
 <h2 id="when-things-go-wrong">When things go wrong</h2>
 <table>
 <thead>
@@ -8692,7 +8692,7 @@ address instead of yours.</p>
 <tbody>
 <tr>
 <td><em>Peer is unreachable</em></td>
-<td>The ID is wrong or that person is offline — check the ID and ask them to stay open.</td>
+<td>The ID is wrong or that person is offline. Check the ID and ask them to stay open.</td>
 </tr>
 <tr>
 <td><em>Your session ID is already in use</em></td>
@@ -8700,7 +8700,7 @@ address instead of yours.</p>
 </tr>
 <tr>
 <td><em>AB12 did not answer in 90s</em></td>
-<td>Nobody approved your request in time, so it ended itself — press <strong>Try again</strong> to ask again.</td>
+<td>Nobody approved your request in time, so it ended itself. Press <strong>Try again</strong> to ask again.</td>
 </tr>
 <tr>
 <td><em>AB12 declined your connection request</em></td>
@@ -8708,7 +8708,7 @@ address instead of yours.</p>
 </tr>
 <tr>
 <td><em>AB12's session is full (16 people)</em></td>
-<td>Everyone connects to everyone, so a session has a ceiling. Someone has to leave before another person can join — <strong>Try again</strong> on the toast re-asks.</td>
+<td>Everyone connects to everyone, so a session has a ceiling. Someone has to leave before another person can join. <strong>Try again</strong> on the toast re-asks.</td>
 </tr>
 <tr>
 <td><em>Could not reach … — back on your previous peer server.</em></td>
@@ -8716,7 +8716,7 @@ address instead of yours.</p>
 </tr>
 <tr>
 <td>A <strong>red</strong> status dot, and one <em>Can't reach the peer server — still retrying.</em> entry in the notification centre</td>
-<td>The link to the signaling server has been down for about a minute; the app keeps retrying on its own and never gives up, and the dot turns green or grey again once it is back. Shorter drops — a tab switch, a moment offline — reconnect silently. Your open session keeps going meanwhile.</td>
+<td>The link to the signaling server has been down for about a minute; the app keeps retrying on its own and never gives up, and the dot turns green or grey again once it is back. Shorter drops (a tab switch, a moment offline) reconnect silently. Your open session keeps going meanwhile.</td>
 </tr>
 <tr>
 <td><em>‹host› has paused invite joins for a minute after too many failed tries.</em></td>
@@ -8765,7 +8765,7 @@ every five minutes:</p>
 </tr>
 </tbody>
 </table>
-<p>Most of the app is peer-to-peer and keeps working while a service is down — a session you are in carries on. Sign-in,
+<p>Most of the app is peer-to-peer and keeps working while a service is down: a session you are in carries on. Sign-in,
 cloud saves and the community need the service. An outage opens an issue in
 <a href="https://github.com/theprototype-app/status">github.com/theprototype-app/status</a> and closes it on recovery. The checks
 never count as visits or errors.</p>
@@ -8789,7 +8789,7 @@ never count as visits or errors.</p>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    2026-12-03
+    2026-12-09
   </span>
 
     

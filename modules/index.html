@@ -66,7 +66,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Modules", "url": "https://docs.theprototype.app/modules/", "description": "Modules plug playable content into the app — instruments, mini-games, generators, custom nodes and tools — and everything they do replicates to every connected peer.", "dateModified": "2026-11-03", "about": {"@type": "SoftwareApplication", "name": "ThePrototype", "softwareVersion": "1.65.0"}, "image": [{"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/modules/core-phone.webp", "caption": "Modules ▸ Core on a folded phone."}]}</script>
+        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Modules", "url": "https://docs.theprototype.app/modules/", "description": "Modules plug playable content into the app (instruments, mini-games, generators, custom nodes and tools) and everything they do replicates to every connected peer.", "dateModified": "2026-12-09", "about": {"@type": "SoftwareApplication", "name": "ThePrototype", "softwareVersion": "1.65.0"}, "image": [{"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/modules/core-phone.webp", "caption": "Modules ▸ Core on a folded phone."}]}</script>
 </head>
   
   
@@ -7844,15 +7844,15 @@
 
 
 <h1 id="modules">Modules</h1>
-<p>Modules plug playable content into the app — instruments, mini-games, generators, custom nodes and tools — and everything they do replicates to every connected peer.</p>
+<p>Modules plug playable content into the app (instruments, mini-games, generators, custom nodes and tools) and everything they do replicates to every connected peer.</p>
 <h2 id="the-modules-manager">The Modules manager</h2>
 <p>Open it from <strong>Menu ▸ Modules</strong>. Since 1.30 <strong>Install from file…</strong> sits in the header, the <strong>Core / User / Browse</strong> tabs
 show counts, a <strong>Filter modules</strong> field narrows whatever the tab lists (name, description, author, tags), and each module
-is one row — name, version, description, its actions, the download-as-example icon and its on/off switch.</p>
+is one row: name, version, description, its actions, the download-as-example icon and its on/off switch.</p>
 <p>Since 1.32 every row is laid out the same way at any width, a phone included: the name and description on the left, the
-controls on the <strong>right</strong> — on <strong>Core</strong>, the download icon and the switch; on <strong>User</strong>, <strong>Remove</strong> and the switch; on
-<strong>Browse</strong>, <strong>Install</strong> (or <strong>Retry</strong>). A module's own actions — Button &amp; door's <strong>+ Button</strong>, Pong's <strong>spawn / remove</strong>,
-<strong>Update</strong> — sit under its name and description. A description that is cut short ends in a chevron: tap the text to read
+controls on the <strong>right</strong>: on <strong>Core</strong>, the download icon and the switch; on <strong>User</strong>, <strong>Remove</strong> and the switch; on
+<strong>Browse</strong>, <strong>Install</strong> (or <strong>Retry</strong>). A module's own actions (Button &amp; door's <strong>+ Button</strong>, Pong's <strong>spawn / remove</strong>,
+<strong>Update</strong>) sit under its name and description. A description that is cut short ends in a chevron: tap the text to read
 all of it, tap again to fold it. The dev-URL row fits a phone's width too.</p>
 <figure>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../img/modules/core-phone.webp" data-desc-position="bottom"><img alt="Modules ▸ Core on a folded phone: each module's name, version and description on the left, its download icon and switch on the right, Button &amp; door's + Button and Pong's spawn / remove under their descriptions, and VR Sleeve Palette's description tapped open in full. 1: a module's switch. 2: Pong's own action. 3: a description tapped open." class="shot" height="896" loading="lazy" src="../img/modules/core-phone.webp" width="390"></a></p>
@@ -7869,40 +7869,40 @@ all of it, tap again to fold it. The dev-URL row fits a phone's width too.</p>
 </div>
 <ul>
 <li><strong>Core modules</strong> ship with the app (hello, button, pong, VR sleeve). Toggle each on or off: both are <strong>live</strong> (since 1.20, disabling no longer needs a reload).</li>
-<li>The dungeon generator, piano, avatar controller, VR essentials and drivable car used to ship in the app; they now live in the <strong>Browse</strong> gallery, so install them there when you want them. Everyone in a session needs the same modules for shared behaviour to match — including anyone who joins later.</li>
-<li><strong>⬇ Download as example</strong> exports a core module as a zip — the best starting point for writing your own.</li>
-<li>Peers exchange module lists when they connect and show a toast if a module is missing or a different version on the other side. The session still works, but that module's behavior may differ — treat <em>same modules everywhere</em> as part of the session contract.</li>
+<li>The dungeon generator, piano, avatar controller, VR essentials and drivable car used to ship in the app; they now live in the <strong>Browse</strong> gallery, so install them there when you want them. Everyone in a session needs the same modules for shared behaviour to match, including anyone who joins later.</li>
+<li><strong>⬇ Download as example</strong> exports a core module as a zip, the best starting point for writing your own.</li>
+<li>Peers exchange module lists when they connect and show a toast if a module is missing or a different version on the other side. The session still works, but that module's behavior may differ. Treat <em>same modules everywhere</em> as part of the session contract.</li>
 </ul>
-<p>When you open another scene, the modules the last scene brought can be unloaded or kept — see
+<p>When you open another scene, the modules the last scene brought can be unloaded or kept. See
 <a href="../saving/#opening-another-scene-and-modules">Opening another scene, and modules</a>.</p>
 <h2 id="what-modules-can-add">What modules can add</h2>
 <ul>
-<li><strong>Flow nodes</strong> — new node groups in the palette, driving per-frame effects through the Object Selector like built-in nodes.</li>
-<li><strong>Primitives</strong> — new <code>/create</code> object types, with spawn buttons on the module's manager card.</li>
-<li><strong>Click handlers</strong> — objects that react to desktop clicks and VR trigger presses (a piano key, a door button).</li>
-<li><strong>Viewport content</strong> — scene content and generated worlds, plus menu buttons and VR radial-menu entries.</li>
+<li><strong>Flow nodes</strong>: new node groups in the palette, driving per-frame effects through the Object Selector like built-in nodes.</li>
+<li><strong>Primitives</strong>: new <code>/create</code> object types, with spawn buttons on the module's manager card.</li>
+<li><strong>Click handlers</strong>: objects that react to desktop clicks and VR trigger presses (a piano key, a door button).</li>
+<li><strong>Viewport content</strong>: scene content and generated worlds, plus menu buttons and VR radial-menu entries.</li>
 </ul>
 <h2 id="installing-user-modules">Installing user modules</h2>
 <p>The manager's <strong>Install zip</strong> / <strong>Install URL</strong> buttons load third-party modules:</p>
 <ul>
-<li><strong>Zip</strong> — a package containing <code>manifest.json</code> + <code>module.js</code> (plus optional <code>assets/</code>, <code>prefabs/</code>, <code>config.json</code>). Keep zips under ~20 MB; they persist in your browser.</li>
-<li><strong>URL</strong> — a base URL serving the same layout (GitHub <code>tree</code> links are converted automatically; the host needs CORS). <strong>Update</strong> on the card re-fetches from the same URL.</li>
-<li><strong>Browse</strong> — a gallery of community modules from <a href="https://github.com/theprototype-app/modules">github.com/theprototype-app/modules</a>, installed with one click. Installed entries dim; an <strong>Update</strong> button appears when the gallery lists a newer version. The same trust model applies — gallery modules run unsandboxed.</li>
+<li><strong>Zip</strong>: a package containing <code>manifest.json</code> + <code>module.js</code> (plus optional <code>assets/</code>, <code>prefabs/</code>, <code>config.json</code>). Keep zips under ~20 MB; they persist in your browser.</li>
+<li><strong>URL</strong>: a base URL serving the same layout (GitHub <code>tree</code> links are converted automatically; the host needs CORS). <strong>Update</strong> on the card re-fetches from the same URL.</li>
+<li><strong>Browse</strong>: a gallery of community modules from <a href="https://github.com/theprototype-app/modules">github.com/theprototype-app/modules</a>, installed with one click. Installed entries dim; an <strong>Update</strong> button appears when the gallery lists a newer version. The same trust model applies: gallery modules run unsandboxed.</li>
 </ul>
 <p>Installing from Browse keeps you on Browse, so you can install several in a row. Click <strong>Install</strong> on as many modules as
-you like — each installs on its own, none cancels another, and its card shows <strong>Installing…</strong> until it finishes. If one
+you like: each installs on its own, none cancels another, and its card shows <strong>Installing…</strong> until it finishes. If one
 fails, its card says why (for example a download error) with <strong>Retry</strong>; <strong>Details</strong> shows the full message. The <strong>User</strong> tab's count grows (and pulses) to show where they went; opening it scrolls to the newest card and flashes it. Every module's buttons, its Dev URL row and Remove live on that card.</p>
-<p>User modules install, update, disable and remove <strong>live</strong> — the manager genuinely unloads everything a module registered (menus, nodes, effects, handlers, timers, listeners) without a page reload, and so does switching a core module off.</p>
+<p>User modules install, update, disable and remove <strong>live</strong>: the manager genuinely unloads everything a module registered (menus, nodes, effects, handlers, timers, listeners) without a page reload, and so does switching a core module off.</p>
 <p>An installed module older than the version the current app release shipped with is flagged: a toast names it with <strong>Update</strong>, and its card shows an <strong>Update</strong> row. See <a href="../profiler/#the-stale-module-warning">the stale-module warning</a>.</p>
 <h3 id="dev-mode-live-reload-while-you-build">Dev mode — live reload while you build</h3>
 <p>Every user-module card has a <strong>Dev URL</strong> row for module authors: point it at any
-server that serves your module folder (<code>manifest.json</code> + <code>module.js</code> — <code>npx serve</code>,
+server that serves your module folder (<code>manifest.json</code> + <code>module.js</code>, for example <code>npx serve</code>,
 a GitHub raw link, anything with CORS), then:</p>
 <ul>
-<li><strong>Reload</strong> fetches fresh code, tears the old instance down and re-registers it — no page reload.</li>
+<li><strong>Reload</strong> fetches fresh code, tears the old instance down and re-registers it, with no page reload.</li>
 <li><strong>Auto</strong> polls the URL (~2 s) and reloads whenever the served <code>module.js</code> changes.</li>
 <li>A parse or registration error keeps the <strong>previous version running</strong> (you get a toast).</li>
-<li>Connected peers toast a module <strong>version mismatch</strong> while you iterate — expected: your dev copy genuinely differs from theirs.</li>
+<li>Connected peers toast a module <strong>version mismatch</strong> while you iterate. Expected: your dev copy genuinely differs from theirs.</li>
 </ul>
 <p>Any static server with CORS will do:</p>
 <div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>my-module<span class="w">          </span><span class="c1"># the folder holding manifest.json + module.js</span>
@@ -7912,22 +7912,22 @@ npx<span class="w"> </span>serve<span class="w"> </span>-l<span class="w"> </spa
 including what survives a reload and the gotchas, is in the modules repo's
 <a href="https://github.com/theprototype-app/modules/blob/main/AUTHORING.md">AUTHORING.md</a>.</p>
 <p>Scene objects your module created stay (they are replicated user content); the module's own scene-root viewport groups are rebuilt by the fresh code.</p>
-<p>User modules must be <strong>self-contained</strong>: a single <code>module.js</code> with no <code>import</code> statements — three.js and packaged assets arrive through the API (<code>api.THREE</code>, <code>api.assetUrl(path)</code>). Custom Svelte node UIs are core-module-only; user modules get the generic parameter-driven node cards.</p>
+<p>User modules must be <strong>self-contained</strong>: a single <code>module.js</code> with no <code>import</code> statements: three.js and packaged assets arrive through the API (<code>api.THREE</code>, <code>api.assetUrl(path)</code>). Custom Svelte node UIs are core-module-only; user modules get the generic parameter-driven node cards.</p>
 <div class="admonition warning">
 <p class="admonition-title">Trust model</p>
 <p>Installing a module means running its code in your session, with your peer connections. There is no sandbox. Install only from sources you trust.
-(Code that travels inside a <strong>scene</strong> — scripts, behaviours, custom HUD elements — does run in a sandbox; see <a href="../security/">Security</a>.)</p>
+(Code that travels inside a <strong>scene</strong>, such as scripts, behaviours, custom HUD elements, does run in a sandbox; see <a href="../security/">Security</a>.)</p>
 </div>
 <h2 id="from-the-browse-gallery">From the Browse gallery</h2>
 <p>A few of the gallery's modules, in <strong>Menu ▸ Modules ▸ Browse</strong>:</p>
 <h3 id="drivable-car">Drivable Car</h3>
 <p>A demo car you spawn from its card. Click its body in <strong>Interact</strong> (<kbd>I</kbd>) to claim it, then drive with
 <kbd>W</kbd>/<kbd>S</kbd> and <kbd>A</kbd>/<kbd>D</kbd> in <strong>Play</strong> while a <a href="../physics/">simulation</a> runs. Since version
-1.3.0 it <strong>steers with its front wheels</strong> like a real car — each front wheel turns on a knuckle, about 31° each way —
+1.3.0 it <strong>steers with its front wheels</strong> like a real car: each front wheel turns on a knuckle, about 31° each way,
 instead of tank-steering by spinning one side faster. On an app older than 1.27 it keeps the old tank steering.</p>
 <h3 id="blocks">Blocks</h3>
 <p>A performance showcase, new in 1.27 (it needs app 1.27). <strong>Blocks: drop 100 blocks</strong>, a button on the module's card,
-drops a hundred blocks that tumble and pile up on the ground and on whatever is in your scene — select an object first to
+drops a hundred blocks that tumble and pile up on the ground and on whatever is in your scene. Select an object first to
 drop them on it. All 100 are drawn in <strong>one draw call</strong>. <strong>Blocks: clear</strong> removes them for everyone.</p>
 <p>Every player sees the same drop, but each computer simulates the pile itself, so the piles agree closely but not to the
 millimetre: the blocks are decoration, not game pieces.</p>
@@ -7936,7 +7936,7 @@ millimetre: the blocks are decoration, not game pieces.</p>
 automatic seams, each piece flattened, and everything packed into one 0–1 atlas with no overlaps. It is built on
 <a href="https://github.com/jpcy/xatlas">xatlas</a> compiled to WebAssembly, and the <code>.wasm</code> ships inside the module's zip, so it
 makes no network calls.</p>
-<p>It runs on the main thread — about 1–1.5 s for a 10,000-triangle mesh. For module authors calling the backend, it takes
+<p>It runs on the main thread: about 1–1.5 s for a 10,000-triangle mesh. For module authors calling the backend, it takes
 <code>margin</code> (the UV editor passes 0.02), <code>resolution</code> (the packing raster, 512 by default) and <code>padding</code> (in texels,
 overriding <code>margin</code>); see <a href="../module-sdk/#registerunwrapbackend">registerUnwrapBackend</a>.</p>
 <p>xatlas (MIT, Jonathan Young) and xatlas-wasm are credited in the module's <code>THIRD_PARTY_LICENSES.txt</code>.</p>
@@ -7950,13 +7950,13 @@ overriding <code>margin</code>); see <a href="../module-sdk/#registerunwrapbacke
 <span class="w">    </span><span class="nx">register</span><span class="p">(</span><span class="nx">api</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="cm">/* wire everything here */</span><span class="w"> </span><span class="p">}</span>
 <span class="p">};</span>
 </code></pre></div>
-<p><strong>The one rule that matters:</strong> a module runs on every peer and there is no game server, so whatever it does must end up identical on all clients — one of three ways:</p>
+<p><strong>The one rule that matters:</strong> a module runs on every peer and there is no game server, so whatever it does must end up identical on all clients, in one of three ways:</p>
 <ol>
-<li><strong>Deterministic from shared inputs</strong> — effects computed from node <code>data</code> (already replicated) and the synced clock. Prefer this.</li>
-<li><strong>Broadcast events</strong> — <code>api.send({...})</code> a small message for discrete happenings, apply it locally and in <code>api.onMessage</code>; never re-broadcast from a receiver.</li>
-<li><strong>State sync</strong> — <code>api.registerStateSync({getState, applyState})</code> hands your current state to late joiners automatically.</li>
+<li><strong>Deterministic from shared inputs</strong>: effects computed from node <code>data</code> (already replicated) and the synced clock. Prefer this.</li>
+<li><strong>Broadcast events</strong>: <code>api.send({...})</code> a small message for discrete happenings, apply it locally and in <code>api.onMessage</code>; never re-broadcast from a receiver.</li>
+<li><strong>State sync</strong>: <code>api.registerStateSync({getState, applyState})</code> hands your current state to late joiners automatically.</li>
 </ol>
-<p>Seed all randomness (send the seed, not the result) and never accumulate in effects — compute from <code>base</code> and <code>time</code>.</p>
+<p>Seed all randomness (send the seed, not the result) and never accumulate in effects. Compute from <code>base</code> and <code>time</code>.</p>
 <p>The <code>register(api)</code> surface, in brief:</p>
 <table>
 <thead>
@@ -7976,11 +7976,11 @@ overriding <code>margin</code>); see <a href="../module-sdk/#registerunwrapbacke
 </tr>
 <tr>
 <td><code>registerNodeDefs(defs)</code></td>
-<td>Ship <strong>code-editable</strong> nodes: each <code>{key, name, params, code}</code> becomes a custom node users can open in the Node Designer and tweak (your edits win over module reloads). Pairs with <a href="../object-flows/">object flows</a> — dropped into an object's flow, the node drives that object with no Object Selector</td>
+<td>Ship <strong>code-editable</strong> nodes: each <code>{key, name, params, code}</code> becomes a custom node users can open in the Node Designer and tweak (your edits win over module reloads). Pairs with <a href="../object-flows/">object flows</a>: dropped into an object's flow, the node drives that object with no Object Selector</td>
 </tr>
 <tr>
 <td><code>pointerRay()</code></td>
-<td>Where the user is <strong>pointing</strong>, as a world-space <code>THREE.Raycaster</code> — desktop mouse over the viewport or the VR pointer hand. Fresh instance per call; null before the first pointer event. The drag recipe: click to pick, follow <code>pointerRay()</code> in a frame task, click to drop</td>
+<td>Where the user is <strong>pointing</strong>, as a world-space <code>THREE.Raycaster</code>: desktop mouse over the viewport or the VR pointer hand. Fresh instance per call; null before the first pointer event. The drag recipe: click to pick, follow <code>pointerRay()</code> in a frame task, click to drop</td>
 </tr>
 <tr>
 <td><code>registerPrimitive(name, builder, opts)</code></td>
@@ -8012,11 +8012,11 @@ overriding <code>margin</code>); see <a href="../module-sdk/#registerunwrapbacke
 </tr>
 <tr>
 <td><code>fireObjectClick(uuid)</code></td>
-<td>Pulse <strong>On Click</strong> flow nodes targeting an object — lets user graphs react to your module's events (replicated)</td>
+<td>Pulse <strong>On Click</strong> flow nodes targeting an object, which lets lets user graphs react to your module's events (replicated)</td>
 </tr>
 <tr>
 <td><code>possess(uuid, opts)</code> / <code>possessModes</code></td>
-<td>Drive an object (tank controls + follow camera). <code>possessModes</code> lists this build's camera modes — feature-detect <code>'first'</code> (first-person eye camera with optional pointer-lock mouse look)</td>
+<td>Drive an object (tank controls + follow camera). <code>possessModes</code> lists this build's camera modes. Feature-detect <code>'first'</code> (first-person eye camera with optional pointer-lock mouse look)</td>
 </tr>
 <tr>
 <td><code>create(cmd, {at})</code> / <code>moveObject(uuid, to)</code></td>
@@ -8070,7 +8070,7 @@ overriding <code>margin</code>); see <a href="../module-sdk/#registerunwrapbacke
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    2026-11-03
+    2026-12-09
   </span>
 
     

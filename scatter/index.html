@@ -66,7 +66,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Scatter", "url": "https://docs.theprototype.app/scatter/", "description": "A scatter set is its settings + a seed + your hand edits. Every computer in your session builds the same instances from those, and so does every reload — a set of thousands of instances travels as…", "dateModified": "2026-11-24", "about": {"@type": "SoftwareApplication", "name": "ThePrototype", "softwareVersion": "1.71.0"}, "image": [{"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/scatter/add-scatter.webp", "caption": "Properties ▸ Scatter on a sphere."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/scatter/select-tool.webp", "caption": "The Select tool."}]}</script>
+        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Scatter", "url": "https://docs.theprototype.app/scatter/", "description": "A scatter set is its settings + a seed + your hand edits. Every computer in your session builds the same instances from those, and so does every reload: a set of thousands of instances travels as…", "dateModified": "2026-12-09", "about": {"@type": "SoftwareApplication", "name": "ThePrototype", "softwareVersion": "1.71.0"}, "image": [{"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/scatter/add-scatter.webp", "caption": "Properties ▸ Scatter on a sphere."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/scatter/select-tool.webp", "caption": "The Select tool."}]}</script>
 </head>
   
   
@@ -7796,11 +7796,11 @@
 
 
 <h1 id="scatter">Scatter</h1>
-<p><em>New in 1.43.</em> Scatter places many copies of a model — rocks, trees, grass, crates, barnacles — over a surface and
+<p><em>New in 1.43.</em> Scatter places many copies of a model (rocks, trees, grass, crates, barnacles) over a surface and
 draws them all together, so thousands cost about as much as a handful of objects. It works on a
 <a href="../terrain/#scatter">Terrain</a> and, since 1.43, on <strong>any object</strong>.</p>
 <p>A scatter set is <strong>its settings + a seed + your hand edits</strong>. Every computer in your session builds the same instances
-from those, and so does every reload — a set of thousands of instances travels as a few hundred bytes.</p>
+from those, and so does every reload: a set of thousands of instances travels as a few hundred bytes.</p>
 <h2 id="add-scatter-to-an-object">Add scatter to an object</h2>
 <p>Select any mesh or placed model ▸ <strong>Properties ▸ Scatter</strong> (right after the Water section's <em>Add bubble emitter</em> /
 <em>Add pour emitter</em>) ▸ <strong>Add scatter</strong>. 200 instances of the brush's current model fill the whole surface. The instances
@@ -7835,7 +7835,7 @@ set; <strong>Paint scatter…</strong> (or <strong>Scatter…</strong> on a terr
 </tr>
 <tr>
 <td><strong>Spacing</strong></td>
-<td>The minimum distance between two instances (0 = off) — nothing closer, nothing overlapping. When the surface is full, Count places what fits and stops.</td>
+<td>The minimum distance between two instances (0 = off). Nothing closer, nothing overlapping. When the surface is full, Count places what fits and stops.</td>
 </tr>
 <tr>
 <td><strong>Slope</strong></td>
@@ -7864,16 +7864,16 @@ density are measured before the object's scale, so moving or scaling the object 
 <h2 id="what-you-can-scatter">What you can scatter</h2>
 <ul>
 <li><strong>Primitives</strong> and <strong>Library models</strong>.</li>
-<li><strong>Pack items</strong> — a kit piece such as a Nature Kit rock, picked in the model list. Everyone fetches it from the pack
+<li><strong>Pack items</strong>: a kit piece such as a Nature Kit rock, picked in the model list. Everyone fetches it from the pack
   server, so nothing extra travels.</li>
-<li><strong>Prefabs</strong> — a prefab scatters as its <strong>look only</strong> (model and materials); its logic, physics and scripts are not
+<li><strong>Prefabs</strong>: a prefab scatters as its <strong>look only</strong> (model and materials); its logic, physics and scripts are not
   copied, and the model's row says so. <a href="#convert-both-ways">To objects</a> brings the real prefab back, logic and all.</li>
-<li><strong>Use as scatter source</strong> — right-click any object ▸ <strong>Physics &amp; effects ▸ Use as scatter source</strong>, then paint it. A kit piece you have not
+<li><strong>Use as scatter source</strong>: right-click any object ▸ <strong>Physics &amp; effects ▸ Use as scatter source</strong>, then paint it. A kit piece you have not
   edited scatters as its pack item; anything else scatters as its look.</li>
 </ul>
 <h3 id="mix-tint-and-sink">Mix, tint and sink</h3>
 <ul>
-<li><strong>Add a model to the mix</strong> turns a set into a weighted mix — three rocks at 50/30/20. Drag a model's <strong>w</strong> to change
+<li><strong>Add a model to the mix</strong> turns a set into a weighted mix, such as three rocks at 50/30/20. Drag a model's <strong>w</strong> to change
   how often it is picked; ✕ removes a model and the instances painted with it.</li>
 <li><strong>Tint</strong> varies each instance's colour a little (0 = all alike).</li>
 <li><strong>Sink</strong> pushes each instance into the ground, in metres at scale 1 (bigger instances sink deeper); a negative value
@@ -7907,7 +7907,7 @@ density are measured before the object's scale, so moving or scaling the object 
 </tr>
 <tr>
 <td><strong>Relax</strong></td>
-<td>Evens out the spacing under the brush — clumps spread, nothing leaves the brush.</td>
+<td>Evens out the spacing under the brush. Clumps spread, nothing leaves the brush.</td>
 </tr>
 <tr>
 <td><strong>Select</strong></td>
@@ -7915,7 +7915,7 @@ density are measured before the object's scale, so moving or scaling the object 
 </tr>
 </tbody>
 </table>
-<p><strong>Affects</strong> (every tool but Paint) limits a tool to one model of a mix — erase only the boxes, turn only the trees.</p>
+<p><strong>Affects</strong> (every tool but Paint) limits a tool to one model of a mix, for example erase only the boxes or turn only the trees.</p>
 <figure>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../img/scatter/select-tool.webp" data-desc-position="bottom"><img alt="The Sculpt toolbox's Select tool on a terrain painted with cones and boxes: a box drag picked seven cones, ringed in orange, with the gizmo on them and the selection commands (Move, Turn, Size, Bigger, Re-roll, Delete, To objects) in the toolbox. 1: the selection commands. 2: the picked instances." class="shot fade-r fade-t fade-b" height="700" loading="lazy" src="../img/scatter/select-tool.webp" width="688"></a></p>
 <figcaption>
@@ -7930,9 +7930,9 @@ density are measured before the object's scale, so moving or scaling the object 
 </div>
 <p><strong>Select</strong>: click an instance; <kbd>Shift</kbd>/<kbd>Ctrl</kbd>+click adds or removes; drag a box to select everything
 inside it; <kbd>Ctrl</kbd>+<kbd>A</kbd> selects every instance of the Affects model. The gizmo's <strong>Move</strong> slides the
-selection over the ground, <strong>Turn</strong> rotates it about up, <strong>Size</strong> scales it — one drag is one undo step. The toolbox adds
+selection over the ground, <strong>Turn</strong> rotates it about up, <strong>Size</strong> scales it. One drag is one undo step. The toolbox adds
 <strong>Turn left / Turn right</strong> (15°), <strong>Bigger / Smaller</strong> (10 %), <strong>Re-roll</strong> (a new random turn and size), <strong>Delete</strong> (or
-the <kbd>Delete</kbd> key — it deletes instances, never the terrain) and <strong>To objects</strong>. <kbd>Esc</kbd> drops the
+the <kbd>Delete</kbd> key; it deletes instances, never the terrain) and <strong>To objects</strong>. <kbd>Esc</kbd> drops the
 selection; a second <kbd>Esc</kbd> leaves sculpting.</p>
 <div class="admonition note">
 <p class="admonition-title">On an object</p>
@@ -7942,7 +7942,7 @@ terrain-only for now.</p>
 <h2 id="convert-both-ways">Convert both ways</h2>
 <ul>
 <li><strong>Instances → objects</strong>: <em>To objects</em> in the Select tool (the selection) or on a model's row in Properties ▸ Scatter
-  (every instance of it). Each instance becomes a real object exactly where it stood — on the ground, turned, tilted
+  (every instance of it). Each instance becomes a real object exactly where it stood: on the ground, turned, tilted
   and sized the same. A prefab's look becomes the <strong>real prefab with its logic</strong> (when that prefab is in your
   library); a pack item becomes the pack piece. More than 500 asks first. One undo turns them back into instances.</li>
 <li><strong>Copies → scatter</strong>: select several copies of one primitive or one Library model standing on a Terrain,
@@ -7950,7 +7950,7 @@ terrain-only for now.</p>
   kept) and the objects go. One undo turns them back.</li>
 </ul>
 <h2 id="distant-scatter-each-device">Distant scatter (each device)</h2>
-<p>Far scattered models fade out so each device stays inside its budget — about half of its triangle line in the
+<p>Far scattered models fade out so each device stays inside its budget, about half of its triangle line in the
 <a href="../performance/#judge-for-will-it-fit-on-a-quest">budget meter</a> (Quest 150k, phone 250k, desktop 2M). The layout
 is the same everywhere: instances within 30 m of you, and every <a href="../terrain/#scatter-collider">collider</a>, are never
 thinned, so a ball hits the same rock on a phone and on a desktop.</p>
@@ -7982,7 +7982,7 @@ Everything replicates, undoes in one step per stroke, drag or command, and saves
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    2026-11-24
+    2026-12-09
   </span>
 
     

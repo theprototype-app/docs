@@ -1,9 +1,9 @@
 # Game Setting
 
-Adds **one row to the game's Settings** — the page in the game's pause menu, on the desktop and in VR — and outputs
+Adds **one row to the game's Settings** (the page in the game's pause menu, on the desktop and in VR) and outputs
 **this player's** value. Each player's choice is saved on their own device, for this game, and never sent to anyone.
 
-**Output:** the value — true/false for a toggle, a number for a range, the picked option for a choice
+**Output:** the value: true/false for a toggle, a number for a range, the picked option for a choice
 
 ## Parameters
 
@@ -23,7 +23,7 @@ the default.
 
 Let each player choose whether claps make stars:
 
-1. Add **Game Setting** — id `clap-stars`, label *Make stars with a clap*, kind *toggle*, default on.
+1. Add **Game Setting**. Id `clap-stars`, label *Make stars with a clap*, kind *toggle*, default on.
 2. Wire it into an [On Clap](https://docs.theprototype.app/nodes/onclap.md) node's `enabled`.
 3. Test play, open the pause menu ▸ **Settings**: the row is there, and switching it off stops your claps only.
 

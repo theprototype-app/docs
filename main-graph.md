@@ -13,7 +13,7 @@ screen.
 
 ## Where it is
 
-- **Node editor** (<kbd>N</kbd>) ▸ **Flows** ▸ **Main** — the first row of the list. The breadcrumb bar at the top of
+- **Node editor** (<kbd>N</kbd>) ▸ **Flows** ▸ **Main**, the first row of the list. The breadcrumb bar at the top of
   the canvas reads **⌂ Scene** (point at it for *Scene — the Main graph*). It is the same scene-wide graph that was called *Scene* before 1.23.
 - **Settings** (the cog) on the right edge of the node editor opens the side panel; its **ⓘ Params** tab shows the selected node's
   properties.
@@ -21,20 +21,20 @@ screen.
 
 ## The Main graph
 
-Every [game](https://docs.theprototype.app/games.md) that ships rebuilt in 1.23 keeps its rules on Main — see
+Every [game](https://docs.theprototype.app/games.md) that ships rebuilt in 1.23 keeps its rules on Main. See
 [Game rules on the Main graph](https://docs.theprototype.app/game-rules.md).
 
 When you open an **older** scene, the app adds what used to be hidden to Main, in one column on the left:
 
-- a **Code link** node for each module the scene needs — double-click it to read the module's source;
+- a **Code link** node for each module the scene needs (double-click it to read the module's source);
 - an **Object flow** link for each object that has a graph of its own.
 
 Nothing about how the scene runs changes. A scene that already has these links is left alone.
 
 ## Properties panel
 
-Select any node and open the **ⓘ Params** tab. Every node lists its properties there — ranges, numbers, toggles, colours
-and choices — including:
+Select any node and open the **ⓘ Params** tab. Every node lists its properties there: ranges, numbers, toggles, colours
+and choices, including:
 
 - a [Script](https://docs.theprototype.app/nodes/script.md) node's **input values**: the value an input uses while nothing is wired into it;
 - a [Behaviour](https://docs.theprototype.app/behaviours.md) node's **params**: editing one rewrites that number in the code itself, as one undo step;
@@ -52,7 +52,7 @@ Double-click a node (or right-click ▸ **Open code**) to see the code behind it
 | **Script** | its code in the [code workspace](https://docs.theprototype.app/code-workspace.md) |
 | **Behaviour** | its file in the code workspace (**Open view** on the card still shows the [live node view](https://docs.theprototype.app/behaviours.md#the-live-node-view)) |
 | **Custom node** | the Node Designer |
-| **Player** (a *Character Controller*) | its code in the code workspace, with the engine source beside it, read-only — see [The Player's code](https://docs.theprototype.app/code-workspace.md#the-players-code) (1.25) |
+| **Player** (a *Character Controller*) | its code in the code workspace, with the engine source beside it, read-only. See [The Player's code](https://docs.theprototype.app/code-workspace.md#the-players-code) (1.25) |
 | a **module's node**, a **kit node**, a **Code link** | the module's own source, **read-only** |
 
 A module's files run the same for everyone, so they cannot be edited where they are. You can still read them, select
@@ -67,8 +67,8 @@ copy, which you can edit freely. The game keeps running the same code until you 
 
 ## Value wires
 
-Values flow through any chain of nodes once per frame — a Slider into a [Math](https://docs.theprototype.app/nodes/math.md) node into another node's
-parameter — the same on every player's screen. A loop of wires is cut safely instead of freezing the graph.
+Values flow through any chain of nodes once per frame: a Slider into a [Math](https://docs.theprototype.app/nodes/math.md) node into another node's
+parameter, the same on every player's screen. A loop of wires is cut safely instead of freezing the graph.
 
 Three nodes that used to read nothing when wired into a **number** input now give a value:
 
@@ -93,5 +93,5 @@ the world, read keys and spawn objects.
 - Main is the scene's graph, named; it is not a separate document. [Groups and notes](https://docs.theprototype.app/node-editor.md#groups) on it are
   only views.
 - A module's source is read-only. **Make editable copy** is for Script and Behaviour nodes bound to a module's file.
-- `api.keys()` is this device's input, and `api.spawn()` acts only on the room's host — see
+- `api.keys()` is this device's input, and `api.spawn()` acts only on the room's host. See
   [Script](https://docs.theprototype.app/nodes/script.md#the-api-object).

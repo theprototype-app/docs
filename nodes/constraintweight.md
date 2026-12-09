@@ -21,7 +21,7 @@ IK reach or a look-at in and out. *New in 1.75.*
 ## How it behaves
 
 Each peer sets the weight **locally**, and no message is sent. Every peer runs the same graph, so every peer gets the
-same weight — the approach [Set Color](https://docs.theprototype.app/nodes/setcolor.md) takes. When the node stops, the constraint goes back to the weight
+same weight: the approach [Set Color](https://docs.theprototype.app/nodes/setcolor.md) takes. When the node stops, the constraint goes back to the weight
 set in the Inspector.
 
 If the object has no constraints, or the number does not match one, the node does nothing.
@@ -40,5 +40,5 @@ Swap the Slider for a timer or a counter and a [Map Range](https://docs.theproto
 
 ## See also
 
-- [Set Constraint Target](https://docs.theprototype.app/nodes/constrainttarget.md) — point a constraint at another object
-- [Constraints and IK](https://docs.theprototype.app/constraints-and-ik.md) — the constraint kinds and the Inspector section
+- [Set Constraint Target](https://docs.theprototype.app/nodes/constrainttarget.md): point a constraint at another object
+- [Constraints and IK](https://docs.theprototype.app/constraints-and-ik.md): the constraint kinds and the Inspector section

@@ -6,7 +6,7 @@ Set up only the ones you use. Not sure which card you need? See [Use any AI](htt
 - **AI inside the app (your key)**: the AI models the app's own assistant uses (chat providers, chat
   pictures, voice typing) and the services that generate 3D models (mesh providers), with your key.
 - **AI apps that work in your scene**: the agents in your session (Coding agents), **Connect Claude**
-  for this tab, and **Connected apps** — every AI app you allowed (Claude, ChatGPT…), with **Revoke**.
+  for this tab, and **Connected apps**, every AI app you allowed (Claude, ChatGPT…), with **Revoke**.
 - **Other tools**: Blender and other desktop 3D tools.
 
 This page used to be called **Tools & connections**, and Connected apps used to be under

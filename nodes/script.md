@@ -1,10 +1,10 @@
 # Script
 
-Write a small piece of code — the escape hatch when no built-in node fits. A Script node works
+Write a small piece of code: the escape hatch when no built-in node fits. A Script node works
 two ways:
 
 - **As an effect** (the default): code that runs every frame on the connected object.
-- **With typed sockets** (since 1.20): a small function with named, typed inputs and outputs —
+- **With typed sockets** (since 1.20): a small function with named, typed inputs and outputs,
   a value other nodes can read, like a Math or Compare node you wrote yourself.
 
 **Output:** effect (wire into an [Object Selector](https://docs.theprototype.app/nodes/objectselector.md)), or the outputs you
@@ -28,16 +28,16 @@ A node with [typed sockets](#typed-sockets) has the inputs you declare instead.
 
 Your code receives:
 
-- `object` — the connected THREE object,
-- `base` — its logical resting transform `{pos, rot, scale, visible}` (restored before every frame — apply offsets *from* it),
-- `data` — this node's data, including wired a/b/c,
-- `time` — synced seconds.
+- `object`: the connected THREE object,
+- `base`: its logical resting transform `{pos, rot, scale, visible}` (restored before every frame; apply offsets *from* it),
+- `data`: this node's data, including wired a/b/c,
+- `time`: synced seconds.
 
 Errors show on the card.
 
 ## Edit code opens the code workspace
 
-Since 1.23 **Edit code** — or a double-click on the node — opens the script as a tab in the
+Since 1.23 **Edit code** (or a double-click on the node) opens the script as a tab in the
 [code workspace](https://docs.theprototype.app/code-workspace.md), the same place behaviours, script files and module code open. Type,
 then press <kbd>Ctrl</kbd>+<kbd>S</kbd> (or **Save**): code that does not parse is **not applied**, the
 banner names the line, and the node keeps running its last good version. Tick **Live** on the tab to apply
@@ -45,7 +45,7 @@ your edits as you type instead, the way the old Script panel did.
 
 From the same tab, **Save as file** keeps the code as a `.js` file in your Explorer that several nodes can
 run, and **Use file…** runs one you already have. A Script node that a module ships bound to its own file
-opens read-only, with **Make editable copy** — see [Main graph & node properties](https://docs.theprototype.app/main-graph.md#make-editable-copy).
+opens read-only, with **Make editable copy**. See [Main graph & node properties](https://docs.theprototype.app/main-graph.md#make-editable-copy).
 
 ## Practical example
 
@@ -54,7 +54,7 @@ opens read-only, with **Make editable copy** — see [Main graph & node properti
    ```js
    object.position.y = base.pos[1] + Math.sin(time * 2) * 0.5;
    ```
-3. The cube bobs — identically on every peer, because the code is a pure function of `base` and `time`.
+3. The cube bobs, identically on every peer, because the code is a pure function of `base` and `time`.
 
 !!! warning
     Keep scripts deterministic: no `Math.random()`, no accumulating (`rotation.y += …`). Compute everything from `base`, `data` and `time`, or peers will drift apart.
@@ -65,21 +65,21 @@ A script cannot freeze the app:
 
 - **A loop that never ends** is stopped after a million iterations in one run, and the card shows a *Script loop limit*
   error.
-- **A script that is slow every frame** — more than about 8 ms, for half a second in a row — is paused, with a
+- **A script that is slow every frame** (more than about 8 ms, for half a second in a row) is paused, with a
   *paused: too slow* badge on the card, so the rest of the scene keeps its frame rate. Editing its code starts it again.
 
 If a scene's scripts hang so badly that the editor never gets a frame, open it in [safe mode](https://docs.theprototype.app/node-system.md#safe-mode).
 
 ## Where your code runs
 
-*Since 1.43.1.* Scripts run in a **sandbox** — a separate JavaScript engine, not the app page — so a scene you open
+*Since 1.43.1.* Scripts run in a **sandbox** (a separate JavaScript engine, not the app page) so a scene you open
 from someone else cannot read your keys or your sign-in, or send anything off your device
 ([Security](https://docs.theprototype.app/security.md)). What that means for your code:
 
 - `object` is a **view** of the object: `uuid`, `name`, `position`, `rotation`, `scale`, `quaternion`, `visible`,
   `userData` and the `material`'s values (`color`, `opacity`, `emissive` …), with the usual helpers (`set`, `copy`,
   `add`, `multiplyScalar`, `setHSL`, `lerp` …). What you change on it is applied to the real object after the call.
-  It has no `parent`, `children` or `geometry` — reach other objects through inputs or `api.object()`.
+  It has no `parent`, `children` or `geometry`. Reach other objects through inputs or `api.object()`.
 - There is no `document`, `window`, network, storage or timers, and one call may run for at most a quarter of a
   second.
 - Changing transforms is cheap; touching `material` every frame costs more, so set colours when they change.
@@ -99,11 +99,11 @@ Press **Typed sockets…** above the code in the code workspace to declare your 
   `true`/`false`, `[x, y, z]`, a colour string; an **object** input is `{uuid, name, position}`.
   An unwired input reads as its type's zero (`null` for an object).
 - Fill the outputs by **returning** them: `return { allow: …, gap: … }`. A node with outputs is
-  a **value node** — other nodes read its sockets, and the card shows each output's live value.
+  a **value node**. Other nodes read its sockets, and the card shows each output's live value.
   It is a pure function of its inputs and `time`, so it gets no `object` to move.
 - A node with inputs but no outputs is still an effect: it drives its object as before, with
   `inputs` beside `data`.
-- An **any** output passes what you return through unchanged — text for a HUD Text's `format`
+- An **any** output passes what you return through unchanged: text for a HUD Text's `format`
   socket, for example.
 - The helpers `dist(a, b)`, `lerp` and `clamp` are there for you, and so is the [`api` object](#the-api-object).
 - An unwired input uses the value set for it in the **ⓘ Params** tab.
@@ -111,7 +111,7 @@ Press **Typed sockets…** above the code in the code workspace to declare your 
   the node to the plain effect.
 
 ```js
-// inputs: hand (vector3), piece (object), reach (number) — outputs: allow (boolean), gap (number)
+// inputs: hand (vector3), piece (object), reach (number). Outputs: allow (boolean), gap (number)
 if (!inputs.piece) return { allow: false, gap: 0 };
 const gap = dist(inputs.hand, inputs.piece.position);
 return { allow: gap <= inputs.reach, gap };
@@ -119,7 +119,7 @@ return { allow: gap <= inputs.reach, gap };
 
 ### Firing an event
 
-*Since 1.74.* Give an output the type **event** and wire it into anything that takes a trigger — a
+*Since 1.74.* Give an output the type **event** and wire it into anything that takes a trigger: a
 [Counter](https://docs.theprototype.app/nodes/counter.md), a Latch, Set Game State, a HUD screen. The event **fires each time the value your code
 returns for it turns true**:
 
@@ -130,14 +130,14 @@ return { near: inputs.gap < inputs.reach };
 
 - Return `true` (or a non-zero number) to fire, `false` to wait; leaving the output out of the return means *not now*.
 - Every peer runs the same code, so each fires the event for itself and nothing is sent; a Counter counts it once.
-- When a scene opens, or you join one, an output that is **already** true does not fire — only a change does.
+- When a scene opens, or you join one, an output that is **already** true does not fire. Only a change does.
 - Peers on an app older than 1.74 read the output as a number, so a Counter wired to it does not count there.
 
 ### Sockets follow the code
 
 Start reading `inputs.speed`, or return `{ hit: … }`, and when you save the code the node grows that
 socket (as a number; change its type in the socket list). Sockets are never removed for you, because a
-wire may hang on one — remove them yourself in the socket list. This works for scripts with typed sockets;
+wire may hang on one. Remove them yourself in the socket list. This works for scripts with typed sockets;
 a plain a/b/c script keeps its three inputs.
 
 ## The api object
@@ -164,7 +164,7 @@ A script with typed sockets also gets `api`:
   the code resets the count).
 
 ```js
-// inputs: from (vector3) — outputs: hit (boolean), gap (number)
+// inputs: from (vector3). Outputs: hit (boolean), gap (number)
 const ray = api.raycast(inputs.from, [0, -1, 0], 20);
 return { hit: !!ray, gap: ray ? ray.distance : 20 };
 ```
@@ -209,9 +209,9 @@ that cannot is **refused** with its line, before it runs:
 | `Math.random`, `crypto` randomness | wire a [Random](https://docs.theprototype.app/nodes/random.md) node into an input |
 | `Date.now`, `new Date()`, `performance.now` | read `time` (the synced clock) |
 | the page: `document`, `window`, `navigator`, `globalThis`, `fetch`, `eval`, `new Function`, `import()`… | reach the scene through your inputs |
-| storage: `localStorage`, `sessionStorage`, `indexedDB` | — this device's state is not the game's |
+| storage: `localStorage`, `sessionStorage`, `indexedDB` | this device's state is not the game's |
 | timers: `setTimeout`, `setInterval`, `requestAnimationFrame`, `queueMicrotask` | compute from `time` |
 | a loop with no way out (`while (true)` with no `break`, `return` or `throw`) | give it an exit |
 
-A plain a/b/c script is not held to the lint — it keeps running as it always did — but the code
+A plain a/b/c script is not held to the lint (it keeps running as it always did) but the code
 workspace shows the same findings as advice.

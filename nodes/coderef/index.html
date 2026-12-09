@@ -66,7 +66,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Code link", "url": "https://docs.theprototype.app/nodes/coderef/", "description": "Points at the module or kit file whose code runs part of this game — double-click (or Open code) to read it. It does nothing at runtime; it is how the Main graph shows where every rule lives.", "dateModified": "2026-11-03", "about": {"@type": "SoftwareApplication", "name": "ThePrototype", "softwareVersion": "1.65.0"}, "image": [{"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/nodes-coderef/coderef.webp", "caption": "A Code link card titled Mini Golf engine pointing at minigolf/module.js."}]}</script>
+        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Code link", "url": "https://docs.theprototype.app/nodes/coderef/", "description": "Points at the module or kit file whose code runs part of this game. Double-click (or Open code) to read it. It does nothing at runtime; it is how the Main graph shows where every rule lives.", "dateModified": "2026-12-09", "about": {"@type": "SoftwareApplication", "name": "ThePrototype", "softwareVersion": "1.65.0"}, "image": [{"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/nodes-coderef/coderef.webp", "caption": "A Code link card titled Mini Golf engine pointing at minigolf/module.js."}]}</script>
 </head>
   
   
@@ -7734,23 +7734,23 @@
 
 
 <h1 id="code-link">Code link</h1>
-<p>Points at the module or kit file whose code runs part of this game — double-click (or <strong>Open code</strong>) to read it. It does
+<p>Points at the module or kit file whose code runs part of this game. Double-click (or <strong>Open code</strong>) to read it. It does
 nothing at runtime; it is how the <a href="../../main-graph/">Main graph</a> shows where every rule lives.</p>
-<p><strong>Output:</strong> none — it has no sockets, no value and no effect</p>
+<p><strong>Output:</strong> none. It has no sockets, no value and no effect</p>
 <h2 id="where-you-meet-it">Where you meet it</h2>
-<p>On a game's <strong>Main</strong> graph. Some of a game's logic lives in code rather than in nodes — a module's engine, a game-kit
-piece — and a Code link is the signpost to it, so nothing that runs the game is hidden from the graph.</p>
+<p>On a game's <strong>Main</strong> graph. Some of a game's logic lives in code rather than in nodes (a module's engine, a game-kit
+piece), and a Code link is the signpost to it, so nothing that runs the game is hidden from the graph.</p>
 <ul>
 <li><strong>Older scenes:</strong> when you open a scene saved before the Main graph existed, the app adds one Code link per module the
   scene needs, in a column on the left of Main, titled <em>‹module› — rules in module code</em>. Nothing about how the scene
   runs changes. See <a href="../../main-graph/#the-main-graph">The Main graph</a>.</li>
-<li><strong>The shipped games</strong> use one to open their engine — see <a href="../../game-rules/">Game rules on the Main graph</a>.</li>
+<li><strong>The shipped games</strong> use one to open their engine. See <a href="../../game-rules/">Game rules on the Main graph</a>.</li>
 <li><strong>Your own:</strong> add one from the palette's <strong>Logic</strong> group to say where a rule lives.</li>
 </ul>
 <h2 id="the-card">The card</h2>
 <p>The card shows the <strong>title</strong>, then <code>module/file</code> in small type, and an <strong>Open code</strong> button. <strong>Open code</strong>, a
 double-click, or right-click ▸ <strong>Open code</strong> opens the file in the <a href="../../code-workspace/">code workspace</a>,
-<strong>read-only</strong> — a module's code runs the same for everyone, so it cannot be edited where it is (see
+<strong>read-only</strong>: a module's code runs the same for everyone, so it cannot be edited where it is (see
 <a href="../../code-workspace/#module-code">Module code</a>).</p>
 <h2 id="parameters">Parameters</h2>
 <p>Edited in the node editor's <strong>ⓘ Params</strong> tab.</p>
@@ -7813,7 +7813,7 @@ double-click, or right-click ▸ <strong>Open code</strong> opens the file in th
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    2026-11-03
+    2026-12-09
   </span>
 
     

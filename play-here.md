@@ -1,7 +1,7 @@
 # Play Here
 
 *New in 1.44.* **Play here** starts Play where your camera is: the player stands on whatever is under the camera,
-facing the way you are looking. **Stop** puts the editor camera — and your selection — back exactly where they were.
+facing the way you are looking. **Stop** puts the editor camera (and your selection) back exactly where they were.
 It is the quickest way to try one corner of a big level without walking there from the spawn.
 
 ## Where it is

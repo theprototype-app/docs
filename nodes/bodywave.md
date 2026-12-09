@@ -1,6 +1,6 @@
 # Body Wave
 
-Bends the connected object with a wave travelling along its body — a swimming fish, a snake, a flag, a tail — stronger and faster the faster it moves, curving into turns. A shader effect: physics and picking keep the rest pose.
+Bends the connected object with a wave travelling along its body (a swimming fish, a snake, a flag, a tail) stronger and faster the faster it moves, curving into turns. A shader effect: physics and picking keep the rest pose.
 
 **Output:** effect (wire into an [Object Selector](https://docs.theprototype.app/nodes/objectselector.md), or leave it in an object's own flow)
 
@@ -28,7 +28,7 @@ The bend is computed in the vertex shader over every mesh in the object (and ove
 
 ## Practical example
 
-A flag on a pole: a plane flag whose pole edge points `-x` — set `forward` -x, `side` horizontal, `reverse` on, stiffness 0, amplitude 0.15, frequency 2.
+A flag on a pole: a plane flag whose pole edge points `-x`. Set `forward` -x, `side` horizontal, `reverse` on, stiffness 0, amplitude 0.15, frequency 2.
 
 !!! note
-    The shadow keeps the rest shape, and normals are not bent — keep the amplitude modest for close-ups.
+    The shadow keeps the rest shape, and normals are not bent. Keep the amplitude modest for close-ups.

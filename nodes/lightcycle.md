@@ -1,6 +1,6 @@
 # Light Colour Cycle
 
-Walks the colour of the lights in the connected object round the colour wheel, or through a list of colours — a disco light, a warning beacon, a mood lamp.
+Walks the colour of the lights in the connected object round the colour wheel, or through a list of colours: a disco light, a warning beacon, a mood lamp.
 
 *Since 1.64.*
 

@@ -1,6 +1,6 @@
 # Set Game State
 
-Switches the shared game state — `menu`, `playing`, `paused` or `over` — when a pulse arrives.
+Switches the shared game state (`menu`, `playing`, `paused` or `over`) when a pulse arrives.
 Every player follows the same state: it is the one switch a Start, Pause or Game Over button
 writes to.
 
@@ -10,7 +10,7 @@ writes to.
 
 | Handle | Type | Meaning |
 |---|---|---|
-| trigger | event | each pulse makes the switch once — a [HUD Button](https://docs.theprototype.app/nodes/hudbutton.md), an [On Click](https://docs.theprototype.app/nodes/onclick.md), a [Delay](https://docs.theprototype.app/nodes/delay.md), [All Players](https://docs.theprototype.app/nodes/allplayers.md) |
+| trigger | event | each pulse makes the switch once: a [HUD Button](https://docs.theprototype.app/nodes/hudbutton.md), an [On Click](https://docs.theprototype.app/nodes/onclick.md), a [Delay](https://docs.theprototype.app/nodes/delay.md), [All Players](https://docs.theprototype.app/nodes/allplayers.md) |
 
 The trigger needs a **pulse**. A true/false value (a [Compare](https://docs.theprototype.app/nodes/compare.md)) wired straight in
 does nothing; put an event node such as [All Players](https://docs.theprototype.app/nodes/allplayers.md) between them.
@@ -20,7 +20,7 @@ does nothing; put an event node such as [All Players](https://docs.theprototype.
 | Parameter | Default | Options |
 |---|---|---|
 | state | playing | `menu`, `playing`, `paused`, `over` |
-| outcome | (empty) | a short word stored with the state, up to 40 characters — `won`, `lost` — meant for `over` |
+| outcome | (empty) | a short word stored with the state, up to 40 characters (`won`, `lost`), meant for `over` |
 | full reset | off | on: back to `menu` **and** the round clock to zero, whatever `state` says |
 
 ## What each state does

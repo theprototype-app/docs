@@ -1,11 +1,11 @@
 # Paths
 
-*New in 1.64.* **Add ▸ Path** puts a Path in the scene: a thin amber line through a few points. Things walk along it —
+*New in 1.64.* **Add ▸ Path** puts a Path in the scene: a thin amber line through a few points. Things walk along it:
 guards, animals, a camera, a moving platform. Every person in the session sees each walker in the same place at the
 same moment.
 
 A Path is not a [spline](https://docs.theprototype.app/splines.md): a spline is a shape (a road, a pipe, a rail), a Path is a **route with a
-timetable** — where to wait, how fast to go, where to jump, what to announce on arrival.
+timetable**: where to wait, how fast to go, where to jump, what to announce on arrival.
 
 ## Editing the points
 

@@ -1,6 +1,6 @@
 # Latch
 
-Holds a boolean until told otherwise — **set**, **reset** and **toggle** pulses make it a memory bit. Every trigger in
+Holds a boolean until told otherwise: **set**, **reset** and **toggle** pulses make it a memory bit. Every trigger in
 the graph is a short pulse; a Latch is how a pulse becomes something that *stays*: a door that stays open, a gem that
 stays collected, a light that stays on.
 
@@ -19,7 +19,7 @@ stays collected, a light that stays on.
 | Parameter | Default | Options |
 |---|---|---|
 | initial | off | what it reads before anything has set or reset it (toggles flip from this value) |
-| reset each round | off | forget every set, reset and toggle from earlier rounds — see below |
+| reset each round | off | forget every set, reset and toggle from earlier rounds. See below |
 
 ## How it decides
 
@@ -30,13 +30,13 @@ stays collected, a light that stays on.
 
 The pulses come from the shared trigger log every player already has, so all players read the same value with nothing
 extra sent. A player who **joins later** is caught up on that log: set and reset are exact for them. Toggle is the one
-part that can be off — the number of flips is copied from another player rather than worked out — until the next set
+part that can be off (the number of flips is copied from another player rather than worked out) until the next set
 or reset puts everyone back in step. Prefer **set** / **reset** in a multiplayer game when it matters.
 
 ## Reset each round
 
 With **reset each round** on, a set, reset or toggle from an earlier round counts as never having happened, so the
-Latch falls back to **initial** when a new round starts — and also while the game is on its menu or the round is over.
+Latch falls back to **initial** when a new round starts, and also while the game is on its menu or the round is over.
 That is how a collected gem comes back next round with no reset wire to draw and nothing to send.
 
 It only takes effect once the scene's game has been started at least once (see
@@ -50,11 +50,11 @@ A lamp you switch with a key:
 1. Add a **Key Press** (capture <kbd>E</kbd>) and a **Latch**; wire Key Press → Latch's **toggle**.
 2. Add a **Visibility** node; wire Latch → its **on**.
 3. Add an **Object Selector** picking the lamp; wire Visibility → Object Selector.
-4. Press Play and tap <kbd>E</kbd>: the lamp appears, tap again and it is gone — for every player.
+4. Press Play and tap <kbd>E</kbd>: the lamp appears, tap again and it is gone, for every player.
 
 ![A Key Press wired into a Latch's toggle, the Latch driving a Visibility node on the lamp's Object Selector](https://docs.theprototype.app/img/nodes-latch/latch.webp)
 *Figure: A Key Press wired into a Latch's toggle.*
 !!! tip
     For "hide it once it is picked up", wire the pickup's pulse into **reset** with **initial** on, and turn on
     **reset each round** so the pickup returns every round. A [Store Value](https://docs.theprototype.app/nodes/storevalue.md) keeps a result after the
-    round ends — a round-scoped Latch reads **initial** again the moment the round is over.
+    round ends: a round-scoped Latch reads **initial** again the moment the round is over.

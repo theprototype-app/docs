@@ -66,7 +66,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Angular Velocity", "url": "https://docs.theprototype.app/nodes/angularvelocity/", "description": "Gives the connected object a constant spin under physics — a rolling barrel, a spinning hazard, a rotating platform other objects can stand on.", "dateModified": "2026-08-01"}</script>
+        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Angular Velocity", "url": "https://docs.theprototype.app/nodes/angularvelocity/", "description": "Gives the connected object a constant spin under physics: a rolling barrel, a spinning hazard, a rotating platform other objects can stand on.", "dateModified": "2026-12-09"}</script>
 </head>
   
   
@@ -7716,7 +7716,7 @@
 
 
 <h1 id="angular-velocity">Angular Velocity</h1>
-<p>Gives the connected object a constant <strong>spin</strong> under physics — a rolling barrel, a spinning hazard, a rotating platform other objects can stand on.</p>
+<p>Gives the connected object a constant <strong>spin</strong> under physics: a rolling barrel, a spinning hazard, a rotating platform other objects can stand on.</p>
 <p><strong>Output:</strong> effect (wire into an <a href="../objectselector/">Object Selector</a>)</p>
 <h2 id="parameters">Parameters</h2>
 <table>
@@ -7743,16 +7743,16 @@
 </tr>
 </tbody>
 </table>
-<p>Edits re-apply <strong>live mid-simulation</strong> — dial the speed while it turns.</p>
+<p>Edits re-apply <strong>live mid-simulation</strong>. Dial the speed while it turns.</p>
 <h2 id="physics-vs-animation">Physics vs animation</h2>
-<p>This is real rotation <em>inside the simulation</em>, so other objects feel it: a box resting on a spinning platform is carried around, and a rolling barrel bowls things over. The <a href="../spin/">Spin</a> animation node looks similar but only moves the object's transform — things resting on it are not pushed.</p>
+<p>This is real rotation <em>inside the simulation</em>, so other objects feel it: a box resting on a spinning platform is carried around, and a rolling barrel bowls things over. The <a href="../spin/">Spin</a> animation node looks similar but only moves the object's transform. Things resting on it are not pushed.</p>
 <p>Wiring Angular Velocity alone implies a dynamic body of mass 1; add a <a href="../mass/">Mass</a> node to set a real weight.</p>
 <h2 id="practical-example">Practical example</h2>
 <p>A rolling hazard:</p>
 <ol>
 <li>Add a cylinder, lay it on its side, and place a few cubes in front of it.</li>
 <li>In its flow: <strong>Angular Velocity</strong> (axis <em>z</em>, speed 6) → <strong>Object Selector</strong> picking the cylinder.</li>
-<li>Press <kbd>P</kbd> — it rolls off and scatters the cubes for every peer.</li>
+<li>Press <kbd>P</kbd>. It rolls off and scatters the cubes for every peer.</li>
 </ol>
 
 
@@ -7774,7 +7774,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    2026-08-01
+    2026-12-09
   </span>
 
     

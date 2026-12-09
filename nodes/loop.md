@@ -1,6 +1,6 @@
 # Loop
 
-Sweeps a number from one value to another over time, repeating — a ready-made animation ramp.
+Sweeps a number from one value to another over time, repeating: a ready-made animation ramp.
 
 **Output:** number
 
@@ -28,4 +28,4 @@ A searchlight that pans back and forth:
 4. The object now swings out to radius 3 and back in a smooth cycle.
 
 !!! tip
-    Loop is like [Time](https://docs.theprototype.app/nodes/time.md) with the range built in — reach for it when you'd otherwise chain Time → Map Range.
+    Loop is like [Time](https://docs.theprototype.app/nodes/time.md) with the range built in. Reach for it when you'd otherwise chain Time → Map Range.

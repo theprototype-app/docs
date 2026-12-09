@@ -66,7 +66,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "HUD List", "url": "https://docs.theprototype.app/nodes/hudlist/", "description": "Names a HUD List element and sets its title and how many rows it shows — an inventory, objectives, the players. The rows themselves are written into the list by a HUD Rows node, a Leaderboard, a…", "dateModified": "2026-11-03", "about": {"@type": "SoftwareApplication", "name": "ThePrototype", "softwareVersion": "1.71.0"}, "image": [{"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/nodes-hudlist/hudlist.webp", "caption": "A Leaderboard and a HUD List side by side, with no wire between them."}]}</script>
+        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "HUD List", "url": "https://docs.theprototype.app/nodes/hudlist/", "description": "Names a HUD List element and sets its title and how many rows it shows: an inventory, objectives, the players. The rows themselves are written into the list by a HUD Rows node, a Leaderboard, a…", "dateModified": "2026-12-09", "about": {"@type": "SoftwareApplication", "name": "ThePrototype", "softwareVersion": "1.71.0"}, "image": [{"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/nodes-hudlist/hudlist.webp", "caption": "A Leaderboard and a HUD List side by side, with no wire between them."}]}</script>
 </head>
   
   
@@ -7752,7 +7752,7 @@
 
 
 <h1 id="hud-list">HUD List</h1>
-<p>Names a HUD List element and sets its title and how many rows it shows — an inventory, objectives, the players. The
+<p>Names a HUD List element and sets its title and how many rows it shows: an inventory, objectives, the players. The
 rows themselves are written into the list by a <a href="../hudrows/">HUD Rows</a> node, a <a href="../leaderboard/">Leaderboard</a>, a module,
 or typed on the element in the HUD editor.</p>
 <p><strong>Output:</strong> none (it writes into its element)</p>
@@ -7769,7 +7769,7 @@ or typed on the element in the HUD editor.</p>
 <tr>
 <td>trigger</td>
 <td>event</td>
-<td>on the card, but the node does not use it — the title and row count apply all the time</td>
+<td>on the card, but the node does not use it: the title and row count apply all the time</td>
 </tr>
 </tbody>
 </table>
@@ -7786,7 +7786,7 @@ or typed on the element in the HUD editor.</p>
 <tr>
 <td>element</td>
 <td>(none)</td>
-<td>the List element — see below</td>
+<td>the List element. See below</td>
 </tr>
 <tr>
 <td>title</td>
@@ -7796,12 +7796,12 @@ or typed on the element in the HUD editor.</p>
 <tr>
 <td>rows</td>
 <td>5</td>
-<td>1–20 — how many rows the list shows</td>
+<td>1–20: how many rows the list shows</td>
 </tr>
 </tbody>
 </table>
 <h2 id="where-the-rows-come-from">Where the rows come from</h2>
-<p>A list is written <strong>into</strong>, it is not a value that flows along a wire — there is no list socket. The rows on screen are,
+<p>A list is written <strong>into</strong>, it is not a value that flows along a wire. There is no list socket. The rows on screen are,
 in order of preference:</p>
 <ol>
 <li>rows pushed in by a <a href="../hudrows/">HUD Rows</a> node, a <a href="../leaderboard/">Leaderboard</a> or a module;</li>
@@ -7817,7 +7817,7 @@ editor's stage instead, and <strong>Enter id manually...</strong> takes a typed 
 <p>A titled top-three:</p>
 <ol>
 <li>In the HUD editor, add a <strong>List</strong> element.</li>
-<li>Add a <strong>Leaderboard</strong> picking the list (variable <code>score</code>) — it fills the rows, one per player.</li>
+<li>Add a <strong>Leaderboard</strong> picking the list (variable <code>score</code>). It fills the rows, one per player.</li>
 <li>Add a <strong>HUD List</strong> picking the same list, title <code>Top players</code>, rows 3.</li>
 <li>Press Play: the list shows <em>Top players</em> and the three highest scores. Nothing needs wiring between the two nodes;
    they meet at the element.</li>
@@ -7848,7 +7848,7 @@ editor's stage instead, and <strong>Enter id manually...</strong> takes a typed 
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    2026-11-03
+    2026-12-09
   </span>
 
     

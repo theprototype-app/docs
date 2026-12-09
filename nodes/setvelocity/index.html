@@ -66,7 +66,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Set Velocity", "url": "https://docs.theprototype.app/nodes/setvelocity/", "description": "Sets a physics body's speed outright — to launch it at an exact velocity, to hold it at a constant one, or to stop it dead.", "dateModified": "2026-08-19"}</script>
+        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Set Velocity", "url": "https://docs.theprototype.app/nodes/setvelocity/", "description": "Sets a physics body's speed outright, to launch it at an exact velocity, to hold it at a constant one, or to stop it dead.", "dateModified": "2026-12-09"}</script>
 </head>
   
   
@@ -7734,11 +7734,11 @@
 
 
 <h1 id="set-velocity">Set Velocity</h1>
-<p>Sets a physics body's speed outright — to launch it at an exact velocity, to hold it at a constant one, or to stop it dead.</p>
+<p>Sets a physics body's speed outright, to launch it at an exact velocity, to hold it at a constant one, or to stop it dead.</p>
 <p><strong>Inputs:</strong> <code>trigger</code> (event) · <code>linear</code> (vector3) · <code>angular</code> (vector3) · <code>target</code> (object)
 <strong>Output:</strong> effect (wire into an <a href="../objectselector/">Object Selector</a>)</p>
 <h2 id="impulse-or-set-velocity">Impulse or Set Velocity?</h2>
-<p><a href="../impulse/">Impulse</a> <em>adds</em> — a shove on top of whatever the body was already doing, so a heavy crate moves less than a light one. Set Velocity <em>replaces</em> — the body is travelling at exactly what you asked for, whatever its mass and whatever it was doing before.</p>
+<p><a href="../impulse/">Impulse</a> <em>adds</em>: a shove on top of whatever the body was already doing, so a heavy crate moves less than a light one. Set Velocity <em>replaces</em>: the body is travelling at exactly what you asked for, whatever its mass and whatever it was doing before.</p>
 <p>Use Impulse for anything that should feel physical (a kick, a jump, an explosion). Use Set Velocity when you want a number to be true: a conveyor at 2 m/s, a reset that stops everything, a projectile that always leaves at the same speed.</p>
 <h2 id="parameters">Parameters</h2>
 <table>
@@ -7757,7 +7757,7 @@
 </tr>
 </tbody>
 </table>
-<p>Speeds come from the inputs — wire a <a href="../vector3/">Vector3</a> into <code>linear</code> (m/s) and/or <code>angular</code> (rad/s). With nothing wired it uses (0, 0, 0), which is a full stop.</p>
+<p>Speeds come from the inputs. Wire a <a href="../vector3/">Vector3</a> into <code>linear</code> (m/s) and/or <code>angular</code> (rad/s). With nothing wired it uses (0, 0, 0), which is a full stop.</p>
 <div class="admonition note">
 <p class="admonition-title"><code>continuous</code> is a hold, not a force</p>
 <p>While the trigger is high the velocity is re-applied each frame, so friction and collisions still act <em>between</em> frames but never win. The body will not accelerate past the number you set, and it stops decaying the moment you let go. It needs a running simulation like everything else here.</p>
@@ -7767,7 +7767,7 @@
 <ol>
 <li><strong>Key Press</strong> (<code>code</code> = <code>KeyX</code>) → <strong>Set Velocity</strong> <code>trigger</code>, <code>mode</code> = <em>once</em>, nothing wired into <code>linear</code>.</li>
 <li><strong>Set Velocity → Object Selector</strong> ▸ your crate.</li>
-<li>Press <kbd>P</kbd>, throw the crate around, then <kbd>X</kbd> — it drops where it is.</li>
+<li>Press <kbd>P</kbd>, throw the crate around, then <kbd>X</kbd>. It drops where it is.</li>
 </ol>
 <p><strong>A conveyor.</strong></p>
 <ol>
@@ -7777,9 +7777,9 @@
 </ol>
 <h2 id="see-also">See also</h2>
 <ul>
-<li><a href="../impulse/">Impulse</a> — add force instead of replacing velocity</li>
-<li><a href="../velocity/">Velocity</a> — read a body's current speed</li>
-<li><a href="../measure/">Measure</a> — read its height, top or bottom</li>
+<li><a href="../impulse/">Impulse</a>: add force instead of replacing velocity</li>
+<li><a href="../velocity/">Velocity</a>: read a body's current speed</li>
+<li><a href="../measure/">Measure</a>: read its height, top or bottom</li>
 </ul>
 
 
@@ -7801,7 +7801,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    2026-08-19
+    2026-12-09
   </span>
 
     

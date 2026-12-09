@@ -66,7 +66,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Performance & Budgets", "url": "https://docs.theprototype.app/performance/", "description": "How big a scene can get, how to see where it stands, and what the app does on its own when a scene is more than your machine can draw.", "dateModified": "2026-12-03", "about": {"@type": "SoftwareApplication", "name": "ThePrototype", "softwareVersion": "1.71.0"}, "image": [{"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/performance/statistics-budget.webp", "caption": "Statistics ▸ Budget against the Quest limits."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/performance/configure-scene-quality.webp", "caption": "Configure Scene opens with Quality first."}]}</script>
+        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Performance & Budgets", "url": "https://docs.theprototype.app/performance/", "description": "How big a scene can get, how to see where it stands, and what the app does on its own when a scene is more than your machine can draw.", "dateModified": "2026-12-09", "about": {"@type": "SoftwareApplication", "name": "ThePrototype", "softwareVersion": "1.71.0"}, "image": [{"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/performance/statistics-budget.webp", "caption": "Statistics ▸ Budget against the Quest limits."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/performance/configure-scene-quality.webp", "caption": "Configure Scene opens with Quality first."}]}</script>
 </head>
   
   
@@ -8029,8 +8029,8 @@ scene is more than your machine can draw.</p>
 <p>Everything on this page is <strong>local</strong>. A budget is a fact about <em>your</em> graphics card and <em>your</em>
 tab: nothing here is saved with the scene, replicated to a peer or undoable, and two people on
 different hardware are allowed to disagree about all of it.</p>
-<p>To see <em>what happened</em> over time rather than where the scene stands now — which objects draw
-most, what a stall was doing, how a headset copes — record it with the
+<p>To see <em>what happened</em> over time rather than where the scene stands now (which objects draw
+most, what a stall was doing, how a headset copes), record it with the
 <a href="../profiler/">Profiler</a>.</p>
 <h2 id="the-meter">The meter</h2>
 <p>The object count in the status line carries a coloured dot:</p>
@@ -8057,14 +8057,14 @@ most, what a stall was doing, how a headset copes — record it with the
 </tbody>
 </table>
 <p>Hover it and it names what is over (<em>Scene budget: over on draw calls / frame, triangles /
-frame</em>). Click it and the <strong>Statistics</strong> window opens — the same window as the burger
+frame</em>). Click it and the <strong>Statistics</strong> window opens. It is the same window as the burger
 menu ▸ <strong>Statistics</strong>. On a folded phone, <strong>More ▸ Statistics</strong> opens it as a tab of the bottom
 dock (see <a href="../interface/#the-dock-on-a-phone">The dock on a phone</a>), and on a computer it can be
 a <a href="../interface/#any-window-in-a-sidebar">sidebar tab</a> too.</p>
 <h2 id="judge-for-will-it-fit-on-a-quest">Judge for: will it fit on a Quest?</h2>
 <p><em>New in 1.37, in the Preview pill since 1.79.</em> The meter above judges what <em>this</em> device draws right now. <strong>Judge for</strong>
-answers a different question while you build: <strong>does this scene fit the device you mean to ship to</strong> — <strong>Quest</strong>,
-<strong>Phone</strong> or <strong>PC</strong>? The numbers are the ones the <a href="#budgets-in-ci">perf gate</a> holds every Games-tab game and General-tab
+answers a different question while you build: <strong>does this scene fit the device you mean to ship to</strong> (<strong>Quest</strong>,
+<strong>Phone</strong> or <strong>PC</strong>)? The numbers are the ones the <a href="#budgets-in-ci">perf gate</a> holds every Games-tab game and General-tab
 level to (Quest: 150 draw calls, 300k triangles, 2 lights, 64 MB of textures); phone and desktop have starting values
 beside them.</p>
 <p><strong>Where it is.</strong> In the <strong>Preview pill</strong> at the top right of the 3D view (see
@@ -8102,12 +8102,12 @@ and opens Statistics ▸ Budget (hold and drag it onto the bottom bar if you wan
 with the Quest / Phone / Desktop switch at the top of the Budget section. The choice is per device and remembered.</p>
 <h3 id="statistics-budget">Statistics ▸ Budget</h3>
 <p>Click a device's part in the Preview pill (or <strong>Statistics…</strong> in its menu) and <strong>Statistics</strong> opens on its <strong>Budget</strong> section for that device: draw calls, triangles, texture memory, lights,
-shadow-casting lights and shadow draws, each against the device, and <strong>Heaviest objects</strong> — the objects taking the
+shadow-casting lights and shadow draws, each against the device, and <strong>Heaviest objects</strong>: the objects taking the
 largest share of a budget, with their triangles, calls and texture memory, and what
 <a href="../import-optimize/">optimizing them on import</a> would save (≈, by your <strong>Settings ▸ Import</strong> numbers). Click a row to
 select that object.</p>
 <p><em>Since 1.64</em> Statistics also has a <strong>Baked light</strong> line: the lightmap atlas size, its memory and how many objects are
-baked out of those shown (for example <em>256 px · &lt; 0.1 MB · 3 baked / 3 shown</em>), or <em>none</em> for an unbaked scene — a bake
+baked out of those shown (for example <em>256 px · &lt; 0.1 MB · 3 baked / 3 shown</em>), or <em>none</em> for an unbaked scene. A bake
 leaves draw calls and triangles as they were and only adds texture memory. See <a href="../baked-light/">Baked light</a>.</p>
 <figure>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../img/performance/statistics-budget.webp" data-desc-position="bottom"><img alt="Statistics ▸ Budget on Quest for six knots and four point lights: draw calls, triangles, texture memory, lights in red, shadow-casting lights and shadow draws against the budget, then the heaviest objects. 1: the share of the tightest budget." class="shot fade-b" height="460" loading="lazy" src="../img/performance/statistics-budget.webp" width="380"></a></p>
@@ -8121,7 +8121,7 @@ leaves draw calls and triangles as they were and only adds texture memory. See <
 </ol>
 </div>
 <p><strong>What is counted.</strong> The scene's <em>content</em> as that device would draw it: every visible object, the environment (sky,
-sun, ground) and module content — not the editor's grid, gizmos or helpers — at full detail (the closest view), so the
+sun, ground) and module content (not the editor's grid, gizmos or helpers) at full detail (the closest view), so the
 reading does not change as you orbit. Kit pieces that instance count one call. Texture memory is counted the way the
 perf gate counts it (uncompressed, one upload per image). Shadow draws = shadow casters × shadow-casting lights (every
 mesh casts by default; switch <strong>Cast shadow</strong> off on small props). Under the section, <em>This device, this view</em> is what
@@ -8148,7 +8148,7 @@ past that, whole splat objects are hidden on the phone (in scene order), with on
 </tr>
 <tr>
 <td><strong>Triangles / frame</strong></td>
-<td>Vertex and fill cost, counted across every render call in a display frame — the shadow pass draws each mesh a second time, so the number is about twice a naive count.</td>
+<td>Vertex and fill cost, counted across every render call in a display frame. The shadow pass draws each mesh a second time, so the number is about twice a naive count.</td>
 </tr>
 <tr>
 <td><strong>Draw calls / frame</strong></td>
@@ -8160,7 +8160,7 @@ past that, whole splat objects are hidden on the phone (in scene order), with on
 </tr>
 <tr>
 <td><strong>Geometries</strong></td>
-<td>Buffers held on the card. A leak shows here first — a delete that never gave its memory back.</td>
+<td>Buffers held on the card. A leak shows here first, for example a delete that never gave its memory back.</td>
 </tr>
 <tr>
 <td><strong>Frame time p95</strong></td>
@@ -8168,7 +8168,7 @@ past that, whole splat objects are hidden on the phone (in scene order), with on
 </tr>
 <tr>
 <td><strong>Long tasks / min</strong></td>
-<td>The direct measure of "the window froze" — a task over 50 ms blocks input.</td>
+<td>The direct measure of "the window froze". A task over 50 ms blocks input.</td>
 </tr>
 </tbody>
 </table>
@@ -8180,7 +8180,7 @@ last few seconds. The refresh button re-reads everything and resets the wire cou
 <div class="admonition note">
 <p class="admonition-title">Three profiles</p>
 <p>The same scene is comfortable on a desktop and fatal on a headset, so the ceilings come in
-sets. The line at the top of the window says which you are being judged against —
+sets. The line at the top of the window says which you are being judged against:
 <strong>desktop</strong>, <strong>VR</strong> or (<em>since 1.64</em>) <strong>phone</strong>. A phone keeps the headset's limits for what a
 scene holds (draw calls, triangles, memory, lights) but its own for frames: a steady 30 fps is
 fine on a phone. While quality is already lowered to keep a heavy scene smooth, the dot beside
@@ -8202,7 +8202,7 @@ reversible.</p>
 instead of once per object, and an object list of thousands of rows draws only the rows you can
 actually see. A scene that used to take minutes to land while the tab sat frozen now arrives
 while you watch it. Since 1.35 opening or restoring a big scene on a phone no longer freezes the window in steps
-longer than about 200 ms — the object list's icons cost far less to draw.</p>
+longer than about 200 ms. The object list's icons cost far less to draw.</p>
 <h3 id="2-something-oversized-asks-before-it-lands">2. Something oversized asks before it lands</h3>
 <p>Opening a file big enough to hurt is held at the door:</p>
 <blockquote>
@@ -8214,8 +8214,8 @@ see <a href="../explorer/#when-a-model-is-too-heavy">Importing files</a>.</p>
 <p>This asks only where a <strong>person</strong> opened something. Travelling to a scene, a peer's proposal and
 an autosave restore never stop at a dialog nobody is standing at.</p>
 <h3 id="3-a-simulation-that-cannot-keep-up-stops">3. A simulation that cannot keep up stops</h3>
-<p>When a physics step takes longer than a frame lasts — over <strong>24 ms</strong>, for half a second of steps
-in a row — the simulation stops once and says so:</p>
+<p>When a physics step takes longer than a frame lasts (over <strong>24 ms</strong>, for half a second of steps
+in a row), the simulation stops once and says so:</p>
 <blockquote>
 <p><strong>Physics stopped</strong> — the simulation was too slow for this device (over 24ms a step). The
 scene is intact.</p>
@@ -8229,26 +8229,26 @@ place while the physics is stopped, instead of walking through the walls (<a hre
 and a panel explains it rather than leaving you looking at a tab that appears to have crashed.
 <strong>Nothing is lost</strong>, and autosave keeps running while the panel is open. It offers:</p>
 <ul>
-<li><strong>Save now</strong> — the scene is intact, because it lives in the page rather than on the graphics card.</li>
-<li><strong>Reduce</strong> — stop drawing the newest objects <strong>on this device</strong> until the scene fits the
+<li><strong>Save now</strong>: the scene is intact, because it lives in the page rather than on the graphics card.</li>
+<li><strong>Reduce</strong>: stop drawing the newest objects <strong>on this device</strong> until the scene fits the
   budget. Peers are unaffected and nothing is deleted; <strong>Show them again</strong> puts them back.</li>
-<li><strong>Resume</strong> — carry on. The next few frames are expected to be slow, so a grace window stops it
+<li><strong>Resume</strong>: carry on. The next few frames are expected to be slow, so a grace window stops it
   from immediately re-pausing.</li>
 </ul>
 <div class="admonition note">
 <p class="admonition-title">A lost graphics context is a different panel</p>
-<p>If the browser takes the 3D context away — a driver update, a graphics reset, a phone under
-memory pressure — you get its own panel instead, with a button to save the scene. The view
+<p>If the browser takes the 3D context away (a driver update, a graphics reset, a phone under
+memory pressure), you get its own panel instead, with a button to save the scene. The view
 restores itself when the browser hands the context back.</p>
 </div>
 <h2 id="the-quality-preset">The Quality preset</h2>
 <p><strong>Configure Scene ▸ Quality</strong> is the first section of Configure Scene (<em>This device</em>):</p>
 <ul>
-<li><strong>Preset</strong> — <strong>Auto</strong> (full quality, lowered on its own when the scene is heavy — see
+<li><strong>Preset</strong>: <strong>Auto</strong> (full quality, lowered on its own when the scene is heavy; see
   <a href="#the-quality-governor">the quality governor</a>), <strong>High</strong>, <strong>Medium</strong> (shadows off, 72 % resolution) or <strong>Low</strong>
   (shadows, ambient occlusion and the scene look off, 50 % resolution). These are the same levels a game's own
   <strong>Quality</strong> setting uses; a game's setting wins while you play it.</li>
-<li><strong>Shadow detail</strong> (Off / Low / Medium / High; called <em>Shadows</em> before 1.79) — this device's cap on shadow-map size.
+<li><strong>Shadow detail</strong> (Off / Low / Medium / High; called <em>Shadows</em> before 1.79): this device's cap on shadow-map size.
   <em>Since 1.79</em> it caps the scene's own <a href="../camera/#shadow-quality">shadow quality</a> here.</li>
 <li><strong>Shadow detail</strong>, <strong>Simplify distant models</strong> and <strong>Draw repeated kit pieces together</strong> are the same switches as
   <strong>Settings ▸ Scene ▸ Performance</strong>, which has the <strong>Quality preset</strong> row too. <em>Since 1.64</em> <strong>Reduce quality when the
@@ -8267,7 +8267,7 @@ restores itself when the browser hands the context back.</p>
 Reduce quality when the scene is heavy</strong> (on by default): when a heavy scene cannot hold 30 frames a
 second on this machine, quality comes down one step at a time, and each step is given back as
 soon as frames recover.</p>
-<p><strong>Shadows go first</strong>, then resolution, then effects — measured rather than guessed, because the
+<p><strong>Shadows go first</strong>, then resolution, then effects, measured rather than guessed, because the
 shadow pass draws every mesh a second time and so is where the cost actually is:</p>
 <p><em>Since 1.82</em>, if you turned <a href="../camera/#contact-shadows-this-device">contact shadows</a> on, they go before anything else.</p>
 <ol>
@@ -8276,7 +8276,7 @@ shadow pass draws every mesh a second time and so is where the cost actually is:
 <li>Resolution 72%</li>
 <li>Ambient occlusion off</li>
 <li>Resolution 61%</li>
-<li>Scene look lighter — volumetric fog, god rays, lens flare, TRAA and ambient occlusion go; the colour grade, tone
+<li>Scene look lighter: volumetric fog, god rays, lens flare, TRAA and ambient occlusion go; the colour grade, tone
    mapping, bloom and vignette stay <em>(new in 1.63)</em></li>
 <li>Scene look (post-processing) off</li>
 <li>Resolution 50%</li>
@@ -8286,24 +8286,24 @@ shadow pass draws every mesh a second time and so is where the cost actually is:
 <p>A look change (a <a href="../pro-look/">pro preset</a>, a new effect) does not count against the scene: the first frames after it,
 while its effects get ready, are left out of the measurement <em>(1.63)</em>.</p>
 <p>While it is acting, a <strong>Reduced quality (scene is heavy)</strong> chip sits beside the object count, and
-its tooltip names exactly which steps are in force. Click the chip to <strong>hold</strong> it there — useful
-when you would rather have steady frames than watch quality breathe in and out — and click it
+its tooltip names exactly which steps are in force. Click the chip to <strong>hold</strong> it there (useful
+when you would rather have steady frames than watch quality breathe in and out) and click it
 again to give full quality back.</p>
 <p><strong>On a phone</strong> the governor judges frames against the phone's own refresh rate (60, 90 or 120 Hz), and never lowers
-quality on a scene that is trivially light — a menu, an empty room.</p>
+quality on a scene that is trivially light, such as a menu or an empty room.</p>
 <p><strong>A phone starts lighter.</strong> A phone or small tablet is limited by how many pixels it can fill, not by how many objects
-it draws, so with automatic quality on it starts the app at step 4 — shadows off, resolution 72 %, ambient occlusion off — and climbs back up
+it draws, so with automatic quality on it starts the app at step 4 (shadows off, resolution 72 %, ambient occlusion off) and climbs back up
 by the ordinary rule when it holds its frames. The <a href="#when-quality-is-lowered-for-you">notice</a> says what was lowered;
 its <strong>Keep full quality</strong> starts you at full detail for the rest of the visit.</p>
 <p><strong>In a headset</strong> the governor judges by the headset's own refresh rate (72, 90 or 120 Hz) instead of 30 fps. With automatic quality on, a VR
-session starts with <strong>shadows off</strong> and keeps them off for the session — the Quest budget — and never lowers the eye
+session starts with <strong>shadows off</strong> and keeps them off for the session (the Quest budget) and never lowers the eye
 resolution, which would blur every panel's text; the quality you had on the desktop comes back when you leave VR. A
 game whose Settings pin a <strong>Quality</strong> preset (Low, Medium, High) overrides all of this.</p>
 <p>Nothing the governor does changes the scene for anybody else, and nothing it does is written to
 a preference: it is a fact about this device right now.</p>
 <h3 id="when-quality-is-lowered-for-you">When quality is lowered for you</h3>
-<p>When this device lowers quality on its own to keep frames smooth — shadows, resolution, ambient occlusion, the scene
-look, particles, <a href="../water/#quality">water</a> and fluid quality — it tells you with a small toast, once per session
+<p>When this device lowers quality on its own to keep frames smooth (shadows, resolution, ambient occlusion, the scene
+look, particles, <a href="../water/#quality">water</a> and fluid quality), it tells you with a small toast, once per session
 for each thing it lowers: <em>Lowered water quality to keep it smooth · <strong>Keep full quality</strong></em>. The notice shows on any
 device, whether or not the object list is open. It never shows in Play or in a headset; a drop there is announced when
 you are back.</p>
@@ -8326,7 +8326,7 @@ background once the editor is up, instead of before it: about 120 KB less to dow
 longer, once. A phone in plain <strong>Shaded</strong> view never downloads the ambient occlusion effect at all.</p>
 <h2 id="3d-view-does-not-start">3D view does not start</h2>
 <p><em>Since 1.54.3.</em> If the page opens on <strong>"This browser can't show the 3D view"</strong> instead of the editor, the browser refused
-to give the page a <strong>WebGL 2</strong> context — the graphics interface every scene is drawn with. Nothing else can run without
+to give the page a <strong>WebGL 2</strong> context, the graphics interface every scene is drawn with. Nothing else can run without
 it, so the app stops there rather than showing a blank page. It is usually a browser setting, not your device. Try, in
 this order:</p>
 <ol>
@@ -8338,7 +8338,7 @@ this order:</p>
 </li>
 <li><strong>Update your browser</strong> and, on a computer, your <strong>graphics drivers</strong> (from your graphics card's or computer
    maker's site). Browsers switch WebGL off for some old drivers.</li>
-<li><strong>Try another browser</strong> — a current Chrome, Edge, Firefox or Safari. If it works there, the first browser's settings
+<li><strong>Try another browser</strong>: a current Chrome, Edge, Firefox or Safari. If it works there, the first browser's settings
    or an extension are the cause.</li>
 <li>Press <strong>Reload</strong> on the screen after each change.</li>
 </ol>
@@ -8348,7 +8348,7 @@ is what the app needs; <em>Disabled</em> or <em>Unavailable</em> says the browse
 <p><strong>A browser older than the app needs</strong> (<em>since 1.91</em>) shows one plain sentence naming what it needs (Chrome or Edge
 111, Firefox 114, Safari 16.4 or iOS 16.4, or newer, with WebGL 2) instead of an error page or buttons that do nothing.</p>
 <h3 id="the-3d-view-has-stopped">"The 3D view has stopped"</h3>
-<p>This card appears when the browser takes the page's graphics away while you are using it — after a graphics driver
+<p>This card appears when the browser takes the page's graphics away while you are using it: after a graphics driver
 reset, for example. Your scene is still there: press <strong>Save scene</strong>, then <strong>Reload</strong>. Often the view comes back by
 itself. Since 1.59 the card waits until the view has stayed stopped for <strong>3 seconds</strong> on a page you can see, so a phone
 that hands the graphics back a moment after you return to the browser shows nothing at all.</p>
@@ -8382,8 +8382,8 @@ the Quest budget on every pull request and before every release.</p>
 </tbody>
 </table>
 <p>The budgets live in <code>perf/budgets.json</code> and <code>node scripts/perf-games.cjs --check</code> is the gate. It
-measures <strong>counts only</strong> — draw calls, triangles, lights and texture size, taken in a
-headset-like view with the post stack, shadows and the quality governor off — because counts come
+measures <strong>counts only</strong>: draw calls, triangles, lights and texture size, taken in a
+headset-like view with the post stack, shadows and the quality governor off, because counts come
 out the same on a CI runner without a graphics card as on a desk. Frame time is deliberately <em>not</em>
 gated: no runner reproduces it. Measure milliseconds on the device, with the
 <a href="../profiler/">Profiler</a> or <a href="../profiler/#send-performance-reports">performance reports</a>.</p>
@@ -8393,7 +8393,7 @@ an owner and a note on what would fix it. Anything above its ceiling is red like
 regression. The core repo's <code>perf/README.md</code> explains how to run the check locally and add an
 entry.</p>
 <p>Alongside it, <code>scripts/scene-lint.cjs</code> checks saved scenes for what a scene can get silently
-wrong — unknown node types or environment presets, a spawn inside a wall or outside the bounds,
+wrong: unknown node types or environment presets, a spawn inside a wall or outside the bounds,
 nondeterministic scripts, pack items with behaviour or LOD issues. The template authoring
 scripts run it, and so does CI.</p>
 
@@ -8416,7 +8416,7 @@ scripts run it, and so does CI.</p>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    2026-12-03
+    2026-12-09
   </span>
 
     

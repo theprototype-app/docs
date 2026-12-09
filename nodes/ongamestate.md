@@ -1,10 +1,10 @@
 # On Game State
 
-Fires a pulse when the shared game state becomes the one you pick — the hook for "when the round
+Fires a pulse when the shared game state becomes the one you pick: the hook for "when the round
 starts" or "when the game is over". With **edge** `exit` it fires when the game *leaves* that
 state instead.
 
-**Output:** event — 1 for a short moment (0.3 s) after the change, otherwise 0
+**Output:** event: 1 for a short moment (0.3 s) after the change, otherwise 0
 
 ## Parameters
 
@@ -23,8 +23,8 @@ never sent over the network, so each player gets exactly one pulse per change.
   like a fresh start does. If something must happen only at the start of a new round, drive it
   from the Start button's own pulse instead.
 - **It is not a replay.** A player who joins mid-round receives the current state, not the
-  pulses they missed. Anything that has to be right for a late arrival — which screen shows,
-  which camera you look through — is better bound to the state itself: a HUD screen's **while**
+  pulses they missed. Anything that has to be right for a late arrival (which screen shows,
+  which camera you look through) is better bound to the state itself: a HUD screen's **while**
   setting ([HUD Editor](https://docs.theprototype.app/hud-editor.md)), a [Start camera](https://docs.theprototype.app/nodes/gamestart.md) node, or
   [Game Time](https://docs.theprototype.app/nodes/gametime.md) `playing`.
 

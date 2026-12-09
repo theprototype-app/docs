@@ -66,7 +66,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Prefabs", "url": "https://docs.theprototype.app/prefabs/", "description": "Prefabs are objects (or whole groups) you save once and reuse anywhere — your personal building blocks.", "dateModified": "2026-11-03", "about": {"@type": "SoftwareApplication", "name": "ThePrototype", "softwareVersion": "1.65.0"}, "image": [{"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/prefabs/update-toast.webp", "caption": "After editing the Lamp prefab."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/prefabs/tag-filter.webp", "caption": "The Prefabs tab filtered by the seat tag."}]}</script>
+        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Prefabs", "url": "https://docs.theprototype.app/prefabs/", "description": "Prefabs are objects (or whole groups) you save once and reuse anywhere, your personal building blocks.", "dateModified": "2026-12-09", "about": {"@type": "SoftwareApplication", "name": "ThePrototype", "softwareVersion": "1.65.0"}, "image": [{"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/prefabs/update-toast.webp", "caption": "After editing the Lamp prefab."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/prefabs/tag-filter.webp", "caption": "The Prefabs tab filtered by the seat tag."}]}</script>
 </head>
   
   
@@ -7832,7 +7832,7 @@
 
 
 <h1 id="prefabs">Prefabs</h1>
-<p>Prefabs are objects (or whole groups) you save once and reuse anywhere — your personal building blocks.</p>
+<p>Prefabs are objects (or whole groups) you save once and reuse anywhere, your personal building blocks.</p>
 <h2 id="saving-a-prefab">Saving a prefab</h2>
 <p>Right-click any object in the viewport or the object list and choose <strong>Save as…</strong>, then a format:</p>
 <table>
@@ -7845,7 +7845,7 @@
 <tbody>
 <tr>
 <td><strong>Prefab</strong></td>
-<td>the classic reusable copy in your Library — a snapshot of the object with its materials and children</td>
+<td>the classic reusable copy in your Library: a snapshot of the object with its materials and children</td>
 </tr>
 <tr>
 <td><strong>Prefab (.glb)</strong></td>
@@ -7853,7 +7853,7 @@
 </tr>
 <tr>
 <td><strong>Prefab (.tpscene)</strong></td>
-<td>a prefab that <em>is</em> a <code>.tpscene</code>: the objects plus their animation clips, object flow graphs, shader graphs and the joints between them. The scene itself — sky, look, gravity, music, HUD — stays behind</td>
+<td>a prefab that <em>is</em> a <code>.tpscene</code>: the objects plus their animation clips, object flow graphs, shader graphs and the joints between them. The scene itself (sky, look, gravity, music, HUD) stays behind</td>
 </tr>
 <tr>
 <td><strong>glTF binary (.glb)</strong></td>
@@ -7876,13 +7876,13 @@ that row to make one; it keeps its own format. Right-click a prefab for <strong>
 ordinary file, which you can then <a href="../explorer/#sharing-with-the-session">share with the session</a>; a plain <strong>Prefab</strong> cannot.</p>
 <h2 id="placing-a-prefab">Placing a prefab</h2>
 <ul>
-<li><strong>Drag</strong> a prefab from the Explorer into the viewport — it is placed at the point you drop it, on the surface under the
+<li><strong>Drag</strong> a prefab from the Explorer into the viewport. It is placed at the point you drop it, on the surface under the
   cursor.</li>
 <li>Or right-click it ▸ <strong>Add to scene</strong>.</li>
 </ul>
 <p>Every placed copy gets fresh identities, replicates to all connected peers like any created object, and is undoable.
-Since 1.26 a copy placed from your prefab library — dragged from the Explorer's Prefabs tab, <strong>Add to scene</strong>, or the VR
-prefab panel — also <strong>remembers which prefab it came from</strong>, so a later edit of the prefab can reach it (see
+Since 1.26 a copy placed from your prefab library (dragged from the Explorer's Prefabs tab, <strong>Add to scene</strong>, or the VR
+prefab panel) also <strong>remembers which prefab it came from</strong>, so a later edit of the prefab can reach it (see
 <a href="#updating-every-copy">Updating every copy</a>). A copy is still yours to change: what you change on it is kept.</p>
 <h2 id="updating-every-copy">Updating every copy</h2>
 <p>Edit a prefab either way below and the app offers to update the copies already in the scene:</p>
@@ -7902,7 +7902,7 @@ prefab panel — also <strong>remembers which prefab it came from</strong>, so a
 <tbody>
 <tr>
 <td><strong>Update N instances</strong></td>
-<td>each copy takes the new version but <strong>keeps its own changes</strong> — a colour you changed on just that copy, a moved part, a deleted part, objects you added under it</td>
+<td>each copy takes the new version but <strong>keeps its own changes</strong>: a colour you changed on just that copy, a moved part, a deleted part, objects you added under it</td>
 </tr>
 <tr>
 <td><strong>Update, reset overrides</strong></td>
@@ -7927,7 +7927,7 @@ prefab panel — also <strong>remembers which prefab it came from</strong>, so a
 </ol>
 </div>
 <p>Where each copy stands is always kept. The update is <strong>one undo step</strong> (<kbd>Ctrl</kbd>+<kbd>Z</kbd> puts every copy
-back) and everyone in the session sees it. Your peers do not need the prefab — only you do.</p>
+back) and everyone in the session sees it. Your peers do not need the prefab. Only you do.</p>
 <h3 id="the-prefab-submenu">The Prefab submenu</h3>
 <p>Right-click a placed copy ▸ <strong>Prefab: ‹name›</strong>:</p>
 <table>
@@ -7940,7 +7940,7 @@ back) and everyone in the session sees it. Your peers do not need the prefab —
 <tbody>
 <tr>
 <td><strong>Update from prefab</strong></td>
-<td>shown when the prefab has a newer version — updates this copy only, keeping its changes</td>
+<td>shown when the prefab has a newer version. Updates this copy only, keeping its changes</td>
 </tr>
 <tr>
 <td><strong>Apply changes to prefab</strong></td>
@@ -7969,19 +7969,19 @@ update brings graph changes along (a copy whose graph you edited keeps yours). I
 <h3 id="limits">Limits</h3>
 <ul>
 <li>A material counts as one change: if you recoloured a copy, an update keeps that copy's whole material.</li>
-<li>A copy placed before 1.26 is not linked — place it again to link it.</li>
+<li>A copy placed before 1.26 is not linked. Place it again to link it.</li>
 <li>If a copy was placed from a version older than the last 8 the library keeps, its own changes cannot be told apart,
   and the update keeps nothing as an override.</li>
 </ul>
 <h2 id="folders-and-tags">Folders and tags</h2>
 <p>The Explorer's <strong>Prefabs</strong> tab can be sorted into folders and tagged.</p>
 <ul>
-<li><strong>Folders</strong> — right-click empty space in the tab ▸ <strong>New folder</strong>. Right-click a prefab ▸ <strong>Move to folder</strong>, or drag
+<li><strong>Folders</strong>: right-click empty space in the tab ▸ <strong>New folder</strong>. Right-click a prefab ▸ <strong>Move to folder</strong>, or drag
   it onto a folder card. The breadcrumb shows where you are (<em>Prefabs / Folder / Sub-folder</em>). Right-click a folder card
-  ▸ <strong>Rename</strong> or <strong>Delete folder</strong> — what it held moves up a level; nothing is deleted.</li>
-<li><strong>Tags</strong> — select a prefab, type tags in its <strong>Properties</strong> (commas separate several) and press <kbd>Enter</kbd>; or
+  ▸ <strong>Rename</strong> or <strong>Delete folder</strong>. What it held moves up a level; nothing is deleted.</li>
+<li><strong>Tags</strong>: select a prefab, type tags in its <strong>Properties</strong> (commas separate several) and press <kbd>Enter</kbd>; or
   right-click it ▸ <strong>Edit tags…</strong>.</li>
-<li><strong>Filter</strong> — the tag chips under the breadcrumb filter the tab, and pressed chips combine (<em>seat</em> + <em>wood</em>). The
+<li><strong>Filter</strong>: the tag chips under the breadcrumb filter the tab, and pressed chips combine (<em>seat</em> + <em>wood</em>). The
   search box matches names and tags. Both reach into folders; <strong>Clear</strong> resets the filter.</li>
 </ul>
 <figure>
@@ -8000,16 +8000,16 @@ update brings graph changes along (a copy whose graph you edited keeps yours). I
 <h2 id="exporting-a-prefab">Exporting a prefab</h2>
 <p>Right-click a prefab ▸ <strong>Export</strong>:</p>
 <ul>
-<li><strong>The original file</strong> — only for a prefab saved as <code>.glb</code> or <code>.tpscene</code>: the exact bytes it was saved as, nothing
+<li><strong>The original file</strong>: only for a prefab saved as <code>.glb</code> or <code>.tpscene</code>: the exact bytes it was saved as, nothing
   converted.</li>
-<li><strong>GLTF</strong> — a <code>.gltf</code> model file other tools can open.</li>
-<li><strong>prefab (.json)</strong> — this prefab as a file; import it back on any machine.</li>
-<li><strong>scene (.tpscene)</strong> — a scene whose entire content is this prefab, which the app itself can open.</li>
+<li><strong>GLTF</strong>: a <code>.gltf</code> model file other tools can open.</li>
+<li><strong>prefab (.json)</strong>: this prefab as a file; import it back on any machine.</li>
+<li><strong>scene (.tpscene)</strong>: a scene whose entire content is this prefab, which the app itself can open.</li>
 </ul>
 <p>For moving whole scenes with their assets, use a <a href="../saving/">Scene bundle</a> instead.</p>
 <div class="admonition tip">
 <p class="admonition-title">Tip</p>
-<p>Save structured groups — a furnished room, a rigged button with its wall — not just single meshes. A prefab keeps the
+<p>Save structured groups (a furnished room, a rigged button with its wall), not just single meshes. A prefab keeps the
 entire hierarchy, and <strong>Prefab (.tpscene)</strong> keeps its flow graphs and joints too.</p>
 </div>
 
@@ -8032,7 +8032,7 @@ entire hierarchy, and <strong>Prefab (.tpscene)</strong> keeps its flow graphs a
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    2026-11-03
+    2026-12-09
   </span>
 
     

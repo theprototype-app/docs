@@ -66,7 +66,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Behaviour", "url": "https://docs.theprototype.app/nodes/behaviour/", "description": "Game logic written as a small JavaScript file (params, replicated state, event handlers, kit calls) — run once on the authority peer, with a live node view of its events, state and knobs.", "dateModified": "2026-11-21", "about": {"@type": "SoftwareApplication", "name": "ThePrototype", "softwareVersion": "1.71.0"}, "image": [{"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/nodes-behaviour/behaviour.webp", "caption": "A Key Press wired into a Behaviour's tap input; its taps output feeds a Compare."}]}</script>
+        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Behaviour", "url": "https://docs.theprototype.app/nodes/behaviour/", "description": "Game logic written as a small JavaScript file (params, replicated state, event handlers, kit calls). Run once on the authority peer, with a live node view of its events, state and knobs.", "dateModified": "2026-12-09", "about": {"@type": "SoftwareApplication", "name": "ThePrototype", "softwareVersion": "1.71.0"}, "image": [{"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/nodes-behaviour/behaviour.webp", "caption": "A Key Press wired into a Behaviour's tap input; its taps output feeds a Compare."}]}</script>
 </head>
   
   
@@ -7734,7 +7734,7 @@
 
 
 <h1 id="behaviour">Behaviour</h1>
-<p>Game logic written as a small JavaScript file (params, replicated state, event handlers, kit calls) — run once on the
+<p>Game logic written as a small JavaScript file (params, replicated state, event handlers, kit calls). Run once on the
 authority peer, with a live node view of its events, state and knobs.</p>
 <p>This page is a quick reference for the node. The file format, who runs it and the rules the code must follow are in the
 full guide: <a href="../../behaviours/">Behaviours</a>.</p>
@@ -7753,7 +7753,7 @@ full guide: <a href="../../behaviours/">Behaviours</a>.</p>
 <tr>
 <td><code>inputs: ['tap']</code></td>
 <td>an input <strong>▸ tap</strong> on the left</td>
-<td>event — a pulse runs the <code>tap</code> handler in <code>on</code>, on the authority</td>
+<td>event: a pulse runs the <code>tap</code> handler in <code>on</code>, on the authority</td>
 </tr>
 <tr>
 <td><code>outputs: ['taps']</code> where <code>taps</code> is a <code>state</code> field</td>
@@ -7763,7 +7763,7 @@ full guide: <a href="../../behaviours/">Behaviours</a>.</p>
 <tr>
 <td><code>outputs: ['done']</code> where <code>done</code> is not a state field</td>
 <td>an output marked <strong>ϟ</strong></td>
-<td>event — fired by <code>this.emit('done')</code></td>
+<td>event: fired by <code>this.emit('done')</code></td>
 </tr>
 </tbody>
 </table>
@@ -7772,12 +7772,12 @@ full guide: <a href="../../behaviours/">Behaviours</a>.</p>
 <h2 id="the-card">The card</h2>
 <ul>
 <li>The behaviour's <strong>name</strong> and a status dot: <strong>running</strong> (with its number of handlers), <strong>loading</strong>, <strong>off</strong> or
-  <strong>error</strong> — an error names the line, and code that could not be applied shows a warning.</li>
-<li><strong>Open view</strong> — the read-only <a href="../../behaviours/#the-live-node-view">live node view</a> of its events, handlers, state
+  <strong>error</strong>: an error names the line, and code that could not be applied shows a warning.</li>
+<li><strong>Open view</strong>: the read-only <a href="../../behaviours/#the-live-node-view">live node view</a> of its events, handlers, state
   and knobs.</li>
-<li><strong>Code</strong> (or double-click the node) — the file in the <a href="../../code-workspace/">code workspace</a>;
+<li><strong>Code</strong> (or double-click the node): the file in the <a href="../../code-workspace/">code workspace</a>;
   <kbd>Ctrl</kbd>+<kbd>S</kbd> reloads it.</li>
-<li><strong>Stop</strong> / <strong>Run</strong> — switches the behaviour off and on; its state is kept.</li>
+<li><strong>Stop</strong> / <strong>Run</strong>: switches the behaviour off and on; its state is kept.</li>
 </ul>
 <h2 id="parameters">Parameters</h2>
 <table>
@@ -7806,7 +7806,7 @@ full guide: <a href="../../behaviours/">Behaviours</a>.</p>
 </tr>
 </tbody>
 </table>
-<p>A new node starts with a working example — a countdown that loses the round when it reaches zero — to copy from.</p>
+<p>A new node starts with a working example (a countdown that loses the round when it reaches zero) to copy from.</p>
 <h2 id="practical-example">Practical example</h2>
 <p>Three taps light a lamp:</p>
 <ol>
@@ -7839,7 +7839,7 @@ full guide: <a href="../../behaviours/">Behaviours</a>.</p>
 </figure>
 <div class="admonition tip">
 <p class="admonition-title">Tip</p>
-<p>Logic that is easier to wire than to write — a pulse that should hold, a delay, a one-shot — belongs in nodes such
+<p>Logic that is easier to wire than to write (a pulse that should hold, a delay, a one-shot) belongs in nodes such
 as <a href="../latch/">Latch</a>, <a href="../delay/">Delay</a> and <a href="../once/">Once</a>. Reach for a Behaviour when the rule has loops, timers
 that call themselves, or several exceptions.</p>
 </div>
@@ -7863,7 +7863,7 @@ that call themselves, or several exceptions.</p>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    2026-11-21
+    2026-12-09
   </span>
 
     

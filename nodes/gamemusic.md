@@ -9,7 +9,7 @@ sounds, playing only while someone plays.
 
 | Handle | Type | Meaning |
 |---|---|---|
-| on | number / event | optional — music plays while this is on (unwired = always) |
+| on | number / event | optional: music plays while this is on (unwired = always) |
 
 ## Parameters
 

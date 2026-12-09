@@ -66,7 +66,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Explorer", "url": "https://docs.theprototype.app/explorer/", "description": "The Explorer is the session's file library — import files, organize them into folders, preview them, share them with the people you are connected to, and drag them straight into the scene.", "dateModified": "2026-12-03", "about": {"@type": "SoftwareApplication", "name": "ThePrototype", "softwareVersion": "1.65.0"}, "image": [{"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/explorer/file-history-tabs.jpg", "caption": "Properties and File history share the right-hand panel as tabs."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/explorer/place-box-ghost.webp", "caption": "Dragging the Duck from the starter pack."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/explorer/place-model-ghost.webp", "caption": "Once loaded, the ghost is a see-through copy of the real model."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/explorer/place-settings.webp", "caption": "Settings ▸ Scene ▸ Performance ▸ Placement preview."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/explorer/place-delete-cache.webp", "caption": "A pack item's menu."}]}</script>
+        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Explorer", "url": "https://docs.theprototype.app/explorer/", "description": "The Explorer is the session's file library: import files, organize them into folders, preview them, share them with the people you are connected to, and drag them straight into the scene.", "dateModified": "2026-12-09", "about": {"@type": "SoftwareApplication", "name": "ThePrototype", "softwareVersion": "1.65.0"}, "image": [{"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/explorer/file-history-tabs.jpg", "caption": "Properties and File history share the right-hand panel as tabs."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/explorer/place-box-ghost.webp", "caption": "Dragging the Duck from the starter pack."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/explorer/place-model-ghost.webp", "caption": "Once loaded, the ghost is a see-through copy of the real model."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/explorer/place-settings.webp", "caption": "Settings ▸ Scene ▸ Performance ▸ Placement preview."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/explorer/place-delete-cache.webp", "caption": "A pack item's menu."}]}</script>
 </head>
   
   
@@ -8270,24 +8270,24 @@
 
 
 <h1 id="explorer">Explorer</h1>
-<p>The Explorer is the session's file library — import files, organize them into folders, preview them, share them with the people you are connected to, and drag them straight into the scene.</p>
+<p>The Explorer is the session's file library: import files, organize them into folders, preview them, share them with the people you are connected to, and drag them straight into the scene.</p>
 <p>Open it from the <strong>Explorer</strong> button in the Controls bar, or with <kbd>Alt</kbd>+<kbd>E</kbd>. It lives as a tab in the bottom dock beside the Node editor, Animation and the other editors (<kbd>T</kbd> shows and hides the dock), and right-clicking its button offers <strong>Open as dock tab</strong> or <strong>Open as floating window</strong>.</p>
 <div class="admonition note">
 <p class="admonition-title">Local until shared</p>
-<p>Files you import live in your browser (IndexedDB). They stay on your device until you <strong>share</strong> them — then every peer in the session has them, in the same folders. Using an asset in the scene — placing a model, assigning a sound, dropping a texture — still pushes its bytes to everyone as before.</p>
-<p><strong>Project scenes are the exception.</strong> The project knows every scene by name, so a scene somebody else saved appears for you as a dimmed card with a blue dot even though you hold none of its bytes — open it and it downloads from whoever has it. See <a href="../projects/">Projects</a>.</p>
+<p>Files you import live in your browser (IndexedDB). They stay on your device until you <strong>share</strong> them, then every peer in the session has them, in the same folders. Using an asset in the scene (placing a model, assigning a sound, dropping a texture) still pushes its bytes to everyone as before.</p>
+<p><strong>Project scenes are the exception.</strong> The project knows every scene by name, so a scene somebody else saved appears for you as a dimmed card with a blue dot even though you hold none of its bytes. Open it and it downloads from whoever has it. See <a href="../projects/">Projects</a>.</p>
 </div>
 <h2 id="the-tree">The tree</h2>
 <p>The left pane, top to bottom:</p>
 <ul>
-<li><strong>＋ Mount project…</strong> and any mounted projects — see <a href="#mounting-a-saved-project">Mounting a saved project</a>.</li>
-<li><strong>Library</strong> — your own folders and files.</li>
-<li><strong>Prefabs</strong> — objects you saved with <em>Save as…</em> (see <a href="../prefabs/">Prefabs</a>). Drop a 3D object or a scene file on the row to make one; it keeps its own format.</li>
-<li><strong>Packs</strong> — built-in and imported asset packs (see <a href="../packs/">Packs</a>). Single-click opens the packs grid; double-click expands the pack list in the tree.</li>
-<li><strong>Scene</strong> — a read-only, derived view of the assets the <em>shared scene</em> currently uses (audio, config scripts, textures) — identical on every peer.</li>
-<li><strong>Deleted</strong> — the recycle bin, shown while it has something in it (or while you drag something over it). See <a href="#deleted">Deleted</a>.</li>
+<li><strong>＋ Mount project…</strong> and any mounted projects; see <a href="#mounting-a-saved-project">Mounting a saved project</a>.</li>
+<li><strong>Library</strong>: your own folders and files.</li>
+<li><strong>Prefabs</strong>: objects you saved with <em>Save as…</em> (see <a href="../prefabs/">Prefabs</a>). Drop a 3D object or a scene file on the row to make one; it keeps its own format.</li>
+<li><strong>Packs</strong>: built-in and imported asset packs (see <a href="../packs/">Packs</a>). Single-click opens the packs grid; double-click expands the pack list in the tree.</li>
+<li><strong>Scene</strong>: a read-only, derived view of the assets the <em>shared scene</em> currently uses (audio, config scripts, textures), identical on every peer.</li>
+<li><strong>Deleted</strong>: the recycle bin, shown while it has something in it (or while you drag something over it). See <a href="#deleted">Deleted</a>.</li>
 </ul>
-<p>Folder management behaves like a file manager: right-click for <strong>New folder</strong> / <strong>New subfolder</strong> (inline naming — <kbd>Enter</kbd> creates, <kbd>Esc</kbd> cancels; names can't contain <code>* \ /</code>), <strong>Rename</strong> inline, and <strong>Delete folder</strong> (it confirms with folder and file counts). Drag folders onto folders (or the Library root) to re-parent — moving a folder into its own subtree is refused. The tree pane has a drag-resize splitter and per-folder expand/collapse carets, all persisted.</p>
+<p>Folder management behaves like a file manager: right-click for <strong>New folder</strong> / <strong>New subfolder</strong> (inline naming: <kbd>Enter</kbd> creates, <kbd>Esc</kbd> cancels; names can't contain <code>* \ /</code>), <strong>Rename</strong> inline, and <strong>Delete folder</strong> (it confirms with folder and file counts). Drag folders onto folders (or the Library root) to re-parent. Moving a folder into its own subtree is refused. The tree pane has a drag-resize splitter and per-folder expand/collapse carets, all persisted.</p>
 <h2 id="importing-files">Importing files</h2>
 <p>Drag files from your computer anywhere onto the Explorer panel:</p>
 <table>
@@ -8330,7 +8330,7 @@
 picker. <strong>Add files…</strong> is in the right-click menu of the grid background, of a folder, of a mounted
 project and of a folder inside one, and an empty folder shows it as a button under <em>Nothing here yet</em>. The files you pick
 land where the same files dropped there would: in that folder, in a mounted project's unsaved changes until you press
-<strong>Save</strong>. The same rules apply as for a drop — the 25 MB cap, a <code>.tp</code> added as a folder,
+<strong>Save</strong>. The same rules apply as for a drop: the 25 MB cap, a <code>.tp</code> added as a folder,
 and <a href="#importing-files">the question about files you already have</a>. Where nothing can be added (the read-only Scene view,
 a session you can only view) the entry does not appear.</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../img/explorer/add-files-menu.webp" data-desc-position="bottom"><img alt="The Explorer's right-click menu with Add files… and New file opened on Script, Note, JSON and Text" src="../img/explorer/add-files-menu.webp"></a></p>
@@ -8346,7 +8346,7 @@ it in the code editor:</p>
 <tbody>
 <tr>
 <td><strong>Script (.js)</strong></td>
-<td>a behaviour with its handlers stubbed out — bind it to a <a href="../nodes/behaviour/">Behaviour node</a> to run it</td>
+<td>a behaviour with its handlers stubbed out. Bind it to a <a href="../nodes/behaviour/">Behaviour node</a> to run it</td>
 </tr>
 <tr>
 <td><strong>Note (.md)</strong></td>
@@ -8364,9 +8364,9 @@ it in the code editor:</p>
 </table>
 <p>New file is greyed out for a viewer: only editors can change files.</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../img/explorer/add-files-empty-phone.webp" data-desc-position="bottom"><img alt="An empty folder on a phone: Nothing here yet, with the Add files… button under it" src="../img/explorer/add-files-empty-phone.webp" width="390"></a></p>
-<p><strong>Importing something you already have.</strong> A file is identified by its contents, so re-importing the same bytes is not a new file. The app tells you what it already has and lets you skip it, reveal it, or — for a scene — take a real copy. The rule lives in <strong>Settings ▸ Explorer ▸ "When importing files already in your library"</strong> (Ask / Skip them / Import as copies); see <a href="../projects/#importing-something-you-already-have">Projects</a>.</p>
+<p><strong>Importing something you already have.</strong> A file is identified by its contents, so re-importing the same bytes is not a new file. The app tells you what it already has and lets you skip it, reveal it, or take a real copy for a scene. The rule lives in <strong>Settings ▸ Explorer ▸ "When importing files already in your library"</strong> (Ask / Skip them / Import as copies); see <a href="../projects/#importing-something-you-already-have">Projects</a>.</p>
 <p><strong>Big models are optimized as they come in</strong> (1.37): over 50k triangles or with a texture over 2048 px, an import gets
-an LOD chain and compressed textures, and the original stays beside it — see <a href="../import-optimize/">Importing Big Models</a>.
+an LOD chain and compressed textures, and the original stays beside it. See <a href="../import-optimize/">Importing Big Models</a>.
 A model's <strong>Properties</strong> (ⓘ) hold its own <strong>Import settings</strong> and <strong>Reimport</strong>.</p>
 <h3 id="heic-heif-photos">HEIC / HEIF photos</h3>
 <p><em>New in 1.37.</em> Photos from an iPhone or a modern Android (<code>.heic</code>, <code>.heif</code>, Canon <code>.hif</code>) import like any image: drop
@@ -8374,7 +8374,7 @@ them on the Explorer, or pick one in a texture slot (Properties ▸ Material ▸
 Shader Texture node, a HUD image).</p>
 <p>The photo is decoded <strong>once</strong>, on the device it was dropped on, into a JPEG named after it (<em>IMG_0042.HEIC</em> →
 <em>IMG_0042.jpg</em>). From then on it is an ordinary image: it has a thumbnail, opens in the preview window, textures objects,
-and peers receive the JPEG — they never need the decoder. The decoder (about 1.5 MB) downloads only the first time
+and peers receive the JPEG, so they never need the decoder. The decoder (about 1.5 MB) downloads only the first time
 someone imports a HEIC, and runs off the main thread.</p>
 <p>Limits: the longest side is capped at 8192 px; only the primary image of a burst or Live Photo is kept; a damaged file
 is refused with <em>Could not read <name>: …</name></em>. The original <code>.heic</code> is not kept in the Library.</p>
@@ -8391,7 +8391,7 @@ with a style sheet that sets too much on too many elements is refused with a mes
 read their text.</p>
 <h3 id="when-a-model-is-too-heavy">When a model is too heavy</h3>
 <p>A model is <strong>weighed before it lands</strong>. Once the file is parsed but before anything reaches the
-scene, its real cost — triangles, meshes and texture size — is measured against what the scene
+scene, its real cost (triangles, meshes and texture size) is measured against what the scene
 already holds on <em>this</em> device. Anything within budget arrives without a word. Anything heavy
 enough to hurt asks first, instead of arriving and wedging the tab:</p>
 <blockquote>
@@ -8419,22 +8419,22 @@ closed by the browser.</p>
 </tr>
 <tr>
 <td><strong>Cancel</strong></td>
-<td>Nothing is imported. The scene is byte-identical — no frame drew it, no peer was sent it, and there is no undo entry to clean up.</td>
+<td>Nothing is imported. The scene is byte-identical: no frame drew it, no peer was sent it, and there is no undo entry to clean up.</td>
 </tr>
 </tbody>
 </table>
 <p><strong>Reduce runs in the background.</strong> A card says <em>Reducing "city.glb"… you can keep working while
-it runs</em>, and the window keeps drawing throughout — that is the point of running it off the main
+it runs</em>, and the window keeps drawing throughout, which is the point of running it off the main
 thread. When it finishes you are told what was done and by how much:</p>
 <blockquote>
 <p>Reduced "city.glb": 2.4M → 380k triangles (−84%), no point moved more than 0.42% of its size;
 textures 4096px → 1024px.</p>
 </blockquote>
 <p>If the result is <em>still</em> above what the device is recommended to hold, the report says so rather
-than pretending otherwise. A reduction that fails imports nothing at all — it never quietly falls
+than pretending otherwise. A reduction that fails imports nothing at all. It never quietly falls
 back to the heavy original, because avoiding that original is what you chose.</p>
 <p><strong>Restore original model.</strong> The original file is kept for the rest of your session, so the
-object's right-click menu carries <strong>Restore original model</strong> — one undoable step that puts the
+object's right-click menu carries <strong>Restore original model</strong>, one undoable step that puts the
 full-detail version back in place, with the same name, the same position and the same identity,
 so flows, notes and joints keep pointing at it. <kbd>Ctrl</kbd>+<kbd>Z</kbd> goes back to the
 reduced one.</p>
@@ -8449,41 +8449,41 @@ reduced one.</p>
 <div class="admonition note">
 <p class="admonition-title">An animated model is never reduced</p>
 <p>A rig reaches your peers as the <strong>original file's bytes</strong>, so decimating the tree would leave
-them reparsing something that no longer matches. The dialog says so in the same breath —
+them reparsing something that no longer matches. The dialog says so in the same breath:
 <em>It is animated, so it cannot be reduced here: its rig reaches your peers as the original
-file</em> — and offers <strong>Load anyway</strong> and <strong>Cancel</strong> only.</p>
+file</em>. It offers <strong>Load anyway</strong> and <strong>Cancel</strong> only.</p>
 </div>
 <p>A model the <a href="../ai/generation/">AI assistant generates</a> goes through exactly the same gate, with
 the same three answers: a generated mesh is as heavy as any other.</p>
-<p>Oversized <strong>scenes</strong> are held at the door too, with their own ask — see
+<p>Oversized <strong>scenes</strong> are held at the door too, with their own ask; see
 <a href="../performance/#the-overload-gateway">Performance &amp; Budgets</a>.</p>
-<p><strong>Animations and materials come along.</strong> A <code>.glb</code>/<code>.gltf</code> or <code>.fbx</code> keeps its animation clips — they play in the scene and are listed per object in the Animation window — and an <code>.obj</code> picks up its sibling <code>.mtl</code> so it arrives with its materials instead of plain grey. Because no exporter can carry an animation clip, an animated model is stored as its <strong>original file</strong> when you save a scene, so it comes back animated. See <a href="../saving/">Saving &amp; Sessions</a>.</p>
+<p><strong>Animations and materials come along.</strong> A <code>.glb</code>/<code>.gltf</code> or <code>.fbx</code> keeps its animation clips (they play in the scene and are listed per object in the Animation window) and an <code>.obj</code> picks up its sibling <code>.mtl</code> so it arrives with its materials instead of plain grey. Because no exporter can carry an animation clip, an animated model is stored as its <strong>original file</strong> when you save a scene, so it comes back animated. See <a href="../saving/">Saving &amp; Sessions</a>.</p>
 <h2 id="sharing-with-the-session">Sharing with the session</h2>
-<p>Right-click a file ▸ <strong>Share with peers</strong>, or a folder ▸ <strong>Share folder</strong>, and everyone in the session gets it — in the same place in their tree. A shared folder shares whatever you drop into it later; <strong>Unshare</strong> on one file inside it takes that one back out, and the app remembers that decision over any rule. Unsharing never deletes anybody's copy.</p>
-<p>Every card carries a small dot that says whose it is: teal for a file you shared, sky blue for a peer's, a hollow ring for one that is no longer shared but still yours. A dot in the top corner means the file is shared but its bytes are not on your device yet — open it, or right-click ▸ <strong>Download from peers</strong>.</p>
+<p>Right-click a file ▸ <strong>Share with peers</strong>, or a folder ▸ <strong>Share folder</strong>, and everyone in the session gets it, in the same place in their tree. A shared folder shares whatever you drop into it later; <strong>Unshare</strong> on one file inside it takes that one back out, and the app remembers that decision over any rule. Unsharing never deletes anybody's copy.</p>
+<p>Every card carries a small dot that says whose it is: teal for a file you shared, sky blue for a peer's, a hollow ring for one that is no longer shared but still yours. A dot in the top corner means the file is shared but its bytes are not on your device yet. Open it, or right-click ▸ <strong>Download from peers</strong>.</p>
 <p>The Explorer says who shared a file, and asks before downloading file types that can run code.</p>
 <h3 id="ask-before-sharing">Ask before sharing</h3>
-<p>Add a file while you are connected and a strip appears below the Library: <em>Share "‹name›" with the session?</em> with <strong>Share</strong> and <strong>Keep local</strong>. Connecting with a library full of local files asks once for all of them (<em>Share your 12 files with the session?</em>), and there <strong>Stash mine</strong> is the third choice. Tick <strong>Apply to all my files, now and from now on</strong> to make it a rule — everything you add from now on is shared, or nothing is and you are not asked again. <strong>File settings</strong> opens the same rule in Settings.</p>
+<p>Add a file while you are connected and a strip appears below the Library: <em>Share "‹name›" with the session?</em> with <strong>Share</strong> and <strong>Keep local</strong>. Connecting with a library full of local files asks once for all of them (<em>Share your 12 files with the session?</em>), and there <strong>Stash mine</strong> is the third choice. Tick <strong>Apply to all my files, now and from now on</strong> to make it a rule: everything you add from now on is shared, or nothing is and you are not asked again. <strong>File settings</strong> opens the same rule in Settings.</p>
 <h3 id="downloads-happen-by-themselves">Downloads happen by themselves</h3>
-<p>When someone shares a file or a folder your copy is fetched straight away. Switch that off for a metered connection or a very large project with <strong>Settings ▸ Explorer ▸ Download shared files automatically</strong> — shared files still appear, greyed, and download when you open them.</p>
-<p>The pill beside the view toggle in the Explorer header is the <strong>transfer log</strong>: <em>Downloading 3 files — 40%</em>, <em>Up to date</em>, or <em>No peers</em>. Click it for the files in flight with their own progress, a <strong>Retry</strong> for anything that failed, and <strong>Show full log</strong> for the whole record with per-row <strong>Retry</strong>, <strong>Cancel</strong>, <strong>Show in Explorer</strong> and <strong>Remove from log</strong>.</p>
+<p>When someone shares a file or a folder your copy is fetched straight away. Switch that off for a metered connection or a very large project with <strong>Settings ▸ Explorer ▸ Download shared files automatically</strong>. Shared files still appear, greyed, and download when you open them.</p>
+<p>The pill beside the view toggle in the Explorer header is the <strong>transfer log</strong>: <em>Downloading 3 files, 40%</em>, <em>Up to date</em>, or <em>No peers</em>. Click it for the files in flight with their own progress, a <strong>Retry</strong> for anything that failed, and <strong>Show full log</strong> for the whole record with per-row <strong>Retry</strong>, <strong>Cancel</strong>, <strong>Show in Explorer</strong> and <strong>Remove from log</strong>.</p>
 <h2 id="deleted">Deleted</h2>
-<p>Deleting is never destruction. <strong>Delete</strong> on a local file, or <strong>Delete for everyone</strong> on a shared one, moves it — every peer's copy of it — into <strong>Deleted</strong>, which keeps the folder structure, so a deleted folder is still a folder there. Drag files or folders onto the Deleted row to delete them too.</p>
+<p>Deleting is never destruction. <strong>Delete</strong> on a local file, or <strong>Delete for everyone</strong> on a shared one, moves it (every peer's copy of it) into <strong>Deleted</strong>, which keeps the folder structure, so a deleted folder is still a folder there. Drag files or folders onto the Deleted row to delete them too.</p>
 <ul>
 <li><strong>Restore</strong> on a row puts it back where it came from, on every peer; <strong>Restore folder</strong> brings a folder back whole.</li>
 <li><strong>Drag</strong> a card out of Deleted onto a Library folder to restore it <em>there</em> instead.</li>
 <li><strong>Delete permanently</strong> on a row frees that one file on this device.</li>
-<li><strong>Empty Deleted (N)</strong> — under <strong>Disk</strong> in the Deleted view's right-click menu — reclaims the disk on <em>this</em> machine and clears the record. Peers keep their own bins. It asks first, always.</li>
+<li><strong>Empty Deleted (N)</strong>, under <strong>Disk</strong> in the Deleted view's right-click menu, reclaims the disk on <em>this</em> machine and clears the record. Peers keep their own bins. It asks first, always.</li>
 <li><strong>Clear the log (N)</strong> forgets only the records whose bytes are already gone from this device; anything still restorable stays.</li>
 </ul>
 <p>The view has its own <strong>View</strong>, <strong>Group</strong> (<em>By who deleted it</em>) and <strong>Sort</strong> options, and <strong>Show cleaned-up files</strong> lists what was already freed.</p>
 <h2 id="browsing-and-opening">Browsing and opening</h2>
-<p>The header's <strong>Thumbnails / List</strong> toggle switches views. The list has sortable columns — <strong>Name</strong>, <strong>Type</strong>, <strong>Size</strong>, <strong>Added</strong>, <strong>Owner</strong> (in Deleted: <strong>Location</strong>, <strong>Deleted by</strong>, <strong>Deleted at</strong>) — click a header to sort, drag it sideways to reorder, drag its edge to resize, and right-click the header to choose columns or <strong>Reset widths and order</strong>. Columns and sort are remembered per view.</p>
+<p>The header's <strong>Thumbnails / List</strong> toggle switches views. The list has sortable columns: <strong>Name</strong>, <strong>Type</strong>, <strong>Size</strong>, <strong>Added</strong>, <strong>Owner</strong> (in Deleted: <strong>Location</strong>, <strong>Deleted by</strong>, <strong>Deleted at</strong>). Click a header to sort, drag it sideways to reorder, drag its edge to resize, and right-click the header to choose columns or <strong>Reset widths and order</strong>. Columns and sort are remembered per view.</p>
 <ul>
 <li><strong>Single-click</strong> selects an item and shows its details in the <strong>ⓘ Properties</strong> panel.</li>
 <li><strong>Double-click</strong> opens it in a <strong>preview window</strong> (below); text files open in the <a href="../code-workspace/#text-documents">Code tab</a>, shared live with everyone who opens them (<kbd>Ctrl</kbd>+<kbd>S</kbd> saves back to the item).</li>
 <li><strong>Right-click</strong> an item for Open, Download, Share, Rename, Delete, Properties (and <em>Copy contents</em> for text files,
-  <strong>Edit image…</strong> for images, which opens the preview on <strong>Edit</strong> — see <a href="../image-editor/">The Image editor</a>).</li>
+  <strong>Edit image…</strong> for images, which opens the preview on <strong>Edit</strong>; see <a href="../image-editor/">The Image editor</a>).</li>
 <li>The search box filters the whole library by name; the breadcrumb path bar (toggleable) shows where you are.</li>
 </ul>
 <p><strong>Keyboard navigation</strong> in the grid: arrow keys move the selection, <kbd>Enter</kbd> opens, <kbd>Backspace</kbd> goes up a level, <kbd>Esc</kbd> clears the selection, <kbd>Delete</kbd> deletes the selection.</p>
@@ -8496,16 +8496,16 @@ the same three answers: a generated mesh is as heavy as any other.</p>
 <li>While you <strong>rename</strong> an item, the selected text is readable in every theme.</li>
 <li>The Explorer's toolbar <strong>scrolls sideways</strong> when it does not fit, so the project name is always reachable.</li>
 </ul>
-<p>On a phone the Explorer is a tab of the bottom dock, like Properties, Objects and the other windows — see <a href="../interface/#the-dock-on-a-phone">The dock on a phone</a>.
+<p>On a phone the Explorer is a tab of the bottom dock, like Properties, Objects and the other windows; see <a href="../interface/#the-dock-on-a-phone">The dock on a phone</a>.
 Its sidebar starts hidden so the files get the screen; open it with its edge button and it stays open next time.
-<em>New in 1.64:</em> on a folded phone the Explorer shows a header instead of side panes — <strong>Folder tree</strong>, <strong>Files</strong>,
+<em>New in 1.64:</em> on a folded phone the Explorer shows a header instead of side panes: <strong>Folder tree</strong>, <strong>Files</strong>,
 <strong>Properties</strong>, <strong>File history</strong> and <strong>Settings</strong>, one at a time; tap the view in front again to go back. See
 <a href="../interface/#on-a-phone">On a phone</a>.</p>
 <h3 id="selecting-several">Selecting several</h3>
 <ul>
 <li><kbd>Ctrl</kbd>+click adds or removes a card; <kbd>Shift</kbd>+click selects the range from the last card you clicked (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+click adds the range).</li>
 <li><kbd>Ctrl</kbd>+<kbd>A</kbd> selects everything in the folder, <kbd>Ctrl</kbd>+<kbd>I</kbd> inverts the selection. With the grid focused these keys never reach the scene behind the panel.</li>
-<li><strong>Drag on empty grid space</strong> to draw a marquee (with the mouse — on a touch screen a drag scrolls the grid, and holding a card, then moving, picks it up instead). Hold <kbd>Ctrl</kbd> to add to what is already selected.</li>
+<li><strong>Drag on empty grid space</strong> to draw a marquee (with the mouse; on a touch screen a drag scrolls the grid, and holding a card, then moving, picks it up instead). Hold <kbd>Ctrl</kbd> to add to what is already selected.</li>
 <li>Right-click a selection for the batch actions: <strong>Download N files as .zip</strong>, <strong>Export N objects as GLTF</strong>, <strong>Share</strong> / <strong>Unshare N items</strong>, Copy, Cut, Duplicate and Delete.</li>
 <li>Drag a selection onto a folder to move all of it, or into the viewport to place every object.</li>
 </ul>
@@ -8514,36 +8514,36 @@ Its sidebar starts hidden so the files get the screen; open it with its edge but
 scene has changes that are not in its latest version.</p>
 <ul>
 <li><strong>Click the project name</strong> to rename the project.</li>
-<li><strong>Click the scene name</strong> to find its file in the library. <strong>Double-click</strong> it — or right-click ▸ <strong>Rename scene…</strong> —
+<li><strong>Click the scene name</strong> to find its file in the library. <strong>Double-click</strong> it (or right-click ▸ <strong>Rename scene…</strong>)
   to rename the scene. Every version file is renamed with it, on every peer, and <a href="../nodes/travel/">Travel</a> nodes that
   point at it keep working.</li>
 <li><strong>The save button</strong> does what <kbd>Ctrl</kbd>+<kbd>S</kbd> does: it saves the open scene as a new version.</li>
 </ul>
-<p><strong>Who is in each scene.</strong> A scene card shows small avatars for the people standing in that scene — you included — and a
+<p><strong>Who is in each scene.</strong> A scene card shows small avatars for the people standing in that scene (you included) and a
 count. Its right-click menu has <strong>Join ‹name›</strong> for each of them: it travels you to that scene, where they are, even if
 you have not downloaded it yet (you leave the scene you are in). Unsaved changes are asked about first, as below.</p>
 <h3 id="opening-a-scene-over-unsaved-work">Opening a scene over unsaved work</h3>
-<p>Opening another scene — from its menu, by double-click, or with Join — replaces what is on screen. If the scene you have
+<p>Opening another scene (from its menu, by double-click, or with Join) replaces what is on screen. If the scene you have
 open has unsaved changes, or has never been saved at all, the app asks first: <em>Open "Arena"?</em> with <strong>Save and open</strong>
 (saves a version of the current scene, then opens) or <strong>Open anyway</strong>.</p>
 <h2 id="duplicate-copy-cut-and-paste">Duplicate, Copy, Cut and Paste</h2>
-<p>Right-click a file or a folder for <strong>Duplicate</strong> (<strong>Duplicate folder</strong>), <strong>Copy</strong> and <strong>Cut</strong>; right-click a folder or the grid background for <strong>Paste</strong> — the entry says what it holds (<em>Paste 2 files + 1 folder</em>). With the grid focused the keys are <kbd>Ctrl</kbd>+<kbd>D</kbd> / <kbd>C</kbd> / <kbd>X</kbd> / <kbd>V</kbd>, on one card or a whole selection (<em>Duplicate 3 items</em>).</p>
+<p>Right-click a file or a folder for <strong>Duplicate</strong> (<strong>Duplicate folder</strong>), <strong>Copy</strong> and <strong>Cut</strong>; right-click a folder or the grid background for <strong>Paste</strong>. The entry says what it holds (<em>Paste 2 files + 1 folder</em>). With the grid focused the keys are <kbd>Ctrl</kbd>+<kbd>D</kbd> / <kbd>C</kbd> / <kbd>X</kbd> / <kbd>V</kbd>, on one card or a whole selection (<em>Duplicate 3 items</em>).</p>
 <ul>
 <li>A duplicate lands beside its source as <strong>Tower copy.glb</strong>, then <em>Tower copy 2.glb</em>; pasted into another folder it keeps its name unless that collides.</li>
 <li>A <strong>cut</strong> row dims to half until you paste it, and a cut is spent by one paste; a copy can be pasted again.</li>
-<li>A copy is local until you share it — unless it lands in a shared folder, which shares it like anything else you drop there.</li>
+<li>A copy is local until you share it, unless it lands in a shared folder, which shares it like anything else you drop there.</li>
 <li><strong>Prefabs</strong> duplicate too (<em>Prefab copy</em>). <strong>Packs</strong> are read-only bundles: Duplicate is greyed out and says so.</li>
 <li><strong>Duplicate folder</strong> copies everything in it under a new folder beside it.</li>
 </ul>
-<p><strong>A scene</strong> is different: its name lives inside the file, so Duplicate on a scene opens the naming card prefilled with <em>Arena copy</em> — type a name, <kbd>Enter</kbd> — and makes a scene of its own, with its own version history. Copy and Paste (<kbd>Ctrl</kbd>+<kbd>C</kbd>, <kbd>Ctrl</kbd>+<kbd>V</kbd>) on a scene pastes it straight away as <em>Arena copy</em> — a new scene with its own name and history, not a second card for the same file. A name that is already taken is refused with a toast. To duplicate a scene, select it on its own; in a bigger selection it is skipped and the toast says so.</p>
+<p><strong>A scene</strong> is different: its name lives inside the file, so Duplicate on a scene opens the naming card prefilled with <em>Arena copy</em>. Type a name, press <kbd>Enter</kbd>, and it makes a scene of its own, with its own version history. Copy and Paste (<kbd>Ctrl</kbd>+<kbd>C</kbd>, <kbd>Ctrl</kbd>+<kbd>V</kbd>) on a scene pastes it straight away as <em>Arena copy</em>, a new scene with its own name and history, not a second card for the same file. A name that is already taken is refused with a toast. To duplicate a scene, select it on its own; in a bigger selection it is skipped and the toast says so.</p>
 <div class="admonition note">
 <p class="admonition-title">A copy costs your peers no download</p>
-<p>A shared file travels as a row with its own identity beside its content hash. When you duplicate a shared file — or a whole shared folder — peers who already hold the bytes make the copy from their own disk: ten copies, zero transfers. Deleting a copy removes only that copy; editing one gives it new bytes, which are sent once. A scene copy is the exception, because its new name makes it a new file: it transfers once.</p>
+<p>A shared file travels as a row with its own identity beside its content hash. When you duplicate a shared file (or a whole shared folder), peers who already hold the bytes make the copy from their own disk: ten copies, zero transfers. Deleting a copy removes only that copy; editing one gives it new bytes, which are sent once. A scene copy is the exception, because its new name makes it a new file: it transfers once.</p>
 </div>
 <h3 id="the-preview-window">The preview window</h3>
 <p>The preview is one window for any file: an image, a sound, a 3D model, a text file or a folder. Images open zoomable
 (<strong>−</strong> / <strong>＋</strong> / <strong>1:1</strong>, drag to pan; <em>since 1.79</em> the wheel and a pinch zoom toward the pointer or your fingers, and on
-a tablet fingers on an image zoom and pan the image — move the window by its title bar), sounds open with a player, and 3D models open on a turntable with an <strong>animation transport</strong> — play, step a frame with <kbd>,</kbd> and <kbd>.</kbd>, scrub, pick a clip — and a mesh-stats line. Text files show read only (the first 256 KB); double-click opens them in the code editor. The <strong>←</strong> / <strong>→</strong> buttons (or keys) page through the folder without closing the window, <kbd>Enter</kbd> goes into a folder, and <strong>⌐</strong> or <kbd>Backspace</kbd> goes up a level. Keys never fire while you type in a field.</p>
+a tablet fingers on an image zoom and pan the image; move the window by its title bar), sounds open with a player, and 3D models open on a turntable with an <strong>animation transport</strong>: play, step a frame with <kbd>,</kbd> and <kbd>.</kbd>, scrub, pick a clip, and a mesh-stats line. Text files show read only (the first 256 KB); double-click opens them in the code editor. The <strong>←</strong> / <strong>→</strong> buttons (or keys) page through the folder without closing the window, <kbd>Enter</kbd> goes into a folder, and <strong>⌐</strong> or <kbd>Backspace</kbd> goes up a level. Keys never fire while you type in a field.</p>
 <p><strong>View | Edit</strong> (<em>1.65</em>). On an image in your Library, <strong>Edit</strong> in the header opens the <a href="../image-editor/">Image editor</a>
 in the same window, with a filmstrip of the folder's images on the left; <strong>View</strong> goes back. Unsaved edits are never
 dropped silently: switching image, going back to View or closing asks first. The separate Image editor window is gone.</p>
@@ -8554,14 +8554,14 @@ again to stop following. You can also open it from <strong>+</strong> on the doc
 <p>The window's <strong>Settings</strong> (cog) holds two things worth knowing: <strong>Opacity</strong> fades the window so you can model against a reference picture, and <strong>Passthrough</strong> lets clicks reach the scene underneath while the header stays live to move it or switch it back. <strong>Allow multiple windows</strong> opens each file in a window of its own instead of re-pointing the one you have; then only
 the first preview window docks and follows the Explorer, and one window edits at a time.</p>
 <h2 id="item-properties-i">Item properties (ⓘ)</h2>
-<p>The ⓘ panel shows name, kind, size, folder path, added date and the content hash (copyable), plus per-kind details — image dimensions, audio duration and channels, text line count. For 3D objects it can embed a <strong>rotatable inline 3D preview</strong> with mesh stats (triangles / vertices / meshes) — enabled by the <em>3D model preview</em> toggle in the <strong>Settings</strong> (cog) tab. Double-clicking an object always opens the larger preview regardless of that toggle.</p>
+<p>The ⓘ panel shows name, kind, size, folder path, added date and the content hash (copyable), plus per-kind details: image dimensions, audio duration and channels, text line count. For 3D objects it can embed a <strong>rotatable inline 3D preview</strong> with mesh stats (triangles / vertices / meshes), enabled by the <em>3D model preview</em> toggle in the <strong>Settings</strong> (cog) tab. Double-clicking an object always opens the larger preview regardless of that toggle.</p>
 <p>The <strong>Settings</strong> (cog) tab holds local preferences: single-click opens folders, show path bar, 3D model preview, stack multiple drops on one spot, confirm before updating a prefab, hide built-in packs, and the <em>Import pack (.zip)</em> button.</p>
 <h2 id="file-history">File history</h2>
-<p><em>New in 1.64.</em> The right-hand panels — <strong>Properties</strong>, <strong>File history</strong> and <strong>Settings</strong> — are tabs behind one handle
+<p><em>New in 1.64.</em> The right-hand panels (<strong>Properties</strong>, <strong>File history</strong> and <strong>Settings</strong>) are tabs behind one handle
 on the window's edge (see <a href="../interface/#windows-with-side-panes">Windows with side panes</a>). Pick a file, then the
 <strong>File history</strong> tab:</p>
 <ul>
-<li>an <strong>image</strong> lists its saved versions — the original and the last saves, kept on this device — each with <strong>Restore</strong>;</li>
+<li>an <strong>image</strong> lists its saved versions (the original and the last saves, kept on this device), each with <strong>Restore</strong>;</li>
 <li>a <strong>scene</strong> shows its <strong>Version history</strong>.</li>
 </ul>
 <figure>
@@ -8571,7 +8571,7 @@ on the window's edge (see <a href="../interface/#windows-with-side-panes">Window
 </figcaption>
 </figure>
 <h2 id="prefabs-that-are-files">Prefabs that are files</h2>
-<p>Right-click an object in the viewport ▸ <strong>Save as…</strong> and choose the format. <strong>Prefab</strong> is the classic snapshot; <strong>Prefab (.glb)</strong> and <strong>Prefab (.tpscene)</strong> make a prefab that <em>is</em> a file — the <code>.glb</code> carries geometry, materials and baked animation, the <code>.tpscene</code> also carries animation clips, object flow graphs, shader graphs and joints — so it can be dragged into the Library, shared, and exported as the exact bytes it was saved as (<strong>Export ▸ The original file</strong>). <strong>glTF binary (.glb)</strong> and <strong>glTF (.gltf)</strong> are plain downloads. See <a href="../prefabs/">Prefabs</a>. <em>Since 1.75</em> the list ends with <strong>3D print (.stl)</strong>, <strong>3D print (.3mf)</strong> and <strong>AR (.usdz)</strong>: see <a href="../simplify-and-export/#export-for-3d-printing-and-ar">Simplify and export for print or AR</a>.</p>
+<p>Right-click an object in the viewport ▸ <strong>Save as…</strong> and choose the format. <strong>Prefab</strong> is the classic snapshot; <strong>Prefab (.glb)</strong> and <strong>Prefab (.tpscene)</strong> make a prefab that <em>is</em> a file: the <code>.glb</code> carries geometry, materials and baked animation, the <code>.tpscene</code> also carries animation clips, object flow graphs, shader graphs and joints, so it can be dragged into the Library, shared, and exported as the exact bytes it was saved as (<strong>Export ▸ The original file</strong>). <strong>glTF binary (.glb)</strong> and <strong>glTF (.gltf)</strong> are plain downloads. See <a href="../prefabs/">Prefabs</a>. <em>Since 1.75</em> the list ends with <strong>3D print (.stl)</strong>, <strong>3D print (.3mf)</strong> and <strong>AR (.usdz)</strong>: see <a href="../simplify-and-export/#export-for-3d-printing-and-ar">Simplify and export for print or AR</a>.</p>
 <h2 id="a-session-you-joined">A session you joined</h2>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../img/explorer/session-volume.png" data-desc-position="bottom"><img alt="The host's session above your Library" src="../img/explorer/session-volume.png"></a></p>
 <p>When you join someone's session, a new root appears at the top of the Explorer tree, above your mounted projects
@@ -8582,15 +8582,15 @@ and your Library: <strong>"<host>'s session"</host></strong>, with a banner over
   with their names, kinds and sizes. Thumbnails arrive a moment after the list.</li>
 <li>It is <strong>read-only</strong>: you cannot rename, move, delete or drop files into it. Your own Library is never mixed with it.</li>
 <li>Nothing is downloaded when you join. A file's bytes come from the host only when you <strong>open</strong> or <strong>copy</strong> it.</li>
-<li><strong>Open</strong> (double-click) — images and videos open in the preview, text files open in the text editor marked
+<li><strong>Open</strong> (double-click): images and videos open in the preview, text files open in the text editor marked
   <em>Read-only</em> (no Save). Scenes, 3D models and sounds ask you to <strong>Copy to my library</strong> first.</li>
-<li><strong>Copy to my library</strong> (right-click a file or a folder, or drag it onto your Library) — the file becomes an
+<li><strong>Copy to my library</strong> (right-click a file or a folder, or drag it onto your Library): the file becomes an
   ordinary file of yours, with the same name, in a folder of the same name. Several files are copied in one go.</li>
 <li><strong>Big downloads ask first.</strong> Opening or copying more than about 50 MB at once asks
   <em>"Download 72 MB from <host>?"</host></em>. Cancel and nothing is transferred.</li>
 <li><strong>Save on host</strong> (the save icon on the session's row, or right-click the empty grid) saves the session's scene
   into the <strong>host's</strong> library, as a new version (Version history restores it). Only editors can; a view-only guest
-  sees the button greyed with the reason — use <strong>Copy to my library</strong> instead.</li>
+  sees the button greyed with the reason. Use <strong>Copy to my library</strong> instead.</li>
 <li>Leaving the session removes the root. Anything you copied stays in your Library.</li>
 <li>Opening one of <strong>your own</strong> scenes while you are in someone's session asks first:
   <strong>Leave the session and open it</strong>, or <strong>Bring a copy into this session</strong>.</li>
@@ -8601,7 +8601,7 @@ and your Library: <strong>"<host>'s session"</host></strong>, with a banner over
 <ul>
 <li>With <strong>one</strong> library open, <strong>Save</strong> (and <strong>Ctrl+S</strong>) saves it straight away, as before.</li>
 <li>With <strong>several</strong>, Save asks once: every open library has a checkbox, the one you are working in (the session,
-  while you are in one) is ticked, and each row says where it saves — <em>This device</em>, <em>Save on host</em>, <em>Mounted
+  while you are in one) is ticked, and each row says where it saves: <em>This device</em>, <em>Save on host</em>, <em>Mounted
   project</em>. A library you cannot save is greyed with the reason (view-only, or no unsaved changes).
   If the open scene has unsaved changes, the dialog says so.</li>
 <li>A library is never saved into another one. You get one result line per library saved.</li>
@@ -8610,13 +8610,13 @@ and your Library: <strong>"<host>'s session"</host></strong>, with a banner over
   The dialog links to the setting.</li>
 </ul>
 <h2 id="mounting-a-saved-project">Mounting a saved project</h2>
-<p><strong>＋ Mount project…</strong> at the top of the tree lists the projects saved in this browser (and <strong>Import project (.tp)…</strong> for a file). A mounted project appears as its own root beside your Library: browse it, open a scene from it into the viewport, edit its files and folders, then <strong>Save changes</strong> to write them back — or <strong>Refresh</strong> to re-read it and throw your edits away. <strong>Copy to Library</strong> brings one of its files into your own project. <strong>Unmount</strong> just stops showing it; the saved project is not deleted.</p>
+<p><strong>＋ Mount project…</strong> at the top of the tree lists the projects saved in this browser (and <strong>Import project (.tp)…</strong> for a file). A mounted project appears as its own root beside your Library: browse it, open a scene from it into the viewport, edit its files and folders, then <strong>Save changes</strong> to write them back, or <strong>Refresh</strong> to re-read it and throw your edits away. <strong>Copy to Library</strong> brings one of its files into your own project. <strong>Unmount</strong> just stops showing it; the saved project is not deleted.</p>
 <h2 id="storage">Storage</h2>
-<p>The chip in the Explorer header reads <em>used / granted</em> for everything this app keeps in your browser. Click it — or <strong>Storage used…</strong> under <strong>Disk</strong> in the right-click menu, or <strong>Settings ▸ Explorer ▸ Storage used</strong> — for the <strong>Storage</strong> breakdown: library files, old scene versions, deleted files, saved scenes and projects, autosave, prefabs, <a href="../materials/">material presets</a>, installed modules and the rest, each with a size — and, since 1.31, <strong>Pack downloads</strong> per pack with <strong>Clear all pack downloads</strong>. Tick what you want gone and press <strong>Reclaim</strong>; nothing is removed until you do, and it asks once more.</p>
+<p>The chip in the Explorer header reads <em>used / granted</em> for everything this app keeps in your browser. Click it (or <strong>Storage used…</strong> under <strong>Disk</strong> in the right-click menu, or <strong>Settings ▸ Explorer ▸ Storage used</strong>) for the <strong>Storage</strong> breakdown: library files, old scene versions, deleted files, saved scenes and projects, autosave, prefabs, <a href="../materials/">material presets</a>, installed modules and the rest, each with a size, and, since 1.31, <strong>Pack downloads</strong> per pack with <strong>Clear all pack downloads</strong>. Tick what you want gone and press <strong>Reclaim</strong>; nothing is removed until you do, and it asks once more.</p>
 <h2 id="files-in-and-out">Files in and out</h2>
-<p>A session downloads as a <strong><code>.tpscene</code></strong>, a whole project as a <strong><code>.tp</code></strong>, and both import back — from the logo menu's <strong>Open…</strong>, from the Sessions manager, or by dropping them on the Explorer. Right-click a scene ▸ <strong>Download (.tpscene)</strong>; the Library root's menu has <strong>Export project (.tp)</strong> and a folder's has <strong>Export folder as .tp</strong>; <strong>Import project as folder (.tp)…</strong> adds a <code>.tp</code> file's contents to your library as one folder without opening anything. See <a href="../projects/#the-tp-file">Projects</a>.</p>
+<p>A session downloads as a <strong><code>.tpscene</code></strong>, a whole project as a <strong><code>.tp</code></strong>, and both import back: from the logo menu's <strong>Open…</strong>, from the Sessions manager, or by dropping them on the Explorer. Right-click a scene ▸ <strong>Download (.tpscene)</strong>; the Library root's menu has <strong>Export project (.tp)</strong> and a folder's has <strong>Export folder as .tp</strong>; <strong>Import project as folder (.tp)…</strong> adds a <code>.tp</code> file's contents to your library as one folder without opening anything. See <a href="../projects/#the-tp-file">Projects</a>.</p>
 <h2 id="placing-objects">Placing objects</h2>
-<p>New in 1.31: drag any object — a pack item, one of your Library models, a prefab — from <strong>Explorer ▸ Packs</strong> or
+<p>New in 1.31: drag any object (a pack item, one of your Library models, a prefab) from <strong>Explorer ▸ Packs</strong> or
 <strong>Explorer ▸ Library</strong> onto the viewport, and a <strong>ghost</strong> shows where it will land and how big it is before you let go.</p>
 <figure>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../img/explorer/place-box-ghost.webp" data-desc-position="bottom"><img alt="Dragging the Duck from the starter pack in the Explorer onto the viewport: a box ghost where it will land, and beside the pointer a chip with its name, width × depth × height, triangles and download size. 1: the size." class="shot fade-l fade-r fade-t" height="360" loading="lazy" src="../img/explorer/place-box-ghost.webp" width="600"></a></p>
@@ -8630,31 +8630,31 @@ and your Library: <strong>"<host>'s session"</host></strong>, with a banner over
 </ol>
 </div>
 <ul>
-<li><strong>Drag.</strong> Press on a card and drag it over the 3D view. The ghost sits <strong>on</strong> whatever is under the pointer — the
-  floor, a table, the side of a wall — and follows the grid when <a href="../snapping/">grid snapping</a> is on; hold
+<li><strong>Drag.</strong> Press on a card and drag it over the 3D view. The ghost sits <strong>on</strong> whatever is under the pointer (the
+  floor, a table, the side of a wall) and follows the grid when <a href="../snapping/">grid snapping</a> is on; hold
   <kbd>Shift</kbd> to move it freely. "Align to surface" (snapping options) tilts it onto slopes and walls.</li>
 <li><strong>Turn it.</strong> <kbd>R</kbd> turns it 15° (<kbd>Shift</kbd>+<kbd>R</kbd> back); the <strong>mouse wheel</strong> turns it too while
   you drag.</li>
-<li><strong>Drop.</strong> Let go and it is placed exactly where the ghost stood — <strong>one undo step</strong>, and everyone in the session
+<li><strong>Drop.</strong> Let go and it is placed exactly where the ghost stood: <strong>one undo step</strong>, and everyone in the session
   sees it. Hold <kbd>Alt</kbd> as you let go to place it at the camera's focus point instead. Drag several selected
   cards at once to drop them side by side in a row. A click without a drag still places the item in front of the
   camera, as before.</li>
 <li><strong>Cancel.</strong> <kbd>Esc</kbd>, dropping back on the Explorer, or letting go anywhere else places nothing and leaves
   nothing in the undo history.</li>
-<li><strong>Colours.</strong> The ghost turns <strong>amber</strong> when it would sit mostly inside another object (you can still place it — a
+<li><strong>Colours.</strong> The ghost turns <strong>amber</strong> when it would sit mostly inside another object (you can still place it; a
   cup in a cabinet is fine) and <strong>red</strong> where there is nothing to place it on (letting go there does nothing).</li>
 <li><strong>On a phone or tablet</strong>, press and hold a card and move your finger to drag it (holding still opens its actions instead); the Explorer tucks itself away so you can
-  see where you are dropping. Items drop upright (or aligned to the surface) — the rotation keys need a keyboard.</li>
+  see where you are dropping. Items drop upright (or aligned to the surface); the rotation keys need a keyboard.</li>
 </ul>
 <h3 id="ghost-tiers-the-real-model-or-its-box">Ghost tiers: the real model or its box</h3>
 <p>Beside the pointer you see the item's <strong>width × depth × height in metres</strong>, its triangle count and its download size.</p>
 <ul>
 <li>An item that is <strong>already loaded</strong> and under the preview budget shows as a see-through copy of the <strong>real model</strong>.</li>
-<li>Anything else — not downloaded yet, or heavier than the budget — shows as its <strong>box</strong>: a wire box with its footprint
+<li>Anything else (not downloaded yet, or heavier than the budget) shows as its <strong>box</strong>: a wire box with its footprint
   on the ground, sized from the pack's own numbers. An item whose size is not known yet (an old or imported pack)
   shows a 1 m box labelled "size unknown" until it has been loaded once; after that its size is remembered.</li>
 <li>Hovering the viewport during a drag <strong>starts the download</strong>, so the drop is quick. A placed pack item shows your
-  <a href="../loading/">Placeholder Style</a> until its file arrives. The ghost is yours alone — nobody else sees it.</li>
+  <a href="../loading/">Placeholder Style</a> until its file arrives. The ghost is yours alone: nobody else sees it.</li>
 </ul>
 <figure>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../img/explorer/place-model-ghost.webp" data-desc-position="bottom"><img alt="The same drag once the Duck has downloaded: the ghost is a see-through copy of the real model where it will land, with the size chip beside the pointer. 1: the see-through model." class="shot fade-l fade-r fade-t" height="360" loading="lazy" src="../img/explorer/place-model-ghost.webp" width="600"></a></p>
@@ -8670,11 +8670,11 @@ and your Library: <strong>"<host>'s session"</host></strong>, with a banner over
 <h3 id="the-placement-preview-setting">The Placement preview setting</h3>
 <p><strong>Settings ▸ Scene ▸ Performance</strong> (this device only):</p>
 <ul>
-<li><strong>Placement preview</strong> — <strong>Full model</strong> (always the real model once loaded), <strong>Within budget</strong> (the default) or
+<li><strong>Placement preview</strong>: <strong>Full model</strong> (always the real model once loaded), <strong>Within budget</strong> (the default) or
   <strong>Box only</strong>.</li>
-<li><strong>Preview triangle budget</strong> — with <em>Within budget</em>, a loaded model above this many triangles previews as its box
+<li><strong>Preview triangle budget</strong>: with <em>Within budget</em>, a loaded model above this many triangles previews as its box
   (50,000 on a computer, 15,000 on a phone or headset).</li>
-<li><strong>Show dimensions</strong> — the size, triangles and download size beside the pointer.</li>
+<li><strong>Show dimensions</strong>: the size, triangles and download size beside the pointer.</li>
 </ul>
 <figure>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../img/explorer/place-settings.webp" data-desc-position="bottom"><img alt="Settings ▸ Scene ▸ Performance ▸ Placement preview: Full model, Within budget or Box only, then Preview triangle budget and Show dimensions. 1: the preview choice." class="shot" height="277" loading="lazy" src="../img/explorer/place-settings.webp" width="674"></a></p>
@@ -8690,7 +8690,7 @@ and your Library: <strong>"<host>'s session"</host></strong>, with a banner over
 <h3 id="downloaded-pack-items-and-delete-cache">Downloaded pack items and Delete cache</h3>
 <p>Explorer ▸ Packs marks the items this device has already downloaded with a <strong>✓</strong> (its size in the tooltip), and the
 filter menu inside the Packs has <strong>Downloaded</strong> to show only those. Right-click a pack item ▸ <strong>Delete cache (size)</strong>
-frees its download — the item <strong>stays in the pack</strong> and downloads again the next time you place it. Right-click a pack
+frees its download; the item <strong>stays in the pack</strong> and downloads again the next time you place it. Right-click a pack
 ▸ <strong>Delete downloads</strong> frees the whole pack's, and <a href="#storage">Storage</a> lists <strong>Pack downloads</strong> per pack with <strong>Clear
 all pack downloads</strong>.</p>
 <figure>
@@ -8707,13 +8707,13 @@ all pack downloads</strong>.</p>
 <h3 id="images-audio-and-text">Images, audio and text</h3>
 <ul>
 <li><strong>Images</strong> dropped onto an object become its <strong>texture</strong>. A big photo is scaled down to 1024 px on its longest side
-  instead of being refused — see <a href="../image-editor/#big-photos-as-textures">Big photos as textures</a>. <em>Since 1.79</em> the
+  instead of being refused; see <a href="../image-editor/#big-photos-as-textures">Big photos as textures</a>. <em>Since 1.79</em> the
   image becomes the colour map of the material <strong>under the pointer</strong>: on an object with several material slots, only
   that slot changes, and one <strong>Undo</strong> takes it back. An image card also drops onto a <strong>map row</strong> in Inspector ▸ Material
   (it becomes that map) and onto the <strong>UV editor canvas</strong> (the colour map of the slot you work on). On a touch screen,
   press and hold a card, then drag it. The material's folder buttons open the same images in a picker: see
   <a href="../materials/#textures-from-the-explorer">Textures from the Explorer</a>.</li>
-<li><strong>Audio and text</strong> are used where they plug in — sound nodes, scripts, and any module that claims the drop (a sample
+<li><strong>Audio and text</strong> are used where they plug in: sound nodes, scripts, and any module that claims the drop (a sample
   onto a pad).</li>
 </ul>
 <p>Placement and texturing go through the normal replicated paths, so peers see the result immediately. In VR the radial
@@ -8738,7 +8738,7 @@ Add menu still places in front of you; drag-to-place in VR comes later.</p>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    2026-12-03
+    2026-12-09
   </span>
 
     

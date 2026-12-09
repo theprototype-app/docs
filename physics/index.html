@@ -66,7 +66,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Physics & Simulation", "url": "https://docs.theprototype.app/physics/", "description": "Drop, stack, collide, weld and throw. ThePrototype has a real-time rigid-body simulation (Rapier) you can start at any moment — objects fall, pile up and knock each other over, and everyone in the…", "dateModified": "2026-12-08", "about": {"@type": "SoftwareApplication", "name": "ThePrototype", "softwareVersion": "1.71.0"}, "image": [{"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/physics/sim-on-load-setting.webp", "caption": "Configure Scene ▸ Camera ▸ Start view with Start simulation on load ticked."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/physics/flying-setting.webp", "caption": "Configure Scene ▸ Physics ▸ Play mode."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/physics/sunken-pool.webp", "caption": "Toys floating in a pool sunk into the ground."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/physics/floats.webp", "caption": "A wooden crate floating in a pool."}]}</script>
+        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Physics & Simulation", "url": "https://docs.theprototype.app/physics/", "description": "Drop, stack, collide, weld and throw. ThePrototype has a real-time rigid-body simulation (Rapier) you can start at any moment: objects fall, pile up and knock each other over, and everyone in the…", "dateModified": "2026-12-09", "about": {"@type": "SoftwareApplication", "name": "ThePrototype", "softwareVersion": "1.71.0"}, "image": [{"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/physics/sim-on-load-setting.webp", "caption": "Configure Scene ▸ Camera ▸ Start view with Start simulation on load ticked."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/physics/flying-setting.webp", "caption": "Configure Scene ▸ Physics ▸ Play mode."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/physics/sunken-pool.webp", "caption": "Toys floating in a pool sunk into the ground."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/physics/floats.webp", "caption": "A wooden crate floating in a pool."}]}</script>
 </head>
   
   
@@ -8180,7 +8180,7 @@
 
 
 <h1 id="physics-simulation">Physics &amp; Simulation</h1>
-<p>Drop, stack, collide, weld and throw. ThePrototype has a real-time rigid-body simulation (Rapier) you can start at any moment — objects fall, pile up and knock each other over, and everyone in the session watches the same run.</p>
+<p>Drop, stack, collide, weld and throw. ThePrototype has a real-time rigid-body simulation (Rapier) you can start at any moment: objects fall, pile up and knock each other over, and everyone in the session watches the same run.</p>
 <p>The simulation is <strong>not always on</strong>: you set up which objects have physics, then press play. Stopping leaves the result in place as a single undoable step.</p>
 <h2 id="giving-an-object-physics">Giving an object physics</h2>
 <p>There are two ways to make an object participate, and they combine.</p>
@@ -8191,8 +8191,8 @@
 <li><strong>Dynamic</strong> objects fall and collide; give them a <strong>Mass</strong> (0.1–100, default 1).</li>
 <li><strong>Static</strong> never moves.</li>
 </ul>
-<p>The rest of the section — the <strong>collider</strong> shape, the <strong>material</strong> (bounciness and friction), <strong>sensors</strong>, <strong>locked
-axes</strong> and <strong>Show collider</strong> — is described on its own page: <strong><a href="../colliders/">Colliders</a></strong>. In short: the collider shape
+<p>The rest of the section (the <strong>collider</strong> shape, the <strong>material</strong> (bounciness and friction), <strong>sensors</strong>, <strong>locked
+axes</strong> and <strong>Show collider</strong>) is described on its own page: <strong><a href="../colliders/">Colliders</a></strong>. In short: the collider shape
 is inferred from the object (a sphere rolls, a ramp is a ramp), a <em>Sensor</em> stops colliding and fires
 <a href="../nodes/onenter/">On Enter</a> / <a href="../nodes/onexit/">On Exit</a> instead, and every one of these settings can be changed while
 the simulation runs. A dynamic object can also <a href="#things-float">float</a> in water, and since 1.74 it can have its own
@@ -8216,7 +8216,7 @@ that makes the selected objects dynamic.</p>
 </tr>
 <tr>
 <td><strong>On</strong></td>
-<td>this body always gets continuous collision — for bullets, thrown balls and anything fast and small</td>
+<td>this body always gets continuous collision. Use it for bullets, thrown balls and anything fast and small</td>
 </tr>
 <tr>
 <td><strong>Off</strong></td>
@@ -8224,19 +8224,19 @@ that makes the selected objects dynamic.</p>
 </tr>
 </tbody>
 </table>
-<p>Continuous collision (CCD) stops a fast, small body passing straight through a thin wall between two physics steps — a
+<p>Continuous collision (CCD) stops a fast, small body passing straight through a thin wall between two physics steps: a
 5 cm ball at 60 m/s moves a metre per step. A throw faster than 5 m/s still turns it on for that body until it comes to
 rest, whatever the pick. The pick is shared with everyone, saved with the scene and applies to a running simulation at
 once; <strong>Scene default</strong> saves nothing, so older scenes are unchanged.</p>
 <h2 id="scene-settings">Scene settings</h2>
-<p>Everything in <strong>Configure Scene ▸ Physics</strong> is shared with your peers, saved with the scene and applied live — you can change any of it mid-run.</p>
+<p>Everything in <strong>Configure Scene ▸ Physics</strong> is shared with your peers, saved with the scene and applied live. You can change any of it mid-run.</p>
 <h3 id="world">World</h3>
 <p><strong>Gravity</strong> slides from −20 to 5 (<strong>Reset gravity</strong> puts it back). Drop the world into moon gravity mid-run, or invert it: positive values make things fall <em>up</em>.</p>
 <p><strong>Time scale</strong> (0.1–2) runs the whole simulation in slow motion or fast forward. Slow-mo on a collapsing tower is the point of it. Above 1.5 the panel suggests turning on continuous collision, because faster bodies travel further between steps.</p>
 <h3 id="ground-bounds">Ground &amp; bounds</h3>
-<p>A <strong>ground plane</strong> is on by default at height 0. You can move it, give it <strong>grip</strong> (friction) and <strong>bounce</strong> (restitution) — a slick floor and a rubber floor are one slider apart — or switch it off entirely to build a pit. With colliders shown (Configure Scene ▸ View ▸ <em>Show colliders</em>) it draws as a translucent sheet so you can see where it is.</p>
+<p>A <strong>ground plane</strong> is on by default at height 0. You can move it, give it <strong>grip</strong> (friction) and <strong>bounce</strong> (restitution): a slick floor and a rubber floor are one slider apart. You can also switch it off entirely to build a pit. With colliders shown (Configure Scene ▸ View ▸ <em>Show colliders</em>) it draws as a translucent sheet so you can see where it is.</p>
 <p>Since 1.25 the ground has a <strong>hole wherever <a href="../water/">water</a> goes below it</strong>, with a floor at the bottom of the pool or
-tank — so a pool sunk into the ground works, and nothing rests on an invisible lid at the water's surface.</p>
+tank, so a pool sunk into the ground works, and nothing rests on an invisible lid at the water's surface.</p>
 <p><strong>Out of bounds below Y</strong> catches anything that falls past a limit, and you choose what happens:</p>
 <table>
 <thead>
@@ -8248,7 +8248,7 @@ tank — so a pool sunk into the ground works, and nothing rests on an invisible
 <tbody>
 <tr>
 <td>Return to its start</td>
-<td>teleports the object back to where it was when the simulation started — right for a crate knocked off a table</td>
+<td>teleports the object back to where it was when the simulation started. It suits a crate knocked off a table</td>
 </tr>
 <tr>
 <td>Freeze in place</td>
@@ -8262,39 +8262,39 @@ tank — so a pool sunk into the ground works, and nothing rests on an invisible
 </table>
 <p>One toast reports a whole burst ("3 objects fell out of bounds — returned to spawn") rather than one per object.</p>
 <h3 id="defaults-advanced">Defaults (advanced)</h3>
-<p><strong>Material</strong> fills in friction and bounce for every object that does not set its own — the fastest way to make a whole scene icy, rubbery, wooden or metallic. <strong>Drag</strong> and <strong>spin drag</strong> (linear and angular damping) are what turn a jittery tower stable and stop crates sliding forever. <strong>Continuous collision</strong> is off by default and costs a little speed (each body can <a href="#continuous-collision-per-object">override it</a>); thrown objects switch it on for themselves regardless, because a 20 m/s throw travels 0.33 m per step and would otherwise pass through a thin wall.</p>
+<p><strong>Material</strong> fills in friction and bounce for every object that does not set its own. It is the fastest way to make a whole scene icy, rubbery, wooden or metallic. <strong>Drag</strong> and <strong>spin drag</strong> (linear and angular damping) are what turn a jittery tower stable and stop crates sliding forever. <strong>Continuous collision</strong> is off by default and costs a little speed (each body can <a href="#continuous-collision-per-object">override it</a>); thrown objects switch it on for themselves regardless, because a 20 m/s throw travels 0.33 m per step and would otherwise pass through a thin wall.</p>
 <div class="admonition tip">
 <p class="admonition-title">Primitives are ready to play</p>
-<p>Newly added primitives (cube, sphere, stairs…) come with a <strong>Dynamic</strong> body (mass 1) out of the box — add a few, press <kbd>P</kbd>, and they fall, stack and throw immediately. Building scenery instead? Set <strong>Body</strong> back to <em>Auto</em> or <em>Static</em> in the Inspector. Terrain always spawns as scenery.</p>
+<p>Newly added primitives (cube, sphere, stairs…) come with a <strong>Dynamic</strong> body (mass 1) out of the box. Add a few, press <kbd>P</kbd>, and they fall, stack and throw immediately. Building scenery instead? Set <strong>Body</strong> back to <em>Auto</em> or <em>Static</em> in the Inspector. Terrain always spawns as scenery.</p>
 </div>
 <h3 id="with-mass-bounciness-friction-nodes">With Mass / Bounciness / Friction nodes</h3>
 <p>The flow graph can drive the same properties: wire a <a href="../nodes/mass/">Mass</a>, <a href="../nodes/bounciness/">Bounciness</a> or <a href="../nodes/friction/">Friction</a> node into an <a href="../nodes/objectselector/">Object Selector</a>. A wired <strong>Mass</strong> node makes its object dynamic. Node values <strong>override</strong> the Inspector settings for that object.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>Physics properties are not animated per frame like Spin or Bounce: they are applied when the simulation starts, and
-re-applied <strong>live</strong> whenever you change them mid-run — mass, material, collider, sensor and locked axes swap in place.
+re-applied <strong>live</strong> whenever you change them mid-run: mass, material, collider, sensor and locked axes swap in place.
 Only switching an object's <strong>Body</strong> (Auto / Static / Dynamic) waits for the next run.</p>
 </div>
 <h2 id="running-a-simulation">Running a simulation</h2>
 <p>You can start and stop the sim three ways:</p>
 <ul>
-<li><strong>Press <kbd>P</kbd></strong> — toggles the simulation.</li>
+<li><strong>Press <kbd>P</kbd></strong>: toggles the simulation.</li>
 <li><strong>Right-click the viewport ▸ Tools ▸ ▶ Simulate physics</strong> (the same entry becomes <em>■ Stop simulation</em>, and <em>Pause</em> / <em>Reset</em> appear while it runs).</li>
-<li><strong>The Simulation controls HUD</strong> — a small transport at the bottom-right, if you've enabled it (see below).</li>
+<li><strong>The Simulation controls HUD</strong>: a small transport at the bottom-right, if you've enabled it (see below).</li>
 </ul>
-<p>While running, dynamic objects fall under gravity and collide; <strong>Reset</strong> restores the initial layout without an undo entry, <strong>Pause/Resume</strong> freezes the sim, and <strong>Stop</strong> ends it — after which <kbd>Ctrl</kbd>+<kbd>Z</kbd> restores the layout you started from.</p>
-<p><em>Since 1.64</em> a level made <strong>only of static objects</strong> — walls, floors, a sensor doorway — runs its physics world when
+<p>While running, dynamic objects fall under gravity and collide; <strong>Reset</strong> restores the initial layout without an undo entry, <strong>Pause/Resume</strong> freezes the sim, and <strong>Stop</strong> ends it, after which <kbd>Ctrl</kbd>+<kbd>Z</kbd> restores the layout you started from.</p>
+<p><em>Since 1.64</em> a level made <strong>only of static objects</strong> (walls, floors, a sensor doorway) runs its physics world when
 Play starts, so walls stop you and <a href="../nodes/onenter/">On Enter</a> zones notice you without a simulation of your own. For
 gravity, jumps and climbing onto boxes, add a <a href="../nodes/charcontroller/">Character Controller</a> node set to walk.</p>
 <p>If nothing has physics when you press play, the app helps you out: with an object selected it simulates just that object at mass 1 and tells you <em>"No Mass nodes wired — simulating the selected object with mass 1"</em>; with nothing selected it prompts you to wire a Mass node or select something first.</p>
 <h3 id="the-simulation-controls-hud">The simulation controls HUD</h3>
 <p>The bottom-right transport (<strong>Play</strong>, <strong>Pause</strong>, <strong>Stop</strong>, <strong>Reset</strong>) is <strong>off by default</strong> so it isn't confused with the main play button. Turn it on in <strong>Settings ▸ Scene ▸ Simulation controls</strong>. The <kbd>P</kbd> shortcut works whether or not the HUD is visible; the first time you use <kbd>P</kbd> while it's hidden, a toast reminds you where to enable it.</p>
 <p>In a scene that has <a href="#start-simulation-on-load">Start simulation on load</a> on, the transport is always there. Since 1.25
-it drives <strong>the whole simulation</strong>: <strong>Pause</strong> holds everything still — the bodies, the <a href="../simulation/#fluid-tank">fluid tanks</a>,
-<a href="../fluids/">fluid emitters</a> and the pouring and spilling drops — on every player's screen, and <strong>Reset</strong> puts the whole
+it drives <strong>the whole simulation</strong>: <strong>Pause</strong> holds everything still (the bodies, the <a href="../simulation/#fluid-tank">fluid tanks</a>,
+<a href="../fluids/">fluid emitters</a> and the pouring and spilling drops) on every player's screen, and <strong>Reset</strong> puts the whole
 scene back to how it opened (bodies, tanks refilled, drops gone) and plays it again.</p>
 <h3 id="start-simulation-on-load">Start simulation on load</h3>
-<p><strong>Configure Scene ▸ Camera ▸ Start view ▸ Start simulation on load</strong> is for scenes that <em>are</em> a simulation — things
+<p><strong>Configure Scene ▸ Camera ▸ Start view ▸ Start simulation on load</strong> is for scenes that <em>are</em> a simulation: things
 falling, floating, jiggling or pouring. It is saved with the scene: when the scene opens, physics starts by itself once
 everything has loaded. The person who opens the scene runs it; everyone else sees it move. It also applies to exported
 games and play links, and undo / redo work on it like on any edit. <em>Jelly room</em>, <em>Fluid tank toy</em>, <em>Pool party</em> and
@@ -8313,27 +8313,27 @@ games and play links, and undo / redo work on it like on any edit. <em>Jelly roo
 <h2 id="grab-and-throw-mid-simulation">Grab and throw mid-simulation</h2>
 <p>While a simulation is running you can grab a dynamic object and throw it:</p>
 <ul>
-<li><strong>Play mode</strong> — enter play mode, put the crosshair on the object and hold the left button. It comes to you and follows the camera; <strong>scroll</strong> to push it further away or pull it closer; let go to throw. See below.</li>
-<li><strong>Desktop editor</strong> — drag it with the move gizmo. Releasing hands it back to the physics engine with the velocity of your throw.</li>
-<li><strong>Interact mode</strong> — press on it and drag, with a finger or the mouse; see <a href="#carrying-things-in-interact">Carrying things in Interact</a>.</li>
-<li><strong>VR</strong> — grip-grab it and let go; the release imparts the throw.</li>
+<li><strong>Play mode</strong>: enter play mode, put the crosshair on the object and hold the left button. It comes to you and follows the camera; <strong>scroll</strong> to push it further away or pull it closer; let go to throw. See below.</li>
+<li><strong>Desktop editor</strong>: drag it with the move gizmo. Releasing hands it back to the physics engine with the velocity of your throw.</li>
+<li><strong>Interact mode</strong>: press on it and drag, with a finger or the mouse; see <a href="#carrying-things-in-interact">Carrying things in Interact</a>.</li>
+<li><strong>VR</strong>: grip-grab it and let go; the release imparts the throw.</li>
 </ul>
 <p>Throw speed is capped at 20 m/s, and the cap applies to the <em>magnitude</em>, so a hard diagonal throw goes where you aimed it rather than being bent toward an axis.</p>
 <h3 id="carrying-things-in-interact">Carrying things in Interact</h3>
 <p>With a simulation running, press on a dynamic object in <a href="../controls/#edit-and-interact">Interact mode</a> and drag: the
 object is held at the <strong>exact point you touched</strong> and moves with your finger or cursor, at the same distance from the
-camera — near or far — so it no longer jumps toward the camera when you take it. Let go while still moving to throw it;
+camera, near or far, so it no longer jumps toward the camera when you take it. Let go while still moving to throw it;
 a slow release puts it down. Throws from Interact are capped at <strong>8 m/s</strong>. With a mouse, the wheel pushes the held object
 away or pulls it closer. A second finger never drags the held object.</p>
 <h2 id="play-mode-is-interact-mode">Play mode is interact mode</h2>
 <p>In play mode the crosshair grows into a ring over anything you can pick up.</p>
 <ul>
-<li><strong>Hold the left button</strong> to carry. The object follows a smoothed target in front of the camera, so a heavy crate lags behind a light one — mass you can feel.</li>
+<li><strong>Hold the left button</strong> to carry. The object follows a smoothed target in front of the camera, so a heavy crate lags behind a light one: mass you can feel.</li>
 <li><strong>Scroll</strong> while carrying to push it out or pull it in (0.8–6 m). Your walking speed is untouched while you hold something.</li>
 <li><strong>Let go</strong> to throw it with the speed you were actually moving it at.</li>
-<li><strong>A quick tap</strong> — press and release without dragging — <em>clicks</em> the object instead, which fires <a href="../nodes/onclick/">On Click</a> nodes and module buttons. Before this, play mode had no clicking at all.</li>
+<li><strong>A quick tap</strong> (press and release without dragging) <em>clicks</em> the object instead, which fires <a href="../nodes/onclick/">On Click</a> nodes and module buttons. Before this, play mode had no clicking at all.</li>
 </ul>
-<p>Only dynamic objects can be picked up, objects another peer has locked are refused, and nothing is grabbable unless a simulation is running — so scenery and level geometry can never be dragged out of place.</p>
+<p>Only dynamic objects can be picked up, objects another peer has locked are refused, and nothing is grabbable unless a simulation is running, so scenery and level geometry can never be dragged out of place.</p>
 <p><strong>Configure Scene ▸ Play</strong> sets this for everyone in the scene (since 1.30 it is its own section; before, it was <em>Physics ▸ Play mode</em>):</p>
 <table>
 <thead>
@@ -8357,11 +8357,11 @@ away or pulls it closer. A second finger never drags the held object.</p>
 </tr>
 <tr>
 <td>Limit grab reach · Reach (m)</td>
-<td>off by default; when on, you can only pick up objects within this distance of your body (0.5–5 m, 1.3 when switched on) — <a href="../games/#towers">Towers</a> uses it so high pieces need steps</td>
+<td>off by default; when on, you can only pick up objects within this distance of your body (0.5–5 m, 1.3 when switched on). <a href="../games/#towers">Towers</a> uses it so high pieces need steps</td>
 </tr>
 <tr>
 <td>Flying</td>
-<td><strong>Off</strong> (default) / <strong>Allowed</strong> / <strong>Removed</strong> — see <a href="#flying">Flying</a></td>
+<td><strong>Off</strong> (default) / <strong>Allowed</strong> / <strong>Removed</strong>. See <a href="#flying">Flying</a></td>
 </tr>
 <tr>
 <td>Start the simulation when play mode opens</td>
@@ -8369,11 +8369,11 @@ away or pulls it closer. A second finger never drags the held object.</p>
 </tr>
 <tr>
 <td>Players of the published game can share moments</td>
-<td>off by default; when on, players of the published game (play link, embed, export) can <a href="../share-a-moment/">share a moment</a> — the last 10 s as a GIF or MP4. In the editor everyone can. Since 1.68</td>
+<td>off by default; when on, players of the published game (play link, embed, export) can <a href="../share-a-moment/">share a moment</a>: the last 10 s as a GIF or MP4. In the editor everyone can. Since 1.68</td>
 </tr>
 <tr>
 <td>Playing banner</td>
-<td>while you play, a small bar at the top says <em>Playing · Press Esc to stop</em> (with a Stop button). <strong>Show</strong> (default), <strong>Hide</strong> (also on a phone), or <strong>Custom</strong> — your own words, up to 80 characters. In a game it says <em>Press Esc for the menu</em> and the game's <strong>Menu · Esc</strong> button stays. Since 1.30</td>
+<td>while you play, a small bar at the top says <em>Playing · Press Esc to stop</em> (with a Stop button). <strong>Show</strong> (default), <strong>Hide</strong> (also on a phone), or <strong>Custom</strong>: your own words, up to 80 characters. In a game it says <em>Press Esc for the menu</em> and the game's <strong>Menu · Esc</strong> button stays. Since 1.30</td>
 </tr>
 <tr>
 <td>Spawn point</td>
@@ -8428,12 +8428,12 @@ ground</em> ticked flew on a desktop.) <strong>Configure Scene ▸ Play ▸ Flyi
 <p>Of the bundled games, the Jam Room flies (it is designed for VR flying), and Dungeon Realms does when its <strong>Game Rules ▸
 disableFlight</strong> is off; every other game walks. A module allows flying with <code>userData.play.locomotion.fly = true</code> (or by
 un-grounding play), and a <a href="../build-a-game/#3-a-character-that-walks">Character Controller</a> node in fly mode counts as
-allowing it. The editor's free-fly — <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> + <kbd>Q</kbd>/<kbd>E</kbd>, and
-flying in VR Edit — is unchanged.</p>
+allowing it. The editor's free-fly (<kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> + <kbd>Q</kbd>/<kbd>E</kbd>, and
+flying in VR Edit) is unchanged.</p>
 <h2 id="the-knock">The knock</h2>
 <p>Hit a floating object with your hand and it flies off. In VR your two hands are the probes; on
 desktop it is the camera you walk with, so walking into something shoves it. The object leaves
-at the speed you hit it, and everybody sees the same result — the hit travels as one exact
+at the speed you hit it, and everybody sees the same result: the hit travels as one exact
 velocity message, the way a throw already does.</p>
 <p>It is <strong>off in every scene that does not ask for it</strong>. A scene with no Knock block behaves
 exactly as it always did: hands grip and grab, the crosshair carries and throws, and nothing
@@ -8482,7 +8482,7 @@ simulation is running somewhere, and you are <strong>in play</strong> (pointer l
 presenting in VR). Only <strong>Dynamic</strong> bodies can be knocked, and an object somebody is carrying
 is left alone rather than fought over. The settings are scene data: they replicate, save and
 undo like everything else in Configure Scene.</p>
-<p>In VR the hand that connects gets a short buzz, harder for a harder hit. That part is local —
+<p>In VR the hand that connects gets a short buzz, harder for a harder hit. That part is local:
 it is your hand, not a message.</p>
 <div class="admonition tip">
 <p class="admonition-title">The knock as a game</p>
@@ -8497,7 +8497,7 @@ stars and two planets to knock about, a chime when one is hit, and a start scree
 up by as much water as it displaces, slows it down, carries it along in its flow (the River preset), and tips it back
 upright. Hitting the surface makes a ripple.</p>
 <p>Since 1.25 that works wherever the object starts: put it anywhere in a pool, a tank or the ocean and press <kbd>P</kbd>
-(or open a scene with <a href="#start-simulation-on-load">Start simulation on load</a>) — a light thing (foam, a beach ball)
+(or open a scene with <a href="#start-simulation-on-load">Start simulation on load</a>). A light thing (foam, a beach ball)
 shoots up and bobs at the surface, wood floats lower, a stone sinks to the bottom. <strong>Properties ▸ Water ▸ Flow &amp;
 physics</strong> on the water adds <strong>Flow up</strong> (an upward current) and <strong>Bob damping</strong> (lower = things keep bobbing longer).</p>
 <figure>
@@ -8519,7 +8519,7 @@ physics</strong> on the water adds <strong>Flow up</strong> (an upward current) 
 </figure>
 <div class="shot-key">
 <ol>
-<li><strong>Floats as</strong>: what the body is made of in water — Wood floats about 60 % under.</li>
+<li><strong>Floats as</strong>: what the body is made of in water. Wood floats about 60 % under.</li>
 <li>The crate rests <strong>at its draft</strong>: 60 % of it under the surface.</li>
 </ol>
 </div>
@@ -8582,7 +8582,7 @@ physics</strong> on the water adds <strong>Flow up</strong> (an upward current) 
 </table>
 <p><strong>Density</strong> (kg/m³; water is 1000) and <strong>Buoyancy ×</strong> fine-tune it. <strong>Water drag ×</strong> (since 1.81) sets how hard the
 water slows it: lower drifts on, higher holds still. The hint under the sliders says how deep it will sit, in metres
-since 1.81 — <em>Floats about 60% under: 0.6 m of its 1 m height (600 kg/m³; water is 1000).</em> How deep something floats
+since 1.81: <em>Floats about 60% under: 0.6 m of its 1 m height (600 kg/m³; water is 1000).</em> How deep something floats
 depends on its density, not its mass, so a light and a heavy crate of the same wood float equally. <strong>From mass ÷
 volume</strong> is the exception: there the mass sets the density.</p>
 <div class="admonition note">
@@ -8655,11 +8655,11 @@ drivable-car module) to spin under power, or <a href="../module-sdk/#for-module-
 <h3 id="tuning-a-joint">Tuning a joint</h3>
 <p><strong>Properties ▸ Physics ▸ Joints</strong> lists every joint touching the selected object(s), with its kind and both objects:</p>
 <ul>
-<li><strong>Hinge</strong> and <strong>Slider</strong>: <strong>Axis</strong> (X / Y / Z of the first object) and <strong>Limits</strong> — a minimum and maximum angle in
+<li><strong>Hinge</strong> and <strong>Slider</strong>: <strong>Axis</strong> (X / Y / Z of the first object) and <strong>Limits</strong>: a minimum and maximum angle in
   degrees for a hinge, a minimum and maximum distance in metres for a slider, measured from where it was joined.</li>
 <li><strong>Spring</strong>: <strong>Rest length</strong> (metres), <strong>Stiffness</strong> (10 is soft, 500 is stiff; default 50) and <strong>Damping</strong> (how fast
   the bounce dies away; default 2).</li>
-<li><strong>Rope</strong>: <strong>Length</strong> — the furthest apart the two points can get.</li>
+<li><strong>Rope</strong>: <strong>Length</strong>: the furthest apart the two points can get.</li>
 <li><strong>The two collide</strong>: switch off for parts that sit inside each other (a wheel in its arch).</li>
 <li>The bin button deletes the joint; the objects stay.</li>
 </ul>
@@ -8668,7 +8668,7 @@ lamp drops to the new length.</p>
 <h3 id="seeing-joints">Seeing joints</h3>
 <p>Select a jointed object and its joints are drawn in the viewport: a small cross at each anchor, a blue line for a
 hinge's or slider's axis, amber for limits (the arc a hinge may turn through, the travel of a slider between two
-ticks), a green zigzag for a spring, and the rope itself — grey while slack with an amber tick where it would go taut,
+ticks), a green zigzag for a spring, and the rope itself: grey while slack with an amber tick where it would go taut,
 orange when taut. <strong>Show colliders</strong> draws every joint in the scene. The drawings are yours only, never saved or sent,
 and are hidden in Interact and Play.</p>
 <h3 id="good-to-know">Good to know</h3>
@@ -8691,14 +8691,14 @@ player sees it. Detaching while no simulation runs is quiet.</p>
 <h2 id="how-it-stays-in-sync">How it stays in sync</h2>
 <p>Physics uses an <strong>authoritative</strong> model: the peer who starts the run is the only one stepping the simulation, and it broadcasts the resulting motion. Everyone else just watches.</p>
 <ul>
-<li><strong>One run at a time</strong> — if someone else is simulating, your play button is disabled and a toast names who's running it.</li>
+<li><strong>One run at a time</strong>: if someone else is simulating, your play button is disabled and a toast names who's running it.</li>
 <li><strong>Two people pressing play at the same moment</strong> both start a run for an instant; the one with the lower peer id keeps it, and the other sees <em>"‹name› is simulating too — handing the physics over (lower id keeps it)"</em>.</li>
 <li><strong>Someone joining mid-run is told the run is happening</strong>, so their grab and their <a href="#the-knock">knock</a> work from the first second instead of after the next restart.</li>
-<li><strong>Watching peers interpolate.</strong> The simulating peer sends about ten poses a second per moving body; everyone else eases between them instead of snapping, so a fast throw looks smooth rather than stepped. It costs nothing on the wire and never changes <em>where</em> an object ends up — only how it gets there. <em>Since 1.91</em> this holds on a screen that draws slowly too (a background tab, a slow device): bodies no longer crawl and jump there.</li>
+<li><strong>Watching peers interpolate.</strong> The simulating peer sends about ten poses a second per moving body; everyone else eases between them instead of snapping, so a fast throw looks smooth rather than stepped. It costs nothing on the wire and never changes <em>where</em> an object ends up, only how it gets there. <em>Since 1.91</em> this holds on a screen that draws slowly too (a background tab, a slow device): bodies no longer crawl and jump there.</li>
 <li><strong>A throw you make is applied exactly.</strong> When you are not the peer running the simulation, releasing an object sends the release velocity itself, so the object leaves your hand immediately and in the direction you threw it rather than being reconstructed from position updates.</li>
 <li><strong>The fastest device runs the physics</strong> (<em>since 1.64</em>). While a simulation runs, every peer reports its frame time;
-  when another device is clearly faster (at most 60 % of the runner's frame time, for 3 s), the run moves there —
-  bodies keep their speed, and Stop's undo and Reset still go back to where the run began. It never moves to an AI
+  when another device is clearly faster (at most 60 % of the runner's frame time, for 3 s), the run moves there.
+  Bodies keep their speed, and Stop's undo and Reset still go back to where the run began. It never moves to an AI
   agent's tab or a view-only peer. <em>Since 1.89</em> it never moves in the middle of Play either: a device that is playing
   keeps running its own physics even when it is slow, and the run waits until that player leaves Play.</li>
 <li><strong>Every player collides with the level</strong> (<em>since 1.89</em>). In a shared game, each player's own device keeps them out
@@ -8714,9 +8714,9 @@ player sees it. Detaching while no simulation runs is quiet.</p>
 <li><strong>Physics stopped in Play</strong> (too slow for this device, or a step that failed) holds you in place instead of letting
   you walk through every wall, and a card says why, with <strong>Resume</strong> (or <kbd>P</kbd>). Looking around still works.</li>
 <li>The sim uses a fixed timestep, so it runs at the same speed for everyone even when a browser tab is throttled in the
-  background. <em>Since 1.64</em> a slow device that runs the physics alone keeps real time too — it takes more catch-up steps
-  per frame, sized from what a step costs on that device — instead of falling into slow motion.</li>
-<li>Kinematic platforms that are themselves animated by the flow graph need no extra traffic — every peer computes their motion identically.</li>
+  background. <em>Since 1.64</em> a slow device that runs the physics alone keeps real time too. It takes more catch-up steps
+  per frame, sized from what a step costs on that device, instead of falling into slow motion.</li>
+<li>Kinematic platforms that are themselves animated by the flow graph need no extra traffic, because every peer computes their motion identically.</li>
 </ul>
 <div class="admonition tip">
 <p class="admonition-title">Tip</p>
@@ -8742,7 +8742,7 @@ player sees it. Detaching while no simulation runs is quiet.</p>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    2026-12-08
+    2026-12-09
   </span>
 
     

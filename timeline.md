@@ -45,14 +45,14 @@ it.
 
 | Track | What an item does |
 |---|---|
-| **Camera** | A *shot*: everyone watching looks through a [camera object](https://docs.theprototype.app/camera.md#camera-objects) for the item's length. Pick a second camera in **→ glide to** and the view moves from the first camera to the second over the shot — a dolly or pan between two marks, *smooth* or *linear*. A camera driven by a [Camera Rig](https://docs.theprototype.app/nodes/camerarig.md) node follows its target during the shot. |
-| **Animation** | Starts one of an object's clips — one you authored in the [Animation](https://docs.theprototype.app/animation.md) editor, or one the model was imported with. |
+| **Camera** | A *shot*: everyone watching looks through a [camera object](https://docs.theprototype.app/camera.md#camera-objects) for the item's length. Pick a second camera in **→ glide to** and the view moves from the first camera to the second over the shot, a dolly or pan between two marks, *smooth* or *linear*. A camera driven by a [Camera Rig](https://docs.theprototype.app/nodes/camerarig.md) node follows its target during the shot. |
+| **Animation** | Starts one of an object's clips: one you authored in the [Animation](https://docs.theprototype.app/animation.md) editor, or one the model was imported with. |
 | **Audio** | Plays a sound from the Explorer, cut at the item's end. |
 | **Video** | *New in 1.95.* A video clip or a still picture, shown full-screen for the item's length. See [Cutting video](#cutting-video-titles-and-captions). |
 | **Title** | *New in 1.95.* Text drawn over the picture: a title, a lower third, an end card. |
 | **Captions** | *New in 1.95.* Subtitle cues, one item per line, shown to everyone with captions on. |
-| **Event** | Fires a named event into the node graph — the [On Sequence Event](https://docs.theprototype.app/nodes/onseqevent.md) node pulses. |
-| **Property** | *New in 1.58.* Keys one value over time — a camera's zoom, roll, focus or aperture. A [Film](https://docs.theprototype.app/film.md) take records these; each key shows as a diamond. *Since 1.82* it can key an object's position, rotation, scale or visibility too, and opens as a [curve](#curves). |
+| **Event** | Fires a named event into the node graph. The [On Sequence Event](https://docs.theprototype.app/nodes/onseqevent.md) node pulses. |
+| **Property** | *New in 1.58.* Keys one value over time, such as a camera's zoom, roll, focus or aperture. A [Film](https://docs.theprototype.app/film.md) take records these; each key shows as a diamond. *Since 1.82* it can key an object's position, rotation, scale or visibility too, and opens as a [curve](#curves). |
 
 ## Building a sequence
 
@@ -69,7 +69,7 @@ it.
    one undo step.
 5. **Scrub** by clicking or dragging the ruler: the viewport looks through the shot at that moment and animated objects
    take their pose. The eye button keeps your own view instead.
-6. **Preview** with ▶ or <kbd>Space</kbd>. A preview is yours alone and does **not** fire graph events — events fire
+6. **Preview** with ▶ or <kbd>Space</kbd>. A preview is yours alone and does **not** fire graph events. Events fire
    when the sequence plays in the game.
 
 ![Scrubbing the Intro sequence at 1.15 s in a small window: the viewport looks through Cam A, half-way into the glide, with the Timeline below. 1: the playhead parked on the ruler. 2: the Previewing Cam A strip.](https://docs.theprototype.app/img/timeline/scrub-shot.webp)
@@ -213,10 +213,10 @@ the cut, captions and mix through the `timeline` tool.
 
 ## Playing it in the game
 
-- **[Play Sequence](https://docs.theprototype.app/nodes/playseq.md)** node (Animation group): wire a trigger in — On Click, On Enter, Key Press.
+- **[Play Sequence](https://docs.theprototype.app/nodes/playseq.md)** node (Animation group): wire a trigger in, such as On Click, On Enter, Key Press.
   Actions: *play*, *stop*, *toggle*, *restart*. Every player runs the sequence from the same moment, and each player's
   own view cuts to the shots.
-- **Autoplay** (in **Properties ▸ Sequence**): the sequence starts when a player enters Play — and when an exported game
+- **Autoplay** (in **Properties ▸ Sequence**): the sequence starts when a player enters Play, and when an exported game
   opens. **Loop** repeats it.
 - **[On Sequence Event](https://docs.theprototype.app/nodes/onseqevent.md)** node: pulses when a running sequence passes an event with that name
   (blank = any), or **`end`** when it finishes. Wire it to Play Animation, Set Game State, a Sound.
@@ -362,7 +362,7 @@ and the top bar keeps a sequence picker.
 
 - One view at a time: a sequence's shots replace what that player looks through until it ends (or a later shot cuts
   in); then the previous view comes back.
-- Clips a model was imported with start from their beginning — playing from the middle of the sequence does not start
+- Clips a model was imported with start from their beginning, so playing from the middle of the sequence does not start
   them mid-clip.
 - A preview never fires graph events, so it cannot change the game state for one player only.
 - Scenes with sequences need 1.39 or later to show them; older versions open the scene without its sequences.

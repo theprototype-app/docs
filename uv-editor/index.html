@@ -66,7 +66,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "UV & Textures", "url": "https://docs.theprototype.app/uv-editor/", "description": "A texture is a flat image wrapped around a 3D model. The UV editor shows you that wrapping — the model's surface unfolded into a square — and lets you rearrange it, generate it from scratch, paint…", "dateModified": "2026-11-24", "about": {"@type": "SoftwareApplication", "name": "ThePrototype", "softwareVersion": "1.65.0"}, "image": [{"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/uv-editor/smart-unwrap.webp", "caption": "A sphere unwrapped with Smart (xatlas)."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/uv-editor/brush-panel-dark.webp#only-dark", "caption": "The Brush panel: Pen pressure and Pen only draws."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/uv-editor/brush-panel-light.webp#only-light", "caption": "The Brush panel: Pen pressure and Pen only draws."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/uv-editor/pressure-opacity.webp", "caption": "With Opacity a light touch tints instead of painting the full colour."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/uv-editor/replace-painted-ask.webp", "caption": "Dropping an Explorer image on a slot that holds painted pixels asks first."}]}</script>
+        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "UV & Textures", "url": "https://docs.theprototype.app/uv-editor/", "description": "A texture is a flat image wrapped around a 3D model. The UV editor shows you that wrapping (the model's surface unfolded into a square) and lets you rearrange it, generate it from scratch, paint…", "dateModified": "2026-12-09", "about": {"@type": "SoftwareApplication", "name": "ThePrototype", "softwareVersion": "1.65.0"}, "image": [{"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/uv-editor/smart-unwrap.webp", "caption": "A sphere unwrapped with Smart (xatlas)."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/uv-editor/brush-panel-dark.webp#only-dark", "caption": "The Brush panel: Pen pressure and Pen only draws."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/uv-editor/brush-panel-light.webp#only-light", "caption": "The Brush panel: Pen pressure and Pen only draws."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/uv-editor/pressure-opacity.webp", "caption": "With Opacity a light touch tints instead of painting the full colour."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/uv-editor/replace-painted-ask.webp", "caption": "Dropping an Explorer image on a slot that holds painted pixels asks first."}]}</script>
 </head>
   
   
@@ -8066,7 +8066,7 @@
 
 
 <h1 id="uv-textures">UV &amp; Textures</h1>
-<p>A texture is a flat image wrapped around a 3D model. The <strong>UV editor</strong> shows you that wrapping — the model's surface unfolded into a square — and lets you rearrange it, generate it from scratch, paint straight onto it, and give different parts of one mesh their own materials.</p>
+<p>A texture is a flat image wrapped around a 3D model. The <strong>UV editor</strong> shows you that wrapping (the model's surface unfolded into a square) and lets you rearrange it, generate it from scratch, paint straight onto it, and give different parts of one mesh their own materials.</p>
 <p>Everything here is shared: a peer sees your unwrap, your brush strokes and your material slots as you make them.</p>
 <h2 id="opening-it">Opening it</h2>
 <p>The UV editor is a tab in the bottom dock, next to the node editor. Open it from the dock's <strong>＋</strong> menu ▸ <strong>UV editor</strong>. Select a mesh in the viewport and its UV map appears; the dock's <strong>Undock</strong> button takes it out as a floating window, and the window's <strong>Dock</strong> puts it back.</p>
@@ -8077,15 +8077,15 @@
 <li><strong>Scroll</strong> to zoom (toward the pointer, <em>since 1.79</em>), <strong>middle-drag</strong> to pan, <strong>Fit</strong> re-centres the square.</li>
 <li><strong>Hold <kbd>Space</kbd> and drag</strong> to pan with any tool (<em>since 1.79</em>; the cursor turns into a hand). Before, Box,
   Lasso and Paint had no way to pan without a middle button.</li>
-<li>On a touch screen, <strong>two fingers</strong> pinch to zoom and move together to pan — see <a href="#touch">Touch</a>.</li>
+<li>On a touch screen, <strong>two fingers</strong> pinch to zoom and move together to pan. See <a href="#touch">Touch</a>.</li>
 <li>Toggle <strong>wireframe</strong>, and the texture itself, from the view controls.</li>
 </ul>
 <div class="admonition note">
 <p class="admonition-title">Big models show, but don't drag</p>
 <p>Two limits, for two different reasons:</p>
 <ul>
-<li>Above about 20 000 triangles the wireframe and its handles are hidden — drawing 300 000 line segments per frame would grind. The texture still shows and painting still works.</li>
-<li>Moving UVs rewrites the geometry, which has to fit one sync message, so on very dense meshes dragging is disabled with a note saying so. <strong>Painting is unaffected</strong> — it writes to the image, never the geometry.</li>
+<li>Above about 20 000 triangles the wireframe and its handles are hidden, because drawing 300 000 line segments per frame would grind. The texture still shows and painting still works.</li>
+<li>Moving UVs rewrites the geometry, which has to fit one sync message, so on very dense meshes dragging is disabled with a note saying so. <strong>Painting is unaffected</strong>. It writes to the image, never the geometry.</li>
 </ul>
 </div>
 <h2 id="moving-uvs">Moving UVs</h2>
@@ -8100,7 +8100,7 @@
 <tbody>
 <tr>
 <td><strong>Select</strong></td>
-<td>Click a vertex; <kbd>Shift</kbd> (or <kbd>Ctrl</kbd>) adds. Dragging the background pans; clicking it deselects. <strong><kbd>Shift</kbd>-drag on empty space box-selects</strong> and adds to the selection (<em>since 1.79</em>; it used to pan — middle-drag and <kbd>Space</kbd>-drag still pan).</td>
+<td>Click a vertex; <kbd>Shift</kbd> (or <kbd>Ctrl</kbd>) adds. Dragging the background pans; clicking it deselects. <strong><kbd>Shift</kbd>-drag on empty space box-selects</strong> and adds to the selection (<em>since 1.79</em>; it used to pan, and middle-drag and <kbd>Space</kbd>-drag still pan).</td>
 </tr>
 <tr>
 <td><strong>Box</strong></td>
@@ -8118,7 +8118,7 @@
 </table>
 <p>Drag any selected point to move it. Each drag is one undo step and replicates when you let go.</p>
 <h3 id="move-rotate-and-scale">Move, rotate and scale</h3>
-<p>The topbar arms one of three transform modes — press <kbd>1</kbd>, <kbd>2</kbd> or <kbd>3</kbd> — and every gesture below applies whichever is armed:</p>
+<p>The topbar arms one of three transform modes (press <kbd>1</kbd>, <kbd>2</kbd> or <kbd>3</kbd>) and every gesture below applies whichever is armed:</p>
 <table>
 <thead>
 <tr>
@@ -8137,11 +8137,11 @@
 </tr>
 <tr>
 <td><strong>Arrow keys</strong></td>
-<td>Nudge by exactly <strong>one texture pixel</strong>, rotate by one degree, or scale by 1% — <kbd>Ctrl</kbd> ×10, <kbd>Shift</kbd> ×100</td>
+<td>Nudge by exactly <strong>one texture pixel</strong>, rotate by one degree, or scale by 1%. <kbd>Ctrl</kbd> ×10, <kbd>Shift</kbd> ×100</td>
 </tr>
 </tbody>
 </table>
-<p>Scaling with the arrows is <strong>per axis</strong> — left/right scales in U, up/down in V, and <kbd>Alt</kbd> makes it uniform. Shrinking is the exact reciprocal of growing, so a press one way and a press back leaves the map where it started. Every press is its own undo step.</p>
+<p>Scaling with the arrows is <strong>per axis</strong>: left/right scales in U, up/down in V, and <kbd>Alt</kbd> makes it uniform. Shrinking is the exact reciprocal of growing, so a press one way and a press back leaves the map where it started. Every press is its own undo step.</p>
 <h3 id="keys">Keys</h3>
 <p><em>New in 1.79.</em> The UV editor has its own rows in <strong>Settings ▸ Shortcuts</strong>:</p>
 <ul>
@@ -8156,7 +8156,7 @@
 <p>The <kbd>?</kbd> sheet lists them once they have a key, and <kbd>Space</kbd>-drag pan.</p>
 <h3 id="the-transform-origin">The transform origin</h3>
 <p>Rotation and scaling happen about a <strong>placeable origin</strong>. Press the ⌖ button (or use the right-click menu) and click where you want it; drag it around at any time. It snaps onto the nearest UV point unless you hold <kbd>Alt</kbd>.</p>
-<p>The origin is a local editing aid — it is never replicated and never saved.</p>
+<p>The origin is a local editing aid. It is never replicated and never saved.</p>
 <h3 id="selecting-from-the-keyboard">Selecting from the keyboard</h3>
 <table>
 <thead>
@@ -8189,9 +8189,9 @@
 </tbody>
 </table>
 <h3 id="only-the-faces-you-picked">Only the faces you picked</h3>
-<p>A primitive's sides usually <strong>share</strong> the same UV space — a default cube has 24 UV entries but only four distinct coordinates, so dragging one side drags all six. The <strong>Only selected faces</strong> toggle scopes the editor to the faces you have picked in <a href="../mesh-editing/">Edit Mesh</a>, which is how you separate them.</p>
+<p>A primitive's sides usually <strong>share</strong> the same UV space: a default cube has 24 UV entries but only four distinct coordinates, so dragging one side drags all six. The <strong>Only selected faces</strong> toggle scopes the editor to the faces you have picked in <a href="../mesh-editing/">Edit Mesh</a>, which is how you separate them.</p>
 <h3 id="island-tools">Island tools</h3>
-<p>An <strong>island</strong> is a connected patch of the map — a piece of the model that was cut out and laid flat on its own.</p>
+<p>An <strong>island</strong> is a connected patch of the map: a piece of the model that was cut out and laid flat on its own.</p>
 <table>
 <thead>
 <tr>
@@ -8230,7 +8230,7 @@
 <tbody>
 <tr>
 <td><strong>Box projection</strong></td>
-<td>General shapes — projects from all six directions and packs the pieces.</td>
+<td>General shapes. It projects from all six directions and packs the pieces.</td>
 </tr>
 <tr>
 <td><strong>Planar projection</strong></td>
@@ -8246,19 +8246,19 @@
 </tr>
 </tbody>
 </table>
-<p>The result is packed into the square with a small margin, and never stretched unevenly — a non-uniform fit would shear the texture.</p>
+<p>The result is packed into the square with a small margin, and never stretched unevenly, because a non-uniform fit would shear the texture.</p>
 <div class="admonition tip">
 <p class="admonition-title">Unwrap just one part</p>
 <p>If you have faces selected in Edit Mesh, unwrap rewrites <strong>only those faces</strong> and leaves the rest of the map alone. That is how you re-do one panel of a model without disturbing everything else.</p>
 </div>
-<p>Unwrap is a registry, not a fixed list: a <a href="../modules/">module</a> can add a heavier automatic unwrapper — or replace a built-in — and it appears in this menu like the rest. See <a href="../module-sdk/#registerunwrapbackend">Module SDK</a>.</p>
+<p>Unwrap is a registry, not a fixed list: a <a href="../modules/">module</a> can add a heavier automatic unwrapper (or replace a built-in) and it appears in this menu like the rest. See <a href="../module-sdk/#registerunwrapbackend">Module SDK</a>.</p>
 <h3 id="smart-unwrap-xatlas">Smart unwrap (xatlas)</h3>
 <p>Since 1.28 the <a href="../modules/#smart-unwrap-xatlas">Smart unwrap (xatlas)</a> module adds <strong>Smart (xatlas)</strong> to the Unwrap
 menu. Instead of projecting from a direction, it places the seams itself, flattens each piece and packs them all into
 the 0–1 square with no overlaps.</p>
 <ol>
 <li>Install it from <strong>Menu ▸ Modules ▸ Browse ▸ Smart unwrap (xatlas)</strong>. The Unwrap menu picks it up the next time you
-   open it — no need to reopen the editor.</li>
+   open it. No need to reopen the editor.</li>
 <li>Select a mesh, open the UV editor and pick <strong>Unwrap ▸ Smart (xatlas)</strong>.</li>
 </ol>
 <figure>
@@ -8282,7 +8282,7 @@ and your peers get the new mapping.</p>
 </ul>
 </div>
 <h2 id="painting">Painting</h2>
-<p>Pick the <strong>Paint</strong> tool and draw — on the UV map or straight on the model in the viewport (since 1.75; a ring on the surface shows the brush). Set the brush <strong>colour</strong> and <strong>size</strong> in the panel.</p>
+<p>Pick the <strong>Paint</strong> tool and draw, on the UV map or straight on the model in the viewport (since 1.75; a ring on the surface shows the brush). Set the brush <strong>colour</strong> and <strong>size</strong> in the panel.</p>
 <p><em>New in 1.75:</em> the brush paints more than colour. Its <strong>Channel</strong> picks <strong>Colour</strong>, <strong>Rough</strong> (roughness), <strong>Metal</strong>
 (metalness) or <strong>Glow</strong> (emission), each in its own map, and the panel adds hardness, flow, an eraser, <strong>Mirror X</strong>,
 image stamps and painting in a headset. See <a href="../mesh-paint/">Paint on meshes</a>.</p>
@@ -8298,10 +8298,10 @@ image stamps and painting in a headset. See <a href="../mesh-paint/">Paint on me
 <p>Paint with a <strong>pen</strong> and pressure shapes the stroke. The <strong>Pen pressure</strong> switch in the Brush panel picks what pressing
 harder does:</p>
 <ul>
-<li><strong>Size</strong> (the default) — a light touch paints thin, a firm one paints the full brush size.</li>
-<li><strong>Opacity</strong> — the width stays put and a light touch <strong>tints</strong> instead of painting the full colour.</li>
-<li><strong>Size + opacity</strong> (<em>new in 1.79</em>) — both.</li>
-<li><strong>Off</strong> — the pen paints like a mouse.</li>
+<li><strong>Size</strong> (the default): a light touch paints thin, a firm one paints the full brush size.</li>
+<li><strong>Opacity</strong>: the width stays put and a light touch <strong>tints</strong> instead of painting the full colour.</li>
+<li><strong>Size + opacity</strong> (<em>new in 1.79</em>): both.</li>
+<li><strong>Off</strong>: the pen paints like a mouse.</li>
 </ul>
 <figure>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../img/uv-editor/brush-panel-dark.webp#only-dark" data-desc-position="bottom"><img alt="The Paint tool's Brush panel: Pen pressure with Size, Opacity, Size + opacity and Off, the Pen only draws switch and the Channel row." height="995" loading="lazy" src="../img/uv-editor/brush-panel-dark.webp#only-dark" width="222"></a>
@@ -8323,8 +8323,8 @@ strokes are sampled between frames, so a quick curve comes out smooth rather tha
 <h3 id="spacing-and-smoothing">Spacing and smoothing</h3>
 <p><em>New in 1.79</em>, in the Brush panel beside Hardness, Opacity, Flow and the Eraser:</p>
 <ul>
-<li><strong>Spacing</strong> — the gap between dabs, as a share of the brush width: low is a smooth line, high a dotted one.</li>
-<li><strong>Smoothing</strong> — a stroke stabiliser: the brush trails the pen on a string and only moves when you pull it, so a
+<li><strong>Spacing</strong>: the gap between dabs, as a share of the brush width: low is a smooth line, high a dotted one.</li>
+<li><strong>Smoothing</strong>: a stroke stabiliser: the brush trails the pen on a string and only moves when you pull it, so a
   shaky hand draws a calm line. 0 is off.</li>
 </ul>
 <p>Both apply when you <a href="../mesh-paint/">paint on the model</a> in the viewport too. The VR brush does not use smoothing.</p>
@@ -8333,8 +8333,8 @@ strokes are sampled between frames, so a quick curve comes out smooth rather tha
 <ul>
 <li>One finger uses the active tool. <strong>Two fingers</strong> pinch to zoom (toward the point between them) and move together to
   pan. A second finger landing never leaves a dot: the stroke the first finger started is dropped.</li>
-<li><strong>Pen only draws</strong> (on by default): once a pen has touched the screen, fingers stop painting — one finger pans, two
-  pinch-zoom — so your other hand can rest on the screen. A palm under the pen is ignored. Turn it off in the Brush
+<li><strong>Pen only draws</strong> (on by default): once a pen has touched the screen, fingers stop painting. One finger pans, two
+  pinch-zoom, so your other hand can rest on the screen. A palm under the pen is ignored. Turn it off in the Brush
   panel or in <strong>Settings ▸ Controls ▸ Pen and touch</strong> to paint with a finger too.</li>
 <li>The mouse wheel zooms toward the pointer here and in the <a href="../explorer/">image preview</a>; the preview also pinch-zooms
   about your fingers. On a tablet, fingers on an image in the preview zoom and pan the <strong>image</strong> (they used to move the
@@ -8357,7 +8357,7 @@ row for its menu). The image and assign buttons stay on each row.</p>
 <tbody>
 <tr>
 <td><strong>Add a slot</strong></td>
-<td><strong>Add material slot</strong> — copies the last one, so you start from something sane.</td>
+<td><strong>Add material slot</strong>. It copies the last one, so you start from something sane.</td>
 </tr>
 <tr>
 <td><strong>Give it an image</strong></td>
@@ -8385,29 +8385,29 @@ are asked first; Undo brings the old image back.</p>
 <p>Slots replicate, save and undo like everything else, and a mesh you made with <strong>Convert to mesh</strong> arrives with one slot per original material already set up.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>Switching a multi-slot mesh to a different material <em>type</em> is refused rather than silently collapsing it to one material — split it first if that's what you want.</p>
+<p>Switching a multi-slot mesh to a different material <em>type</em> is refused rather than silently collapsing it to one material. Split it first if that's what you want.</p>
 </div>
 <h2 id="the-texture-panel">The texture panel</h2>
 <p>Under <strong>Texture</strong> the sidebar reports the selected slot's real size and roughly what it costs on the GPU, with one-click resizes:</p>
 <ul>
-<li><strong>Half</strong> — halve the longest side.</li>
-<li><strong>512 / 1024 / 2048</strong> — resize the longest side to that.</li>
+<li><strong>Half</strong>: halve the longest side.</li>
+<li><strong>512 / 1024 / 2048</strong>: resize the longest side to that.</li>
 </ul>
 <p>Resizing keeps the aspect ratio, is shared with peers, and is one undo step. It is the quickest fix for a scene that has become heavy because a few 4K textures came in with imported models.</p>
 <h3 id="uv-test-grid">UV test grid</h3>
 <p><strong>UV test grid</strong> replaces every material in the scene with a checkerboard so you can see stretching and seams at a glance: even squares mean an even mapping.</p>
 <div class="admonition warning">
 <p class="admonition-title">Local only, on purpose</p>
-<p>The grid is yours alone — it is never sent to peers and never saved. (It replaces materials scene-wide while it is on, which is why it can't be: baking it into an autosave would overwrite someone's real textures.)</p>
+<p>The grid is yours alone. It is never sent to peers and never saved. (It replaces materials scene-wide while it is on, which is why it can't be: baking it into an autosave would overwrite someone's real textures.)</p>
 </div>
 <h2 id="imported-models">Imported models</h2>
-<p>Textures that arrive with a <code>.glb</code>/<code>.gltf</code> keep their sampler settings — tiling, orientation, filtering — when you paint over them, so a repeating texture goes on repeating and nothing flips. Imported models usually arrive already unwrapped; you'd unwrap one only to redo its mapping deliberately.</p>
+<p>Textures that arrive with a <code>.glb</code>/<code>.gltf</code> keep their sampler settings (tiling, orientation, filtering) when you paint over them, so a repeating texture goes on repeating and nothing flips. Imported models usually arrive already unwrapped; you'd unwrap one only to redo its mapping deliberately.</p>
 <h2 id="see-also">See also</h2>
 <ul>
-<li><a href="../mesh-editing/">Mesh Editing</a> — selecting the faces the UV tools scope to.</li>
-<li><a href="../mesh-paint/">Paint on meshes</a> — every brush setting, the roughness, metalness and glow channels, and painting in a headset.</li>
-<li><a href="../explorer/">Explorer</a> — where your image assets live.</li>
-<li><a href="../saving/">Saving &amp; Sessions</a> — how textures travel inside a <code>.tpscene</code>.</li>
+<li><a href="../mesh-editing/">Mesh Editing</a>: selecting the faces the UV tools scope to.</li>
+<li><a href="../mesh-paint/">Paint on meshes</a>: every brush setting, the roughness, metalness and glow channels, and painting in a headset.</li>
+<li><a href="../explorer/">Explorer</a>: where your image assets live.</li>
+<li><a href="../saving/">Saving &amp; Sessions</a>: how textures travel inside a <code>.tpscene</code>.</li>
 </ul>
 
 
@@ -8429,7 +8429,7 @@ are asked first; Undo brings the old image back.</p>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    2026-11-24
+    2026-12-09
   </span>
 
     

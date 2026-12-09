@@ -3,7 +3,7 @@
 Fires a pulse when a running [Timeline](https://docs.theprototype.app/timeline.md) sequence passes a named **event** item, or reaches its end
 (`end`). New in 1.39; find it in the palette under **Animation**.
 
-**Output:** event — 1 for a short window as the event passes, 0 otherwise.
+**Output:** event: 1 for a short window as the event passes, 0 otherwise.
 
 ## Inputs
 
@@ -20,7 +20,7 @@ None.
 ## Every player, by themselves
 
 Each player runs the same sequence from the same moment and passes the event item themselves, so the node fires on
-every device without a message. A **preview** in the Timeline editor fires no graph events — only a sequence playing in
+every device without a message. A **preview** in the Timeline editor fires no graph events. Only a sequence playing in
 the game does.
 
 ## Practical example

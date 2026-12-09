@@ -1,6 +1,6 @@
 # Gate
 
-Boolean logic — AND, OR, NOT, XOR — on two inputs, or up to eight.
+Boolean logic (AND, OR, NOT, XOR) on two inputs, or up to eight.
 
 **Output:** boolean
 
@@ -43,7 +43,7 @@ A door that opens only when *both* pressure plates are occupied:
 
 1. Set up two **Proximity** nodes, one per plate (each fed by two Object Selectors).
 2. Add a **Gate** (op `and`); wire the Proximities into **a** and **b**.
-3. Wire Gate → a **Visibility** node's **on** input, then Visibility → an **Object Selector** targeting the door barrier — the barrier shows only while both plates are active. Flip the Gate to `or` for either-plate behavior.
+3. Wire Gate → a **Visibility** node's **on** input, then Visibility → an **Object Selector** targeting the door barrier: the barrier shows only while both plates are active. Flip the Gate to `or` for either-plate behavior.
 
 !!! tip
-    `not` is a simple inverter: it looks only at **a** and ignores **b** entirely — handy right before a Visibility to turn "near" into "hide".
+    `not` is a simple inverter: it looks only at **a** and ignores **b** entirely. Handy right before a Visibility to turn "near" into "hide".
