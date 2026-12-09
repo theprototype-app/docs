@@ -57,7 +57,7 @@ you put the headset on:
   only on walkable ground inside the play area, never through a wall; a **red arc** means that spot is refused and
   releasing does nothing;
 - editor helpers (the grid, light and collider wireframes, outlines) are hidden;
-- the game's menu, pause and results screens float in front of you: point the laser and pull the
+- the game's menu, pause and results screens float in front of you. Point the laser and pull the
   trigger (or poke them); what you read *while* playing (the score, the timer, the hints) floats in front of you on the
   [game HUD](#the-game-hud-in-a-headset) and sits on your **left wrist** (turn it to read). The laser ends in a solid dot and the button under it lights up, and menus are drawn over the scene so
   a floor or a wall never hides them;

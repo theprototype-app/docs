@@ -7,7 +7,7 @@ Open it from the **Explorer** button in the Controls bar, or with <kbd>Alt</kbd>
 !!! note "Local until shared"
     Files you import live in your browser (IndexedDB). They stay on your device until you **share** them, then every peer in the session has them, in the same folders. Using an asset in the scene (placing a model, assigning a sound, dropping a texture) still pushes its bytes to everyone as before.
 
-    **Project scenes are the exception.** The project knows every scene by name, so a scene somebody else saved appears for you as a dimmed card with a blue dot even though you hold none of its bytes: open it and it downloads from whoever has it. See [Projects](projects.md).
+    **Project scenes are the exception.** The project knows every scene by name, so a scene somebody else saved appears for you as a dimmed card with a blue dot even though you hold none of its bytes. Open it and it downloads from whoever has it. See [Projects](projects.md).
 
 ## The tree
 

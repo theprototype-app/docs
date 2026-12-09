@@ -743,7 +743,7 @@ button's own menu has:
 | **Edit positions** | drag every button into place on the bar itself; see [Edit positions](#edit-positions) |
 | **Move left / Move right** | one place along the bar, past the play button when it is next |
 | **Hide button** | take it off the bar (Customize toolbar brings it back) |
-| **Move toolbar** | move the whole bar: with a mouse it follows the pointer: click to place it, the arrow keys nudge, <kbd>Esc</kbd> puts it back; on a touch screen drag the bar with your finger and lift to place it, or press **Cancel** above the bar. Disabled on a screen too narrow to move it |
+| **Move toolbar** | move the whole bar: with a mouse it follows the pointer. Click to place it, the arrow keys nudge, <kbd>Esc</kbd> puts it back; on a touch screen drag the bar with your finger and lift to place it, or press **Cancel** above the bar. Disabled on a screen too narrow to move it |
 | **Reset toolbar position** | back to the middle |
 | **Always on top** | paint the bar over the dock and floating windows (by default they cover it) |
 | **Lift toolbar above docked panels** | on by default: while the Node editor or the Explorer is docked at the bottom, the toolbar moves up above the dock |
