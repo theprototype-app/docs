@@ -159,7 +159,7 @@ Oversized **scenes** are held at the door too, with their own ask; see
 
 Right-click a file ▸ **Share with peers**, or a folder ▸ **Share folder**, and everyone in the session gets it, in the same place in their tree. A shared folder shares whatever you drop into it later; **Unshare** on one file inside it takes that one back out, and the app remembers that decision over any rule. Unsharing never deletes anybody's copy.
 
-Every card carries a small dot that says whose it is: teal for a file you shared, sky blue for a peer's, a hollow ring for one that is no longer shared but still yours. A dot in the top corner means the file is shared but its bytes are not on your device yet: open it, or right-click ▸ **Download from peers**.
+Every card carries a small dot that says whose it is: teal for a file you shared, sky blue for a peer's, a hollow ring for one that is no longer shared but still yours. A dot in the top corner means the file is shared but its bytes are not on your device yet. Open it, or right-click ▸ **Download from peers**.
 
 The Explorer says who shared a file, and asks before downloading file types that can run code.
 
