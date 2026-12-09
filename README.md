@@ -69,6 +69,10 @@ Releases up to 1.92.2 were written by hand and are not regenerated. The deploy r
 - Screenshots live under `docs/img/<page>/<what>.webp`, shot by `tools/shots` from the production app
   (theprototype.pages.dev), dark theme unless the page is about themes — see the next section and
   [`tools/shots/README.md`](tools/shots/README.md) for the rules.
+- No em dash in prose: use a full stop, colon or comma. No aside between two dashes: use parentheses or a
+  second sentence. Ranges (0.5–3×) and minus signs (U+2212) keep their own characters; never swap them.
+  This applies to text people read, so code blocks, the `## x.y.z — Title` headings in `whats-new.md` and
+  changelog history before 2.0 stay as they are.
 - When the app's SDK surface changes, the matching page changes in the same sitting — the
   authoring guides here are the public contract for
   [`MODULES.md`](https://github.com/theprototype-app/core/blob/main/MODULES.md).
