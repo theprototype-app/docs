@@ -162,7 +162,7 @@ untouched, and come straight back when you stop.
 
 When it cannot be done the watch banner says so beside the name:
 
-- *showing your own look — they have not shared theirs*: they are on an older build, or you
+- *showing your own look: they have not shared theirs*: they are on an older build, or you
   have not heard from them yet.
 - *they have the scene look switched off*: what you are seeing through their eyes is
   deliberately ungraded.

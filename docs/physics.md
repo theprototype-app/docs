@@ -67,7 +67,7 @@ tank, so a pool sunk into the ground works, and nothing rests on an invisible li
 | Freeze in place | stops it dead where it is |
 | Delete the object | removes it, replicated and undoable |
 
-One toast reports a whole burst ("3 objects fell out of bounds — returned to spawn") rather than one per object.
+One toast reports a whole burst ("3 objects fell out of bounds: returned to spawn") rather than one per object.
 
 ### Defaults (advanced)
 
@@ -99,7 +99,7 @@ While running, dynamic objects fall under gravity and collide; **Reset** restore
 Play starts, so walls stop you and [On Enter](nodes/onenter.md) zones notice you without a simulation of your own. For
 gravity, jumps and climbing onto boxes, add a [Character Controller](nodes/charcontroller.md) node set to walk.
 
-If nothing has physics when you press play, the app helps you out: with an object selected it simulates just that object at mass 1 and tells you *"No Mass nodes wired — simulating the selected object with mass 1"*; with nothing selected it prompts you to wire a Mass node or select something first.
+If nothing has physics when you press play, the app helps you out: with an object selected it simulates just that object at mass 1 and tells you *"No objects have physics yet. Simulating the selected object with mass 1. Make it permanent in Inspector ▸ Physics."*; with nothing selected it prompts you to wire a Mass node or select something first.
 
 ### The simulation controls HUD
 
@@ -385,7 +385,7 @@ player sees it. Detaching while no simulation runs is quiet.
 Physics uses an **authoritative** model: the peer who starts the run is the only one stepping the simulation, and it broadcasts the resulting motion. Everyone else just watches.
 
 - **One run at a time**: if someone else is simulating, your play button is disabled and a toast names who's running it.
-- **Two people pressing play at the same moment** both start a run for an instant; the one with the lower peer id keeps it, and the other sees *"‹name› is simulating too — handing the physics over (lower id keeps it)"*.
+- **Two people pressing play at the same moment** both start a run for an instant; the one with the lower peer id keeps it, and the other sees *"‹name› is simulating too, handing the physics over (lower id keeps it)"*.
 - **Someone joining mid-run is told the run is happening**, so their grab and their [knock](#the-knock) work from the first second instead of after the next restart.
 - **Watching peers interpolate.** The simulating peer sends about ten poses a second per moving body; everyone else eases between them instead of snapping, so a fast throw looks smooth rather than stepped. It costs nothing on the wire and never changes *where* an object ends up, only how it gets there. *Since 1.91* this holds on a screen that draws slowly too (a background tab, a slow device): bodies no longer crawl and jump there.
 - **A throw you make is applied exactly.** When you are not the peer running the simulation, releasing an object sends the release velocity itself, so the object leaves your hand immediately and in the direction you threw it rather than being reconstructed from position updates.

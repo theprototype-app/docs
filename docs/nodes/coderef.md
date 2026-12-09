@@ -11,7 +11,7 @@ On a game's **Main** graph. Some of a game's logic lives in code rather than in 
 piece), and a Code link is the signpost to it, so nothing that runs the game is hidden from the graph.
 
 - **Older scenes:** when you open a scene saved before the Main graph existed, the app adds one Code link per module the
-  scene needs, in a column on the left of Main, titled *‹module› — rules in module code*. Nothing about how the scene
+  scene needs, in a column on the left of Main, titled *‹module›: rules in module code*. Nothing about how the scene
   runs changes. See [The Main graph](../main-graph.md#the-main-graph).
 - **The shipped games** use one to open their engine. See [Game rules on the Main graph](../game-rules.md).
 - **Your own:** add one from the palette's **Logic** group to say where a rule lives.

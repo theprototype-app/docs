@@ -196,7 +196,7 @@ You do not have to reload to follow an invite. Paste the link into the **address
 A few cases ask first, or refuse with a message:
 
 - **Already in a session**: *You're in a session with Ada (75F41). Leave it and join 3B0C2?* with **Leave & join** and **Stay**.
-- **Your own link**: *That's your own invite link — send it to somebody else to have them join you.*
+- **Your own link**: *That's your own invite link. Send it to somebody else to have them join you.*
 - **Someone you are already with**: *Already connected to Ada (75F41).*
 - **A link that names another signaling server**: *Join 3B0C2 on peerjs.example.com?* with **Join** and **Cancel**; joining switches server without a reload, exactly like **Apply** below. If that server cannot be reached you are back online on your previous server within a second, with the same session id, so the invite link you shared keeps working.
 
@@ -427,10 +427,10 @@ Which signaling server you use decides *which world you can meet people in*: two
 - **TURN URLs / username / credential**: a TURN relay for peers behind strict NATs. Blank means STUN-only (direct connections only).
 - **STUN URLs**: optional extra STUN servers.
 
-Press **Apply** (the **Apply changes** row) to switch now: the app leaves any open session, reconnects to the server you chose and **keeps your session id**, so an invite link you already sent stays valid. A toast confirms *Connected to … — your session id is unchanged.* If the new server cannot be reached within a few seconds you are put back on the previous one and told so; the **Reload** link beside the button is the fallback if anything looks stuck.
+Press **Apply** (the **Apply changes** row) to switch now: the app leaves any open session, reconnects to the server you chose and **keeps your session id**, so an invite link you already sent stays valid. A toast confirms *Connected to …. Your session id is unchanged.* If the new server cannot be reached within a few seconds you are put back on the previous one and told so; the **Reload** link beside the button is the fallback if anything looks stuck.
 
 !!! tip "The fallback"
-    In Default mode, if your self-hosted server can't be reached the app switches to the public cloud on its own and tells you: *"Your peer server is unreachable — switching to the public PeerJS server."* Custom and Public modes never fall back.
+    In Default mode, if your self-hosted server can't be reached the app switches to the public cloud on its own and tells you: *"Your peer server is unreachable. Switched to the public PeerJS server."* Custom and Public modes never fall back.
 
 ## Running a local build
 
@@ -449,8 +449,8 @@ It carries an **Open Settings** button that jumps straight to **Settings ▸ Con
 | *AB12 did not answer in 90s* | Nobody approved your request in time, so it ended itself. Press **Try again** to ask again. |
 | *AB12 declined your connection request* | The host pressed **Reject**. Ask them before dialling again. |
 | *AB12's session is full (16 people)* | Everyone connects to everyone, so a session has a ceiling. Someone has to leave before another person can join. **Try again** on the toast re-asks. |
-| *Could not reach … — back on your previous peer server.* | **Apply** (or an invite link that names another server) could not open that server, so nothing changed: you are back online on your previous server with the same session id, and your invite link still works — check the host, port and path. |
-| A **red** status dot, and one *Can't reach the peer server — still retrying.* entry in the notification centre | The link to the signaling server has been down for about a minute; the app keeps retrying on its own and never gives up, and the dot turns green or grey again once it is back. Shorter drops (a tab switch, a moment offline) reconnect silently. Your open session keeps going meanwhile. |
+| *Could not reach …. Back on your previous peer server.* | **Apply** (or an invite link that names another server) could not open that server, so nothing changed: you are back online on your previous server with the same session id, and your invite link still works — check the host, port and path. |
+| A **red** status dot, and one *Can't reach the peer server, still retrying* entry in the notification centre | The link to the signaling server has been down for about a minute; the app keeps retrying on its own and never gives up, and the dot turns green or grey again once it is back. Shorter drops (a tab switch, a moment offline) reconnect silently. Your open session keeps going meanwhile. |
 | *‹host› has paused invite joins for a minute after too many failed tries.* | Too many invite links failed at that host in a short time, so invite joins are paused for 60 seconds. Press **Try again** after a moment, or ask the host for a fresh link. See [Failed invite joins](#failed-invite-joins). |
 | *Could not connect through a relay server. Hide my IP is on, so no direct connection was tried.* | [Hide my IP](#hide-my-ip) is on and no relay could be reached. Try again later, or turn it off in **Settings ▸ Privacy**. |
 | *Cannot reach the signaling server - the connection request was not sent.* | You pressed **Connect** while the signaling link is down. Wait for the status dot to stop pulsing, or switch servers in Settings ▸ Connection. |

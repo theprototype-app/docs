@@ -93,10 +93,10 @@ The Properties Arrange section for three selected objects.
 
 | Control | What it does |
 |---|---|
-| **Align X / Y / Z — Min / Centre / Max** | Lines every object's lowest edge, centre or highest edge up on that axis. |
+| **Align X / Y / Z: Min / Centre / Max** | Lines every object's lowest edge, centre or highest edge up on that axis. |
 | **Align to: Selection / Active** | *Selection* uses the bounds of the whole selection; *Active* uses the last object you picked, which stays where it is. |
-| **Distribute X / Y / Z — Centres** | Spaces the centres evenly (three or more objects; the two outermost stay). |
-| **Distribute X / Y / Z — Gaps** | Makes the empty space between neighbours equal. Better when the objects are different sizes. |
+| **Distribute X / Y / Z: Centres** | Spaces the centres evenly (three or more objects; the two outermost stay). |
+| **Distribute X / Y / Z: Gaps** | Makes the empty space between neighbours equal. Better when the objects are different sizes. |
 | **Drop to ground** | Each object rests its bottom on the surface below it, or on the ground (y = 0) when there is nothing under it. A stack settles from the bottom up. |
 
 Every button is **one undo step** for the whole selection, and everyone in the session sees the result. Objects
