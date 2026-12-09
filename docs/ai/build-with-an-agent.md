@@ -138,7 +138,15 @@ before a join, scene tools answer *not connected — join first*. Then call `con
 - *Since 1.95* `graph` (on `create_flow_nodes` and `update_flow_nodes`) and `list_scene {flow}` also take an **object's
   name**, such as `"box called button"`. A name that matches one object is used (exact case first, then any case). With
   no match or several, the refusal lists up to five candidates as name and uuid, so the next call succeeds. A uuid and
-  `"scene"` work as before; `set_physics` and `create_joints` still take uuids.
+  `"scene"` work as before. *Before 1.98* `set_physics` and `create_joints` took uuids only.
+- *Since 1.98* **A name is accepted wherever a uuid is.** Every tool field that names an object (`update_objects`,
+  `edit_mesh`, `set_physics`, `create_joints` and the rest) takes the object's exact name when one object has it. A
+  reference nothing answers gets the same one sentence from every tool, with the near names, so the next call succeeds.
+- *Since 1.98* The tool list keeps look-alike tools apart. `create_flow_nodes` is titled *Add and wire flow nodes* and
+  `create_behaviour` *Write game logic as code (a behaviour)*. A lamp or a spot is made and changed as an object
+  (`create_objects`, `update_objects`); `set_look` light is the sun and ambient only, and a call sent to the wrong one
+  is told where to go. No tool was added or renamed.
+- *Since 1.98* `describe_node_types` and `list_scene {flow}` always return a node's `code`.
 - *Since 1.95* A `create_behaviour` refusal now names the next call. A lint refusal gives the first issue's line, rule,
   the offending text and a fix (`this.rand()` for `Math.random`); a source without `export default behaviour(...)` or an
   empty one gets a minimal valid source to copy. If the **name already exists**, the answer gives that behaviour's id and
