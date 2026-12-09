@@ -143,7 +143,7 @@ or orbit camera, or a camera object with **Set Active Camera** for a fixed shot.
 | action | what it does |
 |---|---|
 | `levels` | the Levels table: `levels` (in play order, each `{name, scene, spawn, goal}`), `keep` (what carries from level to level: score, inventory, health, or `"var:<name>"`), `unlock` (all, or in order). `add`, `update` and `remove` change single rows; `clear: true` removes the table; no field reads it. |
-| `portal` | place or change a Portal: `position` or `at: {ping: "latest"}`, `yaw`, and where it goes — a `level` (id or name), a `scene` + `spawn`, or `back: true`; `transition` (`fade`, `iris`, `card`, `none`), `show`, and its own `loading` |
+| `portal` | place or change a Portal: `position` or `at: {ping: "latest"}`, `yaw`, and where it goes: a `level` (id or name), a `scene` + `spawn`, or `back: true`; `transition` (`fade`, `iris`, `card`, `none`), `show`, and its own `loading` |
 | `checkpoint` | place or change a Checkpoint: `position` / `at`, `label`, `show` (`false` = no message) |
 | `loading` | the Levels table's loading screen: `preset` (`fade`, `bar`, `logo`, `image`, `item`), `background`, `image`, `logo`, `textColor`, `bar {style, color}`, `tips`, `title`; `clear: true` = the default bar. Needs a Levels table. |
 

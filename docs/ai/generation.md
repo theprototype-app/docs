@@ -1,6 +1,6 @@
 # 3D Model Generation
 
-Generate custom 3D meshes from a text prompt and drop them straight into the scene —
+Generate custom 3D meshes from a text prompt and drop them straight into the scene,
 replicated to everyone, undoable like any other object. You bring the generator: a
 **self-hosted ComfyUI** running a TRELLIS workflow, or a **hosted API** (Meshy).
 
@@ -17,7 +17,7 @@ replicated to everyone, undoable like any other object. You bring the generator:
   cancel. On the hosted service the card also shows your place in the queue while the job
   waits (*"You are #3 in queue for the hosted AI"*).
 - **Time:** roughly **1–3 minutes** depending on your GPU / the hosted plan. Generation is
-  asynchronous — you keep working while it runs.
+  asynchronous, so you keep working while it runs.
 - **Provenance:** each generated object stores the prompt/provider/seed in its
   `userData.aiGen`, which survives scene saves.
 
@@ -26,7 +26,7 @@ blocky shapes, primitives are faster and cleaner.
 
 ---
 
-## Option A — Self-hosted ComfyUI + TRELLIS (recommended)
+## Option A: Self-hosted ComfyUI + TRELLIS (recommended)
 
 This is the flexible, no-per-generation-cost path. **TRELLIS is image-conditioned** (it
 turns an image into 3D), so a *text* prompt needs a text→image step first. ComfyUI chains
@@ -62,11 +62,11 @@ it in **API format**:
 
 Open that JSON and replace the values you want driven by the app with tokens:
 
-- **`{{PROMPT}}`** — in the text node's `text` input, e.g. `"text": "{{PROMPT}}"`.
-- **`{{SEED}}`** — in the sampler's `seed` input, e.g. `"seed": "{{SEED}}"`.
+- **`{{PROMPT}}`**: in the text node's `text` input, e.g. `"text": "{{PROMPT}}"`.
+- **`{{SEED}}`**: in the sampler's `seed` input, e.g. `"seed": "{{SEED}}"`.
   (A value that is exactly `"{{SEED}}"` is substituted with a random number each run.)
 
-That's the whole contract. The app treats the rest of the graph as an opaque template — you
+That's the whole contract. The app treats the rest of the graph as an opaque template, so you
 can retune steps, texture resolution, remesh, guidance, etc. entirely inside ComfyUI and
 re-export; the app doesn't need to change. Everything the model does is decided by *your*
 workflow.
@@ -83,7 +83,7 @@ localhost) TLS + auth.
     python main.py --enable-cors-header '*'
     ```
 
-- **Remote:** front ComfyUI with a reverse proxy for TLS + a bearer token — the **same
+- **Remote:** front ComfyUI with a reverse proxy for TLS + a bearer token, the **same
   pattern you already use for the self-hosted PeerJS server** (e.g. a Caddy site
   `comfy.example.com` that adds TLS and checks `Authorization: Bearer …`, proxying to
   `127.0.0.1:8188`). Set that token as the provider's API key.
@@ -109,7 +109,7 @@ localhost) TLS + auth.
 | Base URL | `http://localhost:8188` (or `https://comfy.example.com`) |
 | Bearer token | blank on LAN; your proxy secret if remote |
 | Workflow JSON | paste the API-format JSON with `{{PROMPT}}`/`{{SEED}}` |
-| Output node id | optional — leave blank to auto-detect the SaveGLB node; set the node id if you have several |
+| Output node id | optional. Leave blank to auto-detect the SaveGLB node; set the node id if you have several |
 
 Enable **Mesh generation**, pick the provider as active, and you're ready.
 
@@ -123,12 +123,12 @@ For reference (you don't need to do this manually):
    lists a `.glb`/`.gltf` file.
 3. Download it: `GET {baseUrl}/view?filename=…&subfolder=…&type=output`.
 
-If the workflow finishes but emits no GLB, the app reports it — check that your SaveGLB node
+If the workflow finishes but emits no GLB, the app reports it. Check that your SaveGLB node
 actually writes to the output and (if you have multiple outputs) set the output node id.
 
 ---
 
-## Option B — Hosted API (Meshy)
+## Option B: Hosted API (Meshy)
 
 No GPU required. Uses your provider account credits per generation.
 
@@ -153,16 +153,16 @@ GLB. (Other hosted providers with the same task-based REST shape can be added as
 
 ## Using it
 
-- **Add menu → Generate 3D model…** — the **Generate** window: pick a provider, type a prompt,
+- **Add menu → Generate 3D model…**: the **Generate** window: pick a provider, type a prompt,
   optional name, **Generate**. The mesh lands where you opened the menu. You can also open it from the dock's
   **+** ▸ **Generate 3D**. See [The Generate window](#the-generate-window) below.
-- **From a picture** — the same window takes a photo, an Explorer picture or the viewport (Meshy, or a
+- **From a picture**: the same window takes a photo, an Explorer picture or the viewport (Meshy, or a
   ComfyUI workflow with `{{IMAGE}}` in a LoadImage node). Meshy asks first (credits, and that the picture
   goes to Meshy). See [Give the AI pictures and shaders](pictures-and-shaders.md).
-- **AI assistant** — just ask (“add a treasure chest by the wall”). The assistant calls
+- **AI assistant**: just ask (“add a treasure chest by the wall”). The assistant calls
   `generate_mesh` when no primitive fits; it returns immediately and the mesh appears when
   ready. It won't block the conversation.
-- **Console agent** — pass `--mesh-kind comfyui --mesh-url … --mesh-workflow path/to.json`
+- **Console agent**: pass `--mesh-kind comfyui --mesh-url … --mesh-workflow path/to.json`
   (or `AGENT_MESH_*` env vars) and the agent's `generate_mesh` tool works the same way,
   pushing the GLB into the session. See [Console Agent](console-agent.md).
 
@@ -183,10 +183,10 @@ bottom-dock tab or a sidebar tab. On a phone it is a sheet. The form has not cha
 
 ## Limits
 
-- Generated meshes replicate as full GLB data — very heavy meshes (>40 MB) are rejected, and
+- Generated meshes replicate as full GLB data, and very heavy meshes (>40 MB) are rejected, and
   a large one may exceed the 5 MB undo-snapshot cap (still placed, just not undoable). Keep
   prompts to single objects.
-- Quality is entirely your generator's — a better TRELLIS workflow or a higher hosted tier
+- Quality is entirely your generator's: a better TRELLIS workflow or a higher hosted tier
   gives better meshes.
 - Generated meshes are also cached into the Explorer **“Generated”** folder so you can
   re-place them without regenerating.

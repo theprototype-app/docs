@@ -61,7 +61,7 @@ columns, lamp shades.
 | `profile` | `[[radius, height], …]` from bottom to top, 2 to 200 points, in metres. Start and end at radius 0 to close the bottom and the top. |
 | `segments` | steps around the axis, 3 to 128 (default 12; 32 or more looks round) |
 | `phiStart`, `phiLength` | a partial turn, in radians (default a full turn) |
-| `on` | *since 1.92*: a side view on a reference image — see [On a reference image](#on-a-reference-image) |
+| `on` | *since 1.92*: a side view on a reference image (see [On a reference image](#on-a-reference-image)) |
 | `name`, `position`, `rotation`, `scale`, `color`, `physics` | as in `create_objects` (physics defaults to static) |
 | `parentUuid` | a group to make it in: the position, rotation, scale and the profile are then in the group's own space |
 | `castShadow`, `receiveShadow` | shadows, on by default |
@@ -76,7 +76,7 @@ A smooth tube through a list of points: rails, pipes, cables, handrails, tentacl
 
 | field | what it does |
 |---|---|
-| `path` | `[[x, y, z], …]`, 2 to 200 points, in **scene** space — or in the group's own space with `parentUuid`. The object is placed at the path's centre. |
+| `path` | `[[x, y, z], …]`, 2 to 200 points, in **scene** space (or in the group's own space with `parentUuid`). The object is placed at the path's centre. |
 | `radius` | one radius for every point (default 0.05 m) |
 | `radii` | one radius per point, for a tube that tapers |
 | `closed` | joins the ends into a loop (3 or more points) |
@@ -96,7 +96,7 @@ A flat outline pushed out into a solid: signs, letters, logos, floor plans, gear
 | `depth` | thickness along +Z, in metres (default 0.2). The solid is centred on it, so it stands upright facing +Z. To lay it flat, rotate it by `[-1.5708, 0, 0]`. |
 | `bevel` | `true`, or `{thickness, size, segments}`, to round the edges |
 | `curveSegments` | 1 to 32 |
-| `on` | *since 1.92*: draw it on a reference image, in the picture's pixels — see [On a reference image](#on-a-reference-image) |
+| `on` | *since 1.92*: draw it on a reference image, in the picture's pixels (see [On a reference image](#on-a-reference-image)) |
 | `name`, `position`, `rotation`, `scale`, `color`, `physics` | as in `create_objects` |
 | `parentUuid` | a group to make it in: the position, rotation, scale and the outline are then in the group's own space |
 | `castShadow`, `receiveShadow` | shadows, on by default |
@@ -144,7 +144,7 @@ modelled with `edit_mesh`.
 
 ### create_shapes: many shapes in one step
 
-Up to **50** shapes of any of the four kinds in one call and **one undo step** — the parts of a chair, a row of
+Up to **50** shapes of any of the four kinds in one call and **one undo step**: the parts of a chair, a row of
 columns, a whole little building.
 
 | field | what it does |
@@ -159,7 +159,7 @@ of the first bad one**, for example `colors[5] (the first bad one of 8 entries):
 
 ### duplicate: copies and mirror images
 
-*New in 1.61.* Copies an object with everything in it — children, materials, behaviour, physics — the way
+*New in 1.61.* Copies an object with everything in it (children, materials, behaviour, physics), the way
 Duplicate in the object menu does, so nothing is sent again. One undo step.
 
 | field | what it does |
@@ -234,13 +234,13 @@ Runs [Edit Mesh](../mesh-editing.md) operations on a selection of a mesh's faces
 | field | what it does |
 |---|---|
 | `object` | the mesh's uuid |
-| `select` | which part, in the object's **own** (local) space — see [Selecting](#selecting) |
+| `select` | which part, in the object's **own** (local) space (see [Selecting](#selecting)) |
 | `ops` | up to 20 operations, run in order. Each one can have its own `select`. |
-| `summary` | `true`, with no `ops`: what the mesh is made of, as facts — see [Answers](#answers) |
+| `summary` | `true`, with no `ops`: what the mesh is made of, as facts (see [Answers](#answers)) |
 | `from`, `limit` | page through a preview's rows |
 | `name`, `how`, `rename`, `forget`, `parts` | [named parts](#named-parts) |
-| `session` | work in your own Edit Mesh, so you watch it — see [Working in your Edit Mesh](#working-in-your-edit-mesh) |
-| `play` | play the operations over time — see [Watch it play](#watch-it-play) |
+| `session` | work in your own Edit Mesh, so you watch it (see [Working in your Edit Mesh](#working-in-your-edit-mesh)) |
+| `play` | play the operations over time (see [Watch it play](#watch-it-play)) |
 
 #### Selecting
 

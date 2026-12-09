@@ -25,15 +25,15 @@ most four a second per person; a viewer may ping too.
   the thing stands on it.
 - **`align: "surface"`** backs it onto the pinged surface, facing out and upright on a wall: a painting, a sign, a
   shelf.
-- **`snap: "floor"`** stands it on whatever is under it — terrain, a floor, a table — or the ground.
+- **`snap: "floor"`** stands it on whatever is under it (terrain, a floor, a table) or the ground.
 - **`face_user`** turns it (around the vertical only) to face you, or the person named.
 - **`at: {user: "me", ahead: 1.5, right: 0}`** builds in front of a person as they stand now, facing them. Asking again
   as they walk builds around them where they are.
 
 ## Your size and your hands
 
-`where_are_users` also gives each person's **body** — eye height and, from it, height, shoulder, hip, knee and arm reach
-— and in VR the **room** (the play area your headset knows) and both **hands** with the distance between them. Sizes and
+`where_are_users` also gives each person's **body**: eye height and, from it, height, shoulder, hip, knee and arm reach.
+In VR it also gives the **room** (the play area your headset knows) and both **hands** with the distance between them. Sizes and
 positions take these as units: `"hip"`, `"0.5 reach"`, `"2 eye"`, `"room"`. *"As wide as my hands"* uses the hands'
 distance.
 

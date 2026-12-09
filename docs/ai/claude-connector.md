@@ -1,7 +1,7 @@
 # Use theprototype from claude.ai and voice
 
 Add **theprototype** as a connector in claude.ai, switch on **AI building** in your open
-theprototype tab, and talk Claude through building — in a chat on the web or desktop, in the
+theprototype tab, and talk Claude through building, in a chat on the web or desktop, in the
 Claude phone app, or out loud in voice mode. Claude works **in your own tab, with your own
 access**: everything it does shows up for everyone in your session and can be undone, exactly
 like your own edits.
@@ -13,7 +13,7 @@ like your own edits.
 !!! info "New"
     The Claude connector needs a theprototype account and works on theprototype.app (the hosted
     app). Running the open-source app yourself? Use the [agent bridge](build-with-an-agent.md)
-    instead — it gives Claude Code or Claude Desktop the same tools over a session link.
+    instead; it gives Claude Code or Claude Desktop the same tools over a session link.
 
 ## What you need
 
@@ -46,14 +46,14 @@ like your own edits.
 3. Ask Claude something: *"Build a campfire with five logs and a warm light"*, *"Make the flame
    flicker"*, *"What can you do here?"*
 
-![The AI assistant window, signed out: Choose how the assistant thinks, with the Connect Claude card — Sign in to connect, step 1 Add theprototype to Claude with the connector address and How it works, step 2 sign in and press Connect Claude. 1: Sign in to connect. 2: Add to Claude. 3: How it works.](../img/ai-claude-connector/connect-card.webp){ .shot width="518" height="574" loading=lazy }
+![The AI assistant window, signed out: Choose how the assistant thinks, with the Connect Claude card: Sign in to connect, step 1 Add theprototype to Claude with the connector address and How it works, step 2 sign in and press Connect Claude. 1: Sign in to connect. 2: Add to Claude. 3: How it works.](../img/ai-claude-connector/connect-card.webp){ .shot width="518" height="574" loading=lazy }
 /// caption
 The AI window's Connect Claude card, before you sign in.
 ///
 
 <div class="shot-key" markdown>
 1. **Sign in to connect** opens your profile menu: **sign in** first.
-2. **Add to Claude** adds the connector in claude.ai — **once only**.
+2. **Add to Claude** adds the connector in claude.ai, **once only**.
 3. **How it works** opens **this page**.
 </div>
 
@@ -62,9 +62,9 @@ says *On in another tab. The AI builds there.*; **Use this tab** moves it, and t
 *Moved to another tab. This tab is off now.* If your network blips, the tab reconnects by itself.
 See [Use any AI](use-any-ai.md#ai-apps-that-work-in-your-scene-the-connector).
 
-!!! warning "Keep the tab open — and in front"
+!!! warning "Keep the tab open and in front"
     Claude's tools run in that tab. If you close it, Claude answers *"No theprototype tab is
-    connected — open theprototype.app, sign in and press Connect Claude"*. A tab left in the
+    connected: open theprototype.app, sign in and press Connect Claude"*. A tab left in the
     background is slowed down by the browser and cannot take pictures; after a few minutes the tab
     warns you. On a phone, talk to Claude in the Claude app and keep theprototype open on a
     computer or tablet beside you.
@@ -72,9 +72,9 @@ See [Use any AI](use-any-ai.md#ai-apps-that-work-in-your-scene-the-connector).
 ## Voice mode
 
 In voice mode Claude keeps its answers short and says what changed in plain words (*"Added three
-trees by the fire"*) — it never reads out ids or numbers. Good things to say:
+trees by the fire"*). It never reads out ids or numbers. Good things to say:
 
-- *"What can you do here?"* — a short spoken summary of what it can build in this tab.
+- *"What can you do here?"*: a short spoken summary of what it can build in this tab.
 - *"Put a table in the middle and four chairs around it."*
 - *"Make the box spin slowly"*, *"Open the door when I click it."*
 - *"Make it bigger"*, *"Paint the walls light blue"*, *"Undo that"* (or press **Ctrl+Z** yourself).
@@ -90,7 +90,7 @@ trees by the fire"*) — it never reads out ids or numbers. Good things to say:
 | Ask your tab to join a session from a link you give it: nothing happens until you press **Join** on the card in the tab (see below) | |
 | Write small code behaviours (*since 1.95* a refusal says what to send next; `replace: true` overwrites one of the same name), and wire flow graphs by an object's name (`graph: "box called button"`) | Do more than you can: a **viewer's** Claude can look but not build, and locked objects stay locked |
 | Take a picture of the scene to check its work, and save the open scene as a new version in your Library (see below) | Keep working after you close the tab |
-| Make shapes the basic objects cannot — a vase on a lathe, a rail along a path, an extruded sign, a mesh from its own points — and reshape or model them ([Shapes and modelling](agent-geometry.md)) | Fetch an image from your computer or your local network |
+| Make shapes the basic objects cannot (a vase on a lathe, a rail along a path, an extruded sign, a mesh from its own points) and reshape or model them ([Shapes and modelling](agent-geometry.md)) | Fetch an image from your computer or your local network |
 | Change materials and textures, node shaders, UV mapping and the scene's post effects; a change to the whole scene's look asks you first with **Allow** / **Deny** in the tab ([Materials and looks](agent-look.md)) | |
 | Set the point a thing turns about, and put an image into your library from an https address or one it draws ([Undo, pivots and images](agent-assist.md)) | |
 | Read the ground and the water under a point (`probe`), and know which camera you look through ([Here, this and you](agent-spatial.md#the-camera-you-look-through)) | |
@@ -230,7 +230,7 @@ exactly what the agent tools of the same job do, with the same limits:
 device your Statistics judges for.
 `playtest` (a test player) runs only on an agent's own page, so it is not on claude.ai.
 
-**New in 1.85** — two new actions in `run`, more in `show`, `files` and the look tools; still **35** tools:
+**New in 1.85**: two new actions in `run`, more in `show`, `files` and the look tools; still **35** tools:
 
 - `run` `ui` reads what your tab shows, without changing anything: your selection, the Inspector's object, the Flow
   editor's graph, the Shader editor's target, the open Timeline sequence, the camera, the device (phone, desktop or
@@ -259,7 +259,7 @@ device your Statistics judges for.
   name or id: someone else's lock reads *locked by another person*.
 - *Since 1.96* A call that does not finish answers `timedOut: true` and says to read the scene before calling again; a call with a wrongly shaped argument is refused with `expected` and `example` (see [Build with an AI agent](build-with-an-agent.md)).
 
-**New in 1.81** — four new tools, so the connector lists **35**:
+**New in 1.81**: four new tools, so the connector lists **35**:
 
 - `probe` reads what is under a point without changing anything: the ground height, which way it slopes, what the
   surface is, and any water's surface and depth. Up to 64 points at once, or a ray. A look-only connection and a
@@ -272,12 +272,12 @@ device your Statistics judges for.
   ([Your files, your screen and your scenes](your-files-and-screen.md)). Their lines name the app at work:
   *ChatGPT opened Explorer · Back*.
 
-**New in 1.59** — the same tools, with more in them:
+**New in 1.59**: the same tools, with more in them:
 
 - `create_shape` takes `{"shapes": [{"action": "lathe", "lathe": {…}}, …]}` with no `action`: up to 50 shapes in one
   call and one undo step, checked first, so nothing is made if one entry is wrong (the error names it, `shapes[3]`).
-- A shape made with `parentUuid` is placed in the **group's own space** — its position, rotation, scale and its points
-  — and with no position it sits at the group's origin. `mesh` also takes `colors`, `materials` + `faceMaterials` and
+- A shape made with `parentUuid` is placed in the **group's own space**: its position, rotation, scale and its points.
+  With no position it sits at the group's origin. `mesh` also takes `colors`, `materials` + `faceMaterials` and
   `flatShading` ([Shapes and modelling](agent-geometry.md#building-a-model-part-by-part)).
 - `create_objects` makes copies of an object (`from`, `count`, `offset`, `randomRot`, `randomScale`, `seed`), and
   `create_objects` / `update_objects` take `lookAt` and `castShadow` / `receiveShadow`
@@ -285,7 +285,7 @@ device your Statistics judges for.
 - `edit_shape` `pivot_group` takes `local`; `list_scene` gives each mesh's vertex and triangle count and its bounds;
   `status` says how heavy the scene is (`sceneBudget`); `set_look` names the material presets.
 
-**New in 1.60** — four families, so Claude can build a small game and check it:
+**New in 1.60**: four families, so Claude can build a small game and check it:
 
 - `hud` makes the game's screen overlay: timers, scores, bars, buttons, images and panels ([HUD, sky and play](agent-scene.md)).
 - `game_setup` says where Play starts, turns on first-person walking or flying, and sets the view a scene opens with.
@@ -305,14 +305,14 @@ Worlds ([Worlds with an agent](agent-world.md)):
 - `set_look` `material` takes `pattern` (wood, brick, marble …). `create_shape` `mesh` takes `subdivide: 1-2`, and
   `edit_shape` `update` sends a mesh new vertices.
 
-**New in 1.75** — no new tool names, more in the families:
+**New in 1.75**: no new tool names, more in the families:
 
 - `create_objects` takes `kind: "decal"`: an image on the surface of the object `on`, aimed by `normal` (or at a
   `point`), with `image`, `size`, `depth`, `opacity` and `tint` ([Decals](../decals.md#for-agents)).
 - `edit_shape` `simplify` lowers a heavy model's triangle count (`percent` to keep, or `triangles`; `bake: true` for a
   primitive), in one undo step ([simplify_mesh](agent-geometry.md#simplify_mesh-fewer-triangles)).
 
-**New in 1.64** — no new tool names, more in the families and the nodes:
+**New in 1.64**: no new tool names, more in the families and the nodes:
 
 - `game_setup` `levels`, `portal`, `checkpoint` and `loading` build a game of several levels: the one Levels table,
   doorways, respawn pads and the loading screen ([Levels and progress](../levels-and-progress.md),
@@ -327,13 +327,13 @@ Worlds ([Worlds with an agent](agent-world.md)):
 - `run` `inspect` shows the game kit's round, score and pickups; a kit action that cannot run is refused with its
   reason, and a behaviour handler that throws is rolled back (`rolledBack: true`).
 
-**New in 1.63** — no new tool names, more in the families:
+**New in 1.63**: no new tool names, more in the families:
 
 - `set_look` `preset` applies a [pro look](../pro-look.md) (`product`, `cinematic`, `stylised`) in one Undo step.
 - `set_look` `bake` bakes [corner shadows and bounced light](../baked-light.md) (`bake: {do, quality, wait, light, ao}`).
 - `run` `photo` renders a path-traced [photo](../photo-mode.md) of your view; a PC in the session renders it for a headset.
 
-**New in 1.61** — no new tool names, more in the families:
+**New in 1.61**: no new tool names, more in the families:
 
 - `create_shape` `text` writes [3D text](../3d-text.md), flat or solid with a bevel; `edit_shape` `params` changes its
   words and style, and `assets` `fonts` lists the fonts Claude may use (the bundled ones and those in your Library).
@@ -359,7 +359,7 @@ Worlds ([Worlds with an agent](agent-world.md)):
   a frame on the screen's refresh slow.
 - Claude keeps your names and ids as they are: object names, prefab ids and undo lines are not rewritten.
 
-**New in 1.87** — every Inspector setting by name, rigs, the Timeline and your undo; **37** tools (`rig` and the
+**New in 1.87**: every Inspector setting by name, rigs, the Timeline and your undo; **37** tools (`rig` and the
 `timeline` family are new):
 
 - **Any setting by its name**: `list_scene` with `describe` (an object's uuid or exact name, `"scene"` or
@@ -401,7 +401,7 @@ Worlds ([Worlds with an agent](agent-world.md)):
   scene's default shader, a checkpoint restore and the Quality question still ask every time. `status` says whether
   this connection may only look or may edit, and finds a question Claude lost track of (`openQuestions`).
 
-**New in 1.88** — Claude works the editors the way you do; still **37** tools:
+**New in 1.88**: Claude works the editors the way you do; still **37** tools:
 
 - **The Node editor**: `update_flow_nodes` takes `disconnect` (a wire in the graph text's own words,
   `"a.out -> b.in"`, or an edge id), `move` (to a place, by an offset or next to a node), `tidy` (the editor's Tidy on
@@ -438,7 +438,7 @@ Worlds ([Worlds with an agent](agent-world.md)):
   filter. Not in a headset, not while you drag a window, not while **Windows ▸ Lock layout** is on; on a phone only
   open, close and layouts.
 
-**New in 1.89** — Claude models, poses, records and points at things for you; still **37** tools (agent contract
+**New in 1.89**: Claude models, poses, records and points at things for you; still **37** tools (agent contract
 1.18.0: everything is added, nothing renamed):
 <!-- 107b-small 107b-files 107b-perf 108-marks 108-tree 108-grants-read 108-people 108-uv 108-characters 108-loft 108-shaders 108-assistant 65-walk 65-servo -->
 
@@ -532,7 +532,7 @@ Worlds ([Worlds with an agent](agent-world.md)):
   already done, and one Undo takes the whole task back. The Assistant may do only what the app itself may do here, and
   a task handed over cannot be handed on.
 
-**New in 1.91** — bones, clip layers and a publish form filled in for you:
+**New in 1.91**: bones, clip layers and a publish form filled in for you:
 
 - **Bones**: `edit_shape` `bones` gives a model built in the app (one mesh, or a group of parts) a skeleton with
   automatic skin weights, in one undo step ([Bones for things you build](../characters-and-motion.md#bones-for-things-you-build)).
@@ -546,7 +546,7 @@ Worlds ([Worlds with an agent](agent-world.md)):
 - **A shorter list**: the tool list is about 14 % smaller (Claude reads field types and limits when it needs them, with
   `what_can_you_do`), and the tools no longer tell Claude to take a screenshot after every change.
 
-**New in 1.92** ("AI hands and eyes") — no new tool names, more in the families; agent contract 1.20.0:
+**New in 1.92** ("AI hands and eyes"): no new tool names, more in the families; agent contract 1.20.0:
 
 - **It checks its work**: see [above](#what-claude-can-and-cannot-do).
 - **Scene check**: `edit_shape` `check` with `rank: true` lists what looks wrong in the whole scene, worst first:
@@ -590,7 +590,7 @@ Claude reads its tool list when it connects, so it sees these after the connecto
 
 - Nothing runs on our servers except a relay: Claude's request goes to your tab, your tab does the
   work, and the answer goes back. Your scene is never stored by the connector, and we do not log
-  what Claude asks or what your tab answers — only counts (how many calls, how long they took).
+  what Claude asks or what your tab answers, only counts (how many calls, how long they took).
 - Pictures come from the theprototype canvas only, downscaled, and never while the tab is hidden.
 - If the link to your tab drops for a moment, Claude's call carries on and answers once the link is back. If
   something can't run right now, such as a tool whose code failed to load, **status** tells Claude, usually with
