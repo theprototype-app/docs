@@ -15,7 +15,7 @@ Throbs the connected object's scale in and out around its resting size.
 
 | Parameter | Default | Range |
 |---|---|---|
-| amount | 0.2 | 0–1 — how far the scale swings (±20% at 0.2) |
+| amount | 0.2 | 0–1: how far the scale swings (±20% at 0.2) |
 | speed | 2 | 0–10 |
 
 ## Practical example

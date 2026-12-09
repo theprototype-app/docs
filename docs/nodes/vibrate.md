@@ -18,7 +18,7 @@ pickup. *Since 1.79.*
 |---|---|---|
 | pattern | `bump` | `tap` `bump` `hit` `success` `fail` `rumble` `heartbeat`, or `custom` |
 | strength | 1 | 0 to 1 |
-| length ms (custom) | 120 | 10 to 1000 — how long a `custom` pulse lasts |
+| length ms (custom) | 120 | 10 to 1000: how long a `custom` pulse lasts |
 | hand | `both` | `both`, `left`, `right` |
 | who | me | `me` = only the player whose press or hit made the pulse; `everyone` = every player |
 
@@ -63,6 +63,6 @@ A player on a version before 1.79 keeps the node in the scene but it does nothin
 
 ## See also
 
-- [Controller Buzz](hapticpulse.md) — the named patterns on the VR controllers
-- [Camera Shake](camerashake.md) · [Screen Flash](screenflash.md) · [Hit Pause](hitpause.md) — the game feel nodes
+- [Controller Buzz](hapticpulse.md): the named patterns on the VR controllers
+- [Camera Shake](camerashake.md) · [Screen Flash](screenflash.md) · [Hit Pause](hitpause.md): the game feel nodes
 - [Module SDK](../module-sdk.md#vibration): `api.feel.vibrate` from code

@@ -1,6 +1,6 @@
 # Toggle Animation
 
-Moves its object between **poses** — closed and open by default, or more named poses such as *ajar*. A door, a lid, a
+Moves its object between **poses**: closed and open by default, or more named poses such as *ajar*. A door, a lid, a
 drawer, a drawbridge. The state is shared and saved: everyone in the session, and anyone who joins later, sees the same
 door.
 

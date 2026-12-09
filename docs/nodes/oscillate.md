@@ -1,6 +1,6 @@
 # Oscillate / Swing
 
-Swings or bobs the connected object back and forth on one axis — a sign hanging from a hook, a pendulum, a buoy, a struck bell. Without a trigger it runs forever; with one, each pulse starts a swing that dies away.
+Swings or bobs the connected object back and forth on one axis: a sign hanging from a hook, a pendulum, a buoy, a struck bell. Without a trigger it runs forever; with one, each pulse starts a swing that dies away.
 
 *Since 1.64.*
 
@@ -32,6 +32,6 @@ the same moment. A damped swing settles to exactly its resting pose.
 
 A shop sign that sways, and a bell you can ring:
 
-1. Give the sign an **Oscillate** node: axis z, amplitude 15, period 2.5, **pivot top** — it hangs from its top edge.
+1. Give the sign an **Oscillate** node: axis z, amplitude 15, period 2.5, **pivot top**. It hangs from its top edge.
 2. Give the bell an **On Click** wired into a second Oscillate's **trigger**: amplitude 30, period 0.8, damping 3, pivot top.
 3. Press Play and click the bell: it swings hard and comes to rest, for everyone.

@@ -1,6 +1,6 @@
 # Switcher
 
-A radio-button list that outputs the **index** of the selected item — a hand-operated multi-way switch. Since 1.27
+A radio-button list that outputs the **index** of the selected item: a hand-operated multi-way switch. Since 1.27
 it is also a multi-way switch for **values**: each item has its own input, and the **value** output passes on whatever is
 wired into the selected item.
 
@@ -22,14 +22,14 @@ wired into the selected item.
 
 | Parameter | Default | Where |
 |---|---|---|
-| items | `cube`, `pyramid` | ⓘ Params tab — edit, add (**＋ Add item**) or remove entries |
-| Inputs carry | number | ⓘ Params tab — number, boolean, vector3, color or object |
+| items | `cube`, `pyramid` | ⓘ Params tab: edit, add (**＋ Add item**) or remove entries |
+| Inputs carry | number | ⓘ Params tab: number, boolean, vector3, color or object |
 | selection | first item | radio buttons on the card |
 
 ## Switching values
 
 Pick an item with its radio button, or wire a number into **index** to choose from the graph. The **value** output then
-passes on the selected item's input — a speed, a colour, a target object.
+passes on the selected item's input: a speed, a colour, a target object.
 
 - The plain output is still the selected index, so graphs made before 1.27 keep working unchanged.
 - Removing an item in the ⓘ tab keeps the other wires on their items.
@@ -49,4 +49,4 @@ Build a two-speed fan switch. Since 1.27 the shortest way is the **value** outpu
 5. Click the radio buttons: the fan flips between slow and fast for everyone.
 
 !!! tip
-    The index output pairs naturally with [Select](select.md) (pick between two wired values) and [Compare](compare.md). Legacy note: in older scenes a Switcher with `cube`/`pyramid` items wired straight into an Object Selector swaps the target's geometry — kept working for saved graphs.
+    The index output pairs naturally with [Select](select.md) (pick between two wired values) and [Compare](compare.md). Legacy note: in older scenes a Switcher with `cube`/`pyramid` items wired straight into an Object Selector swaps the target's geometry. Kept working for saved graphs.

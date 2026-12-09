@@ -14,7 +14,7 @@ Sets how much the connected object grips surfaces in the physics simulation.
 
 | Parameter | Default | Range |
 |---|---|---|
-| value | 0.5 | 0–1 — 0 slides like ice, 1 grips hard |
+| value | 0.5 | 0–1: 0 slides like ice, 1 grips hard |
 
 ## Practical example
 
@@ -25,4 +25,4 @@ An ice patch:
 3. Set Friction to 0.05 and right-click ▸ **Tools ▸ ▶ Simulate physics**: the box glides down and far past the ramp. Re-run with friction 0.9 and it barely creeps.
 
 !!! tip
-    Like all physics nodes, Friction is read **once at simulation start** — tweak, re-simulate, compare. The run replicates: one peer simulates, everyone sees the same motion.
+    Like all physics nodes, Friction is read **once at simulation start**. Tweak, re-simulate, compare. The run replicates: one peer simulates, everyone sees the same motion.

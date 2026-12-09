@@ -1,6 +1,6 @@
 # Ambient Animal
 
-Makes the connected object live: it wanders inside a box or an **area** object, stops to rest, turns to look at the nearest player while it rests, and — if you want — shies away from a player who comes close. Animated models play their idle, walk and run clips on their own.
+Makes the connected object live: it wanders inside a box or an **area** object, stops to rest, turns to look at the nearest player while it rests, and (if you want) shies away from a player who comes close. Animated models play their idle, walk and run clips on their own.
 
 *Since 1.64.*
 

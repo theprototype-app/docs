@@ -14,7 +14,7 @@ Flashes the connected object on and off at a steady rate.
 
 | Parameter | Default | Range |
 |---|---|---|
-| speed | 2 | 0.2–10 — blink cycles per second |
+| speed | 2 | 0.2–10: blink cycles per second |
 
 ## Practical example
 
@@ -25,4 +25,4 @@ A hazard beacon:
 3. Drive **speed** from a [Proximity](proximity.md) chain through [Select](select.md) to blink faster when someone gets close.
 
 !!! tip
-    Blink toggles the object's *visibility* — it doesn't dim materials. For a smoother attention-getter, use [Pulse](pulse.md) (size throb) instead, or stack both into the same Object Selector.
+    Blink toggles the object's *visibility*. It doesn't dim materials. For a smoother attention-getter, use [Pulse](pulse.md) (size throb) instead, or stack both into the same Object Selector.

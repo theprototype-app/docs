@@ -39,5 +39,5 @@ A key icon that shows once you pick the key up:
 
 ## See also
 
-- [HUD Screen](hudscreen.md) — show or hide a whole screen
+- [HUD Screen](hudscreen.md): show or hide a whole screen
 - [HUD Editor](../hud-editor.md#driving-the-hud-from-the-graph)

@@ -8,8 +8,8 @@ Measures the live distance between two things in the scene.
 
 | Handle | Type | Meaning |
 |---|---|---|
-| a | object | first point — wire an [Object Selector](objectselector.md), or a [Vector3](vector3.md) for a fixed world point |
-| b | object | second point — same options |
+| a | object | first point. Wire an [Object Selector](objectselector.md), or a [Vector3](vector3.md) for a fixed world point |
+| b | object | second point: same options |
 
 With either input missing, the output is 0.
 

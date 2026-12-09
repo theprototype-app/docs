@@ -1,6 +1,6 @@
 # Jiggle
 
-Makes the connected object jiggle — it lags behind when moved, wobbles like jelly on impact and sways in the wind; skinned
+Makes the connected object jiggle. It lags behind when moved, wobbles like jelly on impact and sways in the wind; skinned
 models swing their bone chains (tails, hair, antennae).
 
 **Output:** effect (put it in the object's own graph, or wire it into an [Object Selector](objectselector.md))
@@ -34,7 +34,7 @@ A jelly that wobbles when it lands:
 
 1. Add a cube and give it a **Dynamic** body (Properties ▸ Physics).
 2. In its own flow, add **Jiggle**: *pivot* bottom, *wobble* 0.2.
-3. Press <kbd>P</kbd> and drop it — it squashes on the floor and wobbles back. Drag it with the gizmo and it lags behind.
+3. Press <kbd>P</kbd> and drop it. It squashes on the floor and wobbles back. Drag it with the gizmo and it lags behind.
 
 !!! tip
     For an antenna or a tail on a static object, raise *gravity* and *wind* and lower *stiffness*: it droops and sways on

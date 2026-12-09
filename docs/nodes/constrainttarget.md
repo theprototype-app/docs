@@ -9,7 +9,7 @@ reaches for whatever the graph picks. *New in 1.75.*
 
 | Handle | Type | Meaning |
 |---|---|---|
-| target | object | the object to aim at — usually an [Object Selector](objectselector.md) |
+| target | object | the object to aim at: usually an [Object Selector](objectselector.md) |
 
 ## Parameters
 
@@ -20,7 +20,7 @@ reaches for whatever the graph picks. *New in 1.75.*
 ## How it behaves
 
 Each peer sets the target **locally**, and no message is sent. Every peer runs the same graph, so every peer gets the
-same target — the approach [Set Color](setcolor.md) takes. When the node stops, the constraint goes back to the target
+same target: the approach [Set Color](setcolor.md) takes. When the node stops, the constraint goes back to the target
 set in the Inspector.
 
 If the object has no constraints, or the number does not match one, the node does nothing.
@@ -38,5 +38,5 @@ Make a hand reach for a different cup:
 
 ## See also
 
-- [Set Constraint Weight](constraintweight.md) — fade a constraint in and out
-- [Constraints and IK](../constraints-and-ik.md) — the constraint kinds and the Inspector section
+- [Set Constraint Weight](constraintweight.md): fade a constraint in and out
+- [Constraints and IK](../constraints-and-ik.md): the constraint kinds and the Inspector section

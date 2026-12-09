@@ -1,6 +1,6 @@
 # Time
 
-The synced clock as a value — the heartbeat behind almost every animation recipe.
+The synced clock as a value: the heartbeat behind almost every animation recipe.
 
 **Output:** number (live readout on the card)
 
@@ -13,7 +13,7 @@ None.
 | Parameter | Default | Where |
 |---|---|---|
 | mode | sin | dropdown on the card: `t (seconds)`, `sin`, `saw`, `pingpong` |
-| rate | 1 | slider on the card (0.1–5) — time multiplier |
+| rate | 1 | slider on the card (0.1–5): time multiplier |
 
 Modes: **t** = raw seconds (ever-growing), **sin** = smooth wave −1…1, **saw** = ramp 0…1 that snaps back, **pingpong** = 0…1…0 triangle. All peers read the same shared clock, so the phase matches everywhere.
 
@@ -27,4 +27,4 @@ Make a cube's spin "breathe":
 4. The spin speed now swells and eases in a smooth loop.
 
 !!! tip
-    `sin` is centered on zero — pass it through [Map Range](maprange.md) whenever a parameter wants a positive range.
+    `sin` is centered on zero. Pass it through [Map Range](maprange.md) whenever a parameter wants a positive range.

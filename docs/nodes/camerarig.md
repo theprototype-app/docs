@@ -1,6 +1,6 @@
 # Camera Rig
 
-Moves a scene [camera object](../camera.md#camera-objects) so it follows a target, looks at it, or both — a chase
+Moves a scene [camera object](../camera.md#camera-objects) so it follows a target, looks at it, or both: a chase
 camera behind a car, a camera that keeps a player in frame. New in 1.27; find it in the palette under **Game**.
 
 **Output:** effect (wire into an [Object Selector](objectselector.md) that picks a camera)
@@ -9,7 +9,7 @@ camera behind a car, a camera that keeps a player in frame. New in 1.27; find it
 
 | Handle | Type | Meaning |
 |---|---|---|
-| target | object | what to follow and look at — an [Object Selector](objectselector.md) |
+| target | object | what to follow and look at: an [Object Selector](objectselector.md) |
 | offset | vector3 | the offset from the target; wire a [Vector3](vector3.md) here instead of using **ox / oy / oz** |
 
 ## Parameters
@@ -17,7 +17,7 @@ camera behind a car, a camera that keeps a player in frame. New in 1.27; find it
 | Parameter | Default | Meaning |
 |---|---|---|
 | mode | both | **both**, **follow** (position only) or **lookat** (turn only) |
-| space | world | **world**, or **target**: the offset turns with the target — use it for a chase camera that stays behind a car |
+| space | world | **world**, or **target**: the offset turns with the target. Use it for a chase camera that stays behind a car |
 | ox / oy / oz | 0 / 2 / 5 | the offset from the target, in metres |
 | damping | 0.25 | seconds of lag; 0 follows rigidly |
 | aim | 0 | a height above the target to look at |
@@ -31,7 +31,7 @@ A chase camera for a car:
    camera's own graph, where it moves that camera with no Object Selector.)
 3. Wire a second **Object Selector**, picking the car, into **target**.
 4. Set **space** to *target*. The offset is now measured along the car's own axes: the defaults (**oy** 2, **oz** 5)
-   put the camera 2 m up and 5 m along the car's Z axis — if it ends up in front of the car, make **oz** −5. The camera
+   put the camera 2 m up and 5 m along the car's Z axis. If it ends up in front of the car, make **oz** −5. The camera
    now stays behind the car and turns with it.
 5. To see through the camera, use [Set Active Camera](setcamera.md) or the camera's **Preview**.
 

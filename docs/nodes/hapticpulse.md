@@ -17,7 +17,7 @@ Vibrates the VR controllers with a named pattern when a pulse arrives.
 | pattern | `success` | `tap` `bump` `hit` `success` `fail` `rumble` `heartbeat` |
 | hand | `both` | `both`, `left`, `right` |
 
-Vibration only happens in **Interact** and **Play** — never while editing — and only on the
+Vibration only happens in **Interact** and **Play** (never while editing) and only on the
 device of the player whose graph fired it. The app already buzzes for you when a laser touches
 something clickable, a press lands, a grab starts or a hand knocks a body.
 

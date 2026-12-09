@@ -1,6 +1,6 @@
 # Light Switch
 
-Switches the lights in the connected object on and off with a fade — a light object, or a lamp model with a light inside. With **glow** on its glowing parts (emissive materials) dim with it, so a bulb goes dark with its light.
+Switches the lights in the connected object on and off with a fade: a light object, or a lamp model with a light inside. With **glow** on its glowing parts (emissive materials) dim with it, so a bulb goes dark with its light.
 
 *Since 1.64.*
 
@@ -13,7 +13,7 @@ Switches the lights in the connected object on and off with a fade — a light o
 | trigger | event | switch on |
 | back | event | switch off |
 | toggle | event | flip it (On Click into here = a lamp you click) |
-| on | boolean | on while true — wire a Toggle, a Proximity, a variable |
+| on | boolean | on while true. Wire a Toggle, a Proximity, a variable |
 
 ## Parameters
 
@@ -24,7 +24,7 @@ Switches the lights in the connected object on and off with a fade — a light o
 | glow | on | dim the glowing parts too |
 
 The switch's pulses replicate, so every player's lamp is on or off together. A save always writes the light's own
-intensity — a scene saved with the lamp off still has a lamp — and an Inspector edit while it is switched off becomes
+intensity (a scene saved with the lamp off still has a lamp) and an Inspector edit while it is switched off becomes
 the new brightness.
 
 ## Practical example

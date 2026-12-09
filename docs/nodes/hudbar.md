@@ -1,6 +1,6 @@
 # HUD Bar
 
-Drives a HUD bar element's fill from a number — health, fuel, progress.
+Drives a HUD bar element's fill from a number: health, fuel, progress.
 
 **Output:** none (it writes into its element)
 
@@ -9,14 +9,14 @@ Drives a HUD bar element's fill from a number — health, fuel, progress.
 | Handle | Type | Meaning |
 |---|---|---|
 | value | number | how full the bar is, between min and max |
-| min | number | the empty end — wired, it replaces the card's **min** |
-| max | number | the full end — wired, it replaces the card's **max** |
+| min | number | the empty end. When wired, it replaces the card's **min** |
+| max | number | the full end. When wired, it replaces the card's **max** |
 
 ## Parameters
 
 | Parameter | Default | Options |
 |---|---|---|
-| element | (none) | the bar to drive — see below |
+| element | (none) | the bar to drive. See below |
 | min | 0 | −1000 to 1000 |
 | max | 100 | −1000 to 1000 |
 | format | (empty) | an optional label drawn on the bar; `{v}` is replaced by the value, so `{v} HP` reads *75 HP* |
@@ -36,7 +36,7 @@ It drives more than the plain **Bar**:
 | Element | What the value does |
 |---|---|
 | **Bar** | the fill, horizontal or vertical |
-| **Radial progress** | how far the ring is filled — the same min / max maths |
+| **Radial progress** | how far the ring is filled: the same min / max maths |
 | **Icon row** | how many icons are filled (the element's own max sets how many there are) |
 | **Hotbar** | which slot is selected, counting from 0 |
 
@@ -60,4 +60,4 @@ A Slider wired into a HUD Bar's value.
 
 !!! tip
     For a health bar, keep the health in a variable and wire a [Get Variable](getvariable.md) into **value**, with
-    **max** set to the starting health — the bar then empties as the variable goes down.
+    **max** set to the starting health: the bar then empties as the variable goes down.

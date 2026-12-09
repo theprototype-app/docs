@@ -1,6 +1,6 @@
 # Map Range
 
-Remaps a number from one range to another — the glue between free-range sources and bounded parameters.
+Remaps a number from one range to another: the glue between free-range sources and bounded parameters.
 
 **Output:** number
 
@@ -22,7 +22,7 @@ Remaps a number from one range to another — the glue between free-range source
 
 ## Practical example
 
-1. Add a **Time** node (mode `sin`) — it outputs −1…1.
+1. Add a **Time** node (mode `sin`). It outputs −1…1.
 2. Add a **Map Range**: in −1…1 → out 0.2…2, clamp on.
 3. Wire Time → Map Range's **a**, Map Range → a **Spin** node's **speed** input, and Spin → an **Object Selector** targeting your cube.
 4. The cube's spin speed now breathes smoothly between 0.2 and 2.

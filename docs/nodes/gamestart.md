@@ -1,9 +1,9 @@
 # Start camera
 
-The camera every player looks through when the game state becomes *playing* — a late joiner too. A **setting**, not an
+The camera every player looks through when the game state becomes *playing*: a late joiner too. A **setting**, not an
 event: it never pulses.
 
-*Renamed in 1.64* — it used to be called **Game Start**, which read like an event. Old scenes load unchanged. To react
+*Renamed in 1.64*. It used to be called **Game Start**, which read like an event. Old scenes load unchanged. To react
 when Play begins, use [On Play start](onplaystart.md) (or [On Game State](ongamestate.md)).
 
 **Output:** none (a setting)

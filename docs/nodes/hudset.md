@@ -1,6 +1,6 @@
 # HUD Set Input
 
-Writes a value into a HUD input element when a pulse arrives — to prefill, clear or correct it: a **Reset** button
+Writes a value into a HUD input element when a pulse arrives, to prefill, clear or correct it: a **Reset** button
 that puts the volume back, a difficulty the host sets.
 
 **Output:** none (it writes into its element)
@@ -10,23 +10,23 @@ that puts the volume back, a difficulty the host sets.
 | Handle | Type | Meaning |
 |---|---|---|
 | trigger | event | each pulse writes the value once |
-| value | number | the value to write — wired, it replaces the card's **value**; text works too, for a text field |
+| value | number | the value to write. When wired, it replaces the card's **value**; text works too, for a text field |
 | options | number | a comma-separated list (`Easy, Normal, Hard`) that replaces a dropdown's own options while it is wired |
 
 ## Parameters
 
 | Parameter | Default | Options |
 |---|---|---|
-| element | (none) | the Slider, Toggle, Dropdown, Text field or Tabs to write into — see below |
+| element | (none) | the Slider, Toggle, Dropdown, Text field or Tabs to write into. See below |
 | value | 0 | −1000 to 1000 |
 
 ## How the write behaves
 
-- **Once per pulse**, never every frame — so it never fights the player's own hand on the control.
+- **Once per pulse**, never every frame, so it never fights the player's own hand on the control.
 - **As if the player had set it.** A [HUD Input](hudinput.md) reading the control sees the new value, and the element's
   **shared** switch decides whether it travels: shared, everyone gets the value; not shared, it stays on each machine.
 - **The pulse decides who.** The node runs on every player's machine when its pulse arrives, and a HUD Button press or
-  a Key Press is a shared pulse — so a Reset button resets the control on **every** player's screen, even a control
+  a Key Press is a shared pulse, so a Reset button resets the control on **every** player's screen, even a control
   that is not shared.
 - **Late joiners** are not re-sent a press from before they arrived; a shared control's current value reaches them on
   its own.
@@ -35,7 +35,7 @@ that puts the volume back, a difficulty the host sets.
 ## Live dropdown options
 
 With something wired into **options**, the dropdown offers that list instead of the options typed in the HUD editor,
-and it follows the list as it changes — no pulse needed. A HUD Input reading `index` counts in the live list. Delete
+and it follows the list as it changes: no pulse needed. A HUD Input reading `index` counts in the live list. Delete
 the node and the typed options come back.
 
 ## Picking the element

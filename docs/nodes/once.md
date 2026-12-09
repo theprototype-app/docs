@@ -1,6 +1,6 @@
 # Once
 
-Lets exactly one pulse through until it is re-armed — a checkpoint, a pickup, a first-time event.
+Lets exactly one pulse through until it is re-armed: a checkpoint, a pickup, a first-time event.
 
 **Output:** event (one pulse, at the moment of the first trigger)
 
@@ -15,12 +15,12 @@ Lets exactly one pulse through until it is re-armed — a checkpoint, a pickup, 
 
 | Parameter | Default | Options |
 |---|---|---|
-| reset each round | off | re-arm by itself at the start of every round — see below |
+| reset each round | off | re-arm by itself at the start of every round. See below |
 | pulse | 0.3 | how long the output pulse lasts, in seconds (in the **ⓘ Params** tab, not on the card) |
 
 ## How it behaves
 
-- The **first** trigger is remembered and comes out as one pulse. Every trigger after that — from anyone — is ignored
+- The **first** trigger is remembered and comes out as one pulse. Every trigger after that (from anyone) is ignored
   while the Once is spent.
 - **Rearm** forgets that first trigger: the Once is ready again and the next trigger passes.
 - All players work this out from the same shared trigger, so they agree on which press was first with nothing extra
@@ -29,7 +29,7 @@ Lets exactly one pulse through until it is re-armed — a checkpoint, a pickup, 
 
 ## Reset each round
 
-With **reset each round** on, a Once spent in an earlier round counts as armed again when a new round starts — a
+With **reset each round** on, a Once spent in an earlier round counts as armed again when a new round starts: a
 collectible counts once **per round**. Between rounds (game menu, round over) a round-scoped Once lets nothing through,
 and a press there does not re-arm it.
 

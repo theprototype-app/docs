@@ -1,6 +1,6 @@
 # Orient to Velocity
 
-Turns the connected object to face the way it is moving, smoothly, leaning into turns — put it after Wander, Orbit or any mover so it looks where it goes.
+Turns the connected object to face the way it is moving, smoothly, leaning into turns. Put it after Wander, Orbit or any mover so it looks where it goes.
 
 **Output:** effect (wire into an [Object Selector](objectselector.md), or leave it in an object's own flow)
 
@@ -21,7 +21,7 @@ Turns the connected object to face the way it is moving, smoothly, leaning into 
 | pitch | on | tilt up and down with the motion |
 | forward | +z | the model's nose axis |
 
-It reads the object's motion **after** every other effect on it has run (the runtime orders movers first, whatever order the graph lists them in), so it works with any mover — Wander, Orbit, Bounce, a script. Each peer smooths its own copy; they converge on the same heading.
+It reads the object's motion **after** every other effect on it has run (the runtime orders movers first, whatever order the graph lists them in), so it works with any mover: Wander, Orbit, Bounce, a script. Each peer smooths its own copy; they converge on the same heading.
 
 ## Practical example
 

@@ -1,6 +1,6 @@
 # Look At
 
-Keeps the connected object facing a target — another object or a fixed point — every frame.
+Keeps the connected object facing a target (another object or a fixed point) every frame.
 
 **Output:** effect (wire into an [Object Selector](objectselector.md))
 
@@ -8,11 +8,11 @@ Keeps the connected object facing a target — another object or a fixed point �
 
 | Handle | Type | Meaning |
 |---|---|---|
-| target | object | what to face — an [Object Selector](objectselector.md) (follows the object live) or a [Vector3](vector3.md) point |
+| target | object | what to face: an [Object Selector](objectselector.md) (follows the object live) or a [Vector3](vector3.md) point |
 
 ## Parameters
 
-None on the card — everything comes from the wired target.
+None on the card. Everything comes from the wired target.
 
 ## Practical example
 
@@ -24,4 +24,4 @@ A turret that tracks a moving target:
 4. Drag the sphere around the scene: the turret rotates to face it continuously, on every peer's screen.
 
 !!! tip
-    The orientation is managed from the object's base transform — disconnect the Look At and the object returns to its original rotation.
+    The orientation is managed from the object's base transform. Disconnect the Look At and the object returns to its original rotation.
