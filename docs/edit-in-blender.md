@@ -29,7 +29,7 @@ The Edit in Blender card, after the model downloads.
 ///
 
 <div class="shot-key" markdown>
-1. **Watch the exported file…**: pick what Blender saves, and every save updates the object — **watch it**.
+1. **Watch the exported file…**: pick what Blender saves, and every save updates the object: **watch it**.
 2. **Guide** opens **this guide**.
 </div>
 

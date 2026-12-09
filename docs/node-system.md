@@ -1,6 +1,6 @@
 # Node System
 
-The Flow editor is a visual node graph that drives scene behavior — animation, logic, interactivity and sound — replicated live to every peer.
+The Flow editor is a visual node graph that drives scene behavior (animation, logic, interactivity and sound), replicated live to every peer.
 
 ## Opening the editor
 
@@ -9,8 +9,8 @@ Press <kbd>N</kbd> or use the flow icon in the bottom hud. The editor docks at t
 ## The Flows list
 
 The left pane carries a collapsible **Flows** section above the node palette. It lists
-**Main** at the root — the scene-wide graph, called *Scene* before 1.23 (see
-[Main graph & node properties](main-graph.md)) — then every object that actually has a flow graph of its own. It is a way
+**Main** at the root: the scene-wide graph, called *Scene* before 1.23 (see
+[Main graph & node properties](main-graph.md)), then every object that actually has a flow graph of its own. It is a way
 to get *to* a graph, not a second object list, so an object with none is not in it.
 
 Click a row to select that object and switch the editor to its graph; click **Main** to
@@ -20,12 +20,12 @@ greyed out until the next save drops it.
 
 ## Adding nodes
 
-- **Palette** — the left sidebar lists every node by group with a filter box; drag a node onto the canvas. The palette can be collapsed or moved to the other side with the tabs on its edge.
-- **Right-click the canvas** — a grouped Add menu, plus **Search nodes…**; just start typing while the menu is open to jump into search (<kbd>Arrow</kbd> keys + <kbd>Enter</kbd> to place, <kbd>Esc</kbd> back to the menu).
-- **Drag a wire into empty space** (*since 1.64*) — a search opens where you let go, listing only the nodes that fit the
+- **Palette**: the left sidebar lists every node by group with a filter box; drag a node onto the canvas. The palette can be collapsed or moved to the other side with the tabs on its edge.
+- **Right-click the canvas**: a grouped Add menu, plus **Search nodes…**; just start typing while the menu is open to jump into search (<kbd>Arrow</kbd> keys + <kbd>Enter</kbd> to place, <kbd>Esc</kbd> back to the menu).
+- **Drag a wire into empty space** (*since 1.64*): a search opens where you let go, listing only the nodes that fit the
   wire; see [Drag a wire into space](#drag-a-wire-into-space). With one node selected, <kbd>Tab</kbd> opens the same
   search for what can follow it.
-- **Recipes** (*since 1.64*) — the same right-click menu (and the node search) has a **Recipes** entry: a door, a
+- **Recipes** (*since 1.64*): the same right-click menu (and the node search) has a **Recipes** entry: a door, a
   walk-up door, a bell and a guard, built into the selected object's flow in one step. See
   [Starter recipes](starter-recipes.md).
 
@@ -33,7 +33,7 @@ Right-click a **node** for Open code, Group, Duplicate, Mute, Disconnect all, De
 
 ## Mouse bindings
 
-What the buttons do on the canvas is a choice — **Settings ▸ Input ▸ Node editor ▸ Mouse
+What the buttons do on the canvas is a choice: **Settings ▸ Input ▸ Node editor ▸ Mouse
 bindings**:
 
 | | Left drag on the canvas | Dragging a node | Pan |
@@ -50,7 +50,7 @@ It is your own setting: it changes nothing for your peers and nothing in the gra
 
 ## Connecting: typed sockets
 
-Drag from a node's output (right side) to another node's input (left side). Every socket is **color-coded by its value type**, and only compatible types connect — an incompatible pair shows a red cross while you drag.
+Drag from a node's output (right side) to another node's input (left side). Every socket is **color-coded by its value type**, and only compatible types connect. An incompatible pair shows a red cross while you drag.
 
 | Type | Color (Dark) | Shape | Carries |
 |---|---|---|---|
@@ -82,7 +82,7 @@ output. <kbd>Tab</kbd> still enters a selected group, and still leaves the group
 ### Backwards wires
 
 Triggers feed the [Object Selector](nodes/objectselector.md), never the reverse. A wire **from** an Object Selector
-**into** On Click — or On Grab, On Hit, On Impact, On Enter / On Exit, Animation Finished / Marker / State — means the
+**into** On Click (or On Grab, On Hit, On Impact, On Enter / On Exit, Animation Finished / Marker / State) means the
 trigger never fires. *Since 1.64* such a wire is drawn **dashed red** with a warning chip. The chip explains the
 problem and offers **Reverse wire**, which fixes it in one undo step; the wire's right-click menu offers Reverse as well.
 *Since 1.91* a wire into an Object Selector that matches no objects offers **Pick the selector** instead: it selects
@@ -99,18 +99,18 @@ sources (Input) → logic → effect nodes → Object Selector
 
 - **Source nodes** (Slider, Number, Time, Random, Toggle…) produce values.
 - **Logic nodes** (Math, Compare, Map Range, Select…) transform them; unwired inputs fall back to the value typed on the card.
-- **Effect nodes** (Spin, Bounce, Pulse, Set Color, Visibility, Sound, Script…) turn values into scene behavior — but they act on nothing by themselves.
-- The **[Object Selector](nodes/objectselector.md)** is the sink: an effect only touches the scene when its output is wired into an Object Selector that has a scene object picked (or the effect sits in an object's own graph). *Since 1.74* an effect in the scene graph that reaches no object says so under its card — **acts on nothing: add an Object Selector** — and **Check scene** for agents (`validate_scene`) lists it.
+- **Effect nodes** (Spin, Bounce, Pulse, Set Color, Visibility, Sound, Script…) turn values into scene behavior, but they act on nothing by themselves.
+- The **[Object Selector](nodes/objectselector.md)** is the sink: an effect only touches the scene when its output is wired into an Object Selector that has a scene object picked (or the effect sits in an object's own graph). *Since 1.74* an effect in the scene graph that reaches no object says so under its card (**acts on nothing: add an Object Selector**) and **Check scene** for agents (`validate_scene`) lists it.
 
 Cards show live value readouts, updated several times a second.
 
 **Live state on node cards** (*since 1.64*). While the node editor is open, cards also say what they are doing right
 now, under their title: *count 3*, *on*, *fired 1.2 s ago*, *to point 3*, *placing points*, *resting until Play*.
-Trigger nodes say why they did not fire — *blocked: not the player*, *won't fire: in Edit mode (use Play)*.
+Trigger nodes say why they did not fire: *blocked: not the player*, *won't fire: in Edit mode (use Play)*.
 
 ## Animate in editor
 
-*Since 1.64.* Flow motion — Spin, Bounce, Orbit, Path patrol, Wander and the other movers — plays while you edit, so you
+*Since 1.64.* Flow motion (Spin, Bounce, Orbit, Path patrol, Wander and the other movers) plays while you edit, so you
 see the scene alive. Switch **Animate in editor** off and every flow-moved object rests at its authored pose while you
 work on it; its card says *resting until Play*. Play runs everything as before.
 
@@ -121,12 +121,12 @@ It is your own setting, on by default: it changes nothing for anyone else.
 
 The **Settings** button (a cog) on the right edge opens the properties panel, which has two tabs:
 
-- **ⓘ Params** — the *selected node's* properties: since 1.23 every node lists them all here, including a Script's input values, a Behaviour's params and a module node's options, alongside extras such as a Slider's **Min/Max**, a Switcher's **items list** (add/remove entries) and a Number's **step**. A property with a wire into it shows the incoming value instead. See [Properties panel](main-graph.md#properties-panel).
-- **Settings** (the cog) — with a node selected: its **Name** and a free-text **Note**. With nothing selected: graph settings — edge style (Bezier/Step/Straight), background (dots/lines/none), minimap, snap-to-grid + grid size, Fit / Reset view, and the socket color legend.
+- **ⓘ Params**: the *selected node's* properties: since 1.23 every node lists them all here, including a Script's input values, a Behaviour's params and a module node's options, alongside extras such as a Slider's **Min/Max**, a Switcher's **items list** (add/remove entries) and a Number's **step**. A property with a wire into it shows the incoming value instead. See [Properties panel](main-graph.md#properties-panel).
+- **Settings** (the cog). With a node selected: its **Name** and a free-text **Note**. With nothing selected: graph settings: edge style (Bezier/Step/Straight), background (dots/lines/none), minimap, snap-to-grid + grid size, Fit / Reset view, and the socket color legend.
 
 ## Determinism and replication
 
-The graph itself is shared: every node, edge, parameter tweak and position replicates to all peers. Motion is **not** streamed — every peer computes the same animation from the same node data and a **synced clock**, so a Spin or a Sound loop is at the same phase for everyone. Random nodes are seeded, and click triggers ride tiny replicated messages. You can exempt one object from all flow effects via its right-click menu (*Disable flow effects*).
+The graph itself is shared: every node, edge, parameter tweak and position replicates to all peers. Motion is **not** streamed: every peer computes the same animation from the same node data and a **synced clock**, so a Spin or a Sound loop is at the same phase for everyone. Random nodes are seeded, and click triggers ride tiny replicated messages. You can exempt one object from all flow effects via its right-click menu (*Disable flow effects*).
 
 ## When the runtime fails
 
@@ -139,7 +139,7 @@ the node and resume."* Fix or delete the node, then press **Resume** on that toa
 If a scene's scripts hang as soon as it loads, there is never a frame in which to fix them. Open the app with
 **`#safe`** at the end of the address (`https://theprototype.app/#safe`): the scene and its graph load, but the flow
 runtime starts **paused**, so no script runs. Edit or delete the culprit, then press **Resume** on the *Safe mode*
-toast — or reload without `#safe`.
+toast, or reload without `#safe`.
 
 ## Flow Code: the graph as text
 
@@ -151,7 +151,7 @@ format; your choice is remembered on this device. Switching format drops edits y
 applied.
 
 **Text** (the default since 1.20) is the same data as the JSON, only written once instead of
-repeated — about 2.1 to 2.4 times shorter, and nothing is lost:
+repeated, about 2.1 to 2.4 times shorter, and nothing is lost:
 
 ```
 // a button that plays a sound and shows a screen
@@ -176,4 +176,4 @@ below the graph.
 
 ## Custom nodes
 
-Right-click the canvas ▸ **Custom ▸ New custom node…** to open the **Node Designer**: name your node, add controls (`range` sliders with min/max/step, or `select` dropdowns), and write its code — a per-frame function of `object`, `base`, `data` (your controls + wired inputs) and `time`. **Save for everyone** replicates the definition, and instances appear in the palette's *Custom* group. See [Custom Node](nodes/customnode.md) and [Script](nodes/script.md).
+Right-click the canvas ▸ **Custom ▸ New custom node…** to open the **Node Designer**: name your node, add controls (`range` sliders with min/max/step, or `select` dropdowns), and write its code: a per-frame function of `object`, `base`, `data` (your controls + wired inputs) and `time`. **Save for everyone** replicates the definition, and instances appear in the palette's *Custom* group. See [Custom Node](nodes/customnode.md) and [Script](nodes/script.md).

@@ -3,7 +3,7 @@
 Turn a [Timeline](timeline.md), a **turntable** round your model or a **flythrough** of your saved views into a file:
 an **MP4** or **WebM** video, a **GIF** or **animated WebP** loop, or a **PNG sequence** with a transparent background.
 The export renders the scene **frame by frame**, so a 2-second clip at 30 fps has exactly 60 frames however slow the
-device is — a 4K export just takes longer.
+device is. A 4K export just takes longer.
 
 Right-click the viewport ▸ **Tools ▸ Recording…**, or press **Export video** in [Film](film.md)'s shots sheet.
 
@@ -21,7 +21,7 @@ The Export dialog, in a small window.
 
 | Mode | What the camera does | Options |
 |---|---|---|
-| **Timeline** | plays a sequence from its start: its camera shots (or your view where it has none) and its clips at every frame | **Timeline** — the length follows it |
+| **Timeline** | plays a sequence from its start: its camera shots (or your view where it has none) and its clips at every frame | **Timeline**. The length follows it. |
 | **Turntable** | circles the selection (or the whole scene), starting from where you are looking | **Turns** (¼ – 3), **Direction**, **Frame it to fit** |
 | **Flythrough** | flies through your saved camera views in order, blending the lens between them | — |
 
@@ -94,7 +94,7 @@ Keep the phone plugged in and the app in front while it renders.
 
 ## Limits
 
-- What moves on its own clock — flow-graph spins, physics — plays at its own pace during an export; the timeline, its
+- What moves on its own clock (flow-graph spins, physics) plays at its own pace during an export; the timeline, its
   shots and clips, and the turntable / flythrough camera are frame-exact.
 - An imported model's own clips do not move in a timeline export (the same as scrubbing the Timeline); clips made in
   the [Animation](animation.md) editor do.
@@ -103,9 +103,9 @@ Keep the phone plugged in and the app in front while it renders.
 - GIF, WebP and PNG exports hold at most 1800 frames.
 
 !!! note
-    This page is about video. **Performance** recordings — frame time and draw calls — are in the
+    This page is about video. **Performance** recordings (frame time and draw calls) are in the
     [Profiler](profiler.md).
 
 ## See also
 
-- [Share a Moment](share-a-moment.md): while you play, the last 10 seconds are kept — press F8 to make a GIF or MP4 of what just happened.
+- [Share a Moment](share-a-moment.md): while you play, the last 10 seconds are kept. Press F8 to make a GIF or MP4 of what just happened.

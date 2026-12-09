@@ -1,6 +1,6 @@
 # Recipe: A Furnished Room
 
-A room that feels alive, built from nodes — a door you open, a lamp you switch, a doorbell you press, a sofa you sit on,
+A room that feels alive, built from nodes: a door you open, a lamp you switch, a doorbell you press, a sofa you sit on,
 a cat that wanders, plants in a breeze and a little pond. Every piece is the same for everyone in the session, and an
 agent can build all of it for you (see [Ask an agent](#ask-an-agent) at the end). *Since 1.64.*
 
@@ -15,11 +15,11 @@ in an object's own flow drives that object; no Object Selector needed).
 
 Press Play and click it: it swings open on its left edge, and shut on the next click.
 
-**Opens by itself:** wire any boolean into **open** instead of the click — a [Proximity](nodes/proximity.md) between
-the door and a character or a cart, or a Toggle on a wall switch — and the door opens while it is true and closes again
+**Opens by itself:** wire any boolean into **open** instead of the click (a [Proximity](nodes/proximity.md) between
+the door and a character or a cart, or a Toggle on a wall switch) and the door opens while it is true and closes again
 after.
 
-**Opens when a player walks up ("On Near"):** use the [walk-up door recipe](recipe-walk-up-door.md) — right-click the
+**Opens when a player walks up ("On Near"):** use the [walk-up door recipe](recipe-walk-up-door.md): right-click the
 node editor ▸ **Recipes ▸ Door (opens when you walk up)**. It adds a sensor zone round the door, with
 [On Enter](nodes/onenter.md) (who: *player*) to open and [On Exit](nodes/onexit.md) to close, so every player sees the
 same door. (A Proximity with **to: player** measures each player's own distance, so it suits a light for whoever is
@@ -36,7 +36,7 @@ A lamp model with a Point light inside (or just a Point light). **On Click** int
 
 A small box on the wall by the door:
 
-1. **[Highlight](nodes/highlight.md)** (leave **on** unwired) — it lights up while you point at it: the VR laser, the
+1. **[Highlight](nodes/highlight.md)** (leave **on** unwired). It lights up while you point at it: the VR laser, the
    Play crosshair, the mouse in Interact, or a finger resting on it on a phone.
 2. **On Click** into **[Press Button](nodes/pressbutton.md)** (axis -z for a button facing +z out of the wall) and
    into a **[Sound](nodes/sound.md)** node's trigger with a chime from the Explorer.
@@ -65,12 +65,12 @@ A flat box with the **Water** material preset and **[Flowing Water](nodes/waterf
 
 ## A mug you can pick up
 
-**[Grabbable](nodes/grabbable.md)** on the mug, release **stay** — players carry it in Play without a physics
+**[Grabbable](nodes/grabbable.md)** on the mug, release **stay**. Players carry it in Play without a physics
 simulation. On a remote control that should always go back to the coffee table: release **return**.
 
 ## Ask an agent
 
 Through the [Claude connector](ai/claude-connector.md) or the in-app assistant, describe the room: *"Make the door swing
 open when clicked, a lamp I can switch, a button that rings a bell, a sofa I can sit on and a cat that wanders around."*
-The agent places the same nodes with `create_flow_nodes` — it finds them by name or by everyday words (door, lamp,
+The agent places the same nodes with `create_flow_nodes`. It finds them by name or by everyday words (door, lamp,
 button, seat, sofa, cat, pet, flag, river) and `describe_node_types` tells it every input and setting.

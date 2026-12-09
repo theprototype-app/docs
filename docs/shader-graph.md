@@ -1,8 +1,8 @@
 # Shader Graph
 
 Build a material out of nodes instead of sliders. A shader graph replaces what a
-material looks like — its colour, glow, roughness, surface detail, transparency, even
-where its vertices sit — and everything you author replicates to your peers and saves
+material looks like (its colour, glow, roughness, surface detail, transparency, even
+where its vertices sit), and everything you author replicates to your peers and saves
 with the scene.
 
 For the node-by-node reference, see [Shader Nodes](shader-nodes.md).
@@ -40,7 +40,7 @@ They share the node palette and the canvas, and nothing else. A post pass only e
 **screen** buffers, so it can never know an object's material inputs, its UVs or how light
 fell on it; a surface graph only ever has its own fragment, so it can never read the pixel
 next to it. Anything that needs both is two graphs, on purpose. Each domain has its own
-terminal node — **Surface** one side, **Post output** the other — and the palette only offers
+terminal node (**Surface** one side, **Post output** the other), and the palette only offers
 the nodes that make sense where you are.
 
 The **Post** half has no selection to take its scope from, because a post effect belongs to
@@ -48,7 +48,7 @@ no object. Instead the header carries a picker of the post graphs in the scene, 
 in the left pane is titled **Post effects** rather than **Shaders**. With none yet, the
 canvas offers **Create post effect** and a row of presets.
 
-Which half you are looking at is a local preference, like the rest of the editor's settings —
+Which half you are looking at is a local preference, like the rest of the editor's settings;
 it is remembered, and it is yours.
 
 See [Scene Look ▸ A post effect you build yourself](post-processing.md#a-post-effect-you-build-yourself)
@@ -56,7 +56,7 @@ for getting one into a scene, and [Shader Nodes ▸ Post](shader-nodes.md#post) 
 
 ## Scope: this object, or the whole scene
 
-In the **Surface** half there is no scope control to get wrong — **the selection is the
+In the **Surface** half there is no scope control to get wrong: **the selection is the
 control**:
 
 | Selection | What you are editing |
@@ -80,7 +80,7 @@ The order is then *the slot's own shader → the all-slots shader → the scene 
 ## The Shaders list
 
 The left pane carries a collapsible **Shaders** section above the node palette. It lists
-**Scene** at the root, then every object that actually has a shader graph of its own — it is a way
+**Scene** at the root, then every object that actually has a shader graph of its own. It is a way
 to get *to* a graph, not a second object list, so an object with none is not in it. *Since 1.79* slot shaders are
 listed under their object.
 
@@ -92,7 +92,7 @@ greyed out until the next save drops it.
 ## The Surface node
 
 Every graph ends at one **Surface** node. Each of its inputs replaces one part of the
-material, and **anything you leave unconnected keeps the material's own value** — so a
+material, and **anything you leave unconnected keeps the material's own value**, so a
 graph that only wires `roughness` changes nothing else.
 
 | Input | What it replaces |
@@ -101,10 +101,10 @@ graph that only wires `roughness` changes nothing else.
 | emissive | glow, added after lighting |
 | roughness | how rough or polished the surface is |
 | metalness | how metallic it is |
-| normal | surface detail — the direction the surface *appears* to face |
+| normal | surface detail: the direction the surface *appears* to face |
 | opacity | transparency; wiring it switches the material to blending |
 | ao | shades the indirect (ambient) light only |
-| position | moves the vertices themselves — see below |
+| position | moves the vertices themselves. See below |
 
 ### Vertex displacement
 
@@ -117,7 +117,7 @@ Because it happens at a different point in the pipeline, three things follow:
 
 - **Normal** gives you the object-space normal there, which is what you displace *along*
   (multiply Noise by Normal to push a surface outwards rather than sideways).
-- **View direction**, **Fresnel** and **Normal map** cannot be used — there is no camera
+- **View direction**, **Fresnel** and **Normal map** cannot be used, because there is no camera
   vector and no screen-space information while vertices are being placed. Wiring one in
   is refused with a message rather than producing a broken shader.
 - **UV** gives you the mesh's raw texture coordinates.
@@ -136,7 +136,7 @@ image card onto it. Hovering the swatch shows a bigger preview with the image's
 dimensions and size.
 
 What the graph stores is the image's **content hash**, not the image. That means the
-picture travels to your peers **once** and is then reused — it is not re-sent every time
+picture travels to your peers **once** and is then reused. It is not re-sent every time
 you nudge a slider. A peer who does not have the image yet asks for it and shows the
 object untextured (not black) until it arrives.
 
@@ -145,7 +145,7 @@ and [Panner](shader-nodes.md#uv) work.
 
 ## Animated shaders stay in sync
 
-Anything driven by the **Time** node — or by **Panner**, which uses the same shared clock —
+Anything driven by the **Time** node (or by **Panner**, which uses the same shared clock)
 reads the time from a clock all peers agree on. Nobody sends "the shader is now at 3.2 seconds": each
 peer works it out and arrives at the same answer. That is why a scrolling texture or a
 pulsing glow looks identical on every screen with no network traffic at all.
@@ -168,7 +168,7 @@ names to paste in. *Since 1.79* it can target one [slot](#one-slot-or-all-slots)
 
 ## Saving, sharing and undo
 
-- The **graph** is what replicates and what gets saved — never the compiled result — so
+- The **graph** is what replicates and what gets saved (never the compiled result), so
   the same graph produces the same pixels everywhere.
 - Graphs are stored in `.tpscene` files and sessions, and in the autosave.
 - A **glTF export** cannot carry a node material: the object is exported with the
@@ -179,13 +179,13 @@ names to paste in. *Since 1.79* it can target one [slot](#one-slot-or-all-slots)
 
 ## When an object cannot take a graph
 
-*Since 1.79* an object with several material slots takes a graph per slot or for all slots — see
+*Since 1.79* an object with several material slots takes a graph per slot or for all slots; see
 [One slot, or all slots](#one-slot-or-all-slots). Before 1.79 such objects were declined.
 
 ## The Material section while a shader is active
 
 Once a graph drives an object, its properties panel says so and hides the ordinary
-colour, material-type and texture rows — they would be editing a result that the next
+colour, material-type and texture rows, as they would be editing a result that the next
 recompile discards. You get **Open in Shader editor** and **Detach** instead. Cast and
 receive shadow stay editable, because those are properties of the object rather than of
 the material.
@@ -194,7 +194,7 @@ On a slot, the notice sits under that slot: **Detach** removes the slot's own sh
 when the all-slots shader draws it.
 
 Detach removes the object's own graph. If the look came from the **scene default** there
-is no per-object graph to remove, and the panel says so — edit or remove the scene graph
+is no per-object graph to remove, and the panel says so. Edit or remove the scene graph
 instead.
 
 ## Compile backends

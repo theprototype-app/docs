@@ -19,7 +19,7 @@ The same link sits under the preset notes on the **Export** tab. *1.83*
 ## Before you publish
 
 The **Publish** tab opens with **Before you publish**: a short list of what a visitor would trip over, each with a
-button that fixes it where one exists. **Warnings never block** — the Publish button below the list works whatever it
+button that fixes it where one exists. **Warnings never block**: the Publish button below the list works whatever it
 says. **Check again** runs the list again after you change something. *1.83*
 
 The **Export** tab shows the same scene rows, plus the rows of the preset you picked.
@@ -28,7 +28,7 @@ The **Export** tab shows the same scene rows, plus the rows of the preset you pi
 
 | Row | What it means | The button |
 |---|---|---|
-| *The scene is … MB; publishing takes up to 25 MB* (red) | the upload would be refused; the biggest parts are listed under the row — press one to select it | **Shrink large textures** when textures are the reason |
+| *The scene is … MB; publishing takes up to 25 MB* (red) | the upload would be refused; the biggest parts are listed under the row. Press one to select it | **Shrink large textures** when textures are the reason |
 | *A texture is larger than 2048 px* | big textures are slow to download and can run out of memory on a phone or a headset | **Shrink to 2048 px** (one undo puts it back) |
 | *This game has no spawn point* | players start where your editor camera was at the last save | **Start players here** (the centre of your view) |
 | *The spawn point is outside the play area* | players would start where they cannot move | **Start players here** |
@@ -36,7 +36,7 @@ The **Export** tab shows the same scene rows, plus the rows of the preset you pi
 | *Visitors will not have the module …* | the module was installed from a file or a private link, so its nodes do nothing for visitors | **Open Modules** |
 | *A file the scene uses is not on this device* | it is left out of what you publish: visitors get silence or a blank | **Ask connected people for them** |
 | *A Script node reads random / the clock / storage* | every player gets a different answer; use the node's seeded random or the session clock | **Show the node** |
-| *… will not show for players* | the object sits on an editor-only layer, or is drawn in one eye only in a headset | — select it and add it again, or delete it |
+| *… will not show for players* | the object sits on an editor-only layer, or is drawn in one eye only in a headset | select it and add it again, or delete it |
 
 Each fix is one step you can undo with <kbd>Ctrl</kbd>+<kbd>Z</kbd>. An AI app connected to your scene sees the same list
 (in `save_scene`'s answer) and can tell you about it, but publishing and every fix stay your press.
@@ -52,7 +52,7 @@ unpublish.
 
 **Export** builds a zip that is the whole game: the player (the slim one, not the editor), your scene, every pack piece
 it places, the modules it uses, the sky in every size its options offer, and the fonts. **Nothing is fetched from the
-internet while it plays** — only a portal's own SDK, in that portal's preset. *1.83*
+internet while it plays**, only a portal's own SDK, in that portal's preset. *1.83*
 
 ![Starter Dash played from its exported zip: the You win! screen with Play again, the fullscreen button bottom left and the badge bottom right.](img/publish-your-game/starter-won.webp){ .shot width="688" height="387" loading=lazy }
 /// caption
@@ -106,7 +106,7 @@ tab shows an upper estimate; 20 MB for their mobile homepage), 250 MB in all, an
 ## Updating a game you already uploaded
 
 - **itch.io / CrazyGames / a web host**: export the same scene again with the same preset. The zip keeps its **name and
-  export id**, so uploading it over the old build replaces it — the result line says *Same name and export id as your
+  export id**, so uploading it over the old build replaces it. The result line says *Same name and export id as your
   last export*. Nothing is uploaded for you.
 - **theprototype.app**: publish again from the Publish tab; the play link and the scene page stay the same.
 

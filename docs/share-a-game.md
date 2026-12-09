@@ -1,7 +1,7 @@
 # Share a Game
 
-*New in 1.57.* Every way of sharing a game made here — a link, an embed on your own site, a pasted link that turns into
-a game, an invite to play together — opens the **play view**: a small player made only for playing. It loads the scene,
+*New in 1.57.* Every way of sharing a game made here (a link, an embed on your own site, a pasted link that turns into
+a game, an invite to play together) opens the **play view**: a small player made only for playing. It loads the scene,
 the game's rules, HUD and touch controls, and none of the editor, so a shared game starts noticeably faster, most of all
 on a phone.
 
@@ -30,12 +30,12 @@ waits for you to press it instead of starting flat), a fullscreen button, the
 
 ![The play view's start card over the scene: Play, Accessibility, the hint Click to look around · Esc to pause, and Sign in on theprototype.app with Playing needs no account under it; along the bottom the fullscreen button, Open in theprototype.app and Remix.](img/share-a-game/play-start-card.webp){ .shot width="640" height="360" loading=lazy }
 
-- **Open in theprototype.app ↗** — the same scene in the editor, to look at how it is made.
-- **Remix** — the same scene in the editor as **your copy**: change it, then **Publish** it as a remix (the original
+- **Open in theprototype.app ↗**: the same scene in the editor, to look at how it is made.
+- **Remix**: the same scene in the editor as **your copy**. Change it, then **Publish** it as a remix (the original
   author is credited on its page).
 
 Playing needs no account. Shared games run on a separate address, `play.theprototype.app`, where your sign-in, your
-autosaves and your AI keys do not exist — whatever a shared scene does, it cannot reach them. So the start card does not
+autosaves and your AI keys do not exist. Whatever a shared scene does, it cannot reach them. So the start card does not
 sign you in; it links to theprototype.app instead (*Sign in on theprototype.app ↗*). Likes work on the scene's page.
 
 ## Embed it on your site
@@ -46,8 +46,8 @@ fullscreen, gamepad, pointer lock and VR access, so all of them work inside the 
 
 ## Paste a link, get a game (oEmbed)
 
-Paste a public scene's page link (`https://theprototype.app/s/‹id›`) into a site that reads **oEmbed** — Notion,
-WordPress, Discourse, Ghost and the sites that use Iframely — and the game plays in place. Developers can call the
+Paste a public scene's page link (`https://theprototype.app/s/‹id›`) into a site that reads **oEmbed** (Notion,
+WordPress, Discourse, Ghost and the sites that use Iframely) and the game plays in place. Developers can call the
 endpoint directly; it answers the same `/e/‹id›` frame:
 
 ```
@@ -74,17 +74,17 @@ Inside the play view, `window.tpPlay` gives a script the same information: `vers
 
 ## Play together from a link
 
-You can invite people straight into the play view of the session you are in — they play with you, without seeing the
+You can invite people straight into the play view of the session you are in. They play with you, without seeing the
 editor:
 
-1. In the editor, open the invite sheet — the **Invite** button (person-plus) on the Connect pill, or **Users ▸ New…** — and pick
+1. In the editor, open the invite sheet (the **Invite** button (person-plus) on the Connect pill, or **Users ▸ New…**) and pick
    the **Person** tab.
 2. Choose the **Role**, how long the invite lasts and how many people may use it, then **Create invite link**.
 3. Copy the **Play link — opens straight into the game, no editor** and send it.
 
-![The Invite to this session sheet on its Person tab: Up to 5 people · expires in 30 min · View, then three fields with Copy buttons — Link, Play link — opens straight into the game, no editor, and For a chat.](img/share-a-game/invite-play-link.webp){ .shot width="440" height="515" loading=lazy }
+![The Invite to this session sheet on its Person tab: Up to 5 people · expires in 30 min · View, then three fields with Copy buttons: Link, Play link — opens straight into the game, no editor, and For a chat.](img/share-a-game/invite-play-link.webp){ .shot width="440" height="515" loading=lazy }
 
-Everyone who opens it joins your session in the play view and gets the scene from you — it does not need to be
+Everyone who opens it joins your session in the play view and gets the scene from you, so it does not need to be
 published. The ordinary **Link** above it still opens the full editor, for people who should build with you. A play
 link of a published game can carry an invite too: `https://theprototype.app/p/‹id›#…` with the part after `#` from the
 invite joins your session on that game's page.
@@ -94,7 +94,7 @@ The invite works like every invite: it is checked by your app, it can be **revok
 
 ## Limits
 
-- Building tools — the Inspector, the node editor, the AI assistant, Settings — are not in the play view. *Open in
+- Building tools (the Inspector, the node editor, the AI assistant, Settings) are not in the play view. *Open in
   theprototype.app* or *Remix* opens them.
 - A self-hosted copy of the app has the same play view at `/play`; the community links (`/p/`, `/e/`, oEmbed) belong to
   theprototype.app's community.

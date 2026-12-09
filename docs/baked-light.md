@@ -23,8 +23,8 @@ and **Undo** takes the whole bake off in one step.
 
 Two sliders then tune it without baking again:
 
-- **Bounce light** — how strong the bounced light is (1 = as baked).
-- **Corner shadows** — how dark the ambient occlusion is.
+- **Bounce light**: how strong the bounced light is (1 = as baked).
+- **Corner shadows**: how dark the ambient occlusion is.
 
 **Remove baked light** takes it off again (also one Undo step).
 
@@ -35,7 +35,7 @@ Everything that **does not move**:
 - Left out: objects with a physics body that moves (dynamic or kinematic), objects moved by
   a node graph or played by an animation clip, animated characters, instanced objects,
   hidden objects, and anything spawned while a game runs.
-- Everything that is baked also **casts** onto everything else — a pillar's shadow lands on
+- Everything that is baked also **casts** onto everything else. A pillar's shadow lands on
   the floor.
 - The panel lists what was left out and why, for example *"2 objects left out: 1 moves with
   physics, 1 has an animation."*
@@ -51,14 +51,14 @@ ones match. A scene with no lights bakes the corner shadows only.
 ## When things move: "Out of date"
 
 If you move, delete or reshape a baked object, or change the lights, an **Out of date** chip
-appears next to the button. The old bake stays until you press **Bake again** — move things
+appears next to the button. The old bake stays until you press **Bake again**. Move things
 back and the chip goes away.
 
 ## Lightmap UVs
 
 A bake needs a second set of texture coordinates that do not overlap. The app makes them for
 you: it uses the model's own second UV set when it has a clean one, and otherwise unwraps the
-object itself. Your model is never changed — the bake's coordinates live beside it and are
+object itself. Your model is never changed. The bake's coordinates live beside it and are
 rebuilt the same way on every device.
 
 If an object's UVs overlap and cannot be unwrapped cleanly, it gets the **corner shadows

@@ -6,37 +6,37 @@ Add ground and shape it two ways: **procedurally**, by dialling in hills from a 
 
 Right-click the viewport ▸ **Add ▸ Ground ▸ Terrain** (or the Add menu, <kbd>Shift</kbd>+<kbd>A</kbd>). This drops a flat **24 m × 24 m plane** at the point you click, subdivided into a 48×48 grid and tinted a soft sage green.
 
-The 48-segment resolution is deliberate: it's the densest grid that still fits the limit for streaming edited geometry, so a fully sculpted terrain always replicates cleanly. For bigger worlds, **tile** several terrains rather than asking for one huge one — see [Bigger worlds](#bigger-worlds) below.
+The 48-segment resolution is deliberate: it's the densest grid that still fits the limit for streaming edited geometry, so a fully sculpted terrain always replicates cleanly. For bigger worlds, **tile** several terrains rather than asking for one huge one. See [Bigger worlds](#bigger-worlds) below.
 
 Terrain is a normal scene object: it selects, transforms and replicates like anything else.
 
 ## Procedural hills
 
-A fresh terrain starts flat, and its shape is **parametric** — select it and open Properties ▸ **Geometry**:
+A fresh terrain starts flat, and its shape is **parametric**. Select it and open Properties ▸ **Geometry**:
 
 | Row | What it does |
 |---|---|
 | **Size** | The tile's extent in metres (1–200) |
 | **Segments** | Grid resolution per side (2–48) |
 | **Seed** | Which landscape you get. Same seed, same hills, on every peer and in every session |
-| **Height** | How tall the hills are. **0 is flat** — the starting state |
+| **Height** | How tall the hills are. **0 is flat**, the starting state |
 | **Detail** | Feature size: low is broad rolling ground, high is tight and noisy |
 | **Octaves** | Layers of detail (1–6). More octaves add finer texture *without* changing the height |
-| **Ridged** | Turns smooth hills into creased ridges — mountainous rather than rolling |
+| **Ridged** | Turns smooth hills into creased ridges, mountainous rather than rolling |
 | **Warp** | Bends the pattern so features stop looking regular |
 | **Edges** | **flat** (uniform), **island** (high in the middle, falling to the rim) or **bowl** (low in the middle, rising at the rim) |
-| **Tile X / Tile Z** | Which part of the landscape this tile shows — see below |
+| **Tile X / Tile Z** | Which part of the landscape this tile shows. See below |
 
 Set **Height** above zero and hills appear. Every row is live: scrub **Seed** to shop for a landscape, then raise **Octaves** for detail.
 
 !!! note "Why the numbers, not the mesh"
-    Only these ~11 numbers travel to your peers, and only they are stored in a saved scene — everyone rebuilds the same hills from the same values. It also means a terrain stays fully re-shapeable: change the seed a month later and the landscape re-rolls.
+    Only these ~11 numbers travel to your peers, and only they are stored in a saved scene, so everyone rebuilds the same hills from the same values. It also means a terrain stays fully re-shapeable: change the seed a month later and the landscape re-rolls.
 
 ### Bigger worlds
 
 Use several tiles with the **same Seed** and different **Tile X / Tile Z**, offset by exactly one **Size** each. All tiles then sample one continuous landscape, so their edges meet seamlessly.
 
-Use those two rows — never a *move* — to choose which part of the landscape a tile shows. Dragging a tile with the gizmo slides its mesh but not the landscape it was cut from, so the join stops matching.
+Use those two rows (never a *move*) to choose which part of the landscape a tile shows. Dragging a tile with the gizmo slides its mesh but not the landscape it was cut from, so the join stops matching.
 
 Four tiles of a 24 m world:
 
@@ -47,15 +47,15 @@ Four tiles of a 24 m world:
 | south-west | 0 | 24 |
 | south-east | 24 | 24 |
 
-(Place each tile in the scene as usual — the offsets only decide which slice of the landscape it draws.)
+(Place each tile in the scene as usual. The offsets only decide which slice of the landscape it draws.)
 
 ### Edges: making a ring of mountains
 
-**Edges ▸ bowl** raises each tile toward its rim, so a grid of bowl tiles gives a basin ringed by high ground — the classic arena. **island** does the opposite for a single tile meant to sit in water or void.
+**Edges ▸ bowl** raises each tile toward its rim, so a grid of bowl tiles gives a basin ringed by high ground, the classic arena. **island** does the opposite for a single tile meant to sit in water or void.
 
 ## Sculpting by hand
 
-Right-click the terrain ▸ **Sculpt terrain**. This selects the object (which locks it so peers can't edit it at the same time) and opens the **Sculpt toolbar** — a floating tool palette you can drag anywhere.
+Right-click the terrain ▸ **Sculpt terrain**. This selects the object (which locks it so peers can't edit it at the same time) and opens the **Sculpt toolbar**, a floating tool palette you can drag anywhere.
 
 Drag on the terrain surface to sculpt. A ring cursor follows your pointer, hugging the surface, to show the brush footprint.
 
@@ -65,23 +65,23 @@ Drag on the terrain surface to sculpt. A ring cursor follows your pointer, huggi
 |---|---|
 | **Raise** | Pushes the surface up under the brush. |
 | **Lower** | Pushes it down. |
-| **Smooth** | Relaxes bumps toward the local average — softens what you've made. |
+| **Smooth** | Relaxes bumps toward the local average. It softens what you've made. |
 | **▭ Flatten** | Pulls the surface toward the height where you first touched down. |
 | **Radius** | Brush size, 0.5 – 8 m (default 3). |
 | **Strength** | How fast the brush moves the surface, 0.05 – 1 (default 0.5). |
 | **Done ✕** | Leaves sculpt mode (<kbd>Esc</kbd> also exits). |
 
-Each brush stroke — from pressing down to lifting the pointer — is **one undo step** (<kbd>Ctrl</kbd>+<kbd>Z</kbd>). While you drag, peers see a live preview several times a second; when you release, the final shape is committed and synced.
+Each brush stroke (from pressing down to lifting the pointer) is **one undo step** (<kbd>Ctrl</kbd>+<kbd>Z</kbd>). While you drag, peers see a live preview several times a second; when you release, the final shape is committed and synced.
 
 Since 1.28 you can sculpt terrain from a VR headset too: radial menu ▸ **Add ▸ Terrain**, or select a terrain and
-pick **Selected ▸ Sculpt terrain** — see [Sculpting terrain in VR](vr.md#sculpting-terrain-in-vr).
+pick **Selected ▸ Sculpt terrain**. See [Sculpting terrain in VR](vr.md#sculpting-terrain-in-vr).
 
 ### Sculpting any mesh
 
-The same brush works on **any** mesh, not just terrain: right-click an object ▸ **Sculpt mesh**. The difference is which way the brush pushes — on terrain it moves the surface straight up and down, on a mesh it moves along the surface's own normals, so you can bulge and dent a shape from any angle. **Flatten** pulls toward the plane you first touched and **Smooth** relaxes the surface toward its local average, exactly as on terrain.
+The same brush works on **any** mesh, not just terrain: right-click an object ▸ **Sculpt mesh**. The difference is which way the brush pushes: on terrain it moves the surface straight up and down, on a mesh it moves along the surface's own normals, so you can bulge and dent a shape from any angle. **Flatten** pulls toward the plane you first touched and **Smooth** relaxes the surface toward its local average, exactly as on terrain.
 
 !!! note "Under the hood"
-    Sculpting only moves the surface up and down, never sideways, so the grid stays watertight and normals are re-smoothed after every edit — no faceted seams. The result travels to peers as a geometry snapshot on the same channel used by mesh editing.
+    Sculpting only moves the surface up and down, never sideways, so the grid stays watertight and normals are re-smoothed after every edit, with no faceted seams. The result travels to peers as a geometry snapshot on the same channel used by mesh editing.
 
 ## Painting layers
 
@@ -121,8 +121,8 @@ Properties of a terrain with its Terrain paint section.
 
 ## Scatter
 
-The **Scatter** brush paints instances of a primitive, a Library model, a pack item or a prefab's look — trees, rocks,
-grass tufts — onto the terrain. Since 1.43 a set can also **fill** the terrain by count or density with slope, height
+The **Scatter** brush paints instances of a primitive, a Library model, a pack item or a prefab's look (trees, rocks,
+grass tufts) onto the terrain. Since 1.43 a set can also **fill** the terrain by count or density with slope, height
 and painted-layer masks, mix several models, and be edited instance by instance: see [Scatter](scatter.md), which also
 covers scatter on any other object.
 
@@ -139,39 +139,39 @@ The Scatter brush in the Sculpt toolbox.
 |---|---|
 | **Source** | A primitive, a Library model, a pack item or a prefab ([what you can scatter](scatter.md#what-you-can-scatter)). |
 | **Tools** | Paint, Erase, Rotate, Scale, Relax and Select ([Edit instances](scatter.md#edit-instances)). |
-| **Density** | Instances per m² — painting over a patch fills it up to that density and never past it. |
+| **Density** | Instances per m². Painting over a patch fills it up to that density and never past it. |
 | **Scale min – max** | A random size per instance. |
 | **Random rotation** | Turns each instance around its vertical axis. |
 | **Align to slope** | Tilts instances to the ground. |
 
-Instances follow the ground — sculpting the terrain later moves them with it. Inspector ▸ **Scatter** lists each
+Instances follow the ground. Sculpting the terrain later moves them with it. Inspector ▸ **Scatter** lists each
 scattered model with its count, an Align toggle and **Remove**, plus the Fill, mix, Tint and Sink rows
 ([Scatter](scatter.md)). Scatter is counted by
 [Judge for](performance.md#judge-for-will-it-fit-on-a-quest) (the budget percent in the Preview pill) on the terrain's row, and a dense model (300
-triangles or more) switches to lighter [levels of detail](lod.md) with distance — instances far away draw fewer
+triangles or more) switches to lighter [levels of detail](lod.md) with distance. Instances far away draw fewer
 triangles.
 
 !!! note "Limits"
     Up to 8,000 instances and 8 scattered models per terrain. For a Quest, keep it near 2,000 instances of a low-poly
-    model (≤ 150 triangles each): each scattered model is one draw call (a dense one, a few — it is drawn in patches so
+    model (≤ 150 triangles each): each scattered model is one draw call (a dense one, a few, because it is drawn in patches so
     its levels of detail can switch), plus one per shadow-casting light; far instances
     [thin out per device](scatter.md#distant-scatter-each-device). Instances are solid only when their model has a
     [Collider](#scatter-collider). Older versions open a painted or scattered terrain as the plain terrain.
 
 ### Scatter ▸ Collider
 
-*New in 1.39.* A scattered model — a rock, a tree trunk, a primitive — can be **solid** in a simulation. Each scattered
+*New in 1.39.* A scattered model (a rock, a tree trunk, a primitive) can be **solid** in a simulation. Each scattered
 model has a **Collider**:
 
 | Collider | Shape |
 |---|---|
-| **None** (the default) | No collider — the instances are scenery you pass through. |
+| **None** (the default) | No collider. The instances are scenery you pass through. |
 | **Box** | The model's bounding box. |
 | **Sphere** | A ball reaching the model's farthest point. |
-| **Mesh hull** | The model's convex hull — the closest fit for a rock (a flat model falls back to its box). |
+| **Mesh hull** | The model's convex hull, the closest fit for a rock (a flat model falls back to its box). |
 
 **Where:** select the terrain ▸ Properties ▸ **Scatter** ▸ the model's row ▸ **Collider**. The Sculpt toolbox's
-Scatter brush has a **Collider** pick too: it is what a *newly* scattered model starts with — painting more rocks into
+Scatter brush has a **Collider** pick too: it is what a *newly* scattered model starts with. Painting more rocks into
 an existing set never changes that set's collider.
 
 ![Properties ▸ Scatter on a terrain with two models: the Dodecahedron rocks with Collider set to Mesh hull, and the cones left at None, with the instance total and the Scatter… button under them.](img/terrain/scatter-collider.webp){ .shot width="303" height="478" loading=lazy }
@@ -179,12 +179,12 @@ an existing set never changes that set's collider.
 Properties ▸ Scatter.
 ///
 
-- While a [simulation](physics.md) runs, every instance of that model is a **static** collider — a thrown ball bounces
+- While a [simulation](physics.md) runs, every instance of that model is a **static** collider, so a thrown ball bounces
   off the rocks and stops on top of one. The colliders follow each instance's position, rotation, scale and *Align to
   slope* tilt, and the terrain's own transform; a terrain moving mid-run does not drag them along.
 - The choice is part of the scene: saved, one undo step per change, and **every player** gets the same colliders,
   whoever runs the simulation.
-- A hit on a scattered rock counts as a hit on the terrain — [On Impact](nodes/onimpact.md) and friends name the
+- A hit on a scattered rock counts as a hit on the terrain: [On Impact](nodes/onimpact.md) and friends name the
   terrain.
 
 !!! tip "Only what a player can reach"
@@ -193,7 +193,7 @@ Properties ▸ Scatter.
 
 ## Hand edits lock the parametric rows
 
-The moment you sculpt a terrain — or carve a road into it, or edit it in mesh mode — the Geometry rows **lock**, and the panel says so.
+The moment you sculpt a terrain (or carve a road into it, or edit it in mesh mode), the Geometry rows **lock**, and the panel says so.
 
 That's deliberate. Those rows rebuild the terrain from its numbers, which would throw the hand work away, and nudging a seed by accident should not cost you an afternoon of sculpting.
 
@@ -210,10 +210,10 @@ To fit a [spline](splines.md) and a terrain together, use **Flatten** on the spl
 
 Sculpting is its own mode, separate from the vertex/edge/face **mesh edit** mode (<kbd>Tab</kbd>):
 
-- **Sculpt** is brush-based and reached from the *Sculpt terrain* / *Sculpt mesh* menu entry — for organic shaping, where you don't care which vertex is which.
+- **Sculpt** is brush-based and reached from the *Sculpt terrain* / *Sculpt mesh* menu entry, for organic shaping, where you don't care which vertex is which.
 - **[Mesh edit](mesh-editing.md)** is precise: it selects and moves individual vertices, edges and faces, and it's where extrude, bevel, knife and the loop tools live.
 
-They never overlap — entering one doesn't affect the other. Sculpting never changes the number of vertices, so shape a mesh first and sculpt it after.
+They never overlap. Entering one doesn't affect the other. Sculpting never changes the number of vertices, so shape a mesh first and sculpt it after.
 
 !!! note "In a headset"
     Terrain sculpting works in VR too (since 1.28): see [Sculpting terrain in VR](vr.md#sculpting-terrain-in-vr).

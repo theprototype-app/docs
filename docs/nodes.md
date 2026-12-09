@@ -6,7 +6,7 @@ them. Each node's one-line description is the same text the editor shows in its 
 their own page link to it.
 
 Since 1.23 every node's properties are in the node editor's **ⓘ Params** tab, and a double-click on a
-node with code (Script, Behaviour, a module's node) opens that code — see
+node with code (Script, Behaviour, a module's node) opens that code. See
 [Main graph & node properties](main-graph.md).
 
 ## Input
@@ -187,7 +187,7 @@ node with code (Script, Behaviour, a module's node) opens that code — see
 ## Physics
 
 On Impact, On Enter and On Exit sit here since 1.22. Each has an **only with** input (fire only for one other
-object) and an **other** output (the body it touched) — see [Contact filters](colliders.md#contact-filters-only-with-and-other).
+object) and an **other** output (the body it touched). See [Contact filters](colliders.md#contact-filters-only-with-and-other).
 
 | Node | What it does |
 |---|---|

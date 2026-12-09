@@ -18,7 +18,7 @@ Voice*).
 
 A scene remembers which module each device came from. Open one on a machine that lacks the
 module and a dialog, **This scene uses modules**, lists what is *Not installed* or
-*Switched off* and offers **Install (n)**, **Enable (n)** or **Load anyway** — installing is
+*Switched off* and offers **Install (n)**, **Enable (n)** or **Load anyway**: installing is
 per machine, so every player does it once. *Since 1.63*, a play link installs a module from the official
 modules collection by itself, remembers a module you installed, and asks about any other module once per
 version. Load anyway keeps the devices as silent
@@ -47,18 +47,18 @@ one undo step, however long the gesture, and peers hear it move while you turn i
 The **Music** toolbox appears in the sidebar under **Modules** as soon as any device kind
 is registered (also on the viewport menu under **Module tools**). It has three parts:
 
-- **Device** — pick any device in the scene and edit its parameters.
-- **Presets** — **Save as…** the current settings under a name, **Apply** one later, **✕**
+- **Device**: pick any device in the scene and edit its parameters.
+- **Presets**: **Save as…** the current settings under a name, **Apply** one later, **✕**
   deletes. Presets are kept per device kind in *your* browser; applying one is what
   replicates.
-- **Mixer** — one row per device with a level meter, a fader, **M** (mute) and **S**
+- **Mixer**: one row per device with a level meter, a fader, **M** (mute) and **S**
   (solo). A device with no level parameter and no outgoing cable shows a dash. Mute and
   solo are yours alone; the level they set is shared.
 
 The Inspector's **Device** section shows the same parameters for the selection. With
 several devices selected it says *Applies to N selected devices* and a change fans across
 all of them as one undo step; a device that lacks that parameter is skipped. **Open in
-Music toolbox** jumps across — presets and the mixer live there.
+Music toolbox** jumps across: presets and the mixer live there.
 
 ## The shared transport
 
@@ -80,28 +80,28 @@ computes it alone; an impure callback desyncs silently, with no error anywhere. 
 
 ## Recording and samples
 
-**Record.** The Mic device (Music Voice) captures the raw microphone — a separate capture
-from voice chat, with no noise suppression and never gated by push-to-talk — so the browser
+**Record.** The Mic device (Music Voice) captures the raw microphone (a separate capture
+from voice chat, with no noise suppression and never gated by push-to-talk), so the browser
 asks for the microphone once more the first time (*Microphone permission denied* if you
 refuse). Click the red button on the Mic to record a take of its **Take length**; click again
 to stop early. The take lands at the root of your Explorer as an audio item (`mic-…`), shared
 to every peer by content hash, with a *Recorded …* toast. A take is at most 120 s, and one
 that would exceed the sharing limit is refused before it starts.
 
-**Sample.** Drag any audio item from the Explorer — a take, a file you imported, a one-shot
-from the **Music Lab Kit** pack — onto a sampler pad or a DJ deck to load it there; the toast
+**Sample.** Drag any audio item from the Explorer (a take, a file you imported, a one-shot
+from the **Music Lab Kit** pack) onto a sampler pad or a DJ deck to load it there; the toast
 names the pad it landed on. The **Music Lab Kit** pack in Packs is a CC0 starting library of
 drum one-shots and loops.
 
 **Bounce.** The Looper records whatever is cabled into it, quantized to bar boundaries: click
 its red button and the take starts on the next bar and runs for **Bars**. The loop is an
 audio item like a take (`loop-…`), and because the looper references it by hash the Scene
-manifest carries it — an exported `.tpscene` bundles its samples along with everything else.
+manifest carries it. An exported `.tpscene` bundles its samples along with everything else.
 
 ## Building a room
 
-The **Jam Room** game in **Templates ▸ Games** — a piano into a speaker, a beat lab and a
-pedal chain into a mixer, all cabled — offers to install Music Lab and Music FX when you load
+The **Jam Room** game in **Templates ▸ Games** (a piano into a speaker, a beat lab and a
+pedal chain into a mixer, all cabled) offers to install Music Lab and Music FX when you load
 it. Press **Start**, then ▶ on the Transport, and keep the band going for eight bars; your best
 tempo is saved on this device. To build your own, add devices from the module rows and cable
 them yourself. Save any rig as a **prefab** - it comes back cabled - and drop it into the next

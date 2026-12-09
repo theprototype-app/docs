@@ -1,6 +1,6 @@
 # Checkpoints
 
-A **checkpoint** is a copy of the scene as it is right now — objects, node graphs, HUD, sky, physics, the camera — kept
+A **checkpoint** is a copy of the scene as it is right now (objects, node graphs, HUD, sky, physics, the camera), kept
 **on this device**, with a name, an optional note, a picture and a time. [Autosave](saving.md#autosave) only remembers
 the *last* state; checkpoints let you go back to *any* earlier one.
 
@@ -36,18 +36,18 @@ Two filters narrow the list: show only **This scene**'s checkpoints, or hide the
 
 ## Automatic checkpoints
 
-While you work, autosave also adds an **automatic** checkpoint every few minutes — only when the scene actually changed
+While you work, autosave also adds an **automatic** checkpoint every few minutes, but only when the scene actually changed
 since the last one, and never while a scene is loading or a simulation is running.
 
 In the Checkpoints window the **Automatic** switch shows or hides the automatic checkpoints in the timeline.
 
-A checkpoint's picture (and a saved scene's) shows the **scene only** — no gizmo, grid, light or camera helpers or
+A checkpoint's picture (and a saved scene's) shows the **scene only**: no gizmo, grid, light or camera helpers or
 selection outline, whatever was selected when it was cut.
 
 ### Very large scenes
 
-A very large scene — over the [budget meter](performance.md#judge-for-will-it-fit-on-a-quest)'s **Desktop** line for triangles (4 M) or texture memory
-(512 MB) — skips automatic checkpoints, because each one copies the whole scene. The first time it happens a notice says
+A very large scene (over the [budget meter](performance.md#judge-for-will-it-fit-on-a-quest)'s **Desktop** line for triangles (4 M) or texture memory
+(512 MB)) skips automatic checkpoints, because each one copies the whole scene. The first time it happens a notice says
 so, with a **Settings** button. Named checkpoints (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>) always work.
 
 ![The notice when a large scene skips its automatic checkpoint: Automatic checkpoints are paused, this scene is very large, named checkpoints still work, with a Settings link, over two dense spheres. 1: Settings, where large scenes can be let in.](img/checkpoints/large-scene-notice.webp){ .shot .fade-l .fade-r .fade-t .fade-b width="688" height="460" loading=lazy }
@@ -66,15 +66,15 @@ The notice when a large scene skips its automatic checkpoint.
 | Setting | Default | What it does |
 |---|---|---|
 | Keep automatic checkpoints | on | autosave adds rows to the timeline |
-| Automatic checkpoint every | 10 min | 5 / 10 / 30 / 60 min — the shortest gap between two |
+| Automatic checkpoint every | 10 min | 5 / 10 / 30 / 60 min. The shortest gap between two |
 | Checkpoint storage | 250 MB | 100 MB / 250 MB / 500 MB / 1 GB that this device may use |
 | Auto checkpoints on large scenes | off | automatic checkpoints for [very large scenes](#very-large-scenes) too (1.42) |
 
 ## Limits
 
 - Checkpoints stay on this device (this browser). They are not shared with other people and are not part of a project
-  file — use **Save** and scene versions ([Saving & Sessions](saving.md)) for that.
-- When a new checkpoint would not fit, the **oldest unpinned** ones are removed — automatic ones before named ones. If
+  file, so use **Save** and scene versions ([Saving & Sessions](saving.md)) for that.
+- When a new checkpoint would not fit, the **oldest unpinned** ones are removed (automatic ones before named ones). If
   even that is not enough (everything else is pinned), the save is refused and a message says so. At most 60 checkpoints
   are kept.
 - A scene larger than the storage limit cannot be checkpointed.

@@ -1,12 +1,12 @@
 # Levels of Detail (LOD)
 
 A **level of detail** is a simpler version of a model that draws instead of the full one when the
-model is small on screen. Far-away objects then cost a fraction of their triangles — which is what
-keeps a big scene smooth on a phone or a Quest — and up close you still see every detail.
+model is small on screen. Far-away objects then cost a fraction of their triangles, which is what
+keeps a big scene smooth on a phone or a Quest. Up close you still see every detail.
 
 theprototype.app does this two ways:
 
-- **Automatically** — any dense model you load (3000+ triangles) gets simplified levels in the
+- **Automatically**: any dense model you load (3000+ triangles) gets simplified levels in the
   background, built once and shared by every copy. You can switch this off in **Settings ▸ Scene ▸
   Simplify distant models** (this device only).
 - **A LOD group on an object**, edited in its properties like in a professional 3D package
@@ -19,7 +19,7 @@ theprototype.app does this two ways:
 Select an object and open its **Properties**; the **LOD** section shows its group.
 
 - **The level bar** runs from 100% of the screen height on the left to 0% on the right. Each
-  coloured segment is one level — **LOD0** is the object itself, then LOD1, LOD2… — and names its
+  coloured segment is one level (**LOD0** is the object itself, then LOD1, LOD2…) and names its
   triangle count. A white tick under the bar shows how big the object is on screen right now, and
   a dot marks the level being drawn.
 - **Drag an edge** between two segments to choose when the next level takes over. The labels under
@@ -28,24 +28,23 @@ Select an object and open its **Properties**; the **LOD** section shows its grou
 - **Force LOD** draws one level whatever the distance (*Auto* = by screen size). Use it for a
   background prop that never needs full detail, or to check how a level looks.
 - **Cull when smaller than the last level's size** stops drawing the object entirely once it is
-  tinier than the last threshold — good for clutter far away.
+  tinier than the last threshold, which is good for clutter far away.
 - **Show LOD level in the viewport** paints every LOD-managed object in its level's colour
   (green LOD0, yellow LOD1, orange LOD2, red LOD3…). Only on your screen.
 
 ### Selecting and editing a level
 
 **Click a segment** to select that level. While it is selected the viewport **shows that level**
-(on your screen only) so you can see what you are editing; click it again — or select another
-object — and the object goes back to *Auto*.
+(on your screen only) so you can see what you are editing; click it again (or select another
+object) and the object goes back to *Auto*.
 
 For a selected level you can:
 
-- **Replace with** another object in the scene, or **drop a model from the Explorer** on the bar —
-  the level then draws that model instead (e.g. a hand-made low-poly version).
+- **Replace with** another object in the scene, or **drop a model from the Explorer** on the bar. The level then draws that model instead (e.g. a hand-made low-poly version).
 - **Move level** puts the transform gizmo on the level: line a replacement model up with the
   original. The object itself does not move; the level's offset is saved with the group.
 - **Own material for this level** gives the level its own colour, roughness and metalness.
-  Without it, a level uses the object's own materials — so a colour change on the object shows on
+  Without it, a level uses the object's own materials, so a colour change on the object shows on
   every level.
 - **Triangles %** (generated levels): how much of the original the level keeps; **Rebuild** applies it.
 - **Remove level**.
@@ -56,10 +55,10 @@ automatic behaviour.
 
 ## Generated on import
 
-*New in 1.37.* A model over 50,000 triangles gets its LOD chain **when you import it** — by default three lighter
+*New in 1.37.* A model over 50,000 triangles gets its LOD chain **when you import it**. By default three lighter
 levels at 50 %, 25 % and 10 % of the triangles. The levels are built on each device from the same numbers, so nothing
 extra travels to your peers. The thresholds and ratios are in **Settings ▸ Import**, and a file's own **Import
-settings** override them — see [Importing Big Models](import-optimize.md).
+settings** override them. See [Importing Big Models](import-optimize.md).
 
 ### The scene's LOD distance
 
@@ -85,9 +84,9 @@ them up automatically. Pack authors: see the `lods` field in the core repo's `PA
 ## A simple stand-in until the model arrives (fallback groups)
 
 A group can say that the object ITSELF is only a **stand-in**: `userData.lod.fallback = true`. Its own meshes (a few
-primitives — a box-and-cone fish) are then LOD0 and draw only while the real model is not there yet (its pack file is
-still loading) or cannot be reached (offline, a blocked CDN). Level 1 is the real model — a pack item or any GLB, which
-does not need to share a single node name with the stand-in — and levels 2 onward are its own LOD files, picked by
+primitives, like a box-and-cone fish) are then LOD0 and draw only while the real model is not there yet (its pack file is
+still loading) or cannot be reached (offline, a blocked CDN). Level 1 is the real model (a pack item or any GLB, which
+does not need to share a single node name with the stand-in), and levels 2 onward are its own LOD files, picked by
 screen size as usual.
 
 The **Aquarium** example is built this way: every fish, coral and plant is a primitive stand-in whose fallback group

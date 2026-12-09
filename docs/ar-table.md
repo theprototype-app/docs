@@ -1,7 +1,7 @@
 # Play on a Table (AR)
 
 On an Android phone with Chrome, the editor can put the whole scene on a real table in front of you, through the
-camera — and you can play it there while everyone else in the room keeps playing on their desktop or headset. New in
+camera, and you can play it there while everyone else in the room keeps playing on their desktop or headset. New in
 1.42.
 
 ## Start it
@@ -9,7 +9,7 @@ camera — and you can play it there while everyone else in the room keeps playi
 1. Open **More ▸ Tools & View ▸ AR table** (you can drag it onto the bottom bar), or long-press **Play** and choose
    **Play on a table (AR)** (on an unfolded phone, right-click or long-press Play in the toolbar).
 2. Allow the camera. Point the phone at a table and move it slowly until a white ring sits on the surface.
-3. **Tap** (or press **Place here**) to stand the scene there. It is sized to fit the table — the readout at the top
+3. **Tap** (or press **Place here**) to stand the scene there. It is sized to fit the table. The readout at the top
    shows the scale, for example `1:80`.
 
 ## Size, turn, move
@@ -19,7 +19,7 @@ camera — and you can play it there while everyone else in the room keeps playi
 
 ## Play
 
-Press **Play**. Taps now press things in the scene — [On Click](nodes/onclick.md) nodes, module buttons, game pieces —
+Press **Play**. Taps now press things in the scene ([On Click](nodes/onclick.md) nodes, module buttons, game pieces),
 and a game's [HUD](hud-editor.md) shows on screen. **Stop** returns taps to looking.
 
 **Exit AR** (or the phone's Back) returns to the editor exactly as it was.

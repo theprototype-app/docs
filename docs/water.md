@@ -17,8 +17,8 @@ A pool in daylight.
 ## Where it is
 
 - **Add ▸ Water** (right-click the viewport, or the **+** button on a phone): *Water tank*, *Pool*, *Ocean*, *Round pool*,
-  *Bubbles* (a bubble emitter you can drop into any water) and *Pour* (a spout — see [Pour emitters](#pour-emitters)).
-  *Fluid* and *Flow path* add particle water and rivers — see [Fluids](fluids.md).
+  *Bubbles* (a bubble emitter you can drop into any water) and *Pour* (a spout; see [Pour emitters](#pour-emitters)).
+  *Fluid* and *Flow path* add particle water and rivers; see [Fluids](fluids.md).
 - **Properties ▸ Water** on any selected object: **Make it water…** turns that object's shape into a water volume;
   **Add bubble emitter** and **Add pour emitter** give any object bubbles or a spout.
 - **In VR**: the Properties panel shows *Make it water* for a dry object, and Water rows (preset, level, waves, clarity,
@@ -48,10 +48,10 @@ scale and rotate it with the gizmo.
 Since 1.25 every Water setting changes the picture on every preset and shape (a test fails if one ever stops). A few
 that used to do little:
 
-- **Opacity** — 0 is clear glass, 1 is a solid colour; the presets keep their value.
-- **Visibility (m)** — how far you see through the water: from inside it (underwater fog) and now also from outside —
+- **Opacity**: 0 is clear glass, 1 is a solid colour; the presets keep their value.
+- **Visibility (m)**: how far you see through the water: from inside it (underwater fog) and now also from outside:
   anything further through the water than this fades into the fog colour.
-- **Foam** — a tank or pool now foams along the line where its surface meets its walls, as well as on wave crests and
+- **Foam**: a tank or pool now foams along the line where its surface meets its walls, as well as on wave crests and
   around things poking through the surface, on the desktop and on a Quest.
 
 ## Presets
@@ -92,13 +92,13 @@ Inside the Aquarium preset.
 A water object is a pass-through physics **sensor** in the *Water* [collision group](colliders.md#collision-groups):
 things fall **into** it instead of landing on it, and it still fires [On Enter](nodes/onenter.md) and
 [On Exit](nodes/onexit.md). While a simulation runs, dynamic objects in it rise, float, sink or drift with the flow by
-their density, wherever you put them under the surface — see [Things float](physics.md#things-float). A pool sunk into
+their density, wherever you put them under the surface; see [Things float](physics.md#things-float). A pool sunk into
 the ground works too: the scene ground has a hole wherever water goes below it. A
 [Fluid tank](simulation.md#fluid-tank) is a different thing: a glass box of particle fluid you can pour.
 
 ### Selecting things in the water
 
-Since 1.25 a click selects what is **inside or behind** the water — a fish in the Aquarium, a toy in a pool — and
+Since 1.25 a click selects what is **inside or behind** the water (a fish in the Aquarium, a toy in a pool) and
 <kbd>Alt</kbd>+click cycles through everything under the cursor, front to back. **Configure Scene ▸ Advanced ▸ Selection
 passes through ▸ Water** (on by default) turns this off for a scene. See
 [Inside and behind water](controls.md#inside-and-behind-water).
@@ -124,7 +124,7 @@ floor.
 
 ## Pour emitters
 
-**Add ▸ Water ▸ Pour** places a spout; **Properties ▸ Water ▸ Add pour emitter** adds one to any object — a Water tank
+**Add ▸ Water ▸ Pour** places a spout; **Properties ▸ Water ▸ Add pour emitter** adds one to any object, so a Water tank
 gets a spout on its rim.
 
 - Settings: **Pouring** (on/off), **Rate**, **Speed**, **Spread**, **Heading**, **Tilt**, **Spout height**, **Colour**,
@@ -147,7 +147,7 @@ For particle water that pools, splashes and flows, use a [Fluid emitter](fluids.
 ## Rain and snow
 
 **Rain** and **Snow** are particle presets: **Add ▸ Effects ▸ Rain** or **Snow**, or the **Effects** menu of any object.
-They work like every other emitter — see [Particle Effects](particles.md).
+They work like every other emitter; see [Particle Effects](particles.md).
 
 ## Quality
 
@@ -157,17 +157,17 @@ They work like every other emitter — see [Particle Effects](particles.md).
 |---|---|
 | **High** | refraction, caustics, shoreline foam and the planar mirror at full resolution |
 | **Medium** | the same at half resolution |
-| **Low** | the headset look: waves, ripples, colour by depth, foam on crests and the sky reflection — no refraction of the scene and no planar mirror. Since 1.25 it still bends the light: lensing bands follow the waves and ripples (one side of a band tints, the other focuses light onto the floor) and caustic glints play on the floor seen through the water |
-| **Auto** (default) | follows this device's current quality level — Low in a headset or when the scene is heavy |
+| **Low** | the headset look: waves, ripples, colour by depth, foam on crests and the sky reflection, with no refraction of the scene and no planar mirror. Since 1.25 it still bends the light: lensing bands follow the waves and ripples (one side of a band tints, the other focuses light onto the floor) and caustic glints play on the floor seen through the water |
+| **Auto** (default) | follows this device's current quality level: Low in a headset or when the scene is heavy |
 
 **On a phone** (since 1.25) water and [fluid tanks](simulation.md#fluid-tank) follow the device's current quality level
 live. At a phone's start level the water refracts at half resolution. A phone that keeps its frames steps the quality
-back up by itself in the seconds after a scene has loaded — full refraction on the water, a smooth surface on the fluid
+back up by itself in the seconds after a scene has loaded: full refraction on the water, a smooth surface on the fluid
 tanks; one that cannot keep up gets the lighter look. On the lighter look, **Refraction**, **Ripples** and **Caustics**
 control the lensing bands and glints.
 
 When the device lowers the water on its own, the one [quality notice](performance.md#when-quality-is-lowered-for-you)
-says so once per session — *Lowered water quality to keep it smooth* — with **Keep full quality** to have full water
+says so once per session: *Lowered water quality to keep it smooth*, with **Keep full quality** to have full water
 back for the rest of the visit. Since 1.32 the water no longer switches its refraction off and on by itself: if full
 quality came back once and the frames dropped again, it stays lowered for the rest of the scene.
 

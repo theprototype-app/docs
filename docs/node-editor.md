@@ -7,10 +7,10 @@ selection and a group.
 
 ## Keys go to the panel you are using
 
-A shortcut fires only in the panel that has focus — the one you last clicked. Click the node editor and its keys act on
+A shortcut fires only in the panel that has focus, the one you last clicked. Click the node editor and its keys act on
 nodes; click the 3D view and the same letters mean what they always meant there.
 
-- <kbd>C</kbd> opens the chat only from the 3D view — never while you work on nodes or type in a field.
+- <kbd>C</kbd> opens the chat only from the 3D view and never while you work on nodes or type in a field.
 - <kbd>F</kbd> frames nodes in the node editor and focuses the selected object in the 3D view.
 - <kbd>Delete</kbd> deletes whichever you are looking at.
 - <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> <kbd>Q</kbd> <kbd>E</kbd> fly the camera only while the 3D view
@@ -18,7 +18,7 @@ nodes; click the 3D view and the same letters mean what they always meant there.
 - Text fields and code editors keep every key for themselves.
 
 The node editor draws a thin accent outline while it has the keyboard. Since 1.25 every other panel and tool window
-owns its keys the same way — see [Keys follow the panel you are in](controls.md#keys-follow-the-panel-you-are-in).
+owns its keys the same way. See [Keys follow the panel you are in](controls.md#keys-follow-the-panel-you-are-in).
 Sliders and number fields inside a node (and the knobs in a behaviour's **Open view**) drag their value, never the node
 and never the whole graph.
 
@@ -60,15 +60,15 @@ The cheat sheet.
 | <kbd>L</kbd> | [Tidy graph](#tidy-graph): lay the whole graph out |
 | <kbd>Shift</kbd>+<kbd>L</kbd> | [Fix overlaps and crossings](#tidy-graph): move only the cards in the way |
 | Arrow keys (<kbd>Shift</kbd>: ×5) | Nudge by one grid step |
-| <kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Ctrl</kbd>+<kbd>Y</kbd> | Undo / redo — every node editor edit can be undone |
-| <kbd>F9</kbd> | Breakpoint on / off for the selected nodes — see the [Debugger](debugger.md) (<kbd>F10</kbd> steps, <kbd>F8</kbd> resumes) |
+| <kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Ctrl</kbd>+<kbd>Y</kbd> | Undo / redo. Every node editor edit can be undone |
+| <kbd>F9</kbd> | Breakpoint on / off for the selected nodes. See the [Debugger](debugger.md) (<kbd>F10</kbd> steps, <kbd>F8</kbd> resumes) |
 
 All of them can be rebound in **Settings ▸ Shortcuts**. So can the [Edit Mesh](mesh-editing.md) keys, which have their
 own *Mesh edit* group there since 1.23.
 
 ## Where it opens
 
-Since 1.25, opening the node editor (<kbd>N</kbd>) — or switching to another graph, or loading a scene while it is open —
+Since 1.25, opening the node editor (<kbd>N</kbd>), or switching to another graph, or loading a scene while it is open,
 shows the **whole graph framed**, the same as pressing <kbd>A</kbd>, unless somebody left that graph at a particular
 view.
 
@@ -85,7 +85,7 @@ view.
 
 ## The breadcrumb bar
 
-Since 1.32 one line across the top of the node editor says where you are — **⌂ Scene › Angelfish 1 › ⧉ Movement**. It
+Since 1.32 one line across the top of the node editor says where you are: **⌂ Scene › Angelfish 1 › ⧉ Movement**. It
 sits above the graph, so it never covers a node. Tap or click a crumb to see what sits beside it and jump there:
 
 - **Scene** or the **object** crumb lists every flow in the scene: *Main — the Scene graph* and each object that has its
@@ -93,7 +93,7 @@ sits above the graph, so it never covers a node. Tap or click a crumb to see wha
 - A **group** crumb (⧉) lists the other groups at the same level.
 
 Long names end in "…": point at a crumb (or **press and hold** it on a phone) to read the whole name. The ⤴ button at the
-right end — or <kbd>Esc</kbd> — leaves a group, and the bin deletes the object's flow (it asks first, in a dialog).
+right end, or <kbd>Esc</kbd>, leaves a group, and the bin deletes the object's flow (it asks first, in a dialog).
 Jumping between the Scene and an object's flow is two taps: the crumb, then the row.
 
 ![The breadcrumb bar in the docked Node editor, ⌂ Scene › Angelfish 1, with the object crumb's list open: Main, then the object flows of Angelfish 1, Angelfish 2 and Clownfish, the current one ticked. 1: the object crumb. 2: the list.](img/node-editor/breadcrumb-siblings.webp){ .shot width="457" height="215" loading=lazy }
@@ -112,11 +112,11 @@ On a phone the minimap is off by default; **Settings ▸ Minimap** (the cog tab 
 
 The node editor can lay a graph out for you.
 
-- **Tidy graph** — the button with the network icon in the editor's corner controls, the right-click menu on the
+- **Tidy graph**: the button with the network icon in the editor's corner controls, the right-click menu on the
   canvas, or <kbd>L</kbd>. It lays the graph out left to right in the direction the wires flow: nothing overlaps, no
   wire runs through a card, notes sit above the card they describe, notes about nothing nearby and unconnected cards get
   a column on the left, and group cards are moved as single blocks.
-- **Fix overlaps and crossings** — right-click menu or <kbd>Shift</kbd>+<kbd>L</kbd>. It keeps your layout and only
+- **Fix overlaps and crossings**: right-click menu or <kbd>Shift</kbd>+<kbd>L</kbd>. It keeps your layout and only
   moves the cards that overlap something or sit on a wire, the shortest distance it can.
 - Both are **one undo step** (<kbd>Ctrl</kbd>+<kbd>Z</kbd> puts every card back), and everyone in the session sees the
   result.
@@ -131,7 +131,7 @@ Part of Waves' Main graph at full size.
 1. A **note** frames the nodes it explains; Tidy keeps them inside it.
 </div>
 
-Every game's Main graph ships tidied — see [The Games tab](games.md#tidy-main-graphs).
+Every game's Main graph ships tidied. See [The Games tab](games.md#tidy-main-graphs).
 
 ## Groups
 
@@ -163,12 +163,12 @@ Inside a group.
 
 Right-click a group ▸ **Export group (.tpnode)…** (or any selection ▸ **Export as node group (.tpnode)…**) saves it as a
 file you can reuse in another scene or give to someone. Right-click the canvas ▸ **Import node group (.tpnode)…**, or
-drop the file on the canvas, to place it — one undo step. Wires to nodes that were not saved are not in the file.
+drop the file on the canvas, to place it, as one undo step. Wires to nodes that were not saved are not in the file.
 
 ## Notes
 
 Press <kbd>N</kbd> (or right-click ▸ **Add note**) to drop a note at the cursor. Give it a title and a description in the
-properties panel — the description is **markdown** (headings, lists, bold, italic, `code`, links) and renders on the
+properties panel. The description is **markdown** (headings, lists, bold, italic, `code`, links) and renders on the
 note. Pick one of six colours, and drag a corner to resize it.
 
 <kbd>Shift</kbd>+<kbd>N</kbd> (or right-click ▸ **Add note around**) draws a **frame** around the selected nodes:
@@ -177,7 +177,7 @@ dragging the frame carries them, and moving a framed node stretches the frame to
 ## Right-click menus
 
 - **The canvas:** search nodes, add a note, paste, select all, frame all, **Tidy graph**, **Fix overlaps and
-  crossings**, import a node group — and the full Add list.
+  crossings**, import a node group, plus and the full Add list.
 - **A node:** open its code (see [Open code](main-graph.md#open-code)), group, add a note around, duplicate, copy, cut,
   paste, mute, collapse, frame, disconnect, delete, and **Breakpoint (pause Play here)** for the [Debugger](debugger.md).
 - **A selection:** the same for the whole set, plus **Align** (column, row, distribute).

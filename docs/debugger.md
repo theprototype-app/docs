@@ -21,22 +21,22 @@ The Debugger paused at a Counter.
 In the [node editor](node-system.md), right-click a node ▸ **Breakpoint (pause Play here)**, or select nodes and press
 <kbd>F9</kbd>. A red dot marks the node. Remove it the same way.
 
-Breakpoints pause on **events**. A pure value node (Math, Number) never pauses — watch it instead; the panel says so.
+Breakpoints pause on **events**. A pure value node (Math, Number) never pauses. Watch it instead; the panel says so.
 
 ## The Debugger panel
 
 Open it with the **bug** button in the node editor's top bar. It also opens by itself when a breakpoint pauses Play. On
 a phone it is a bottom sheet.
 
-1. **Set a breakpoint** on the node you want to watch — an On Click, a Counter, a Set Variable.
+1. **Set a breakpoint** on the node you want to watch, such as an On Click, a Counter or a Set Variable.
 2. **Press Play.** The game runs normally until an event reaches that node. Then your view of the game pauses *just
    before the node runs*, the pointer is freed, and the panel says **Paused at ‹node›**.
-3. **Step** (<kbd>F10</kbd>) runs the next event: first the one that just paused you, then each event as it arrives — a
-   click, a key, another player's action, a Delay finishing. With nothing waiting, Step runs the next event the moment
+3. **Step** (<kbd>F10</kbd>) runs the next event: first the one that just paused you, then each event as it arrives (a
+   click, a key, another player's action, a Delay finishing). With nothing waiting, Step runs the next event the moment
    it comes.
 4. **Wires** lists the node's inputs (←) and outputs (→) with their current values: numbers, on/off, vectors, object
    names. An event wire shows **● pulse** when it fires, or how long ago it did. Click a neighbour to walk the graph.
-5. **Watch** a variable — a Set / Get Variable name, or **My variable** for a per-player one — or press
+5. **Watch** a variable (a Set / Get Variable name, or **My variable** for a per-player one) or press
    **Watch ‹node›** to follow any node's output.
 6. **Resume** (<kbd>F8</kbd>) rejoins the live game. **Pause** (<kbd>F8</kbd> while running) pauses at any moment,
    without a breakpoint. Leaving Play always resumes.
@@ -52,16 +52,16 @@ The debugger works in Play (and Test play). In the editor it lists your breakpoi
 
 ## Why did this not fire?
 
-*New in 1.64.* The trigger nodes — [On Enter](nodes/onenter.md), [On Exit](nodes/onexit.md),
+*New in 1.64.* The trigger nodes ([On Enter](nodes/onenter.md), [On Exit](nodes/onexit.md),
 [On Hover](nodes/onhover.md), [On Click](nodes/onclick.md), **Collect pickup** ([Game kit](game-kit.md#pickups)) and
-[Timer](nodes/timer.md) — remember their **last check** on this device: when it was, who or what it was about (*the
+[Timer](nodes/timer.md)) remember their **last check** on this device: when it was, who or what it was about (*the
 player*, an object's name), and whether it fired or what blocked it.
 
 **On the node card** (while the node editor is open) one line says it:
 
-- *fired 2 s ago* — it fired;
-- *blocked: not the player* — something reached it in the last few seconds, and this stopped it;
-- *won't fire: physics is not running* — nothing has reached it yet, and this is why nothing can right now.
+- *fired 2 s ago*: it fired;
+- *blocked: not the player*: something reached it in the last few seconds, and this stopped it;
+- *won't fire: physics is not running*: nothing has reached it yet, and this is why nothing can right now.
 
 ![An On Enter card wired to an Announce in a door's flow, in Edit mode, with the line under it saying why it cannot fire right now. 1: the card's line.](img/debugger/why-card.webp){ .shot width="148" height="154" loading=lazy }
 /// caption
@@ -72,7 +72,7 @@ A trigger card says why it will not fire.
 1. The card's **line**: *won't fire* and the reason, *blocked* and what stopped it, or when it last fired.
 </div>
 
-**In the Debugger** (in Play), the node you are focused on — the one Play paused at, or one you clicked in the panel —
+**In the Debugger** (in Play), the node you are focused on (the one Play paused at, or one you clicked in the panel)
 gets the full sentence above its wires:
 
 > Last check 3 s ago · the player: blocked, the player (wants objects).
@@ -83,8 +83,8 @@ With no check yet it says *No check yet: nothing has reached it on this device.*
 
 | Reason | What it means, and what to do |
 |---|---|
-| in Edit mode (use Play) | triggers do not fire while you edit — press Play (or Interact) |
-| physics is not running | sensor zones are checked by the physics world — start Play or a simulation |
+| in Edit mode (use Play) | triggers do not fire while you edit. Press Play (or Interact) |
+| physics is not running | sensor zones are checked by the physics world. Start Play or a simulation |
 | checked on the physics peer | object sensor edges are only checked on the peer running the simulation; this device just hears the result |
 | no object to watch | wire the node into an [Object Selector](nodes/objectselector.md), or put it in the object's own flow |
 | its object is not a sensor | turn on Inspector ▸ **Physics ▸ Sensor** on the zone |
@@ -94,13 +94,13 @@ With no check yet it says *No check yet: nothing has reached it on this device.*
 | still in its cooldown | it fired a moment ago; wait for its cooldown |
 | "enabled" is off | a boolean wired into **enabled** is false |
 | another player (who: me) | the node only listens to your own pointer, and it was someone else's |
-| its object is muted | the object has **Disable flow effects** on (its right-click menu) — switch them back on |
+| its object is muted | the object has **Disable flow effects** on (its right-click menu). Switch them back on |
 | touch off, nothing wired | **Collect pickup** with *Collect on touch* off and no trigger wired in |
-| refused | the game kit said no — the card adds its reason (taken already, the round is over…) |
+| refused | the game kit said no. The card adds its reason (taken already, the round is over…) |
 | nothing wired into it | **Timer** has no input |
 
 Checks are **local to each device**: nothing is sent, and each player's card says what *their* device saw. That is the
-point — on a joiner, an On Enter of an object may well say *checked on the physics peer*.
+point: on a joiner, an On Enter of an object may well say *checked on the physics peer*.
 
 An AI agent asks the same question with `inspect_runtime` ([Test and fix a game](ai/agent-runtime.md)).
 
@@ -119,7 +119,7 @@ While you are paused, **your** view is frozen and events queue up for you; the s
   in your paused view. Their games already made the same write, so nothing is counted twice when you resume.
 
 !!! note "Limits"
-    Breakpoints are off in VR — on a headset the game just keeps running. [Module](modules.md) code keeps running while
+    Breakpoints are off in VR. On a headset the game just keeps running. [Module](modules.md) code keeps running while
     you are paused.
 
 ![The Debugger in the light theme, paused at the Counter: Step and Resume in its header, the wires, the watch list and the breakpoint list. 1: Step and Resume.](img/debugger/paused-light.webp){ .shot width="300" height="398" loading=lazy }
@@ -134,5 +134,5 @@ The Debugger in the light theme.
 ## Several HUD Buttons, one module input
 
 Also in 1.39: several **HUD Buttons** can be wired into one module input (a Match Button's *press*, a Realms Button's
-*press*) — any of them presses it. A HUD Button wires straight into a module input; the Delay "bridge" older templates
+*press*), and any of them presses it. A HUD Button wires straight into a module input; the Delay "bridge" older templates
 used is no longer needed, and the Football and Dungeon Realms templates are simpler for it.

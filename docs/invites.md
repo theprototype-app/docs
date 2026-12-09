@@ -1,7 +1,7 @@
 # Invite people and agents
 
 An **invite link** lets someone into your session without an approval card: a friend you send it to, or an AI agent
-you paste it into. You decide what it allows — **View** or **Edit**, how long it lasts and how many may use it — and you
+you paste it into. You decide what it allows (**View** or **Edit**, how long it lasts and how many may use it), and you
 can see who used it and take it back.
 
 !!! info "New in 1.48"
@@ -18,7 +18,7 @@ robot "Request AI" button, and the sheet opens on **Person**. It has two tabs ov
 | tab | made for | role preselected |
 |---|---|---|
 | **Person** | a friend, a colleague, your other device | **View** |
-| **AI agent** | Claude Code, Claude Desktop or any MCP client — see [Build with an AI agent](ai/build-with-an-agent.md) | **Edit** |
+| **AI agent** | Claude Code, Claude Desktop or any MCP client. See [Build with an AI agent](ai/build-with-an-agent.md) | **Edit** |
 
 On the **Person** tab the sheet also shows a **QR code** of the join link once you create it: a phone can scan it to
 join. The code is made on your device; the link goes nowhere else.
@@ -35,44 +35,44 @@ The invite sheet, open on the AI agent tab.
 </div>
 
 1. Pick the settings:
-    - **Role** — **View** or **Edit**. On theprototype.app (accounts and roles) the person or agent joins with exactly
+    - **Role**: **View** or **Edit**. On theprototype.app (accounts and roles) the person or agent joins with exactly
       this role, with no approval. In the open-source build everyone edits, so the choice is hidden.
-    - **Expires** — 10 min / **30 min** / 24 h.
-    - **Can be used by** — **1** person (the default) / 5 / 10 / 25. Each use is listed in Users.
+    - **Expires**: 10 min / **30 min** / 24 h.
+    - **Can be used by**: **1** person (the default) / 5 / 10 / 25. Each use is listed in Users.
 2. Press **Create invite link**, then copy one of three ways to hand it over:
-    - the **link** — `https://theprototype.app/#A1B2C&agent&invite=…`;
-    - the **MCP command** (AI agent tab) —
+    - the **link**: `https://theprototype.app/#A1B2C&agent&invite=…`;
+    - the **MCP command** (AI agent tab):
       `claude mcp add theprototype -- npx -y @theprototype/agent mcp '<link>'`;
-    - a **sentence for any chat** — "Join my theprototype session and build with me: ‹link›".
+    - a **sentence for any chat**: "Join my theprototype session and build with me: ‹link›".
 
 Whoever opens the link joins **straight away**, with the role the link carries. Since 1.65 they can also paste it into
-**Connect bar ▸ Join…** in a tab that is already open. The sheet and Users then say who used it — "Used by Claude
-(E6F54)" — and the join is announced by name (*Guest 2 joined with your invite (view-only).*), not by an id.
+**Connect bar ▸ Join…** in a tab that is already open. The sheet and Users then say who used it ("Used by Claude
+(E6F54)") and the join is announced by name (*Guest 2 joined with your invite (view-only).*), not by an id.
 
-Who can make invites: whoever can approve joins — admins on theprototype.app, anyone in the open-source build.
+Who can make invites: whoever can approve joins, meaning admins on theprototype.app, anyone in the open-source build.
 
 ## See and revoke invites
 
 The **Connected** panel (the people button) lists every invite that can still be used, with its role, expiry and
 uses, and who used it. **Revoke** stops one link at once; **Revoke all** stops every one. On theprototype.app the people
-an invite let in also lose the Edit it gave them. Removing someone who came by an invite uses that invite up — see
+an invite let in also lose the Edit it gave them. Removing someone who came by an invite uses that invite up. See
 [Users and moderation](people.md).
 
 ## AI agents and automatic joining
 
 An AI agent that knocks with a plain link gets the approval card (with a robot on it), **even when your room lets
-guests join automatically** — unless you turn on **Settings ▸ Connection ▸ Let AI agents join as guests** (off by
+guests join automatically**, unless you turn on **Settings ▸ Connection ▸ Let AI agents join as guests** (off by
 default). An invite link always lets it in. See [Public rooms](connection.md#public-rooms-theprototypeapp).
 
-"AI agent" is what the joining app says about itself. It decides what you see — the robot, the card — never what it
+"AI agent" is what the joining app says about itself. It decides what you see (the robot, the card), never what it
 may do: an agent that hides it is just a guest, view-only like any other.
 
 ## Security notes
 
 - **The key never reaches a server.** It lives in the part of the link after `#`, which browsers never send to any
   server, and the app removes it from the address bar and history the moment it reads it.
-- **Only your app checks it.** The joiner sends a proof made for both peer ids; your device — the one that holds the
-  key — verifies it. A proof copied off the signaling server is useless to anybody else.
+- **Only your app checks it.** The joiner sends a proof made for both peer ids; your device (the one that holds the
+  key) verifies it. A proof copied off the signaling server is useless to anybody else.
 - **Link previews cannot use it.** Slack, Discord or Telegram preview bots would need a full WebRTC client and your
   live check to join.
 - **The real risk is a link forwarded on.** Single use, a short expiry, the "used by" line, **Revoke** and

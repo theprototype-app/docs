@@ -1,6 +1,6 @@
 # Prefabs
 
-Prefabs are objects (or whole groups) you save once and reuse anywhere — your personal building blocks.
+Prefabs are objects (or whole groups) you save once and reuse anywhere, your personal building blocks.
 
 ## Saving a prefab
 
@@ -8,9 +8,9 @@ Right-click any object in the viewport or the object list and choose **Save as�
 
 | Entry | What it makes |
 |---|---|
-| **Prefab** | the classic reusable copy in your Library — a snapshot of the object with its materials and children |
+| **Prefab** | the classic reusable copy in your Library: a snapshot of the object with its materials and children |
 | **Prefab (.glb)** | a prefab that *is* a `.glb` file: geometry, materials and baked animation. Node shaders and object flow graphs are not part of glTF, so they stay behind |
-| **Prefab (.tpscene)** | a prefab that *is* a `.tpscene`: the objects plus their animation clips, object flow graphs, shader graphs and the joints between them. The scene itself — sky, look, gravity, music, HUD — stays behind |
+| **Prefab (.tpscene)** | a prefab that *is* a `.tpscene`: the objects plus their animation clips, object flow graphs, shader graphs and the joints between them. The scene itself (sky, look, gravity, music, HUD) stays behind |
 | **glTF binary (.glb)** | just downloads the selection. Nothing is stored in your Library |
 | **glTF (.gltf)** | the same as text glTF |
 
@@ -29,13 +29,13 @@ ordinary file, which you can then [share with the session](explorer.md#sharing-w
 
 ## Placing a prefab
 
-- **Drag** a prefab from the Explorer into the viewport — it is placed at the point you drop it, on the surface under the
+- **Drag** a prefab from the Explorer into the viewport. It is placed at the point you drop it, on the surface under the
   cursor.
 - Or right-click it ▸ **Add to scene**.
 
 Every placed copy gets fresh identities, replicates to all connected peers like any created object, and is undoable.
-Since 1.26 a copy placed from your prefab library — dragged from the Explorer's Prefabs tab, **Add to scene**, or the VR
-prefab panel — also **remembers which prefab it came from**, so a later edit of the prefab can reach it (see
+Since 1.26 a copy placed from your prefab library (dragged from the Explorer's Prefabs tab, **Add to scene**, or the VR
+prefab panel) also **remembers which prefab it came from**, so a later edit of the prefab can reach it (see
 [Updating every copy](#updating-every-copy)). A copy is still yours to change: what you change on it is kept.
 
 ## Updating every copy
@@ -50,7 +50,7 @@ A toast says how many other copies use it and offers:
 
 | Choice | What happens |
 |---|---|
-| **Update N instances** | each copy takes the new version but **keeps its own changes** — a colour you changed on just that copy, a moved part, a deleted part, objects you added under it |
+| **Update N instances** | each copy takes the new version but **keeps its own changes**: a colour you changed on just that copy, a moved part, a deleted part, objects you added under it |
 | **Update, reset overrides** | each copy matches the prefab exactly |
 | **Undo** | puts the prefab's previous version back in your library |
 
@@ -65,7 +65,7 @@ After editing the Lamp prefab.
 </div>
 
 Where each copy stands is always kept. The update is **one undo step** (<kbd>Ctrl</kbd>+<kbd>Z</kbd> puts every copy
-back) and everyone in the session sees it. Your peers do not need the prefab — only you do.
+back) and everyone in the session sees it. Your peers do not need the prefab. Only you do.
 
 ### The Prefab submenu
 
@@ -73,7 +73,7 @@ Right-click a placed copy ▸ **Prefab: ‹name›**:
 
 | Entry | What it does |
 |---|---|
-| **Update from prefab** | shown when the prefab has a newer version — updates this copy only, keeping its changes |
+| **Update from prefab** | shown when the prefab has a newer version. Updates this copy only, keeping its changes |
 | **Apply changes to prefab** | this copy becomes the prefab's new version |
 | **Reset overrides** | back to the prefab, where it stands kept |
 | **Select all instances** | selects every copy of this prefab in the scene |
@@ -91,7 +91,7 @@ update brings graph changes along (a copy whose graph you edited keeps yours). I
 ### Limits
 
 - A material counts as one change: if you recoloured a copy, an update keeps that copy's whole material.
-- A copy placed before 1.26 is not linked — place it again to link it.
+- A copy placed before 1.26 is not linked. Place it again to link it.
 - If a copy was placed from a version older than the last 8 the library keeps, its own changes cannot be told apart,
   and the update keeps nothing as an override.
 
@@ -99,12 +99,12 @@ update brings graph changes along (a copy whose graph you edited keeps yours). I
 
 The Explorer's **Prefabs** tab can be sorted into folders and tagged.
 
-- **Folders** — right-click empty space in the tab ▸ **New folder**. Right-click a prefab ▸ **Move to folder**, or drag
+- **Folders**: right-click empty space in the tab ▸ **New folder**. Right-click a prefab ▸ **Move to folder**, or drag
   it onto a folder card. The breadcrumb shows where you are (*Prefabs / Folder / Sub-folder*). Right-click a folder card
-  ▸ **Rename** or **Delete folder** — what it held moves up a level; nothing is deleted.
-- **Tags** — select a prefab, type tags in its **Properties** (commas separate several) and press <kbd>Enter</kbd>; or
+  ▸ **Rename** or **Delete folder**. What it held moves up a level; nothing is deleted.
+- **Tags**: select a prefab, type tags in its **Properties** (commas separate several) and press <kbd>Enter</kbd>; or
   right-click it ▸ **Edit tags…**.
-- **Filter** — the tag chips under the breadcrumb filter the tab, and pressed chips combine (*seat* + *wood*). The
+- **Filter**: the tag chips under the breadcrumb filter the tab, and pressed chips combine (*seat* + *wood*). The
   search box matches names and tags. Both reach into folders; **Clear** resets the filter.
 
 ![The Explorer's Prefabs view filtered by the seat tag: the tag chips seat, wood and metal under the breadcrumb with seat pressed, and only the three seats shown (Oak chair, Steel chair, Bench). 1: the pressed seat chip. 2: Clear.](img/prefabs/tag-filter.webp){ .shot .fade-b width="680" height="440" loading=lazy }
@@ -123,14 +123,14 @@ Folders and tags are part of your own library, on this device, like the prefabs 
 
 Right-click a prefab ▸ **Export**:
 
-- **The original file** — only for a prefab saved as `.glb` or `.tpscene`: the exact bytes it was saved as, nothing
+- **The original file**: only for a prefab saved as `.glb` or `.tpscene`: the exact bytes it was saved as, nothing
   converted.
-- **GLTF** — a `.gltf` model file other tools can open.
-- **prefab (.json)** — this prefab as a file; import it back on any machine.
-- **scene (.tpscene)** — a scene whose entire content is this prefab, which the app itself can open.
+- **GLTF**: a `.gltf` model file other tools can open.
+- **prefab (.json)**: this prefab as a file; import it back on any machine.
+- **scene (.tpscene)**: a scene whose entire content is this prefab, which the app itself can open.
 
 For moving whole scenes with their assets, use a [Scene bundle](saving.md) instead.
 
 !!! tip
-    Save structured groups — a furnished room, a rigged button with its wall — not just single meshes. A prefab keeps the
+    Save structured groups (a furnished room, a rigged button with its wall), not just single meshes. A prefab keeps the
     entire hierarchy, and **Prefab (.tpscene)** keeps its flow graphs and joints too.

@@ -23,7 +23,7 @@ scene you have open. A second file goes to the window that is already open inste
 
 ## Good to know
 
-- It needs the **installed** app — a browser tab cannot be picked in the share sheet.
+- It needs the **installed** app, because a browser tab cannot be picked in the share sheet.
 - If the app is asking **Restore previous session?**, the shared file waits until you answer.
 - A file of another kind is skipped with a note saying which types the app takes.
 - Some Android apps share a model as a generic file; if one is skipped, save it and open it from the Explorer instead.

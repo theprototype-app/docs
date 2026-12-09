@@ -23,7 +23,7 @@ close. Because the zone is checked by the physics, everyone sees the same door m
 | [On Exit](nodes/onexit.md) | **who** *player*, wired into a second Object Selector picking the zone, and into **close** |
 | [Toggle Animation](nodes/toggleanim.md) | closed = where the door stands, open = a quarter turn; sound *door* |
 
-All of it — the zone and the nodes — is one undo step, shared with everyone in the session.
+All of it (the zone and the nodes) is one undo step, shared with everyone in the session.
 
 ## Make it your own
 
