@@ -36,7 +36,7 @@ Each one lands 3 m in front of you. See [The first ring](vr.md#the-first-ring).
 ## Editing a piece
 
 Select the piece and open its **Properties**: the **Geometry** section holds every number. Rows that do not apply are
-hidden — a wall with no doors has no *Door width* row.
+hidden: a wall with no doors has no *Door width* row.
 
 ![Properties ▸ Geometry for a wall with a door and two windows: Length, Height, Thickness, Doors, Door width and height, Windows, Win width and height, Sill height and Shift. 1: the doorways. 2: the window openings. 3: Shift.](img/architecture/wall-geometry.webp){ .shot width="351" height="456" loading=lazy }
 /// caption
@@ -74,7 +74,7 @@ wall's origin is its **start end**, on the floor, so walls of a whole number of 
 | **Swing °** | how far it opens |
 | **Glass panes** | panes of glass in the leaf (0 for a solid door) |
 | **Sill** | a threshold at the bottom |
-| **Opens on** | **click**, or **proximity** — it opens when someone walks up to it |
+| **Opens on** | **click**, or **proximity** (it opens when someone walks up to it) |
 
 ### Window
 

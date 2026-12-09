@@ -25,7 +25,7 @@ clicked; rotate it to aim, or pick **Aim** in its properties.
 | Setting | What it does |
 |---|---|
 | **Emitting** | on / off |
-| **Mode** | *Stream* (continuous) or *Spill* (releases **Spill amount** once — a bucket tipping, a leak) |
+| **Mode** | *Stream* (continuous) or *Spill* (releases **Spill amount** once, as in a bucket tipping or a leak) |
 | **Rate /s** · **Speed** · **Spread °** | how much, how fast and how wide it pours |
 | **Aim** | down, up, forward or sideways |
 | **Fluid** | drop size, viscosity, surface tension, **cohesion** (drops gather into puddles), **friction** (a puddle settles instead of skating), colour, clarity, and the look (smooth surface on a desktop, drops on a Quest) |
@@ -33,11 +33,11 @@ clicked; rotate it to aim, or pick **Aim** in its properties.
 | **Pouring into water joins it** | water reaching a pool or tank of water is absorbed, with a ripple |
 | **Restart** | starts the emitter again |
 
-**Hard caps** keep it bounded — any one of them is enough:
+**Hard caps** keep it bounded: any one of them is enough:
 
-- **Max particles** — it waits at the cap;
-- **Lifetime s** — older water disappears;
-- **Area** (width / height / depth, and how far **below** the spout it reaches) — water leaving the area is gone. With
+- **Max particles**: it waits at the cap;
+- **Lifetime s**: older water disappears;
+- **Area** (width / height / depth, and how far **below** the spout it reaches): water leaving the area is gone. With
   **Area floor holds water** off, it falls out of the bottom.
 
 Each player simulates their own splash; the settings are shared and undoable. An emitter pauses while it is off-screen,
@@ -59,9 +59,9 @@ and the simulation transport's **Pause** and **Reset** hold and clear it with th
 
 **Add ▸ Water ▸ Flow path** places a path that carries water toward its end. **Kind** chooses what it is:
 
-- **River / chute** — steers water along it at **Speed**, with **Pull /s** for how firmly. **Loop** sends water that
+- **River / chute**: steers water along it at **Speed**, with **Pull /s** for how firmly. **Loop** sends water that
   reaches the end back to the start, so a closed loop never runs dry.
-- **Pipe** — water at its first point comes out of its last point: a hidden pump.
+- **Pipe**: water at its first point comes out of its last point: a hidden pump.
 
 A path also has a width and depth, an animated **water surface** (colour, opacity), its point list (**Add point**,
 **✕** to remove one) and **Shape from a spline…**, which lets you draw the curve with the [spline](splines.md) tool.
@@ -71,10 +71,10 @@ Physics bodies pass through a path's surface. On a Quest the surface is what you
 
 Both are in the node editor's **Animation** group:
 
-- **Rotate / Motor** — turns its object about one of its own axes, around its origin (a wheel on its hub), at **rpm**
+- **Rotate / Motor**: turns its object about one of its own axes, around its origin (a wheel on its hub), at **rpm**
   with a **spin-up**. Paddles and scoops it turns push and carry fluid. On a dynamic physics body during a simulation it
   is a motor of the given **torque** instead, so a load slows it. The **on** input switches it.
-- **Float Along Flow** — carries its object (a leaf, a toy boat) along the nearest flow path, or the one wired in, at
+- **Float Along Flow**: carries its object (a leaf, a toy boat) along the nearest flow path, or the one wired in, at
   the path's speed × **speed**, bobbing, facing the current and looping.
 
 ## Fluid budget

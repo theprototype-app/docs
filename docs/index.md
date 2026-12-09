@@ -1,6 +1,6 @@
 # Welcome
 
-ThePrototype is a collaborative 3D prototyping app that runs in your browser — sessions are peer-to-peer, and you need no account.
+ThePrototype is a collaborative 3D prototyping app that runs in your browser. Sessions are peer-to-peer, and you need no account.
 
 You build scenes from primitives, imported models and packs, wire behavior with a visual node graph, and everything you do is instantly visible to everyone connected to you.
 
@@ -11,12 +11,12 @@ people you are connected to (WebRTC). Servers do the jobs a browser cannot do al
 
 - **Signaling** introduces you to each other, and a **TURN relay** carries a session's encrypted traffic when two
   networks cannot reach each other directly ([Connection](connection.md)).
-- **Accounts and cloud saves** — optional. Without signing in your scenes stay in your browser; signed in, you can
+- **Accounts and cloud saves**: optional. Without signing in your scenes stay in your browser; signed in, you can
   keep [cloud saves](community.md#cloud-saves-and-kept-rooms).
-- **Assets** — packs, skies and models download from our storage and the jsDelivr CDN (and are
+- **Assets**: packs, skies and models download from our storage and the jsDelivr CDN (and are
   [kept on your device](settings.md#downloads-kept-on-this-device) afterwards).
-- **Community pages** — published scenes, play links, embeds and the gallery.
-- **Anonymous error reports** (on by default, one switch turns them off — [Privacy](privacy.md)) and **anonymous
+- **Community pages**: published scenes, play links, embeds and the gallery.
+- **Anonymous error reports** (on by default, one switch turns them off, see [Privacy](privacy.md)) and **anonymous
   aggregate counters**, such as page views, with no cookies and nothing that identifies you.
 
 The app is open source: a build pointed at your own signaling server, or fully [self-hosted](security.md#self-hosting),
@@ -25,26 +25,26 @@ involves none of our servers.
 ## Quick start
 
 1. **Open the app** in a desktop browser (VR headset browsers work too).
-2. **Create something** — right-click the empty viewport and pick **Add ▸ Mesh ▸ Cube**. (If you prefer <kbd>Shift</kbd>+<kbd>A</kbd> for the Add menu, switch on **Shift+A quick add** in **Settings ▸ Controls ▸ Keyboard & mouse**.)
-3. **Move it** — click the cube to select it, then use the gizmo (<kbd>1</kbd> move, <kbd>2</kbd> rotate, <kbd>3</kbd> scale).
-4. **Invite a friend** — open the Connect panel, copy your peer ID and send it to them. They press **Join…**, paste it and press **Connect**; you approve the request, and from then on you are editing the same scene together. (**Invite** makes a link that skips the approval: see [Invite people and agents](invites.md).)
+2. **Create something**: right-click the empty viewport and pick **Add ▸ Mesh ▸ Cube**. (If you prefer <kbd>Shift</kbd>+<kbd>A</kbd> for the Add menu, switch on **Shift+A quick add** in **Settings ▸ Controls ▸ Keyboard & mouse**.)
+3. **Move it**: click the cube to select it, then use the gizmo (<kbd>1</kbd> move, <kbd>2</kbd> rotate, <kbd>3</kbd> scale).
+4. **Invite a friend**: open the Connect panel, copy your peer ID and send it to them. They press **Join…**, paste it and press **Connect**; you approve the request, and from then on you are editing the same scene together. (**Invite** makes a link that skips the approval: see [Invite people and agents](invites.md).)
 
 ![The menu a right-click on the empty 3D view opens, with Add ▸ Mesh unfolded and Cube in its list. 1: Add. 2: Cube, the first thing to make.](img/index/quick-start-add.webp){ .shot .fade-b width="688" height="440" loading=lazy }
 /// caption
-Quick start, step 2 — right-click the empty view, then Add ▸ Mesh ▸ Cube.
+Quick start, step 2. Right-click the empty view, then Add ▸ Mesh ▸ Cube.
 ///
 
 <div class="shot-key" markdown>
-1. **Add** — the first item of the menu.
+1. **Add**: the first item of the menu.
 2. Mesh ▸ **Cube**: make **a cube** to start with.
 </div>
 
 !!! tip
-    Everything replicates automatically: objects, transforms, materials, the node graph, chat, pings and voice. There is no "sync" button — if you can see it, your peers can too.
+    Everything replicates automatically: objects, transforms, materials, the node graph, chat, pings and voice. There is no "sync" button. If you can see it, your peers can too.
 
 **Install it as an app.** theprototype.app is a web app you can install: your browser's *Install app* (or *Add to Home
-screen* on a phone) puts it on your desktop or home screen, and it opens in its own window without the browser's bars —
-on a phone that gives the scene the whole height of the screen.
+screen* on a phone) puts it on your desktop or home screen, and it opens in its own window without the browser's bars.
+On a phone that gives the scene the whole height of the screen.
 
 **Open source.** The app itself is open source under the MIT licence:
 [github.com/theprototype-app/core](https://github.com/theprototype-app/core) (also **Settings ▸ About ▸ Source Code**),
@@ -66,42 +66,42 @@ In this release: Deform, The assistant chat, Voice, Play, Agents and the connect
 
 **Getting started**
 
-- [Controls](controls.md) — navigation, selection, the transform gizmo, shortcuts and right-click menus.
-- [Tours](tours.md) — the editor tour and the VR welcome, and how to replay them.
-- [Settings](settings.md) — the grouped menu, search, sub-pages, resetting a category or everything.
-- [Connection](connection.md) — invite links, approving peers, and choosing a signaling server.
+- [Controls](controls.md): navigation, selection, the transform gizmo, shortcuts and right-click menus.
+- [Tours](tours.md): the editor tour and the VR welcome, and how to replay them.
+- [Settings](settings.md): the grouped menu, search, sub-pages, resetting a category or everything.
+- [Connection](connection.md): invite links, approving peers, and choosing a signaling server.
 
 **Building**
 
-- [Explorer](explorer.md) — your local asset library: import files, organize folders, drag assets into the scene.
-- [Packs](packs.md) — ready-made model and audio collections you can browse and import.
-- [Prefabs](prefabs.md) — save any object as a reusable asset, update every placed copy, sort them into folders and tags.
-- [Material Presets](materials.md) — named surface looks, seven built in, saved and shared with your session.
-- [Architecture](architecture.md) — walls with doorways and windows, doors that open, and stairs, all from numbers you can change.
-- [Mesh Editing](mesh-editing.md) — vertices, edges and faces: extrude, bevel, polyline knife, loops, and mirroring live or in one go.
-- [Snapping](snapping.md) — line things up: grid steps, surfaces, and snapping onto real geometry.
-- [UV & Textures](uv-editor.md) — unwrap a model, paint on it, and give parts of it their own materials.
-- [Scene Look (Post-processing)](post-processing.md) — grade the finished frame: ambient occlusion, colour, bloom, grain. Saved with the scene and shared with everyone.
-- [Animation](animation.md) — keyframe clips with a timeline, curves, markers and onion skin.
-- [Physics & Simulation](physics.md) — mass, joints, dropping and throwing objects.
-- [Colliders](colliders.md) — collider shapes, exact meshes, decomposition, collision groups and sensors.
-- [Particle Effects](particles.md) — dust, smoke, fire, sparkles, rain and snow, drawn as sprites, streaks, trails or ribbons.
-- [Water](water.md) — tanks, pools, oceans and lava with waves, refraction, caustics, foam and bubbles.
-- [Fluid Tank & Jiggle](simulation.md) — particle liquid you can pour, and springy secondary motion.
-- [Fluids](fluids.md) — particle water poured into the scene, rivers, chutes and pipes, and wheels that turn it.
-- [Terrain & Sculpting](terrain.md) — add ground and shape it with a brush, on the desktop or in a headset.
-- [Saving & Sessions](saving.md) — the `.tpscene` bundle format, GLTF export, sessions and autosave.
+- [Explorer](explorer.md): your local asset library: import files, organize folders, drag assets into the scene.
+- [Packs](packs.md): ready-made model and audio collections you can browse and import.
+- [Prefabs](prefabs.md): save any object as a reusable asset, update every placed copy, sort them into folders and tags.
+- [Material Presets](materials.md): named surface looks, seven built in, saved and shared with your session.
+- [Architecture](architecture.md): walls with doorways and windows, doors that open, and stairs, all from numbers you can change.
+- [Mesh Editing](mesh-editing.md): vertices, edges and faces: extrude, bevel, polyline knife, loops, and mirroring live or in one go.
+- [Snapping](snapping.md): line things up: grid steps, surfaces, and snapping onto real geometry.
+- [UV & Textures](uv-editor.md): unwrap a model, paint on it, and give parts of it their own materials.
+- [Scene Look (Post-processing)](post-processing.md): grade the finished frame: ambient occlusion, colour, bloom, grain. Saved with the scene and shared with everyone.
+- [Animation](animation.md): keyframe clips with a timeline, curves, markers and onion skin.
+- [Physics & Simulation](physics.md): mass, joints, dropping and throwing objects.
+- [Colliders](colliders.md): collider shapes, exact meshes, decomposition, collision groups and sensors.
+- [Particle Effects](particles.md): dust, smoke, fire, sparkles, rain and snow, drawn as sprites, streaks, trails or ribbons.
+- [Water](water.md): tanks, pools, oceans and lava with waves, refraction, caustics, foam and bubbles.
+- [Fluid Tank & Jiggle](simulation.md): particle liquid you can pour, and springy secondary motion.
+- [Fluids](fluids.md): particle water poured into the scene, rivers, chutes and pipes, and wheels that turn it.
+- [Terrain & Sculpting](terrain.md): add ground and shape it with a brush, on the desktop or in a headset.
+- [Saving & Sessions](saving.md): the `.tpscene` bundle format, GLTF export, sessions and autosave.
 
 **The scene**
 
-- [Camera & View](camera.md) — lens presets, render modes, shadows, the grid, the environment and sky images.
-- [Notifications & Notes](notifications.md) — the notification center, scene notes and pinging.
-- [Music & Sound](audio.md) — shared background music, spatial sound and voice chat.
+- [Camera & View](camera.md): lens presets, render modes, shadows, the grid, the environment and sky images.
+- [Notifications & Notes](notifications.md): the notification center, scene notes and pinging.
+- [Music & Sound](audio.md): shared background music, spatial sound and voice chat.
 
 **Behavior, AI & more**
 
-- [Node System](node-system.md) — the Flow editor that drives animation, logic and interactivity, plus a [reference page for every node](nodes/slider.md).
-- [AI Assistant](ai/assistant.md) — build and edit the scene from a prompt.
-- [VR Guide](vr.md) — the full room-scale control and radial-menu map.
-- [Modules](modules.md) — enable playable content modules or write your own.
-- [Community](community.md) — publish a scene from the app, share its link, play and remix what others made, enter a contest.
+- [Node System](node-system.md): the Flow editor that drives animation, logic and interactivity, plus a [reference page for every node](nodes/slider.md).
+- [AI Assistant](ai/assistant.md): build and edit the scene from a prompt.
+- [VR Guide](vr.md): the full room-scale control and radial-menu map.
+- [Modules](modules.md): enable playable content modules or write your own.
+- [Community](community.md): publish a scene from the app, share its link, play and remix what others made, enter a contest.

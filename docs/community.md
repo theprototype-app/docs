@@ -2,7 +2,7 @@
 
 Publish the scene you are looking at, hand somebody a link, and they can play it in their browser, open it in the editor, or remix it into something of their own. Contests give you a reason to publish every couple of weeks.
 
-Everything on this page lives on **theprototype.app** — the hosted app loads it as a cloud plugin. **Community**, in the
+Everything on this page lives on **theprototype.app**. The hosted app loads it as a cloud plugin. **Community**, in the
 line of links at the bottom of the [profile menu](interface.md#the-profile-menu), opens [theprototype.app/community](https://theprototype.app/community)
 in a new tab: the published scenes and the contests. Browsing, playing and remixing never need an account; publishing, liking, commenting and entering a contest do.
 
@@ -15,25 +15,25 @@ The **Publish** row sits in the logo menu directly under **Save**. Its hint tell
 
 The first click walks you through what is missing, once:
 
-1. **Sign in** — **Continue with GitHub** or **Continue with Google**.
-2. **Pick your handle** — your pages live at `/u/‹handle›`. Lowercase letters, digits and dashes, 3–24 characters, and you can [change it](#changing-your-handle) once every 30 days. Your peer nickname in sessions is a separate thing and is never touched.
+1. **Sign in**: **Continue with GitHub** or **Continue with Google**.
+2. **Pick your handle**: your pages live at `/u/‹handle›`. Lowercase letters, digits and dashes, 3–24 characters, and you can [change it](#changing-your-handle) once every 30 days. Your peer nickname in sessions is a separate thing and is never touched.
 
 Then the dialog itself:
 
 | Field | What it does |
 |---|---|
-| **Destination** | **Community** — your account, instant, with likes, comments and contests. **GitHub gallery** — the open archive, via a pull request a maintainer reviews. |
+| **Destination** | **Community**: your account, instant, with likes, comments and contests. **GitHub gallery**: the open archive, via a pull request a maintainer reviews. |
 | **Hero shot** | The image on the card and the page. **Current view**, or pick a saved camera bookmark; **Use current view** re-captures. |
 | **Title**, **Summary** | 80 and 300 characters. The summary is what a stranger reads first: say what to look at and how to play it. |
 | **Tags (up to 6)** | Type and press <kbd>Enter</kbd>; suggestions come from tags already in use. |
-| **License** | **CC-BY-4.0** (the default: use and remix with credit), **CC0-1.0** (public domain) or **MIT**. There is deliberately no all-rights-reserved option — remix is the product. |
-| **Visibility** | **Public** — listed on `/community`. **Unlisted** — only people with the link; the page is not indexed. |
+| **License** | **CC-BY-4.0** (the default: use and remix with credit), **CC0-1.0** (public domain) or **MIT**. There is deliberately no all-rights-reserved option. Remix is the product. |
+| **Visibility** | **Public**: listed on `/community`. **Unlisted**: only people with the link; the page is not indexed. |
 | **Contest** | **None**, or an open contest to enter with this scene. |
 | **Includes** | Read-only chips built from the scene: objects, flow, audio, game, modules, size. |
 
 Publishing sends a **copy** of the open scene, with its assets and flow graph, exactly like saving a `.tpscene`. Nothing is saved or renamed locally. The bundle must stay under 25 MB; if it does not, the dialog names the largest files. By publishing you agree to the **Terms** and the **Content policy**, both linked from the dialog.
 
-When the upload finishes the dialog shows **Published** with the link — `https://theprototype.app/s/‹id›` — plus **Copy link** and **Open page**.
+When the upload finishes the dialog shows **Published** with the link (`https://theprototype.app/s/‹id›`) plus **Copy link** and **Open page**.
 
 ### Updating, and publishing as new
 
@@ -47,32 +47,32 @@ twice. Its links then show a plain *No longer published* page (a cached page can
 remixes made earlier stay, with their credit line. **Republish** (in Your games, or the Publish dialog when you update it)
 puts it back on the same link. See [Publish your game](publish-your-game.md#take-a-game-down). *1.83*
 
-When you publish or update a game, the dialog also shows a **This game: …** line with its visits — see
+When you publish or update a game, the dialog also shows a **This game: …** line with its visits. See
 [Your games & stats](#your-games-stats).
 
 ### The GitHub gallery destination
 
 Choosing **GitHub gallery** builds the same submission zip as the **Community gallery** tab of Publish / Export, with
-the same two GitHub steps — see [The Community gallery tab](publish-export.md#the-community-gallery-tab). Contest entries
+the same two GitHub steps. See [The Community gallery tab](publish-export.md#the-community-gallery-tab). Contest entries
 need the Community destination, and the dialog says so if you pick both.
 
 ## A scene's page
 
 Every published scene has a page at `/s/‹id›`: the hero shot, the title, the author's `@handle`, the license, a **heart** like button (sign in to use it; the same like as the [hearts in the app](#hearts)), the summary, the tags, and four actions:
 
-- **▶ Play** — opens the app with the scene loaded and Play mode already running.
-- **Open in ThePrototype** — the same, in the editor.
-- **Remix** — opens it in the editor and remembers where it came from, so your Publish credits the original.
-- **Download .tpscene** — the file itself, to keep or import anywhere.
+- **▶ Play**: opens the app with the scene loaded and Play mode already running.
+- **Open in ThePrototype**: the same, in the editor.
+- **Remix**: opens it in the editor and remembers where it came from, so your Publish credits the original.
+- **Download .tpscene**: the file itself, to keep or import anywhere.
 
 **3D preview** on the hero picture loads the scene right there on the page, through its [play link](#links-that-open-the-app):
 orbit it, or click into it to play. **⤢ Full screen** opens the play link itself and **Picture** puts the still back
 (and unloads the scene). Nothing loads until you press it, so the page stays light; on a phone the buttons are
 thumb-sized.
 
-A public scene also has an **Embed** button — see [Embedding a scene](#embedding-a-scene).
+A public scene also has an **Embed** button. See [Embedding a scene](#embedding-a-scene).
 
-Below that: what the scene includes, its lineage (*Remix of … by @handle*, and how many remixes it has), and comments. **Report this scene** is at the bottom — see [Reporting](#reporting).
+Below that: what the scene includes, its lineage (*Remix of … by @handle*, and how many remixes it has), and comments. **Report this scene** is at the bottom. See [Reporting](#reporting).
 
 `/community` is the browse page: **Featured**, **Recent** and **Top**, tag chips, a **Mine** chip while you are signed in
 (see [below](#mine)), and a strip for the contest that is open.
@@ -85,13 +85,13 @@ Below that: what the scene includes, its lineage (*Remix of … by @handle*, and
 
 ### Links that open the app
 
-A scene link is `https://theprototype.app/?s=‹id›`, and the app treats it like an invite: the first-run welcome stands down so the scene you were sent is the first thing you see. Two flags ride on it — `&play=1` starts in Play mode, `&remix=1` loads it for editing and toasts *Remixing "‹title›" by @handle — Publish when you're done.* If you are already in a session, your peers get the usual load proposal before anything changes. A scene that was hidden or never existed says *That scene is not available* and leaves you with an ordinary empty app.
+A scene link is `https://theprototype.app/?s=‹id›`, and the app treats it like an invite: the first-run welcome stands down so the scene you were sent is the first thing you see. Two flags ride on it: `&play=1` starts in Play mode, `&remix=1` loads it for editing and toasts *Remixing "‹title›" by @handle — Publish when you're done.* If you are already in a session, your peers get the usual load proposal before anything changes. A scene that was hidden or never existed says *That scene is not available* and leaves you with an ordinary empty app.
 
 ### Embedding a scene
 
 **Embed** on a public scene's page copies an `<iframe>` snippet for your own site or blog. The frame shows
 `/e/‹id›`, which opens the **play view** (*1.57*) with the scene already playing and **no editor in it**: no menus, panels or
-toasts — just the viewport, the game's HUD and the touch controls. Corner links, *Open in theprototype.app ↗* and
+toasts: just the viewport, the game's HUD and the touch controls. Corner links, *Open in theprototype.app ↗* and
 *Remix*, open the same scene in the full app in a new tab, and a ▶ button re-enters play after <kbd>Esc</kbd>. Every
 way to share a game is on one page: [Share a Game](share-a-game.md).
 
@@ -101,7 +101,7 @@ The flag lasts for the life of the page.
 #### Paste a link, get a game (oEmbed)
 
 *New in 1.44.* Paste a public scene's link (`https://theprototype.app/s/‹id›`) into a site that understands
-**oEmbed** — Notion, WordPress, Discourse, Ghost and the many sites that use Iframely — and the game plays in place,
+**oEmbed** (Notion, WordPress, Discourse, Ghost and the many sites that use Iframely) and the game plays in place,
 no snippet needed. Behind it is an oEmbed endpoint any developer can call:
 
 ```
@@ -124,7 +124,7 @@ Only **public** scenes embed: an unlisted scene's link answers *not found*.
 **Menu ▸ Templates ▸ Community** lists published scenes inside the app with the author's handle, the license, the size and the like count on each card. It opens on **Featured**, the scenes we picked; while there are fewer than 8 picks the list fills up with the newest. **All** shows every scene, newest first, **Top** the most liked; tag chips narrow it, and **Clear** resets it.
 
 The **search field** at the top (every Templates tab has one) searches the **whole community**, not just the cards
-already loaded: titles, summaries, tags and makers' @handles — type `bea` and @bea's scenes come back. On the other tabs
+already loaded: titles, summaries, tags and makers' @handles. Type `bea` and @bea's scenes come back. On the other tabs
 it filters the templates and games by title, description and tags; every word you type must match.
 
 ![Templates ▸ Community searching for "bea", with the Featured / All / Top chips](img/community/templates-search.png)
@@ -139,7 +139,7 @@ When a contest is open a notice row says so (*Contest: Make a mirror — 9 days 
 Like a published scene without leaving the app: the **heart** button sits on every card in **Templates ▸ Community**, on
 the start card of a **play link** (`/p/‹id›`) and in a published game's **pause menu** (<kbd>Esc</kbd>, top right).
 Press it and the count updates at once (and goes back if the like could not be saved). Signed out, it asks you to sign in
-(profile menu, top right). It is the same like as the heart on the scene's page — one like per person per scene.
+(profile menu, top right). It is the same like as the heart on the scene's page: one like per person per scene.
 
 ![A play link's start card over the scene: the orange Play button, the heart with its count beside it, and the hint Click to look around · Esc to pause. 1: the heart.](img/community/play-link-heart.webp){ .shot .fade-l .fade-r .fade-t .fade-b width="640" height="420" loading=lazy }
 /// caption
@@ -162,12 +162,12 @@ The heart in a published game's pause menu.
 ### Mine
 
 While you are signed in, the **Mine** chip in **Templates ▸ Community** (and on theprototype.app/community) shows only
-your own published scenes — unlisted ones too. A scene staff hid shows *Hidden by moderation: ‹reason›*, so you know why.
+your own published scenes, unlisted ones too. A scene staff hid shows *Hidden by moderation: ‹reason›*, so you know why.
 
 ## Your games & stats
 
 Profile menu ▸ **Your games & stats** shows how many people arrived from the **Made with ThePrototype** badge in your
-play links, embeds and exported builds — for the last **7 days**, **30 days** or **all time**, split by source (play
+play links, embeds and exported builds, for the last **7 days**, **30 days** or **all time**, split by source (play
 link, itch.io, static host, embed). The [Publish](#publish) dialog shows the same count for the game you are publishing
 or updating.
 
@@ -203,7 +203,7 @@ Play statistics: sample data.
 ### One game, one count
 
 Every scene gets a permanent **game id** the first time you save, export or publish it. Re-exporting, a new itch.io build
-and the play link all count toward the **same game** — including visits from before you published it. A **copy**
+and the play link all count toward the **same game**, including visits from before you published it. A **copy**
 (Explorer ▸ Duplicate, Save to Library) or a **remix** of someone else's scene becomes a **new game**.
 
 - Visits are counted per game, never per visitor: no cookies, no IP addresses.
@@ -214,7 +214,7 @@ and the play link all count toward the **same game** — including visits from b
 ### If a scene of yours is hidden
 
 If staff hide or remove one of your scenes, **Your games** (and the Publish dialog, when you update it) says *Hidden by
-moderation: ‹reason›*. Press **Ask for a review** — once a day, with an optional note — and staff get it in their queue.
+moderation: ‹reason›*. Press **Ask for a review** (once a day, with an optional note) and staff get it in their queue.
 
 ## Contests
 
@@ -222,11 +222,11 @@ A contest is a brief, a starter scene, a two-week window and a page at `/c/‹sl
 
 Three ways in:
 
-- **Start from the starter scene** on the contest page — it opens in the editor as a remix with the contest preselected in Publish.
+- **Start from the starter scene** on the contest page: it opens in the editor as a remix with the contest preselected in Publish.
 - Pick the contest in the **Contest** field when you publish any scene.
 - **Enter with a scene I published** on the contest page, from a list of your public scenes.
 
-One entry per scene per contest — a second attempt says *Already entered*. Once a day, while a contest is open and you have not entered, the app reminds you with a toast and points at Templates ▸ Community. Winners are picked from likes plus a judge's pick, get **Featured**, and wear a badge on their profile.
+One entry per scene per contest. A second attempt says *Already entered*. Once a day, while a contest is open and you have not entered, the app reminds you with a toast and points at Templates ▸ Community. Winners are picked from likes plus a judge's pick, get **Featured**, and wear a badge on their profile.
 
 ## Profiles and handles
 
@@ -235,12 +235,12 @@ Your profile is `/u/‹handle›`: your avatar, your public scenes, your total l
 ### Changing your handle
 
 Signed in, your own profile page has **Change handle**: type the new one (3–24 lowercase letters, digits or dashes) and
-**Save** — you land on `/u/‹new›`.
+**Save**. You land on `/u/‹new›`.
 
 ![Change handle on your own profile: the field, Save and Cancel, and the 30-day rule under it](img/community/change-handle.png)
 
 - You can change it **once every 30 days**; trying again sooner says the date you can next change it.
-- For 30 days your **old handle is held for you** — nobody else can take it — and `/u/‹old›` sends visitors to your new
+- For 30 days your **old handle is held for you** (nobody else can take it) and `/u/‹old›` sends visitors to your new
   page. Going back to your previous handle within that time is an undo, not a new change.
 - Your scenes, likes, badges and sessions are untouched; your peer nickname in sessions is a separate thing.
 - Pages are cached for about a minute, so the old address may show your old page briefly right after a change.
@@ -276,7 +276,7 @@ verify. One identity per provider on an account; the review account can't link a
 
 ## Reporting
 
-Every scene page ends with **Report this scene**: pick a reason — **Spam**, **Not safe for work**, **Stolen work**, **Illegal content** or **Other** — add a note if you like, and send it (this needs a sign-in, and counts once per person per scene). A scene reported by three different people — counting only accounts older than three days — is hidden from every list and page until a maintainer has looked at it.
+Every scene page ends with **Report this scene**: pick a reason (**Spam**, **Not safe for work**, **Stolen work**, **Illegal content** or **Other**), add a note if you like, and send it (this needs a sign-in, and counts once per person per scene). A scene reported by three different people (counting only accounts older than three days) is hidden from every list and page until a maintainer has looked at it.
 
 **Report a room or a person** (*new in 1.44*): a public room's card in **Rooms** has a ⚑ **Report** button, and in
 **Users** right-click someone's **Watch** ▸ **Report…**. The same reasons apply, plus **Harassment**. The person or
@@ -339,5 +339,5 @@ keepers can wake a room; others join it while it is live, as before.
 ## What's new on theprototype.app
 
 Since 1.27 the **What's New** window (logo menu) on theprototype.app starts with a **theprototype.app cloud** section:
-what changed in the hosted service — publishing, community, rooms, hosted AI — above the app's own release notes. A
+what changed in the hosted service (publishing, community, rooms, hosted AI) above the app's own release notes. A
 self-hosted or local build shows no such section.

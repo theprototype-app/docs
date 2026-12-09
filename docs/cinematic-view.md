@@ -75,8 +75,8 @@ the step in the menu again to try it; changing a switch starts over.
 
 *New in 1.79.* Two switches under the quality levels, for how **this computer** draws the Cinematic view:
 
-- **Reflections** — screen-space reflections on shiny and smooth surfaces.
-- **Global light** — light bouncing between surfaces.
+- **Reflections**: screen-space reflections on shiny and smooth surfaces.
+- **Global light**: light bouncing between surfaces.
 
 Each has **Auto** (what the quality level decides: Basic = off, Standard and High = on), **On** (at every level, half
 resolution at Basic) and **Off**. They work while the Cinematic view is on.

@@ -1,13 +1,13 @@
 # Accessibility
 
-1.41 is an accessibility pass over the editor — for people who need bigger text, more contrast, no mouse, a screen
+1.41 is an accessibility pass over the editor, for people who need bigger text, more contrast, no mouse, a screen
 reader or captions. Everything on this page is a choice **for this device only**: nothing is sent to the other people
 in your session, and their choices never change your screen.
 
 Most of it lives in **Settings ▸ Accessibility** (under General, right after Interface). Settings search finds the page
 by *accessibility*, *a11y*, *zoom*, *low vision*, *contrast*, *colour blind*, *motion*, *captions* and similar words.
 
-The games you make have their own **Accessibility** page for players — see
+The games you make have their own **Accessibility** page for players; see
 [Making your game accessible](making-your-game-accessible.md).
 
 ![Settings ▸ Accessibility on a computer: UI scale with its percentage menu, the High contrast switch, Motion with Follow system, Reduce and Full, and Show captions at the bottom, each in a row of its own.](img/accessibility/settings-desktop.webp){ .shot .fade-b width="688" height="590" loading=lazy }
@@ -31,7 +31,7 @@ Every panel, sheet, dock, toolbar, menu, toast and the phone layout grows or shr
 - *New in 1.63.* The scale also grows the panel tab strips and menus, so a touch screen can have bigger targets
   everywhere.
 - *New in 1.64.* On a touch screen, small buttons, tabs and menu rows also answer a tap a little outside their drawn
-  edge (up to about 44 px), without growing and without taking a tap meant for the control next to them — see
+  edge (up to about 44 px), without growing and without taking a tap meant for the control next to them; see
   [On a phone](interface.md#on-a-phone). If you want them bigger on screen too, raise the UI scale.
 
 ![The Accessibility page at 150 % on a folded phone: bigger type and bigger controls, with nothing pushed off the screen.](img/accessibility/scale-150-phone.webp){ .shot .fade-b width="390" height="640" loading=lazy }
@@ -64,7 +64,7 @@ here goes back to the theme you had before.
 ## Status colours you can tell apart
 
 In **every** theme, statuses use a colour set that people with red-green (protanopia, deuteranopia) or blue-yellow
-(tritanopia) colour blindness can tell apart — the scene budget (chip, object list, Statistics), connection and network
+(tritanopia) colour blindness can tell apart: the scene budget (chip, object list, Statistics), connection and network
 quality, badges, draw-call counts and the node editor's "can't connect here":
 
 | Status | Colour (Dark) | Shape |
@@ -78,7 +78,7 @@ quality, badges, draw-call counts and the node editor's "can't connect here":
 toast a crossed circle, and the draw-call count shows ▲ or ✕ before the number (on the desktop counter and in the VR
 strip).
 
-In the node editor every socket type has a colour **and a shape** — number disc, vector3 diamond, boolean square, color
+In the node editor every socket type has a colour **and a shape**: number disc, vector3 diamond, boolean square, color
 hexagon, object pentagon, event arrow, effect star, anything else a capsule. The node editor's **Settings** (cog) panel's **Socket types** legend shows
 both, and while you drag a wire a socket that cannot take it becomes a red cross. See [Node System](node-system.md).
 
@@ -89,7 +89,7 @@ both, and while you drag a wire a socket that cannot take it becomes a red cross
 - *Follow system* uses your device's own setting (Windows: *Animation effects*; macOS / iOS: *Reduce motion*;
   Android: *Remove animations*). The row says which one your device asks for now.
 - *Reduce* makes these instant: sheet swipes, dock and panel slides, pop-up toasts, the camera's fly-to
-  (<kbd>F</kbd>, saved views, note jumps) and pulsing indicators — even when your device setting is off.
+  (<kbd>F</kbd>, saved views, note jumps) and pulsing indicators, even when your device setting is off.
 - *Full* keeps every animation, even when your device asks for reduced motion.
 
 Games play normally either way: this covers the editor's own interface and camera moves. The one exception (since
@@ -101,7 +101,7 @@ Games play normally either way: this covers the editor's own interface and camer
 
 Everything in the editor can be reached and used from the keyboard.
 
-- <kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd> move through the controls in reading order — the skip link, the main
+- <kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd> move through the controls in reading order: the skip link, the main
   menu, the touch tools, the Connect bar, the top-right group and your profile, then the toolbar, the corner buttons,
   the Preview pill (the budget chip before 1.79) and any open panel. Every control shows a **focus ring** in the theme's accent.
 - **Toolbars are one stop each.** In the bottom toolbar, the corner stacks, the touch tools and the top-right group,
@@ -109,7 +109,7 @@ Everything in the editor can be reached and used from the keyboard.
   to the ends and <kbd>Enter</kbd> / <kbd>Space</kbd> press.
 - **Skip to the 3D viewport** is the first thing <kbd>Tab</kbd> reaches. With the viewport focused the 3D shortcuts
   work as usual (W A S D, 1 2 3, F, Delete, Tab = Edit Mesh on the selection), and <kbd>Esc</kbd> gives the keyboard
-  back — nothing is trapped in the canvas. <kbd>Tab</kbd> is Edit Mesh only in the 3D view; on any control it moves
+  back, so nothing is trapped in the canvas. <kbd>Tab</kbd> is Edit Mesh only in the 3D view; on any control it moves
   focus.
 - <kbd>F6</kbd> / <kbd>Shift</kbd>+<kbd>F6</kbd> jump between regions: main menu, Connect, top-right, object list,
   Properties, windows, docks, toolbar, corner buttons, viewport.
@@ -143,10 +143,10 @@ itself is not narrated.
 
 What is read aloud:
 
-- **Toasts** — every notice is spoken politely, after whatever the reader is saying; errors ("Could not …",
+- **Toasts**: every notice is spoken politely, after whatever the reader is saying; errors ("Could not …",
   "… failed", "Something went wrong") interrupt. Toasts you moved into the Connect drawer are still read.
-- **Connection requests** — "Connection request ABC123", plus the room's label when there is one.
-- **Selection** — selecting an object says its name and kind ("Crate, box", "Sun, directional light",
+- **Connection requests**: "Connection request ABC123", plus the room's label when there is one.
+- **Selection**: selecting an object says its name and kind ("Crate, box", "Sun, directional light",
   "Pillars, group"); several objects say "3 objects selected"; clearing says "Nothing selected".
 
 **The object list is a tree.** Each row is announced with its name, kind and level, whether it is selected or expanded,
@@ -160,8 +160,8 @@ Not covered: scene narration, Play-mode announcements, and game HUDs (those are 
 
 ## Captions
 
-**Settings ▸ Accessibility ▸ Hearing ▸ Show captions** shows a caption line for every sound that has one — Timeline
-audio clips and Sound / Game Sound nodes — everywhere, the editor included (handy while you preview a
+**Settings ▸ Accessibility ▸ Hearing ▸ Show captions** shows a caption line for every sound that has one: Timeline
+audio clips and Sound / Game Sound nodes, everywhere, the editor included (handy while you preview a
 [Timeline](timeline.md) sequence). Players also turn captions on in a game's pause menu ▸ Accessibility.
 
 To give a sound a caption: the **Caption** field of a Timeline audio clip, or the **caption** field of a Sound or Game

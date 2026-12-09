@@ -10,7 +10,7 @@ session, undoes one step at a time, saves in the `.tpscene` and exports with you
 1. Open **Templates** (or **New scene**) and pick **2D scene**, next to *Blank scene*.
    It replaces the scene for everyone in the session, so with others connected they are asked first.
 2. The scene opens in the **flat 2D view**: an orthographic camera looking straight at the scene, with the
-   **2D toolbar** on the left. Nothing rotates here — drag to pan, use the wheel to zoom. On a phone or tablet, drag
+   **2D toolbar** on the left. Nothing rotates here. Drag to pan, use the wheel to zoom. On a phone or tablet, drag
    with one finger to pan and pinch with two to zoom.
 3. Press **Play**. The camera switches to the template's *2D camera*, which follows the walking player past three
    background layers. Watch the far hills move slower than the trees: that is parallax.
@@ -33,8 +33,8 @@ What the template holds:
 Turn it on and off with **View ▸ 2D view** in the viewport menu, or with **Back to 3D** on the 2D toolbar. It changes
 only *your* view: your peers keep their own.
 
-- The camera is orthographic and looks straight down the scene's depth (-Z). Things further back are not smaller —
-  depth only decides what is drawn in front.
+- The camera is orthographic and looks straight down the scene's depth (-Z). Things further back are not smaller.
+  Depth only decides what is drawn in front.
 - **Pan**: drag (any mouse button), or one finger on a touch screen. **Zoom**: the wheel, or pinch.
 - The move gizmo loses its depth arrow, so dragging an object keeps it in its layer.
 - Ambient occlusion is switched off through an orthographic camera (flat layers would get dark halos around every sprite).
@@ -70,51 +70,51 @@ The panel lists the scene's 2D layers **front to back**.
 Add one from the viewport menu: **Add ▸ 2D ▸ Sprite**. It starts as a 1 m white square. Select it and use the
 Inspector's **Sprite** section:
 
-- **Image** — *Choose image…* uploads a picture; *From Explorer…* uses an image from your library (you can also drag
+- **Image**: *Choose image…* uploads a picture; *From Explorer…* uses an image from your library (you can also drag
   an Explorer image onto the Image row). Sprite images are kept **lossless** (PNG, up to 2048 px a side), so pixel art
   stays sharp.
-- **Filter** — *Pixel (nearest)* keeps pixel art crisp; *Smooth (linear)* suits painted art.
-- **Pixels / m** — how many image pixels make one metre. A 16 px frame at 16 pixels per metre is 1 m tall.
-- **Pixel snap** — moves the sprite only in whole pixels, so it never shimmers.
-- **Columns**, **Rows**, **Frames**, **Margin**, **Spacing** — the grid of the sprite sheet.
-- **Frame** — the frame shown when no clip plays. **Flip horizontally / vertically** mirror it.
+- **Filter**: *Pixel (nearest)* keeps pixel art crisp; *Smooth (linear)* suits painted art.
+- **Pixels / m**: how many image pixels make one metre. A 16 px frame at 16 pixels per metre is 1 m tall.
+- **Pixel snap**: moves the sprite only in whole pixels, so it never shimmers.
+- **Columns**, **Rows**, **Frames**, **Margin**, **Spacing**: the grid of the sprite sheet.
+- **Frame**: the frame shown when no clip plays. **Flip horizontally / vertically** mirror it.
 
 ### Flipbook clips
 
 A clip is a run of frames from the sheet:
 
 - **Frames**: `0-3` is a range (`3-0` plays it backwards); `0,1,2,1` lists frames one by one.
-- **fps**: frames per second. **Loop**: loop, ping-pong or play once — a once clip can name the clip that follows it.
+- **fps**: frames per second. **Loop**: loop, ping-pong or play once. A once clip can name the clip that follows it.
 - **Events**: name a frame (for example *step* on frame 2) and an **Animation Marker** node fires when the clip passes it.
 - **Autoplay**: the clip that plays by itself.
 
 Start clips from the node editor with **Play Animation**: its *clip* field lists the sprite's clips (left empty, it plays
 the autoplay or first clip). **Animation Finished** fires when a *once* clip ends. Clips run on the session's shared
-clock, so everyone sees the same frame — late joiners included — without anything extra being sent.
+clock, so everyone sees the same frame (late joiners included) without anything extra being sent.
 
 ## 2D layers and parallax
 
 Any group can become a 2D layer: select the group and switch on **2D layer** in the Inspector (the section appears on
 groups that hold a sprite).
 
-- **Parallax** — 1 moves with the world, 0.5 at half speed (far hills), 0 stays with the camera (a sky). Values above
+- **Parallax**: 1 moves with the world, 0.5 at half speed (far hills), 0 stays with the camera (a sky). Values above
   1 are for foreground layers that pass faster than the gameplay.
-- **Parallax Y** — the same for up and down (the template keeps it at 1, so heights stay as you placed them).
+- **Parallax Y**: the same for up and down (the template keeps it at 1, so heights stay as you placed them).
 - The layer's depth (its z position) decides which layer is in front.
 
-Parallax shows through an orthographic camera — the flat view and a 2D game camera. In the perspective view and in VR
+Parallax shows through an orthographic camera: the flat view and a 2D game camera. In the perspective view and in VR
 the layers stay where you placed them, so you can always see and edit the real layout.
 
 ## Camera Follow 2D node
 
 Moves a camera object in x and y after a target, keeping its depth:
 
-- **dead zone width / height** — the target moves freely inside this box before the camera follows.
-- **damping** — seconds of lag (0 = locked on).
-- **offset x / y** — keep the target off-centre (look ahead).
-- **follow x / follow y** — follow on one axis only (a side-scroller often follows x only).
-- **keep inside bounds** + **minX … maxY** — the view never shows past the edges of your level.
-- **pixel snap** — pixels per metre to snap the camera to (0 = off).
+- **dead zone width / height**: the target moves freely inside this box before the camera follows.
+- **damping**: seconds of lag (0 = locked on).
+- **offset x / y**: keep the target off-centre (look ahead).
+- **follow x / follow y**: follow on one axis only (a side-scroller often follows x only).
+- **keep inside bounds** + **minX … maxY**: the view never shows past the edges of your level.
+- **pixel snap**: pixels per metre to snap the camera to (0 = off).
 
 Wire it into an **Object Selector** that picks the camera (or put it in the camera's own graph), and look through that
 camera with **Set Active Camera** or a **Start camera** node. Each player's view follows on its own.

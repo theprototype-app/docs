@@ -54,7 +54,7 @@ The Drops look.
 ### Spilling
 
 Since 1.25 a tank **spills when tipped**: rotate it (the Water or Honey tank in *Fluid tank toy*) and the fluid pours out
-over the rim, falls, splashes into any water below and settles. The tank holds less afterwards — **Refill** fills it
+over the rim, falls, splashes into any water below and settles. The tank holds less afterwards. **Refill** fills it
 again. The simulation transport's **Pause** holds the tank and its spilled drops still, and **Reset** refills it (see
 [The simulation controls HUD](physics.md#the-simulation-controls-hud)).
 
@@ -72,7 +72,7 @@ Fluid tank toy.
 
 *New in 1.40.* A tank's water reaches the pool it pours into. When a tank stands in a pool, or a pool's surface runs
 through the tank, a pour inside the tank that falls onto that surface **joins the pool**: it leaves the tank, the pool
-ripples where it lands and a couple of droplets kick back up as a splash. Nothing to switch on — it works for any fluid
+ripples where it lands and a couple of droplets kick back up as a splash. Nothing to switch on: it works for any fluid
 tank and any [water object](water.md) (tank, pool, round pool, ocean) whose surface crosses the tank.
 
 - Fluid the tank already holds below the pool's surface **stays**: a tank standing in a pool keeps its water, the
@@ -97,7 +97,7 @@ A pour inside a tank landing on the pool's surface and rippling it.
 processor. The fluid behaves the same either way: same particle count, same tank, same pour, the same push on toys
 floating in it, the same pour into a pool.
 
-**Where:** **Settings ▸ Scene ▸ Performance ▸ GPU fluid** — **Auto** (the default) or **Off**, this device only.
+**Where:** **Settings ▸ Scene ▸ Performance ▸ GPU fluid**: **Auto** (the default) or **Off**, this device only.
 
 **How Auto decides.** The first time a fluid tank runs, the app measures this device once: one 8000-particle tank
 stepped on the graphics card and on the processor. It uses the graphics card only if that step is clearly faster (at

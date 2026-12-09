@@ -1,6 +1,6 @@
 # Recipe: a bell
 
-*New in 1.64.* A bell — or a sign, a lantern, a wind chime — that swings and rings when someone clicks it, points at it
+*New in 1.64.* A bell (or a sign, a lantern, a wind chime) that swings and rings when someone clicks it, points at it
 or knocks it. Everyone sees the same swing and hears the ring.
 
 ## Make it
@@ -15,8 +15,8 @@ or knocks it. Everyone sees the same swing and hears the ring.
 | Node | Set to |
 |---|---|
 | [On Click](nodes/onclick.md) | wired into Hover Animate's **trigger** |
-| [On Hover](nodes/onhover.md) | on *enter*, who *anyone*, cooldown 0.5 s — wired into **trigger** |
-| [On Hit](nodes/onhit.md) | a hand or a walking player knocking it — wired into **trigger** |
+| [On Hover](nodes/onhover.md) | on *enter*, who *anyone*, cooldown 0.5 s. Wired into **trigger** |
+| [On Hit](nodes/onhit.md) | a hand or a walking player knocking it. Wired into **trigger** |
 | [Hover Animate](nodes/hoveranimate.md) | style *swing*, mode *energy* (each pulse swings it higher), 20°, about z, sound *ring* at the start |
 
 All of it is one undo step, shared with everyone in the session.

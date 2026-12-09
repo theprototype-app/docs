@@ -10,11 +10,11 @@ Two ways to ship one:
 | | Core (in-repo) | User (zip / URL) |
 |---|---|---|
 | Lives in | `src/modules/<id>/` + listed in `src/modules/index.js` | installed via the Modules manager |
-| Imports | anything the repo can import (`three`, stores, `.svelte` components) | **none** — the entry must be self-contained; use `api.THREE`, `api.assetUrl` |
+| Imports | anything the repo can import (`three`, stores, `.svelte` components) | **none**. The entry must be self-contained; use `api.THREE`, `api.assetUrl` |
 | Custom node UIs | own `.svelte` components | generic param-driven nodes only |
 | Distribution | git | `.zip` or a URL serving the [package layout](module-package.md) |
 
-Start by downloading a core module from the manager ("Download as example") —
+Start by downloading a core module from the manager ("Download as example").
 `hello` is the smallest complete one.
 
 Giving your module a panel or settings? Build it from the app's own parts and design
@@ -25,15 +25,15 @@ Writing a **user module**? The companion repo
 [theprototype-app/modules](https://github.com/theprototype-app/modules) carries
 the working end of this page:
 
-- **[AUTHORING.md](https://github.com/theprototype-app/modules/blob/main/AUTHORING.md)**
-  — one document covering the rules, the packaging contract and the test recipe,
+- **[AUTHORING.md](https://github.com/theprototype-app/modules/blob/main/AUTHORING.md)**:
+  one document covering the rules, the packaging contract and the test recipe,
   written to be read straight through or pasted whole into an AI assistant.
-- **[modules/_template](https://github.com/theprototype-app/modules/tree/main/modules/_template)**
-  — a working scaffold (`npm run new -- my-module`), alongside example modules
+- **[modules/_template](https://github.com/theprototype-app/modules/tree/main/modules/_template)**:
+  a working scaffold (`npm run new -- my-module`), alongside example modules
   from a keypad-and-door to a first-person walk mode, each with a Playwright
   test-flight that installs the real zip through the real manager.
-- **[DEVX-REQUESTS.md](https://github.com/theprototype-app/modules/blob/main/DEVX-REQUESTS.md)**
-  — gaps external modules hit that core modules do not, and what has shipped for
+- **[DEVX-REQUESTS.md](https://github.com/theprototype-app/modules/blob/main/DEVX-REQUESTS.md)**:
+  gaps external modules hit that core modules do not, and what has shipped for
   them.
 
 ## The one rule that matters
@@ -41,17 +41,17 @@ the working end of this page:
 **A module runs on every peer. There is no game server.** Whatever your module does
 must end up identical on all clients, one of three ways:
 
-1. **Deterministic from shared inputs** — effects driven by node `data`
+1. **Deterministic from shared inputs**: effects driven by node `data`
    (already replicated) and the synced clock (`api.now()`). Prefer this.
-2. **Broadcast events** — a discrete thing happened ("button pressed",
+2. **Broadcast events**: a discrete thing happened ("button pressed",
    "generate with seed 42"). `api.send({...})` a small message, apply the same
    change locally and in `api.onMessage`. Never re-broadcast from a receiver.
-3. **State sync for late joiners** — `registerStateSync` hands your current
+3. **State sync for late joiners**: `registerStateSync` hands your current
    state to peers who connect mid-session, automatically.
 
 Randomness must be seeded (send the seed, not the result). `Math.random()` in
 anything replicated is a desync. Don't accumulate in effects
-(`rotation.y += ...`) — compute from `base` and `time`.
+(`rotation.y += ...`). Compute from `base` and `time`.
 
 ## register(api) reference
 
@@ -93,7 +93,7 @@ api.registerNodeGroup(
 );
 
 api.registerEffect('wave', (object, base, data, time) => {
-	// base = {pos, rot, scale, visible} — restored before every frame.
+	// base = {pos, rot, scale, visible}, restored before every frame.
 	// Runs when an edge connects your node to an Object Selector.
 	object.rotation.z = base.rot[2] + Math.sin(time * (data.speed ?? 2)) * (data.amplitude ?? 0.4);
 });
@@ -112,9 +112,9 @@ api.registerClickHandler((object) => {      // desktop click + VR trigger, exact
 });
 
 api.registerInteractiveGroup('mymodule-stage'); // click handlers only see the replicated
-// objects root by default — register your scene-root group's NAME to make it clickable
+// objects root by default. Register your scene-root group's NAME to make it clickable
 
-// 1.17: which editor modes a handler runs in — 'edit' | 'interact' | 'play'. ABSENT means
+// 1.17: which editor modes a handler runs in: 'edit' | 'interact' | 'play'. ABSENT means
 // ['interact', 'play']: an Edit click selects your game piece like any object, and Interact
 // (the I key) and Play press it. An editor TOOL passes { modes: ['edit'] }.
 api.registerClickHandler(pressKey, { modes: ['interact', 'play'] });
@@ -141,7 +141,7 @@ api.registerPostEffect('bloomier', {
 ```
 
 Your kind is **namespaced** to your module, so two modules cannot collide. If your
-module is later disabled — or the scene is opened by someone who never installed it —
+module is later disabled (or the scene is opened by someone who never installed it),
 the authored effect is **kept in the stack and skipped**, not deleted, and it starts
 working again the moment the module is back. That is deliberately the same behaviour in
 both cases: a peer without your module is in exactly the position of a user who turned
@@ -149,8 +149,8 @@ it off.
 
 #### registerPostBackend
 
-For a whole *compiler* rather than a single effect — something that turns a shader
-description into an effect:
+For a whole *compiler* rather than a single effect (something that turns a shader
+description into an effect):
 
 ```js
 api.registerPostBackend('fancy', 'Fancy compiler', (spec, ctx) => {
@@ -166,26 +166,26 @@ built-in compiler rather than failing, and the document keeps the key it asked f
 #### registerUnwrapBackend
 
 The [UV editor](uv-editor.md)'s **Unwrap** menu is a registry, so a module can add
-an unwrapping algorithm — or replace a built-in one under the same key — without
+an unwrapping algorithm (or replace a built-in one under the same key) without
 the app shipping it:
 
 ```js
 api.registerUnwrapBackend('xatlas', 'xatlas (automatic)', async (faces, options) => {
 	// faces: triangles as plain data (positions, and the face they belong to)
-	// return { uvs, islands } — pure data; the app commits, replicates and undoes it
+	// return { uvs, islands }: pure data; the app commits, replicates and undoes it
 	return { uvs, islands };
 });
 ```
 
 A backend is a **pure function**: it maps triangles to UV coordinates and returns
 them. It never touches the scene, which is what lets the app treat your unwrap
-exactly like a built-in one — one undo step, shared with peers, saved with the
+exactly like a built-in one: one undo step, shared with peers, saved with the
 scene. Backends may be `async`, so a heavy solver can do its work off the main
 thread or load WebAssembly first.
 
 !!! tip "WebAssembly works"
     A packaged module can ship a `.wasm` next to its code and load it with
-    `WebAssembly.instantiateStreaming(fetch(api.assetUrl('lib/xatlas.wasm')))` —
+    `WebAssembly.instantiateStreaming(fetch(api.assetUrl('lib/xatlas.wasm')))`.
     `assetUrl` hands you a blob URL, so there is no network request and nothing to
     allow-list.
 
@@ -208,7 +208,7 @@ const kind = await api.registerAudioDevice({
 		{ key: 'wave',  label: 'Wave',  kind: 'select', default: 'sine',
 		  options: [{ value: 'sine', label: 'Sine' }, { value: 'saw', label: 'Saw' }] }
 	],
-	build(ctx, node, params) {     // ctx is the SHARED AudioContext — never make your own
+	build(ctx, node, params) {     // ctx is the SHARED AudioContext. Never make your own
 		const gain = ctx.createGain(); gain.gain.value = params.level;
 		return { input: null, output: gain, dispose: () => gain.disconnect() };
 	},
@@ -251,7 +251,7 @@ api.audio.record({ maxSeconds, name, stream }); api.audio.stopRecording();
 ```
 
 **Live previews.** A knob is a gesture: capture the document when it starts, stream
-`previewParams` while it moves (throttle it — core sends every 66 ms), then commit once
+`previewParams` while it moves (throttle it, since core sends every 66 ms), then commit once
 with `setParams(..., { before })`. That is the only way a scrub becomes a single undo
 step, and it is what the toolbox and the Inspector do themselves.
 
@@ -262,13 +262,13 @@ api.audio.setParams(uuid, { level: v }, { before });  // release: one entry
 ```
 
 **Scheduling is deterministic.** Everything on the transport runs on every peer from the
-same document, so `schedule`'s callback must be a pure function of its arguments — an
+same document, so `schedule`'s callback must be a pure function of its arguments. An
 impure one desyncs silently.
 
 #### registerDropHandler
 
 Core has no placement for an audio or text item dropped on an object, so a module can
-claim the drop — a sample onto a pad, a script onto a console:
+claim the drop (a sample onto a pad, a script onto a console):
 
 ```js
 api.registerDropHandler((hit, item, target) => {
@@ -285,13 +285,13 @@ item is used where it plugs in. Feed `item.hash` to `api.audio.sample`.
 #### Content feeds
 
 The Templates, Modules gallery and Packs feeds each read a base URL that a build can
-redirect — `VITE_SCENES_BASE`, `VITE_MODULES_BASE`, `VITE_PACKS_BASE` — so content can be
+redirect (`VITE_SCENES_BASE`, `VITE_MODULES_BASE`, `VITE_PACKS_BASE`) so content can be
 tested against a fork before it is published. Unset, each is the public jsDelivr feed.
 
 Content you add to `api.objectsGroup()` becomes part of the shared scene
 (object list, GLTF sync to late joiners, movable/deletable by anyone). Derived
 or regenerating content (a generated dungeon, a game board) belongs in your own
-group on `api.scene()` — rebuild it from your module state instead, then it can
+group on `api.scene()`. Rebuild it from your module state instead, then it can
 never drift; pair it with `registerInteractiveGroup` if it must be clickable.
 
 ### Messages and state
@@ -324,16 +324,16 @@ when the module is turned off.
 
 ### The flow graph: `api.flow`
 
-(Node positions, `freeRegion`, `onChange`, `setNodesData` and the undoable `setNodeData` are 1.15 additions.) For modules whose node needs its neighbours — a manager toolbox listing its instances, a count node reading its
-siblings, a recipe that builds a wired example. Reads are deterministic because the graph is replicated; treat them like
+(Node positions, `freeRegion`, `onChange`, `setNodesData` and the undoable `setNodeData` are 1.15 additions.) For modules whose node needs its neighbours, such as a manager toolbox listing its instances, a count node reading its
+siblings or a recipe that builds a wired example. Reads are deterministic because the graph is replicated; treat them like
 replicated state.
 
 ```js
-api.flow.nodes('collectible')   // [{id, type, graphId, x, y, data}] — graphId 'scene' or the owner's uuid;
+api.flow.nodes('collectible')   // [{id, type, graphId, x, y, data}], where graphId is 'scene' or the owner's uuid;
                                 //   omit the type for every node. x/y are read-only
 api.flow.edges()                // [{id, source, target, sourceHandle, targetHandle, graphId}]
 api.flow.nodeValue(id)          // what the node's output carries this tick (undefined if none)
-api.flow.triggerStamp(id)       // {stamp, age} | null — a latch-style read, round-aware
+api.flow.triggerStamp(id)       // {stamp, age} | null. A latch-style read, round-aware
 api.flow.freeRegion({ w: 600, h: 300, graphId: 'scene' })
                                 // {x, y, w, h}: where a block of new nodes fits without covering any
 api.flow.addNodes({ graphId: 'scene',
@@ -346,14 +346,14 @@ const off = api.flow.onChange(() => refreshToolbox())
                                 // after any graph change or node firing, coalesced to once a frame;
                                 // torn down with the module, or call off()
 api.flow.seedGraph({ key: 'example', nodes: [/* … */], edges: [] })
-                                // 1.23: addNodes, but only ONCE — nothing is added while any node
+                                // 1.23: addNodes, but only ONCE: nothing is added while any node
                                 //   carries this seed or is one of your module's node types
 ```
 
 `api.game.onChange(fn)` and `api.peerVars.onChange(fn)` work the same way for the game state (state, round, variables)
 and for any peer's row: coalesced to one call per frame, returning `off`, released with the module.
 
-`api.editorMode()` (1.17) returns `'edit'` or `'interact'` — this screen's click mode; `api.isPlaying()` says whether
+`api.editorMode()` (1.17) returns `'edit'` or `'interact'`, this screen's click mode; `api.isPlaying()` says whether
 Play is on top of it. A module with its own pointer listeners should stand down while it reads `'edit'` and nothing is
 playing, so an Edit click selects its content like any object.
 
@@ -379,14 +379,14 @@ then the cursor's ray; in a pointer-locked game it is the crosshair ray.
 
 ### The game shell: pause menu, levels, per-game settings (1.18)
 
-Every game gets ONE pause menu from core — **Resume · Restart · Levels · Settings · How to
-play · Main menu** — on the desktop (Escape in Play, or the corner Menu button) and in VR
+Every game gets ONE pause menu from core, with **Resume · Restart · Levels · Settings · How to
+play · Main menu**. It opens on the desktop (Escape in Play, or the corner Menu button) and in VR
 (the left controller's **X**, or Menu on the game board / wrist card). You do not draw it;
 you feed it. A scene counts as a game when it has a state-bound HUD screen, a spawn, or a
-module publishing `userData.play` — or when your module registers levels. All of it is
+module publishing `userData.play`, or when your module registers levels. All of it is
 feature-detected (`api.game.levels?.(…)`), LOCAL, and torn down with your module.
 
-**Levels** — the picker on the desktop and on the VR board. Re-call it whenever a level
+**Levels**: the picker on the desktop and on the VR board. Re-call it whenever a level
 unlocks or earns stars; `onPick` never hears a locked level.
 
 ```js
@@ -400,7 +400,7 @@ refresh();
 onLevelWon(() => { unlocked++; refresh(); });
 ```
 
-**Your own settings rows** — shown under the core rows, persisted per game on this device
+**Your own settings rows**: shown under the core rows, persisted per game on this device
 (`tp:game:<game>:<id>`). `type` is `'toggle'`, `'choice'` (`options`, optional `optionLabels`)
 or `'range'` (`min`, `max`, `step`). A core id is refused.
 
@@ -414,14 +414,14 @@ setBoard(api.game.setting?.('board') ?? 'globe');            // the stored choic
 ```
 
 A choice row with `onLevels: true` (1.19) is ALSO drawn as tabs above the Levels page in the
-headset — Untangle's Globe / 2D board.
+headset (Untangle's Globe / 2D board).
 
 ```js
 api.game.setSetting?.('board', '2d');                        // your in-game button writes the same row
 api.game.onSettingsChange?.((values) => console.log(values.board, values.sfx));
 ```
 
-**The core rows every game has** — `music`, `musicVolume` (0..100), `sfx`, `sfxVolume`,
+**The core rows every game has**: `music`, `musicVolume` (0..100), `sfx`, `sfxVolume`,
 `haptics`, `showFps`, `turning` (`default` | `snap` | `smooth` | `off`), `turnAngle`
 (`default` | `15` | `30` | `45` | `90`), `vignette`, `quality` (`auto` | `low` | `medium` |
 `high`). Core obeys them itself: the per-game volumes land on the audio BUSES (so
@@ -436,7 +436,7 @@ apply();
 api.game.onSettingsChange?.(apply);
 ```
 
-**How to play** — your words first, then the device's controls (keyboard or controllers).
+**How to play**: your words first, then the device's controls (keyboard or controllers).
 Without it the menu shows the game's Games-tab description.
 
 ```js
@@ -446,7 +446,7 @@ api.game.setHelp?.([
 ]);
 ```
 
-**Restart** — the menu resets the game shell (host / alone; others carry on as it is),
+**Restart**: the menu resets the game shell (host / alone; others carry on as it is),
 respawns the player and runs your hook:
 
 ```js
@@ -468,13 +468,13 @@ api.scene()          // THREE.Scene
 api.objectsGroup()   // the replicated objects root
 api.peerId()         // our peer id (undefined before the mesh is up)
 api.toast('hi')      // corner toast
-api.now()            // the runtime clock in SECONDS — stamp replicated
+api.now()            // the runtime clock in SECONDS. Stamp replicated
                      // timestamps with this, never Date.now() directly
 api.THREE            // the app's three.js (user modules can't import it)
 api.assetUrl('assets/pling.mp3') // blob URL of a packaged file (user modules)
-api.keyOf(event)     // 'G', 'Ctrl'-less key name, layout-independent — the app's own rule:
+api.keyOf(event)     // 'G', 'Ctrl'-less key name, layout-independent, the app's own rule:
                      // the printed ASCII letter when there is one, else the physical key
-api.letterOf(event)  // the same for a bare letter, or null — use it in your own keydown
+api.letterOf(event)  // the same for a bare letter, or null. Use it in your own keydown
                      // handlers so a Cyrillic or Greek layout reaches your shortcuts too
 ```
 
@@ -493,7 +493,7 @@ name as its source and at most one button (the first action). The editor's toast
 
 ```js
 // create through the SAME replicated path a user's /create takes, and get
-// back what appeared — so you can place it, physics it, or joint it
+// back what appeared, so you can place it, physics it, or joint it
 const [uuid] = await api.create('/create Box 1 1 1');
 await api.create('/create Box 0.6 0.6 0.6', { at: [x, y, z] });  // placed too
 
@@ -502,7 +502,7 @@ api.physics.set(uuid, { mode: 'dynamic', mass: 30, friction: 0.3 });
 api.physics.createJoint('revolute', bodyUuid, wheelUuid, 'x', { vel: 0, maxForce: 120 });
 api.physics.running();   // a simulation runs somewhere in the session
 api.isPlaying();         // Play mode is active
-api.peerIds();           // connected peer ids — free state a departed peer left
+api.peerIds();           // connected peer ids. Free state a departed peer left
 
 api.flyTo([x, y, z], [lx, ly, lz]);   // LOCAL camera move (never replicated)
 api.playSound('pluck', [x, y, z]);    // LOCAL spatial chime
@@ -513,7 +513,7 @@ api.followCam(uuid); api.stopFollowCam();   // LOCAL chase camera
 ```
 
 Everything on the first block replicates; everything on the last block is
-per-viewer and deliberately local — a peer's module must never yank your camera.
+per-viewer and deliberately local. A peer's module must never yank your camera.
 
 ### VR and control
 
@@ -522,13 +522,13 @@ api.isVR()                    // true inside a VR session
 api.haptic(0.6, 60)           // buzz the VR controllers (since 1.79 also a gamepad or an Android phone)
 api.haptic(0.6, 60, 'right')  // one hand only
 api.vrHand('left')            // {position:[x,y,z], quaternion:[x,y,z,w],
-                              //  trigger, gripped, connected} — null when
+                              //  trigger, gripped, connected}, null when
                               //  untracked / not in VR; poll from a frame task
 api.fireObjectClick(uuid)     // pulse On Click flow nodes targeting the object
-                              // (replicated) — user graphs react to your events
+                              // (replicated), so user graphs react to your events
 api.possess(uuid, { camera: 'first', eyeHeight: 1.7, mouseLook: true });
-api.possessModes              // e.g. ['chase','orbit','none','first'] —
-                              // feature-detect 'first' here; unknown camera
+api.possessModes              // e.g. ['chase','orbit','none','first'].
+                              // Feature-detect 'first' here; unknown camera
                               // values degrade silently on older builds
 ```
 
@@ -554,7 +554,7 @@ apply. Where there is no motor (an iPhone) nothing happens and nothing fails. In
 WASD / arrows, a gamepad's left stick or the VR left stick drive the object (tank controls);
 <kbd>Space</kbd> or gamepad A hops it `jumpHeight` metres (default 1.2, `0` = no jump, since 1.54.3).
 With `camera: 'first'` the eye sits at the object plus `eyeHeight`;
-`mouseLook: true` requests pointer lock — horizontal look turns the **object**
+`mouseLook: true` requests pointer lock. Horizontal look turns the **object**
 (movement follows the view), vertical pitches the camera, and leaving pointer
 lock (Esc) releases the possession.
 
@@ -562,7 +562,7 @@ lock (Esc) releases the possession.
 
 When [the knock](physics.md#the-knock) is on for the scene, every hit a hand or a
 player lands on a physics body is reported to every peer. A module can listen to
-that feed, or read the recent ones — which is what the football module's
+that feed, or read the recent ones, which is what the football module's
 last-touch rule stands on.
 
 ```js
@@ -578,11 +578,11 @@ One hit looks like this:
 |---|---|
 | `uuid` | the object that was hit |
 | `by` | the peer whose hand or camera hit it (empty when you are alone) |
-| `local` | `true` on the peer it *was* — the one whose probe landed the hit |
+| `local` | `true` on the peer it *was* (the one whose probe landed the hit) |
 | `speed` | how hard, in m/s |
 | `point` | `[x, y, z]`, where it was hit |
 | `linvel` / `angvel` | the velocity and spin the hit gave it |
-| `at` | the session timestamp — the same number on every peer |
+| `at` | the session timestamp. It is the same number on every peer |
 | `probe` | which probe it was: `'left'`, `'right'` or `'head'` (the desktop camera) |
 
 `onHit` fires for your own hits and for every peer's, as each `hit` message is
@@ -591,12 +591,12 @@ It returns an unsubscribe, and is torn down with the module either way.
 
 `hitLog()` hands back a **copy**: `last` is the most recent hit per object still in
 the scene, keyed by uuid, and `recent` is the last 32 hits in order. It is runtime
-state — a late joiner's log starts empty, so a module that needs history keeps its
+state. A late joiner's log starts empty, so a module that needs history keeps its
 own through `registerStateSync`.
 
 ## For module authors: joints and your own physics world
 
-New in 1.27 — what the [Drivable Car](modules.md#drivable-car) uses to steer with its front wheels, and
+New in 1.27: what the [Drivable Car](modules.md#drivable-car) uses to steer with its front wheels, and
 [Blocks](modules.md#blocks) to run a pile of its own. Feature-detect each (`api.physics.rapier?.()`) to stay compatible
 with older apps.
 
@@ -616,11 +616,11 @@ const RAPIER = await api.physics.rapier();
 
 | Call | What it does |
 |---|---|
-| `createJoint(kind, a, b, axis, motor, opts)` | `motor` may be `{vel, maxForce}` (a speed, as before) or, since 1.27, `{pos, stiffness, damping}` — an angle in radians the hinge is driven to (stiffness 400 and damping 40 by default). `opts`: `limits: [min, max]` in radians (hinges only), `contacts: false` so the two objects pass through each other, `sparks: false` so [a break during a run](physics.md#breaking-a-joint-during-a-simulation) throws no sparks |
-| `setJointMotorPosition(jointId, angle, stiffness?, damping?)` | drives a hinge to `angle` (radians) mid-run. Like `setJointMotor`, it works only on the peer running the simulation and returns `false` elsewhere — forward your input to that peer |
-| `rapier()` | a promise of the Rapier module (`rapier3d-compat`, already initialised) the app runs. A world you build with it is **yours and local** — never synced, never stepped by the app; free it in `api.onUnload` |
+| `createJoint(kind, a, b, axis, motor, opts)` | `motor` may be `{vel, maxForce}` (a speed, as before) or, since 1.27, `{pos, stiffness, damping}`. It is an angle in radians the hinge is driven to (stiffness 400 and damping 40 by default). `opts`: `limits: [min, max]` in radians (hinges only), `contacts: false` so the two objects pass through each other, `sparks: false` so [a break during a run](physics.md#breaking-a-joint-during-a-simulation) throws no sparks |
+| `setJointMotorPosition(jointId, angle, stiffness?, damping?)` | drives a hinge to `angle` (radians) mid-run. Like `setJointMotor`, it works only on the peer running the simulation and returns `false` elsewhere. Forward your input to that peer |
+| `rapier()` | a promise of the Rapier module (`rapier3d-compat`, already initialised) the app runs. A world you build with it is **yours and local**: never synced, never stepped by the app. Free it in `api.onUnload` |
 
-Since 1.27 duplicating both objects of a joint copies the joint, and detaching one during a run breaks it — see
+Since 1.27 duplicating both objects of a joint copies the joint, and detaching one during a run breaks it. See
 [Joints](physics.md#joints).
 
 ### For cloud plugin authors: a What's New section
@@ -638,13 +638,13 @@ text.
 
 ### For cloud plugin authors: scene changes and whole projects
 
-New in 1.29 — what a plugin needs to keep a scene or a project somewhere else (theprototype.app's cloud saves and
+New in 1.29: what a plugin needs to keep a scene or a project somewhere else (theprototype.app's cloud saves and
 kept rooms use them). All are additive: feature-detect each one (`typeof api.onSceneChange === 'function'`), and
 nothing listens until a plugin calls them, so an app without a plugin behaves exactly as before.
 
 ```js
 const rev = cloudApi.sceneRevision();          // a counter that moves on EVERY scene change, local or from a peer
-const off = cloudApi.onSceneChange((rev) => { /* something changed — debounce, then save */ });
+const off = cloudApi.onSceneChange((rev) => { /* something changed: debounce, then save */ });
 const sig = await cloudApi.sceneSignature();   // the CONTENT identity of the open scene (a short hash)
 const { blob, meta } = await cloudApi.buildSceneBundle({ signature: true });   // meta.signature = the same hash
 const project = await cloudApi.buildProjectBundle();                          // the whole project as a .tp
@@ -653,7 +653,7 @@ await cloudApi.openRemoteProject({ url, title: 'My project' });               //
 
 | Call | What it does |
 |---|---|
-| `sceneRevision()` | a number that moves on every change to the scene — objects, graphs, animation, looks, sky, physics, music, HUD, game state. Compare two reads to know whether anything changed in between. `0` before the app has booted |
+| `sceneRevision()` | a number that moves on every change to the scene (objects, graphs, animation, looks, sky, physics, music, HUD, game state). Compare two reads to know whether anything changed in between. `0` before the app has booted |
 | `onSceneChange(fn)` | calls `fn(revision)` after every change from now on (never for the current value); returns `off` |
 | `sceneSignature()` | a short hash of what the scene *is* (no ids, timestamps, thumbnail or game state). The revision also moves on internal refreshes, so "did the scene really change since I saved it?" is answered by comparing two signatures |
 | `buildSceneBundle({signature: true})` | as before, plus `meta.signature`. Opt-in, because it is one more pass over the whole scene |
@@ -662,11 +662,11 @@ await cloudApi.openRemoteProject({ url, title: 'My project' });               //
 
 ## For module authors: pointer, camera, play mode and VR seat
 
-New in 1.26 — the hooks [Race](race.md) uses to drive on a phone and in a headset, open to every module. Each is torn
+New in 1.26: the hooks [Race](race.md) uses to drive on a phone and in a headset, open to every module. Each is torn
 down with the module; feature-detect each one (`api.vrSeat?.(…)`) to stay compatible with older apps.
 
 ```js
-// hear a press, its drag and its release — desktop and touch (VR keeps its trigger hooks)
+// hear a press, its drag and its release, on desktop and touch (VR keeps its trigger hooks)
 const off = api.registerPointerHandler(
 	{
 		down(hit, ctx) { return true; },   // true OWNS the gesture
@@ -699,7 +699,7 @@ api.vrUnseat();
 
 ## For module authors (1.24)
 
-Since 1.24 the app draws a game's playing HUD in a headset itself — a curved band in front of the player, or the wrist
+Since 1.24 the app draws a game's playing HUD in a headset itself: a curved band in front of the player, or the wrist
 card, whichever the player chose ([The game HUD in a headset](vr.md#the-game-hud-in-a-headset)). A module that feeds the
 core HUD no longer needs a VR readout of its own.
 
@@ -755,12 +755,12 @@ export default behaviour({
 ```
 
 - `inputs: ['teeOff']` are **event** sockets. A trigger wired into one runs the handler of the same
-  name in `on`, on the authority, once per press — even if the press lands while the authority is
+  name in `on`, on the authority, once per press, even if the press lands while the authority is
   moving to another player.
 - `outputs` are sockets out. A name that is a **state** field is a value socket, typed by its initial
   value. Any other name is an **event** socket, fired by `this.emit('holeSunk')`; it leaves after the
   state update, so every player's banner reads the new state.
-- `on: { load() {…} }` runs once on **every** peer when the behaviour starts, read-only — for
+- `on: { load() {…} }` runs once on **every** peer when the behaviour starts, read-only, for
   per-device setup such as `kit.levels.define(…)` for the pause menu's level picker.
 
 **Engines: `api.kit.provide(spec, impl)`.** A module lends rules what they cannot be (a physics body, a
@@ -795,7 +795,7 @@ and a [Script](nodes/script.md#typed-sockets) may declare an output of type `any
 
 ### Unloading: everything you registered goes with you
 
-A module can now be unloaded and loaded again while the app runs — switched off in the Modules
+A module can now be unloaded and loaded again while the app runs, whether switched off in the Modules
 manager (**core modules too**, no reload any more), removed, updated, dev-reloaded, or left
 behind by a scene switch. Everything you registered through `api` is recorded per module and
 undone at unload, newest first: node groups, effects, handlers, frame tasks, menus, toolboxes,
@@ -804,14 +804,14 @@ restart hooks, LOD handles, listeners, backends, post effects, audio device kind
 HUD rows… Every `off()` the api hands you still works, and a call that *replaces* (`api.game.levels`
 on every unlock, `addSetting` with the same id) replaces its entry rather than stacking.
 
-**What stays** is what you put into the *shared* scene — `api.create` objects, objects in
-`objectsGroup`, flow nodes you added, audio devices and cables, node data — because that is user
+**What stays** is what you put into the *shared* scene: `api.create` objects, objects in
+`objectsGroup`, flow nodes you added, audio devices and cables, node data, because that is user
 content now. So do shared game variables and what you saved with `api.storage`.
 
 For what only your module knows about, four tools:
 
 ```js
-// your own teardown — a DOM overlay, a worker, a raw WebAudio graph; returns cancel()
+// your own teardown: a DOM overlay, a worker, a raw WebAudio graph; returns cancel()
 api.onUnload(() => overlay.remove());
 
 // timers that die with the module
@@ -820,7 +820,7 @@ api.timers.clearInterval(h);
 api.timers.setTimeout(fn, ms); api.timers.requestAnimationFrame(loop);
 api.timers.pending();   // {timeouts, intervals, frames}
 
-// a listener removed at unload — window, document, the canvas, anything; returns off()
+// a listener removed at unload: window, document, the canvas, anything; returns off()
 const off = api.listen(window, 'keydown', onKey, true);
 
 // a scene-root object that is YOURS: removed at unload, its GPU resources freed
@@ -830,7 +830,7 @@ api.scene().add(api.own(group));   // never for content inside objectsGroup
 **Installed (zip / URL) modules get this for free** for the common cases: their bare
 `setTimeout` / `setInterval` / `requestAnimationFrame` (and the clears) and the listeners they add
 to `window` or `document` are tracked and stopped at unload. Two edges: `window.setTimeout(...)`
-or a listener on any other target is not tracked — use `api.timers` / `api.listen`; and a module
+or a listener on any other target is not tracked, so use `api.timers` / `api.listen`; and a module
 that declares one of those timer names itself at top level loads without the tracking.
 
 !!! tip "Keep state inside `register()`"
@@ -841,7 +841,7 @@ that declares one of those timer names itself at top level loads without the tra
 
 ### Models: `api.loadModel`
 
-Load a `.glb` / `.gltf` through the app's own loader instead of bundling one — the scene's
+Load a `.glb` / `.gltf` through the app's own loader instead of bundling one, using the scene's
 `THREE`, with Draco, Meshopt and KTX2 decoding (the KTX2 transcoder is fetched only for a file
 that needs it), parsed **once per URL** and shared by every module that asks:
 
@@ -854,7 +854,7 @@ const mixer = new api.THREE.AnimationMixer(next);
 mixer.clipAction(enemy.animations.find((c) => c.name === 'walk')).play();
 enemy.info;            // {meshes, triangles, materials, textures, skinned}
 enemy.release(next);   // forget one copy now
-enemy.dispose();       // forget them all — unloading your module does this for you
+enemy.dispose();       // forget them all; unloading your module does this for you
 ```
 
 Options, all optional:
@@ -863,18 +863,18 @@ Options, all optional:
 |---|---|
 | `lod` | absent / `'auto'` = [automatic levels](lod.md) (a pack item that ships `lods` uses those files); `false` = none; `{ratios, distances, minTriangles}` = tuned automatic levels; `[{file, ratio}]` = pre-built level files beside the model |
 | `castShadow` / `receiveShadow` | for every mesh (absent = as the file says) |
-| `collider` | `'box'` `'sphere'` `'capsule'` `'cylinder'` `'cone'` `'hull'` — the physics shape a copy takes once it is scene content with physics |
+| `collider` | `'box'` `'sphere'` `'capsule'` `'cylinder'` `'cone'` `'hull'`. This is the physics shape a copy takes once it is scene content with physics |
 | `ownMaterials` | every copy gets its own materials |
 
 Everything a module loaded is released when it is switched off or unloaded (a copy you put in
-`objectsGroup` stays — it is the scene's). A copy you drop without `release()` is noticed and
-collected. A load still in flight at unload rejects, and so does a missing or unreadable file —
-keep a fallback look. Feature-detect it (`typeof api.loadModel === 'function'`): 1.19 and older do
+`objectsGroup` stays because it is the scene's). A copy you drop without `release()` is noticed and
+collected. A load still in flight at unload rejects, and so does a missing or unreadable file,
+so keep a fallback look. Feature-detect it (`typeof api.loadModel === 'function'`): 1.19 and older do
 not have it.
 
 ### The game kit: `api.kit`
 
-The [game kit](game-kit.md) — rules, round, levels, score, pickups, spawner, health, mover — is
+The [game kit](game-kit.md) (rules, round, levels, score, pickups, spawner, health, mover) is
 the same for code as for the **Kit:** nodes. Call an action on any peer: the **authority** peer
 applies it exactly once. Reads are replicated values; `on<Event>(fn)` fires on every peer and
 returns `off`; registrations are torn down with your module.
@@ -903,12 +903,12 @@ levels.select('1'); round.start();
 | `health` | `damage(id, n)` `damageArea(at, r, n, kind)` `heal(id, n)` `revive(id)` | `hp(id)` `max(id)` `fraction(id)` `alive(id)` | `damaged` `healed` `died` `revived` |
 | `mover` | `chase(kind, target)` `seek(id, target, {speed, reach})` `arrive(…)` `patrol(id, path, loop)` `stop(id)` `halt(kind)` `knock(id, [vx, vy, vz])` `setSpeed(id, s)` | `state(id)` | `stuck` |
 
-- `levels` feeds the pause menu's level picker — do not also call `api.game.levels`. Progress is
+- `levels` feeds the pause menu's level picker. Do not also call `api.game.levels`. Progress is
   per device; `store: {get, set}` keeps your own save key.
-- `score` credits the asking peer unless a player is named — a shared pulse is asked by every
+- `score` credits the asking peer unless a player is named. A shared pulse is asked by every
   peer, so name the player when it matters who.
 - A `chase` target is an object uuid, `'player'`, `'nearestPlayer'`, `'player:<id>'` or an entity
-  id. Health events carry `{entity, amount?, by?, authority}` — change game state only where
+  id. Health events carry `{entity, amount?, by?, authority}`. Change game state only where
   `authority` is true.
 - Entities you spawn leave with your module.
 
@@ -916,14 +916,14 @@ levels.select('1'); round.start();
 
 Game logic can also live in the scene as a [behaviour](behaviours.md): one small file in a
 Behaviour node, run on the authority with replicated state, calling the same `kit`. Since 1.23 a
-behaviour can have sockets and call a module's engine — see
-[For module and game authors](#for-module-and-game-authors-123). Each
+behaviour can have sockets and call a module's engine (see
+[For module and game authors](#for-module-and-game-authors-123)). Each
 behaviour is tracked like a module of its own, so deleting its node takes its listeners and
 entities with it.
 
 ## New in 1.37
 
-- **`api.quality.keepShadowsInVR({radius})`** → `off()` — your game budgets its shadow, so a headset keeps it: while the
+- **`api.quality.keepShadowsInVR({radius})`** → `off()`. Your game budgets its shadow, so a headset keeps it: while the
   claim is held, the headset enters at full quality instead of the shadows-off floor, ONE directional light casts (the
   environment preset's rig sun stands down for your scene's own sun), and the shadow camera is fitted to a square of
   `radius` metres (8–150, default 40) around the viewer. Adaptive quality still drops shadows if frames cannot hold.
@@ -932,15 +932,15 @@ entities with it.
 
 ## New in 1.18
 
-- **`api.quality`** — the quality governor's view of this machine: `level`, `max`, `labels` (the steps in force), `vr`,
+- **`api.quality`**: the quality governor's view of this machine: `level`, `max`, `labels` (the steps in force), `vr`,
   and `onChange(fn)` → `off`, called as `fn(level, {max, labels, reason, vr})` on every change. LOCAL: drop your own
   extras on a struggling device, never change shared state from it.
-- **`api.vrPanel(group)`** — make a group (your VR menu, level bar, buttons) a VR panel: drawn over the scene so a floor
+- **`api.vrPanel(group)`**: make a group (your VR menu, level bar, buttons) a VR panel: drawn over the scene so a floor
   or a wall never hides it, and a place the controller beam ends with its dot. Returns the undo (also run when your
   module is disabled). Feature-detect: `api.vrPanel?.(group)`.
-- **`api.locomotion`** — `{boundedTeleport: true, worldGrab: true}` on a core that understands the two scene-data fields
+- **`api.locomotion`**: `{boundedTeleport: true, worldGrab: true}` on a core that understands the two scene-data fields
   below; an older core has no object.
-- **`api.lod(object, opts)`** — automatic levels of detail for meshes you build yourself: `opts` =
+- **`api.lod(object, opts)`**: automatic levels of detail for meshes you build yourself: `opts` =
   `{ratios, distances, minTriangles}` (ratios default `[0.5, 0.25, 0.1]` of the triangles; distances in world radii of
   the mesh, default `[8, 20, 50]`). Returns `{meshes, ready, remove}`; local, never replicated, released with the module.
   Skinned and morphing meshes are skipped; `mesh.userData.lod = false` keeps one out.
@@ -950,20 +950,20 @@ and `simOnPlay`:
 
 | Field | Meaning |
 |---|---|
-| `reach` | grab reach in metres from the player's body (absent = no limit) — the *Limit grab reach* row |
+| `reach` | grab reach in metres from the player's body (absent = no limit). This is the *Limit grab reach* row |
 | `locomotion.worldGrab` | `true` gives VR grips Edit's world gestures (move, turn, scale the scene) in Interact and Play |
 | `locomotion.teleport` + `play.bounds {min, max}` | teleport in Interact/Play lands only on walkable ground inside `play.bounds` (else the content's box), never through a wall |
 
 ## New in 1.19
 
-- **`api.inScene()`** — false once a scene switch LEFT your module behind (the person chose *Keep*
+- **`api.inScene()`**: false once a scene switch LEFT your module behind (the person chose *Keep*
   when opening a scene that does not use you). Core already keeps your levels, help, settings rows,
   Restart, music and spawn out of the new game; stand your own drawing and listening down while it
   reads false (a gun in the hand, a HUD of your own).
-- **`api.behavior`** — `list()` (the functional pack items in the scene: doors, lids, levers, with
+- **`api.behavior`**: `list()` (the functional pack items in the scene: doors, lids, levers, with
   their type and whether they are open), `state(uuid)` and `trigger(uuid, open?)` (open, close or
-  toggle one — replicated like a click).
-- **`api.claimInput('sticks')`** — claim BOTH VR thumbsticks (move, turn, teleport stand down) to
+  toggle one, replicated like a click).
+- **`api.claimInput('sticks')`**: claim BOTH VR thumbsticks (move, turn, teleport stand down) to
   read `input().axes` yourself; returns true on a core that knows the scope, so feature-detect it.
 - **`api.lod(object)`** handles gain `force(n)` (pin a level; `null` back to automatic) and
   `levels()`.
@@ -974,13 +974,13 @@ and `simOnPlay`:
 
 - Core modules load at boot unless disabled in the manager; user modules load
   after them. Enabling registers live. **Modules disable, update and dev-reload
-  live** — everything `register(api)` added is genuinely torn down and
+  live**. Everything `register(api)` added is genuinely torn down and
   re-registered (see the manager page's *Dev mode*). Since 1.20 that includes
   core modules, which no longer need a reload to disable; see
   [Unloading](#unloading-everything-you-registered-goes-with-you).
 - Peers exchange `{id, version}` lists on connect and toast on mismatch. The
-  session still works, but that module's behavior may differ between peers —
-  treat "same modules everywhere" as part of the session contract.
+  session still works, but that module's behavior may differ between peers.
+  Treat "same modules everywhere" as part of the session contract.
 - `register` runs during page boot (also under SSR prerendering for core
   modules): guard `window`/`document` access, do scene work lazily.
 
@@ -997,5 +997,5 @@ Open two browser windows to the same dev server, connect them, and check:
 - [ ] `id` and node `type`s unique; version bumped on behavior changes.
 
 The repo's e2e suites (`tests/e2e/`, `npm run e2e`) show how to drive all of
-this headlessly — `dungeon.test.cjs` and `piano-pong.test.cjs` are module
+this headlessly: `dungeon.test.cjs` and `piano-pong.test.cjs` are module
 examples.

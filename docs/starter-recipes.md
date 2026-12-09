@@ -16,7 +16,7 @@ search) ▸ **Recipes**:
 | [Guard](recipe-guard.md) | walks a loop path around where it stands; says "Spotted!" when a player steps into its sight |
 
 The entries are greyed out on the **Main** graph: a recipe goes into an object's **own** flow, so select the object
-first. A toast confirms what was added — *Added the door recipe — press Play to try it*.
+first. A toast confirms what was added: *Added the door recipe — press Play to try it*.
 
 ![The node search opened by a right-click in the Bell's flow, with "recipes" typed: Recipes ▸ Bell, Door (click to open), Door (opens when you walk up) and Guard. 1: a Recipes row.](img/starter-recipes/recipes-menu.webp){ .shot width="367" height="238" loading=lazy }
 /// caption
@@ -34,7 +34,7 @@ what its recipe made.
 ## What a recipe does
 
 - The nodes go into the selected object's own flow (a flow is made if it has none), below whatever it already holds.
-- Anything else the recipe needs — the walk-up door's sensor zone, the guard's Path — is added to the scene beside the
+- Anything else the recipe needs (the walk-up door's sensor zone, the guard's Path) is added to the scene beside the
   object.
 - **Everything it makes is one undo step**: <kbd>Ctrl</kbd>+<kbd>Z</kbd> takes the nodes and the extra objects away
   together.
