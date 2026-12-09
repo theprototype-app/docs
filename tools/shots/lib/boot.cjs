@@ -1,6 +1,6 @@
 // Boot the deployed app the way every docs capture needs it: service workers blocked (a PROD build
 // registers /sw.js, which would hide route mocks and serve stale chunks), reduced motion, the
-// first-run prompts answered, toasts hidden, and `window.__stores` published (debugStores).
+// first-run prompts answered, toasts hidden, and `window.__stores` readable (debugStores; since 1.98 through `window.__tp.test.v1`).
 const { chromium } = require('playwright');
 
 const APP_URL = process.env.APP_URL || 'https://theprototype.pages.dev/';
@@ -45,6 +45,17 @@ async function openApp(browser, { device = 'desktop', dpr = 2, theme = 'dark', s
 		set('errorReports:send', 'false');
 		for (const [k, v] of Object.entries(s)) set(k, v);
 	}, { theme, ...storage });
+	// 1.98 removed the app's `window.__stores` alias; the same table is `window.__tp.test.v1` (published beside the
+	// alias since 1.67). The specs and tools here still say `__stores`, so it is read through to the facade. An older
+	// app that sets the alias itself keeps its own value.
+	await ctx.addInitScript(() => {
+		let own;
+		Object.defineProperty(window, '__stores', {
+			configurable: true,
+			get: () => own ?? window.__tp?.test?.v1,
+			set: (v) => (own = v)
+		});
+	});
 	// rig `xr:` (lib/rig.cjs) and the like: scripts that must run before the app's first module
 	for (const content of [].concat(init)) await ctx.addInitScript({ content });
 	const page = await ctx.newPage();
