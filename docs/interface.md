@@ -72,7 +72,7 @@ With a sidebar pinned at full height, the profile menu opens under its button, b
 
 *Regrouped in 1.64.* Your picture at the top right opens the profile menu, in three groups:
 
-- **Profile**: **Customize character**, and **Edit profile…** (your picture and name; the Peer ID with a **Copy**
+- **Profile**: **Customize character**, and **Edit profile…** (your picture and name; the picture is a button, **Choose a picture**, that Tab reaches and Enter or Space opens; the Peer ID with a **Copy**
   button beside it).
 - **Your stuff**: **Cloud saves**, **Your games & stats**, and on theprototype.app the community panels (and
   **Staff** for staff accounts).

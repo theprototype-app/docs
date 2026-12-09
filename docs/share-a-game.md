@@ -80,9 +80,9 @@ editor:
 1. In the editor, open the invite sheet (the **Invite** button (person-plus) on the Connect pill, or **Users ▸ New…**) and pick
    the **Person** tab.
 2. Choose the **Role**, how long the invite lasts and how many people may use it, then **Create invite link**.
-3. Copy the **Play link — opens straight into the game, no editor** and send it.
+3. Copy the **Play link: opens straight into the game, no editor** and send it.
 
-![The Invite to this session sheet on its Person tab: Up to 5 people · expires in 30 min · View, then three fields with Copy buttons: Link, Play link — opens straight into the game, no editor, and For a chat.](img/share-a-game/invite-play-link.webp){ .shot width="440" height="515" loading=lazy }
+![The Invite to this session sheet on its Person tab: Up to 5 people · expires in 30 min · View, then three fields with Copy buttons: Link, Play link: opens straight into the game, no editor, and For a chat.](img/share-a-game/invite-play-link.webp){ .shot width="440" height="515" loading=lazy }
 
 Everyone who opens it joins your session in the play view and gets the scene from you, so it does not need to be
 published. The ordinary **Link** above it still opens the full editor, for people who should build with you. A play

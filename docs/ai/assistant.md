@@ -37,7 +37,8 @@ front one blue". Use **Stop** to cancel a run in progress.
 
 The clock button opens **History**: your own provider's chats kept on this device and AI agent chats saved in the
 scene, next to the session chats. Your own provider's chats stay on this device (they are never sent to the session)
-and come back after a reload. See [Chat and the AI assistant](../menus-and-panels.md#chat-and-the-ai-assistant).
+and come back after a reload. Each chat in History has a [menu](chat.md#history-a-menu-on-every-chat) (rename, continue,
+save to the Explorer, download, delete). See [Chat and the AI assistant](../menus-and-panels.md#chat-and-the-ai-assistant).
 
 While it works, and when something goes wrong, see [the assistant chat](chat.md).
 
