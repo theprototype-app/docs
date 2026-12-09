@@ -1,10 +1,10 @@
 # Controls
 
-How to move the camera, select and transform objects, and find every keyboard shortcut — on desktop and in VR.
+How to move the camera, select and transform objects, and find every keyboard shortcut, on desktop and in VR.
 
 ## Viewport navigation
 
-![The editor with three objects on the floor grid. 1: the selected crate with the Move gizmo on it. 2: the transform tools on the bottom bar — Move, Rotate, Scale and Pivot. 3: the floor grid.](img/controls/viewport-overview.webp){ .shot .fade-l .fade-r .fade-t width="680" height="683" loading=lazy }
+![The editor with three objects on the floor grid. 1: the selected crate with the Move gizmo on it. 2: the transform tools on the bottom bar: Move, Rotate, Scale and Pivot. 3: the floor grid.](img/controls/viewport-overview.webp){ .shot .fade-l .fade-r .fade-t width="680" height="683" loading=lazy }
 /// caption
 The 3D view with one object selected.
 ///
@@ -17,11 +17,11 @@ The 3D view with one object selected.
 
 [Try it](https://theprototype.app/){ .tryit data-tryit="controls-viewport" }
 
-- **Orbit** — drag with the left mouse button (right-drag also orbits; a quick right-click *tap* opens the context menu instead, when you let go, so a right-drag never opens it).
-- **Zoom** — mouse wheel. A two-finger swipe on a trackpad pans instead; see [The mouse wheel](#the-mouse-wheel) if yours does the wrong thing.
-- **Fly** — hold <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> to pan on the camera's horizontal plane, <kbd>Q</kbd>/<kbd>E</kbd> to fly down/up, hold <kbd>Shift</kbd> for 3× speed. These keys fly only while the 3D view has the keyboard — if a panel has it, click the 3D view first (see [Keys follow the panel you are in](#keys-follow-the-panel-you-are-in)). *Since 1.79* two settings shape it, in **Settings ▸ Shortcuts ▸ Keymap** and in the viewport menu ▸ **View**: **Fly with WASD** — **Always** (the default) or **Only while holding the right mouse button** — and **Fly direction** — **Level** (the default: W / S stay on the horizontal plane) or **Where I look** (W / S follow the view; Q / E still go straight down and up). The fly direction toggle can be given a key in **Settings ▸ Shortcuts**.
-- **Focus** — <kbd>F</kbd> frames the selected object.
-- **Camera bookmarks** — save the current view from the right-click menu (**Camera bookmarks ▸ Save current view**), recall with <kbd>Shift</kbd>+<kbd>1</kbd>…<kbd>5</kbd>.
+- **Orbit**: drag with the left mouse button (right-drag also orbits; a quick right-click *tap* opens the context menu instead, when you let go, so a right-drag never opens it).
+- **Zoom**: mouse wheel. A two-finger swipe on a trackpad pans instead; see [The mouse wheel](#the-mouse-wheel) if yours does the wrong thing.
+- **Fly**: hold <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> to pan on the camera's horizontal plane, <kbd>Q</kbd>/<kbd>E</kbd> to fly down/up, hold <kbd>Shift</kbd> for 3× speed. These keys fly only while the 3D view has the keyboard. If a panel has it, click the 3D view first (see [Keys follow the panel you are in](#keys-follow-the-panel-you-are-in)). *Since 1.79* two settings shape it, in **Settings ▸ Shortcuts ▸ Keymap** and in the viewport menu ▸ **View**: **Fly with WASD**: **Always** (the default) or **Only while holding the right mouse button**, and **Fly direction**: **Level** (the default: W / S stay on the horizontal plane) or **Where I look** (W / S follow the view; Q / E still go straight down and up). The fly direction toggle can be given a key in **Settings ▸ Shortcuts**.
+- **Focus**: <kbd>F</kbd> frames the selected object.
+- **Camera bookmarks**: save the current view from the right-click menu (**Camera bookmarks ▸ Save current view**), recall with <kbd>Shift</kbd>+<kbd>1</kbd>…<kbd>5</kbd>.
 
 <figure class="shot-figure">
 <video class="shot vignette" autoplay loop muted playsinline preload="metadata" width="960" height="590" poster="../img/controls/orbit-zoom-focus.poster.webp" aria-label="A short loop: dragging on the 3D view orbits the camera around the scene, the mouse wheel zooms in, and pressing F with the ball selected frames it.">
@@ -33,39 +33,39 @@ The 3D view with one object selected.
 
 ### The mouse wheel
 
-A scroll over the viewport is classified by **what the device is**, not by how big one tick was: a mouse wheel zooms, a two-finger swipe pans, and a pinch zooms. High-resolution wheels — a Steam Deck trackpad in wheel mode, a hi-res mouse on Linux — send tiny ticks that used to be mistaken for a swipe; they zoom now.
+A scroll over the viewport is classified by **what the device is**, not by how big one tick was: a mouse wheel zooms, a two-finger swipe pans, and a pinch zooms. High-resolution wheels (a Steam Deck trackpad in wheel mode, a hi-res mouse on Linux) send tiny ticks that used to be mistaken for a swipe; they zoom now.
 
 If the guess is still wrong on your hardware, pick it yourself: right-click the viewport ▸ **View ▸ Mouse wheel** and choose **Zoom (mouse wheel)**, **Pan (trackpad swipe)** or **Auto-detect**. The same switch is **Settings ▸ Controls ▸ Trackpad gestures**, next to the two-finger pan, pinch zoom and reverse-pan toggles. The first time a scroll pans, a one-time toast points you at that menu.
 
-**Settings ▸ Controls ▸ Wheel diagnostics** shows the last eight wheel events over the viewport — the delta on each axis, the browser's wheel value, and how each one was classified and why. It is there for the odd machine: if a wheel refuses to zoom, copy those rows into a bug report.
+**Settings ▸ Controls ▸ Wheel diagnostics** shows the last eight wheel events over the viewport: the delta on each axis, the browser's wheel value, and how each one was classified and why. It is there for the odd machine: if a wheel refuses to zoom, copy those rows into a bug report.
 
 ## Selection
 
-- **Click** an object to select it — the transform gizmo attaches.
+- **Click** an object to select it. The transform gizmo attaches.
 - **Double-click** it to open its properties (right-click ▸ *Properties* and the object list do the same). Once open, Properties follows every selection, without pulling its tab over another one you picked, and keeps the last object when you deselect.
 - **New objects do not open the properties.** Adding a primitive, placing a pack item or prefab, or pasting selects the new object but leaves the properties panel closed; if the panel is already open, it switches to the new object.
 - **Click empty space** to deselect.
 - **Shift+click** adds or removes objects from a multi-selection (the last-picked object is the primary).
 - **Shift+drag** on empty space draws a box-select marquee.
-- **Alt+click** cycles through everything under the cursor, front to back — see [Inside and behind water](#inside-and-behind-water).
-- **Ctrl+A** selects everything in the scene. Inside a mesh editing session it keeps its other meaning — select every face, edge or vertex — so the two never collide.
-- **Ctrl+D** duplicates the selection — see [Duplicating](#duplicating) for what a copy brings with it.
+- **Alt+click** cycles through everything under the cursor, front to back; see [Inside and behind water](#inside-and-behind-water).
+- **Ctrl+A** selects everything in the scene. Inside a mesh editing session it keeps its other meaning (select every face, edge or vertex), so the two never collide.
+- **Ctrl+D** duplicates the selection; see [Duplicating](#duplicating) for what a copy brings with it.
 - Selecting an object **locks it for other peers**; a locked object shows who holds it, and its right-click menu offers **Request control** to ask for a handover (see [Locks and drafts](locks-and-drafts.md)).
 
 ### Edit and Interact
 
 The editor has two click modes. Switch with the **Interact mode** cell on the bottom bar (it sits
-between the transform tools and Play — the default order is Move, Rotate, Scale, Pivot, Interact, Play,
+between the transform tools and Play. The default order is Move, Rotate, Scale, Pivot, Interact, Play,
 Object list, Node editor, Explorer, Animation), or press **I**:
 
-- **Edit** (the default) — every click selects, so every object, module pieces included, can
+- **Edit** (the default): every click selects, so every object, module pieces included, can
   be picked and moved.
-- **Interact** — clicks and drags work the way they do in play, without starting the game:
+- **Interact**: clicks and drags work the way they do in play, without starting the game:
   piano keys play, buttons press, On Click nodes fire, and a press on a crate
   [carries it](physics.md#carrying-things-in-interact) while a simulation runs. Nothing gets selected.
 
-**Interact keeps your selection for later.** Turning Interact on clears the selection — no outline, no gizmo: you are
-playing, not editing — and turning it off brings back what was selected, minus anything deleted meanwhile. If you
+**Interact keeps your selection for later.** Turning Interact on clears the selection: no outline, no gizmo, you are
+playing, not editing. Turning it off brings back what was selected, minus anything deleted meanwhile. If you
 picked something else while in Interact (from the Objects list, say), that newer choice is kept instead. On a phone the
 [selection toolbar](interface.md#the-selection-toolbar) stays up while Interact is on, so you can turn it off again.
 
@@ -74,7 +74,7 @@ picked something else while in Interact (from the Objects list, say), that newer
 In **Edit inside a running game**, every object can be moved: a body you drop stays where you put
 it (it is parked out of the simulation) until you leave Edit.
 
-**FPS and draw calls** — *Settings ▸ Interface ▸ Viewport* shows a small counter in any mode:
+**FPS and draw calls**: *Settings ▸ Interface ▸ Viewport* shows a small counter in any mode:
 frames per second, frame time, draw calls and triangles. Draw calls turn amber above 120 and red
 above 150, the budget of a Quest headset; in VR the same counter is a strip in front of you.
 
@@ -83,12 +83,12 @@ above 150, the budget of a Quest headset; in VR the same counter is a strip in f
 A see-through wall no longer steals the click from what is behind it: shells that are nearly
 transparent, or marked **Click-through in the viewport** (Properties ▸ Object), are skipped. To
 reach something that is still covered, **click the same spot again** (a moment after the first
-click, so it is not a double-click) — each repeat selects the next object down under the cursor,
+click, so it is not a double-click). Each repeat selects the next object down under the cursor,
 and wraps round.
 
 ### Inside and behind water
 
-Since 1.25 a click selects what is **inside or behind** a water volume — the fish in the Aquarium, the duck in the Fluid
+Since 1.25 a click selects what is **inside or behind** a water volume: the fish in the Aquarium, the duck in the Fluid
 tank toy, the stones on the seabed. With nothing behind it (the open ocean, the very edge of a surface) the click takes
 the water itself.
 
@@ -135,19 +135,19 @@ distance along the ray, and objects nested inside a group are picked as the grou
 
 Things a module builds outside the scene (the Untangle board, a piano, a generated dungeon) are
 listed in the object list's **Module content** section. Click a row to frame it; its menu hides
-it on your screen or opens the module's toolbox. The rows are read-only — the module rebuilds
+it on your screen or opens the module's toolbox. The rows are read-only, and the module rebuilds
 that content itself.
 
 ### The object list from the keyboard
 
-*Since 1.79* the object list takes the keyboard as soon as you bring it forward — opened, its toolbar button, <kbd>O</kbd>, or a press on its header — so the arrow keys work straight away (it never takes the keys from a text field you are typing in). The [Explorer](explorer.md) does the same. Clicking anywhere in the list gives it focus too, and the tree walks from the keyboard:
+*Since 1.79* the object list takes the keyboard as soon as you bring it forward (opened, its toolbar button, <kbd>O</kbd>, or a press on its header), so the arrow keys work straight away (it never takes the keys from a text field you are typing in). The [Explorer](explorer.md) does the same. Clicking anywhere in the list gives it focus too, and the tree walks from the keyboard:
 
 | Keys | Does |
 |---|---|
 | <kbd>↑</kbd> / <kbd>↓</kbd> | Move through the visible rows, selecting as you go |
 | <kbd>Shift</kbd>+<kbd>↑</kbd> / <kbd>↓</kbd> | Extend the selection |
-| <kbd>→</kbd> | Expand a group — or step into its first child if it is already open |
-| <kbd>←</kbd> | Collapse a group — or jump to the parent if it is already closed |
+| <kbd>→</kbd> | Expand a group, or step into its first child if it is already open |
+| <kbd>←</kbd> | Collapse a group, or jump to the parent if it is already closed |
 | <kbd>Home</kbd> / <kbd>End</kbd> | First / last row |
 | <kbd>Enter</kbd> | Open the object's Properties |
 | <kbd>F2</kbd> | Rename inline (<kbd>Enter</kbd> commits, <kbd>Esc</kbd> cancels) |
@@ -180,11 +180,11 @@ game export leave them out and say how many ("1 local object was not included").
 
 Opening properties is the default, but it is a setting: **Settings ▸ Scene ▸ Selection ▸ Double-click action** offers *Open properties*, *Edit mesh*, *Focus and isolate* and *Select same type*.
 
-**Isolate** hides everything else rather than fading it — fading would mean writing to materials that other people are sharing.
+**Isolate** hides everything else rather than fading it, because fading would mean writing to materials that other people are sharing.
 
 ### Very small objects
 
-An object scaled — or animated — down to almost nothing has no surface left to click. It gets a small dot drawn at its origin so there is something to aim at, and a click near that dot selects it.
+An object scaled (or animated) down to almost nothing has no surface left to click. It gets a small dot drawn at its origin so there is something to aim at, and a click near that dot selects it.
 
 !!! note
     At *exactly* zero scale the viewport click does not reach it yet; select it from the object list instead. That one is a known gap.
@@ -193,7 +193,7 @@ An object scaled — or animated — down to almost nothing has no surface left 
 
 On a phone or tablet there is no <kbd>Shift</kbd> to hold and no right-click, so the same
 two gestures are available as a **mode**. *Settings ▸ Interface ▸ Touch tools* puts round
-**Undo**, **Redo** and **Multi-select** buttons beside the logo — on by default on phones
+**Undo**, **Redo** and **Multi-select** buttons beside the logo. They are on by default on phones
 and narrow windows, off by default with a mouse. With a mouse, [Edit positions](#edit-positions) arranges that row too,
 and its menu's **Show cluster** turns it on.
 
@@ -217,44 +217,44 @@ else already has a touch path: long-press the viewport for the right-click menu,
 
 ### Duplicating
 
-**Ctrl+D** (or right-click ▸ *Duplicate*) makes a working copy of what is selected — right after you create something,
+**Ctrl+D** (or right-click ▸ *Duplicate*) makes a working copy of what is selected. Right after you create something,
 that is the new object. With nothing selected, Ctrl+D says so and creates nothing. A copy is a copy of
 everything that belongs to the object, not just its shape:
 
 | Comes along | |
 |---|---|
 | geometry, transform, children | always |
-| material and its texture slots | its own detached copy — unless you ask them to be [shared](#sharing-one-material) |
+| material and its texture slots | its own detached copy, unless you ask them to be [shared](#sharing-one-material) |
 | physics, origin, camera settings | always |
-| **animation clips** | yes — the copy plays its own |
+| **animation clips** | yes, the copy plays its own |
 | **object flow graph** | yes, with fresh node ids |
-| **shader graph** | yes — otherwise the copy would render frozen |
+| **shader graph** | yes, otherwise the copy would render frozen |
 
 An embedded **Object Flow** node inside a copied graph keeps pointing at the object it
 referenced. Re-aiming it at the copy is a decision only you can make, so it is left alone.
 
 Each of the last three can be switched off in *Settings ▸ Scene ▸ Duplicate* if you would
 rather a copy came out bare. An object that inherits the **scene default** shader keeps
-inheriting it — it does not get a private snapshot.
+inheriting it. It does not get a private snapshot.
 
 ### Sharing one material
 
-*Settings ▸ Scene ▸ Duplicate ▸ **Share materials*** changes what a copy gets. Off — the
-default — a duplicate gets its own copy of the material, so editing one leaves the other
+*Settings ▸ Scene ▸ Duplicate ▸ **Share materials*** changes what a copy gets. Off (the
+default), a duplicate gets its own copy of the material, so editing one leaves the other
 alone. On, the copy and the original are **one material**: an edit to either changes both,
 for everyone in the session. Geometry is always copied either way.
 
 It is your setting, not the scene's: two people in one session can reasonably disagree
-about how *they* duplicate. What it produces — the link itself — is scene data, and
+about how *they* duplicate. What it produces (the link itself) is scene data, and
 replicates like anything else.
 
 An object whose material is shared says so in its **Material** section: *This material is
-shared with N other objects — editing it here changes them too, for everyone.* **Unlink**
+shared with N other objects. Editing it here changes them too, for everyone.* **Unlink**
 beside it gives that one object its own copy back and leaves the rest sharing.
 
 The link survives everything a copy normally survives: saving and reloading the scene,
 undo, a peer duplicating the object again, and a late joiner arriving afterwards. The one
-thing that cannot share is an object with **more than one material slot** — it is left
+thing that cannot share is an object with **more than one material slot**, so it is left
 copying, rather than half-linked.
 
 ### Editing a multi-selection
@@ -269,7 +269,7 @@ Properties with three objects selected: every value below applies to all of them
 
 - **Shared values show; differing values show a dash.** A slider, number or list whose objects disagree reads **—**, a
   checkbox shows the in-between state, and a material or emission colour says *(mixed)* under the picker.
-- **Setting a dashed row sets every object** to the new value — type into a dashed Roughness, tick an in-between
+- **Setting a dashed row sets every object** to the new value. Type into a dashed Roughness, tick an in-between
   **Cast shadow**, pick any entry in a dashed list.
 - **One edit is one undo step** for the whole selection, and <kbd>Ctrl</kbd>+<kbd>Z</kbd> puts each object back to
   *its own* previous value. Since 1.26 **Visible**, **Cast / Receive shadow**, **Render order**, **Frustum culled** and
