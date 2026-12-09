@@ -15,7 +15,7 @@ In a Quest's browser the page can also offer the browser's own **Enter VR** butt
 setting; see [Tours](tours.md#settings)). The first time you enter VR on a device, the [welcome tour](#welcome-tour)
 shows you your controllers.
 
-**Signing in on the headset**: skip typing a password in the headset: account menu ▸ **Sign in to cloud** ▸ **Sign in
+**Signing in on the headset**: skip typing a password in the headset. Use account menu ▸ **Sign in to cloud** ▸ **Sign in
 from another device** shows a code you approve from your phone or PC. See
 [Sign in from another device](sign-in-from-another-device.md#quest-sign-in-on-the-headset).
 
