@@ -1,6 +1,6 @@
 # Press Button
 
-Pushes the connected object in along one of its own axes and springs it back each time a pulse arrives — a button, a key, a pressure plate. Every player sees the same press at the same moment.
+Pushes the connected object in along one of its own axes and springs it back each time a pulse arrives: a button, a key, a pressure plate. Every player sees the same press at the same moment.
 
 *Since 1.64.*
 
@@ -26,7 +26,7 @@ Pushes the connected object in along one of its own axes and springs it back eac
 
 A doorbell that feels pressable in VR:
 
-1. Give the button **Highlight** (unwired) — it lights up under your laser, the Play crosshair, the mouse in Interact or
+1. Give the button **Highlight** (unwired). It lights up under your laser, the Play crosshair, the mouse in Interact or
    a phone tap.
 2. Give it an **On Click** wired into **Press Button** (axis -z on a wall) and into a [Sound](sound.md) node's trigger.
 3. Point and pull the trigger: it lights, sinks in, springs back and rings for everyone.

@@ -44,7 +44,7 @@ the left controller's stick). Your own movement pauses until you let go.
 
 **Jumping** (*since 1.54.3*). <kbd>Space</kbd> or a gamepad's **A** hops the object up to **Jump height** and the scene's
 gravity brings it back down to the height it jumped from. One hop at a time: a press in the air does nothing, and holding
-the key or button is still one jump. Set **Jump height** to 0 to switch jumping off — for a turret, say.
+the key or button is still one jump. Set **Jump height** to 0 to switch jumping off. For a turret, say.
 
 You let go when the **release** input pulses, or when you press <kbd>Esc</kbd>. With **mouseLook** on, leaving the
 pointer lock also lets go. Entering VR lets go too. If **trigger** and **release** pulse in the same moment, the

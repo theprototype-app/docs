@@ -14,7 +14,7 @@ Holds the picture still for a split second when something hits hard, so the hit 
 
 | Parameter | Default | Options |
 |---|---|---|
-| ms | 80 | 20 to 500 — how long the picture holds, in milliseconds |
+| ms | 80 | 20 to 500: how long the picture holds, in milliseconds |
 | who | me | `me` = only the player whose press or hit made the pulse; `everyone` = every player |
 | vibrate | on | *since 1.79*: also gives a short [vibration](vibrate.md) on a gamepad or an Android phone (and the VR controllers), for the same players; switch it off for no buzz |
 
@@ -33,4 +33,4 @@ the physics, not made by a player's press.
 
 ## See also
 
-- [Camera Shake](camerashake.md) · [Screen Flash](screenflash.md) — the other two game feel nodes
+- [Camera Shake](camerashake.md) · [Screen Flash](screenflash.md): the other two game feel nodes

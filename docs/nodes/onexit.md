@@ -1,6 +1,6 @@
 # On Exit
 
-Fires a pulse when something **leaves** a trigger volume — the other half of [On Enter](onenter.md), the player included.
+Fires a pulse when something **leaves** a trigger volume: the other half of [On Enter](onenter.md), the player included.
 
 **Output:** event (wire into a [Particles](particle.md) trigger, a [Counter](counter.md), or an [Object Selector](objectselector.md))
 
@@ -25,7 +25,7 @@ Wire it into an [Object Selector](objectselector.md), or leave it unwired inside
 ## Only with, and other
 
 Wire an [Object Selector](objectselector.md) into **only with** and the node fires only when the *other* body is that
-object (or a spawned copy of it). The **other** output carries the body it touched — wire it into [Look At](lookat.md),
+object (or a spawned copy of it). The **other** output carries the body it touched. Wire it into [Look At](lookat.md),
 [Distance](distance.md) and the like. The other body travels with the trigger, so every peer reads the same object. A
 contact with the ground plane reports an empty *other*. Since 1.22 the node sits in the palette's **Physics** group. See
 [Contact filters](../colliders.md#contact-filters-only-with-and-other).
@@ -36,9 +36,9 @@ A door that closes behind you:
 
 1. Make a sensor box in the doorway (Inspector ▸ **Physics ▸ Sensor**).
 2. In its flow: **On Enter → Set Color** (green) and **On Exit → Set Color** (red) on the door frame's [Object Selector](objectselector.md).
-3. Press <kbd>P</kbd> and roll a ball through — the frame flips colour as the ball passes and again as it leaves.
+3. Press <kbd>P</kbd> and roll a ball through: the frame flips colour as the ball passes and again as it leaves.
 
 !!! tip "It does not fire?"
-    The card's live line says why — *blocked: not the player*, *won't fire: physics is not running*… — and the Flow
+    The card's live line says why (*blocked: not the player*, *won't fire: physics is not running*…) and the Flow
     debugger says it in full. See [Why did this not fire?](../debugger.md#why-did-this-not-fire).
 

@@ -1,6 +1,6 @@
 # Rotate To
 
-Turns the connected object to an angle and back — a door on its hinge, a lid, a lever, a drawbridge.
+Turns the connected object to an angle and back: a door on its hinge, a lid, a lever, a drawbridge.
 
 *Since 1.64.*
 
@@ -15,7 +15,7 @@ Turns the connected object to an angle and back — a door on its hinge, a lid, 
 | toggle | event | go if it is at rest, come back if it is at the goal (On Click into here = a door) |
 | open | boolean | go while true, come back while false (a Toggle, a Proximity, a Gate) |
 | amount | number | 0 – 1, how far along: wire a Slider or a variable to drive it directly |
-| to | object | an [Object Selector](objectselector.md) — go to (match) that object instead of the numbers |
+| to | object | an [Object Selector](objectselector.md): go to (match) that object instead of the numbers |
 
 ## Parameters
 
@@ -37,4 +37,4 @@ A door you open and shut by clicking it:
 
 1. Give the door an **On Click** and a **Rotate To**: angle 90, axis y, **pivot left**, duration 1.
 2. Wire On Click into **toggle**.
-3. Press Play and click it: the door swings open on its left edge; click again and it shuts — for everyone.
+3. Press Play and click it: the door swings open on its left edge; click again and it shuts. For everyone.

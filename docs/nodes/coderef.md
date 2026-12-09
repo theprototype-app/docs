@@ -1,26 +1,26 @@
 # Code link
 
-Points at the module or kit file whose code runs part of this game — double-click (or **Open code**) to read it. It does
+Points at the module or kit file whose code runs part of this game. Double-click (or **Open code**) to read it. It does
 nothing at runtime; it is how the [Main graph](../main-graph.md) shows where every rule lives.
 
-**Output:** none — it has no sockets, no value and no effect
+**Output:** none. It has no sockets, no value and no effect
 
 ## Where you meet it
 
-On a game's **Main** graph. Some of a game's logic lives in code rather than in nodes — a module's engine, a game-kit
-piece — and a Code link is the signpost to it, so nothing that runs the game is hidden from the graph.
+On a game's **Main** graph. Some of a game's logic lives in code rather than in nodes (a module's engine, a game-kit
+piece), and a Code link is the signpost to it, so nothing that runs the game is hidden from the graph.
 
 - **Older scenes:** when you open a scene saved before the Main graph existed, the app adds one Code link per module the
   scene needs, in a column on the left of Main, titled *‹module› — rules in module code*. Nothing about how the scene
   runs changes. See [The Main graph](../main-graph.md#the-main-graph).
-- **The shipped games** use one to open their engine — see [Game rules on the Main graph](../game-rules.md).
+- **The shipped games** use one to open their engine. See [Game rules on the Main graph](../game-rules.md).
 - **Your own:** add one from the palette's **Logic** group to say where a rule lives.
 
 ## The card
 
 The card shows the **title**, then `module/file` in small type, and an **Open code** button. **Open code**, a
 double-click, or right-click ▸ **Open code** opens the file in the [code workspace](../code-workspace.md),
-**read-only** — a module's code runs the same for everyone, so it cannot be edited where it is (see
+**read-only**: a module's code runs the same for everyone, so it cannot be edited where it is (see
 [Module code](../code-workspace.md#module-code)).
 
 ## Parameters

@@ -1,6 +1,6 @@
 # Particles
 
-Emits a particle effect *from* the connected object — the flow-graph version of the [Particle Effects](../particles.md) feature, so you can drive emission, colour and bursts from other nodes.
+Emits a particle effect *from* the connected object: the flow-graph version of the [Particle Effects](../particles.md) feature, so you can drive emission, colour and bursts from other nodes.
 
 **Output:** effect (wire into an [Object Selector](objectselector.md), or drop it in an object's own graph to target that object)
 
@@ -40,15 +40,15 @@ Full property reference (lifetime, turbulence, opacity, blending, colour gradien
 1. Add a **Particles** node, set **emission = burst**, **preset = Confetti**.
 2. Add an [On Click](onclick.md) node and an [Object Selector](objectselector.md) targeting the emitter's object.
 3. Wire On Click → the Particles node's **trigger** input, and the Particles node → the Object Selector.
-4. Click the object in the viewport — confetti bursts for everyone.
+4. Click the object in the viewport. Confetti bursts for everyone.
 
 **A dial that controls emission**
 
-Wire a [Slider](slider.md) into **count** to let anyone in the session turn the effect up or down — the value is shared live.
+Wire a [Slider](slider.md) into **count** to let anyone in the session turn the effect up or down: the value is shared live.
 
 **Emit from a specific point**
 
-Wire a [Vector3](vector3.md) into **offset** to move the spawn point — e.g. `(0, 1, 0)` puts it at the top of a unit object instead of the center. On Click through the node also works: wire **On Click → Particles → Object Selector** and clicking that object fires the burst.
+Wire a [Vector3](vector3.md) into **offset** to move the spawn point. E.g. `(0, 1, 0)` puts it at the top of a unit object instead of the center. On Click through the node also works: wire **On Click → Particles → Object Selector** and clicking that object fires the burst.
 
 !!! note
-    Particles are deterministic (each peer computes the same motion from the synced clock). A burst fired from a **trigger** rides the same replicated pulse as [On Click](onclick.md) / [Key Press](keypress.md), so every peer sees it. This node is independent of an emitter set on the object from the Inspector — you can even run both.
+    Particles are deterministic (each peer computes the same motion from the synced clock). A burst fired from a **trigger** rides the same replicated pulse as [On Click](onclick.md) / [Key Press](keypress.md), so every peer sees it. This node is independent of an emitter set on the object from the Inspector. You can even run both.

@@ -4,7 +4,7 @@ Makes the connected object a seat: click it (the Play crosshair, a VR trigger) a
 
 *Since 1.64.*
 
-**Output:** none — a declaration (wire it into an [Object Selector](objectselector.md), or leave it in the object's own flow)
+**Output:** none. A declaration (wire it into an [Object Selector](objectselector.md), or leave it in the object's own flow)
 
 ## Parameters
 

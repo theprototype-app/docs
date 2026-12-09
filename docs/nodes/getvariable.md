@@ -1,6 +1,6 @@
 # Get Variable
 
-Reads a named shared variable as a number, or as text — the read side of [Set Variable](setvariable.md),
+Reads a named shared variable as a number, or as text: the read side of [Set Variable](setvariable.md),
 live on every player's screen.
 
 **Output:** number, or text (shown live on the card)
@@ -9,7 +9,7 @@ live on every player's screen.
 
 | Parameter | Default | Options |
 |---|---|---|
-| name | `score` | the variable to read — the same name the Set Variable writes |
+| name | `score` | the variable to read: the same name the Set Variable writes |
 | output | number | `number`, or `text` (*since 1.74*) for a variable that holds words |
 
 A name nothing has written yet reads as 0 (as text: empty).
@@ -21,7 +21,7 @@ With output **text** it reads a variable a Set Variable with op `text` wrote. Wi
 
 Get Variable reads the **shared** variables: the ones a Set Variable with scope `shared` writes,
 and the shared count of the Collectibles module. They travel with the game state, so every
-player — including one who joins later — reads the same number, and the read itself sends
+player (including one who joins later) reads the same number, and the read itself sends
 nothing.
 
 It does not read per-player numbers (Set Variable scope `player`); use

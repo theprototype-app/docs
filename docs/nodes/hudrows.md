@@ -1,6 +1,6 @@
 # HUD Rows
 
-Appends, replaces or clears rows in a HUD List element on a pulse — a log, a chat, a scoreboard feed.
+Appends, replaces or clears rows in a HUD List element on a pulse: a log, a chat, a scoreboard feed.
 
 **Output:** none (it writes into its element)
 
@@ -9,25 +9,25 @@ Appends, replaces or clears rows in a HUD List element on a pulse — a log, a c
 | Handle | Type | Meaning |
 |---|---|---|
 | trigger | event | each pulse applies **op** once |
-| text | number | the row to write — a number, or text from a source that gives text (a player's name). Unwired, the card's **text** is used |
+| text | number | the row to write: a number, or text from a source that gives text (a player's name). Unwired, the card's **text** is used |
 
 ## Parameters
 
 | Parameter | Default | Options |
 |---|---|---|
-| element | (none) | the List element to write into — see below |
+| element | (none) | the List element to write into: see below |
 | op | append | `append` (add the row at the end), `set` (replace every row with this one), `clear` (empty the list) |
-| text | (empty) | the row when nothing is wired into **text** — a fixed line such as `GAME OVER` |
+| text | (empty) | the row when nothing is wired into **text**: a fixed line such as `GAME OVER` |
 
 ## How the rows behave
 
 - **Once per pulse.** The node acts when a new pulse arrives, never every frame, so `append` adds one row per press.
 - **Everyone holds the same rows** with nothing extra sent: every player's machine runs the same pulses in the same order.
-- **Late joiners** do not see rows appended before they arrived — they start from the rows typed on the element. A
+- **Late joiners** do not see rows appended before they arrived. They start from the rows typed on the element. A
   list that must be right for a joiner should be rebuilt with `set`, or be a [Leaderboard](leaderboard.md).
 - **The list shows its first rows.** It holds up to 64, but shows only as many as its row limit (the
   [HUD List](hudlist.md) node's **rows**, else the element's **max rows**). Once the list is full, newer appends are
-  kept but not shown — `clear` or `set` to start over.
+  kept but not shown: `clear` or `set` to start over.
 - **`clear` empties the pushed rows**, so an element with rows typed on it in the HUD editor shows those again.
 
 ## Picking the element

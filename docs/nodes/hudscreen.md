@@ -1,6 +1,6 @@
 # HUD Screen
 
-Shows, hides or toggles a whole HUD screen (a named layer of elements) each time a pulse arrives — open a pause menu,
+Shows, hides or toggles a whole HUD screen (a named layer of elements) each time a pulse arrives. Open a pause menu,
 a map, a results screen.
 
 **Output:** none (it changes which screen the HUD shows)
@@ -9,13 +9,13 @@ a map, a results screen.
 
 | Handle | Type | Meaning |
 |---|---|---|
-| trigger | event | each pulse applies the action once — wire a [Key Press](keypress.md), a [HUD Button](hudbutton.md), an [On Game State](ongamestate.md) |
+| trigger | event | each pulse applies the action once: wire a [Key Press](keypress.md), a [HUD Button](hudbutton.md), an [On Game State](ongamestate.md) |
 
 ## Parameters
 
 | Parameter | Default | Options |
 |---|---|---|
-| screen | (none) | the screen to show or toggle, picked on the card — not needed for `hide` |
+| screen | (none) | the screen to show or toggle, picked on the card: not needed for `hide` |
 | action | show | `show`, `hide`, `toggle` |
 
 ## Picking the screen
@@ -33,13 +33,13 @@ it, and **Enter id manually...** takes a typed id or screen name.
 | `toggle` | shows the screen, or does a `hide` if that screen is already the one showing |
 
 A screen picked by this node wins over the screens' **while** settings until something hides it. The choice is
-forgotten on **Restart** and **Test play**, and, in a game, when you leave play mode — so the next Play does not open
+forgotten on **Restart** and **Test play**, and, in a game, when you leave play mode, so the next Play does not open
 on a stale pause screen.
 
 ## Who sees it
 
 The chosen screen is kept on each player's own machine and is never sent. But the node runs on **every** player's
-machine when its pulse arrives, and the usual triggers — Key Press, HUD Button, On Click — are shared pulses. So one
+machine when its pulse arrives, and the usual triggers (Key Press, HUD Button, On Click) are shared pulses. So one
 player pressing <kbd>P</kbd> opens the pause screen for everyone in the session, and one player's **Resume** closes it
 for everyone.
 

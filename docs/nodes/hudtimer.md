@@ -1,6 +1,6 @@
 # HUD Timer
 
-Runs a countdown in a HUD Timer element from its duration, formatted like `{v}s` — it starts by itself or on a pulse.
+Runs a countdown in a HUD Timer element from its duration, formatted like `{v}s`. It starts by itself or on a pulse.
 
 **Output:** number (the seconds left)
 
@@ -9,13 +9,13 @@ Runs a countdown in a HUD Timer element from its duration, formatted like `{v}s`
 | Handle | Type | Meaning |
 |---|---|---|
 | start | event | a pulse starts (or restarts) the countdown from the full duration |
-| duration | number | the length in seconds — wired, it replaces the card's **duration** |
+| duration | number | the length in seconds: wired, it replaces the card's **duration** |
 
 ## Parameters
 
 | Parameter | Default | Options |
 |---|---|---|
-| element | (none) | the Timer element to write into — see below |
+| element | (none) | the Timer element to write into: see below |
 | duration | 60 | 1–600 seconds |
 | format | `{v}` | `{v}` is replaced by the seconds left, so `{v}s` reads *42s* |
 | decimals | 0 | 0–2 digits after the point |
@@ -36,7 +36,7 @@ manually...** takes a typed id. A name that matches no element shows amber.
     A pulse wired into **start** is not picked up yet. A timer with **autostart** off therefore stays at its full
     duration, and one with **autostart** on reads 0. Until that is fixed, show a round clock with a
     [Game Time](gametime.md) node (read `remaining`, length 60) wired into the **value** of a [HUD Text](hudtext.md)
-    that points at the same Timer element — HUD Text takes the same `{v}s` format.
+    that points at the same Timer element. HUD Text takes the same `{v}s` format.
 
 ## Practical example
 

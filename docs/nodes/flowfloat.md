@@ -1,6 +1,6 @@
 # Float Along Flow
 
-Carries the connected object along a [Flow path](../fluids.md#flow-paths) — a leaf, a toy boat — at the path's speed,
+Carries the connected object along a [Flow path](../fluids.md#flow-paths) (a leaf, a toy boat) at the path's speed,
 bobbing and turning with the current, looping at the end. Uses the nearest Flow path unless one is wired.
 
 **Output:** effect (wire into an [Object Selector](objectselector.md))
@@ -9,7 +9,7 @@ bobbing and turning with the current, looping at the end. Uses the nearest Flow 
 
 | Handle | Type | Meaning |
 |---|---|---|
-| path | object | the Flow path to ride — wire an Object Selector picking it |
+| path | object | the Flow path to ride: wire an Object Selector picking it |
 | speed, bob | number | override the card sliders when wired |
 
 With **path** unwired it rides the Flow path nearest to where the object was placed, if one is within about 4 m;
@@ -19,8 +19,8 @@ with none in reach the object stays where it is.
 
 | Parameter | Default | Options |
 |---|---|---|
-| speed | 1 | 0 to 5 — a multiplier on the path's own **Speed**; 0 holds it in place on the path |
-| bob | 0.03 | 0 to 0.3 m — how far it rises and falls on the water |
+| speed | 1 | 0 to 5: a multiplier on the path's own **Speed**; 0 holds it in place on the path |
+| bob | 0.03 | 0 to 0.3 m: how far it rises and falls on the water |
 | align | on | turn the object to face along the current; off keeps its placed facing |
 
 ## How it moves
@@ -28,8 +28,8 @@ with none in reach the object stays where it is.
 - **Where you place it sets its lane.** The object keeps its height above the path's line and its own turn relative to
   the current; moving it in the editor re-anchors it there. The placed pose is what the scene saves.
 - **It always loops.** At the end of the path it starts again at the beginning, whether or not the path itself loops.
-- **The same everywhere.** Its spot on the path is worked out from the shared clock, so every player — and anyone who
-  joins later — sees it at the same place with nothing sent. Floaters placed at different spots bob out of step with each other.
+- **The same everywhere.** Its spot on the path is worked out from the shared clock, so every player, including anyone who
+  joins later, sees it at the same place with nothing sent. Floaters placed at different spots bob out of step with each other.
 - It follows the path's line only, so it needs no particle water to move.
 
 ## Practical example
@@ -49,6 +49,6 @@ Float Along Flow takes its path from one Object Selector and drives another.
 ///
 
 !!! tip
-    The nearest-path rule means a leaf dropped on a river needs no **path** wire at all — wire one when two paths run
+    The nearest-path rule means a leaf dropped on a river needs no **path** wire at all. Wire one when two paths run
     close together and you want to choose. For a path drawn as a spline, or ping-pong and run-once travel, see
     [Follow Path](followpath.md).

@@ -1,9 +1,9 @@
 # Point Grab
 
-Decides whether players may pick objects up **by pointing at them** — the VR grip ray from a distance, or the desktop
+Decides whether players may pick objects up **by pointing at them**: the VR grip ray from a distance, or the desktop
 crosshair carry. While its `enabled` input reads off, only a hand that actually **touches** an object moves it.
 
-**Output:** none — it is a declaration the scene makes while it is in the graph
+**Output:** none. It is a declaration the scene makes while it is in the graph
 
 ## Inputs
 
@@ -14,8 +14,8 @@ crosshair carry. While its `enabled` input reads off, only a hand that actually 
 ## How it works
 
 The node is read every frame; if **any** Point Grab node reads off, pointing is off. With no Point Grab node in the scene
-pointing works as it always has. It is each player's own switch — wire it to a per-player [Game Setting](gamesetting.md)
-and each person chooses for themselves — and the editor is never affected.
+pointing works as it always has. It is each player's own switch. Wire it to a per-player [Game Setting](gamesetting.md),
+so each person chooses for themselves and the editor is never affected.
 
 ## Practical example
 

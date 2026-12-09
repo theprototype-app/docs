@@ -1,6 +1,6 @@
 # Set Variable
 
-Writes a named number when a pulse arrives — a score, lives, a difficulty. With scope `shared` it
+Writes a named number when a pulse arrives: a score, lives, a difficulty. With scope `shared` it
 is one number the whole game shares, with no object needed to hold it; with scope `player` it is
 **your own** number, one per player.
 
@@ -10,8 +10,8 @@ is one number the whole game shares, with no object needed to hold it; with scop
 
 | Handle | Type | Meaning |
 |---|---|---|
-| trigger | event | each pulse writes once — an [On Click](onclick.md), a [HUD Button](hudbutton.md), an [On Hit](onhit.md), [On Game State](ongamestate.md) |
-| value | any | the amount to set, add or subtract — wire a [Number](number.md), a [Counter](counter.md), a [Math](math.md) result (unwired: 0); for op `text`, the words |
+| trigger | event | each pulse writes once: an [On Click](onclick.md), a [HUD Button](hudbutton.md), an [On Hit](onhit.md), [On Game State](ongamestate.md) |
+| value | any | the amount to set, add or subtract: wire a [Number](number.md), a [Counter](counter.md), a [Math](math.md) result (unwired: 0); for op `text`, the words |
 
 The card has no field for a number: wire one in. The HUD editor's **Actions ▸ Set a variable**
 builds a Set Variable that adds 1 to `score`.
@@ -48,7 +48,7 @@ op `set` and nothing wired into **value** (0), driven by the Start button's puls
 **The trigger decides who acts, the scope decides whose number.** A shared pulse (an ordinary
 On Click) runs the node on every player's copy of the graph. Into a `player`-scope Set Variable,
 that adds to **everybody's** own number ("everyone scores when the boss falls"). A pulse only one
-player sees — an [On Hit](onhit.md) with who `me` — adds to that player's number alone.
+player sees (an [On Hit](onhit.md) with who `me`) adds to that player's number alone.
 
 !!! note "One event, one change (since 1.48.1)"
     A shared pulse runs the node on every player's copy, but a `shared` variable changes **once**

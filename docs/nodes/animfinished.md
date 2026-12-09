@@ -1,8 +1,8 @@
 # Animation Finished
 
-Pulses when a *once* [clip](../animation.md) reaches its end — the other half of [Play Animation](playanim.md), so a movement can hand off to whatever comes next.
+Pulses when a *once* [clip](../animation.md) reaches its end: the other half of [Play Animation](playanim.md), so a movement can hand off to whatever comes next.
 
-**Output:** event — 1 for a short window when the clip finishes, 0 otherwise.
+**Output:** event: 1 for a short window when the clip finishes, 0 otherwise.
 
 ## Inputs
 
@@ -12,7 +12,7 @@ None.
 
 | Parameter | Default | Meaning |
 |---|---|---|
-| clip | *(the active clip)* | which clip to watch — leave empty for whichever is playing |
+| clip | *(the active clip)* | which clip to watch: leave empty for whichever is playing |
 | pulse | 0.3 s | how long the output stays at 1 |
 
 ## Which object?

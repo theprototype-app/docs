@@ -1,10 +1,10 @@
 # Grabbable
 
-Lets players pick the connected object up and carry it **without a physics simulation** — a mug, a tool, a book. On letting go it stays where it was put, or glides back to where it was taken from.
+Lets players pick the connected object up and carry it **without a physics simulation**: a mug, a tool, a book. On letting go it stays where it was put, or glides back to where it was taken from.
 
 *Since 1.64.*
 
-**Output:** none — a declaration (wire it into an [Object Selector](objectselector.md), or leave it in the object's own flow)
+**Output:** none. A declaration (wire it into an [Object Selector](objectselector.md), or leave it in the object's own flow)
 
 ## Parameters
 

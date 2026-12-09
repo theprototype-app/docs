@@ -1,6 +1,6 @@
 # On Grab
 
-Fires a pulse when a player picks up the connected object — a desktop carry in Play or Interact, or
+Fires a pulse when a player picks up the connected object: a desktop carry in Play or Interact, or
 a VR grip in Interact.
 
 **Output:** event
