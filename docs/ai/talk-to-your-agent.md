@@ -3,8 +3,8 @@
 !!! info "New in 1.50"
 
 Once an AI agent is in your session ([Build with an AI agent](build-with-an-agent.md)), you can talk to it from the
-app: the **AI assistant** window lists the agents in the session next to your own assistant. Pick one and type — or
-speak — and everyone in the session sees the conversation, the replies as they stream in, and every step the agent
+app: the **AI assistant** window lists the agents in the session next to your own assistant. Pick one and type (or
+speak) and everyone in the session sees the conversation, the replies as they stream in, and every step the agent
 takes in between. The agent's terminal stays a second window onto the same conversation.
 
 ## Agents talking to each other
@@ -40,10 +40,10 @@ session can use both.
 
 The line under the list says what the agent is doing:
 
-- **listening** — it is waiting for you; type away.
-- **working** — it is on a request. Its steps (A8 action lines) appear between the messages, each with Undo.
-- **away** — it is connected but not listening. Ask it in its terminal (below).
-- **muted** — the host muted it; nothing reaches it until it is unmuted.
+- **listening**: it is waiting for you; type away.
+- **working**: it is on a request. Its steps (A8 action lines) appear between the messages, each with Undo.
+- **away**: it is connected but not listening. Ask it in its terminal (below).
+- **muted**: the host muted it; nothing reaches it until it is unmuted.
 
 ## Make Claude Code or Claude Desktop listen
 
@@ -67,9 +67,9 @@ app messages go straight in.
 - **Stop** (in the window while the agent works) ends its current request: its next scene change is refused as
   *cancelled*, and the next message starts fresh.
 - **Editors and admins** can ask the agent to build. **Viewers** can ask questions; the agent will not change the scene
-  for them — that is enforced by the agent's page, not left to the model.
+  for them. That is enforced by the agent's page, not left to the model.
 - The **host** (or an admin) can right-click the agent in the Connected panel ([peer menu](../people.md)) and choose
-  **Mute agent** — nothing reaches it until unmuted — or remove it from the session.
+  **Mute agent** (nothing reaches it until unmuted) or remove it from the session.
 
 ## Pictures in the chat
 
@@ -80,7 +80,7 @@ picture, drop files on the window, or drag a picture from the Explorer onto it. 
 - Every picture is **shrunk on your device** (long edge 1568 px, about 1 MB) and its **EXIF data, including a phone's
   GPS location, is removed before it is sent**. iPhone HEIC photos work.
 - The agent sees the picture, and its bridge also saves it to a private temporary file (removed when the bridge exits)
-  whose path comes with your message — for a skill such as [img2threejs](img2threejs.md) that wants a file.
+  whose path comes with your message, for a skill such as [img2threejs](img2threejs.md) that wants a file.
 - **Keep in Explorer** (the bookmark on a picture) turns it into an image in **Library ▸ References**, shared with the
   session and listed under **Scene ▸ references**, so it saves with the scene. *Settings ▸ AI ▸ Chat pictures ▸ Keep
   sent pictures in Explorer* keeps every picture you send (off by default).
@@ -94,21 +94,21 @@ picture, drop files on the window, or drag a picture from the Explorer onto it. 
   from (tool, source, licence, who, when, file hash) in its Properties.
 - **`import_file`** brings a PNG / WebP image (up to 16 MB), a JSON file (up to 2 MB) or a `.tpanim` clip. The file
   lands in **Explorer ▸ Generated** for everyone, its type read from the bytes and its metadata stripped; a generator's
-  input can ride beside it (`knight_walk.png` + `knight_walk.pixling.json`). An image is also placed as a card — crisp
+  input can ride beside it (`knight_walk.png` + `knight_walk.pixling.json`). An image is also placed as a card, crisp
   for pixel art, one frame of a sprite sheet, optionally turning to face each viewer. See
   [Pixel art with Pixling](pixling.md).
 - Only editors' and admins' agents import; a viewer's agent is refused.
 
 ## Chats are files
 
-Every conversation is a **`.tpchat`** file in **Explorer ▸ Scene ▸ chats**. It saves with the scene — the scene file,
-autosave, a cloud room's save — so a reload or someone joining later has it.
+Every conversation is a **`.tpchat`** file in **Explorer ▸ Scene ▸ chats**. It saves with the scene (the scene file,
+autosave, a cloud room's save), so a reload or someone joining later has it.
 
 - The **history** icon in the window lists the scene's chats (newest first, with search, which agent, and an unread
   dot); **New chat** (+) starts an empty one. **Double-click** a chat in the Explorer, or drag it onto the window, to
   reopen it there.
 - When you reopen an older chat, the agent receives its last 20 messages and a short summary, and can page further back
-  itself — its own terminal does not remember the old conversation.
+  itself: its own terminal does not remember the old conversation.
 - Right-click a chat in the Explorer: *Open in AI assistant*, *Rename*, *Include when publishing*, *Download as
   Markdown*, *Download (.tpchat)*, *Delete chat*. A downloaded `.tpchat` dropped back in joins the scene's chats.
 - **Private by default:** a chat is left out of a `.tpscene` download, Publish, an export as a game and a `.tp` project

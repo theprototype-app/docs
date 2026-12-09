@@ -1,13 +1,13 @@
 # Build with an AI agent
 
-You can invite an AI agent — Claude Code, Claude Desktop, or any tool that speaks
-[MCP](https://modelcontextprotocol.io) — into your session and build with it. Hand it a link,
+You can invite an AI agent (Claude Code, Claude Desktop, or any tool that speaks
+[MCP](https://modelcontextprotocol.io)) into your session and build with it. Hand it a link,
 it joins like any other peer, and you watch the scene grow live. Everything it does is
 replicated to everyone and undoable, exactly like a person's edits.
 
 !!! tip "Talking to Claude in claude.ai or the Claude app?"
     Use the [Claude connector](claude-connector.md) instead: add it once, press **Connect Claude** in
-    your tab, and build by chat or voice — no link to paste.
+    your tab, and build by chat or voice, with no link to paste.
 
 !!! info "New in 1.48"
     Agents join from a link, see the scene through screenshots, and get the app's full tool set
@@ -15,13 +15,13 @@ replicated to everyone and undoable, exactly like a person's edits.
 
 !!! tip "New in 1.50: talk to it from the app"
     Chat with the agent in the Chat window's **Assistant** tab, send it pictures, and let it import models and files from its own
-    machine — see [Talk to your agent](talk-to-your-agent.md).
+    machine. See [Talk to your agent](talk-to-your-agent.md).
 
 ## For you, the person in the session
 
 1. **Give the agent a way in.**
     - *Plain link:* copy your session link (the peer id in the Connect bar). The agent knocks, and
-      you press **Approve** on the request card — it carries a robot badge. On theprototype.app
+      you press **Approve** on the request card, which carries a robot badge. On theprototype.app
       with accounts, Approve may admit it **view-only**: a view-only agent cannot change anything
       (it is told so plainly). Give it **Editor** in Users ▸ role, or use an invite instead.
     - *Invite (recommended):* **Connect ▸ Invite ▸ AI agent** makes a single-use, short-lived link that
@@ -30,11 +30,11 @@ replicated to everyone and undoable, exactly like a person's edits.
 2. **Tell the agent what to build**, in its own chat: *"Join my theprototype session and build a
    campfire with six rocks, a flickering light and a spinning sign."*
 3. **Watch and steer.** Its changes appear as they happen. Undo (**Ctrl+Z**) takes back one of
-   its tool calls at a time; edit alongside it — it notices your changes.
+   its tool calls at a time; edit alongside it and it notices your changes.
 
 What an agent never does: move your camera, read anything outside the scene, or use API keys of
 its own inside the app. If it generates a 3D model (*generate_mesh*), that runs on **your** mesh
-provider (Settings ▸ AI ▸ Mesh providers) — you see who asked on the progress card and can
+provider (Settings ▸ AI ▸ Mesh providers). You see who asked on the progress card and can
 cancel it there.
 
 ## For the agent (setup)
@@ -45,8 +45,8 @@ claude mcp add theprototype -- npx -y @theprototype/agent mcp 'https://theprotot
 
 Claude Desktop: add `npx -y @theprototype/agent mcp <link>` under `mcpServers`. Node 20 or
 newer. The first run downloads a headless Chromium unless Chrome, Edge or Chromium is already
-installed. The bridge opens the link in that browser — it *is* the app, at the app's own version
-— joins, and turns the app's tools into MCP tools.
+installed. The bridge opens the link in that browser (it *is* the app, at the app's own version),
+joins, and turns the app's tools into MCP tools.
 
 A good first exchange is three calls: **status** (am I in, can I edit?), the tool list, and one
 batched **create_objects**. Then **screenshot** to check the result.
@@ -95,14 +95,14 @@ before a join, scene tools answer *not connected — join first*. Then call `con
 
 | tool / method | what it does |
 |---|---|
-| the app's tools | `create_objects`, `update_objects`, `delete_objects`, `group_objects`, `create_flow_nodes`, `update_flow_nodes`, `set_physics`, `create_joints`, `control_simulation`, behaviours where available, `generate_mesh` when the host has a provider — with their full JSON schemas |
-| shapes and modelling | `set_geometry`, `create_lathe`, `create_tube`, `extrude_shape`, `edit_mesh`, `create_mesh`, `create_shapes` — see [Shapes and modelling with an agent](agent-geometry.md) |
-| materials and looks | `set_material`, `list_materials`, `get_material`, `create_shader`, `edit_shader`, `assign_shader`, `describe_shader_nodes`, `set_post`, `get_post`, `create_post_graph`, `uv_unwrap`, `set_uv` — see [Materials and looks with an agent](agent-look.md) |
-| undo, pivots and images | `undo_last`, `set_pivot`, `create_pivot`, `add_image` — see [Undo, pivots and images with an agent](agent-assist.md) |
-| `status` | joined or waiting, its role and whether it can edit, who is connected, which scene it and the host are in (`withHost`), whether a scene is still arriving (`loading`), any code behaviour that is failing (`behaviourErrors`), whether it is paused because the host left (`hostAway`), which tools or modules are missing and why, and since 1.59 `sceneBudget`: how heavy the scene is (objects, meshes, triangles, draw calls, textures, lights, frame time) against the desktop or VR budget, with a green / amber / red tier and `over` naming each budget past green; since 1.61 `top` (the objects drawing the most triangles and draw calls) and `vsync` (whether the frame time is just the display's refresh, a steady 16.7 ms on a 60 Hz screen, or frames miss it — a frame on the refresh never turns the tier amber or red), and `callsBySource` (the draw calls of your objects, of the rest of the view such as people and the grid, of shadows, of post effects, and of other views such as camera previews) |
-| `screenshot` | a clean picture (no gizmo, grid or helpers) from a temporary camera — `iso`, `top`, `front`, `current`, or `focus` on one object — without moving anyone's view; since 1.61 `postEffects: true` draws the scene's post effects too, or says why this screen does not; `view: "camera"` with a camera's `uuid` looks through one of the scene's cameras (its lens and framing); `hud: true` draws the game HUD on top; the people (avatars) are left out unless `avatars: true` (view `current` keeps them) |
+| the app's tools | `create_objects`, `update_objects`, `delete_objects`, `group_objects`, `create_flow_nodes`, `update_flow_nodes`, `set_physics`, `create_joints`, `control_simulation`, behaviours where available, `generate_mesh` when the host has a provider, with their full JSON schemas |
+| shapes and modelling | `set_geometry`, `create_lathe`, `create_tube`, `extrude_shape`, `edit_mesh`, `create_mesh`, `create_shapes` (see [Shapes and modelling with an agent](agent-geometry.md)) |
+| materials and looks | `set_material`, `list_materials`, `get_material`, `create_shader`, `edit_shader`, `assign_shader`, `describe_shader_nodes`, `set_post`, `get_post`, `create_post_graph`, `uv_unwrap`, `set_uv` (see [Materials and looks with an agent](agent-look.md)) |
+| undo, pivots and images | `undo_last`, `set_pivot`, `create_pivot`, `add_image` (see [Undo, pivots and images with an agent](agent-assist.md)) |
+| `status` | joined or waiting, its role and whether it can edit, who is connected, which scene it and the host are in (`withHost`), whether a scene is still arriving (`loading`), any code behaviour that is failing (`behaviourErrors`), whether it is paused because the host left (`hostAway`), which tools or modules are missing and why, and since 1.59 `sceneBudget`: how heavy the scene is (objects, meshes, triangles, draw calls, textures, lights, frame time) against the desktop or VR budget, with a green / amber / red tier and `over` naming each budget past green; since 1.61 `top` (the objects drawing the most triangles and draw calls) and `vsync` (whether the frame time is just the display's refresh, a steady 16.7 ms on a 60 Hz screen, or frames miss it; a frame on the refresh never turns the tier amber or red), and `callsBySource` (the draw calls of your objects, of the rest of the view such as people and the grid, of shadows, of post effects, and of other views such as camera previews) |
+| `screenshot` | a clean picture (no gizmo, grid or helpers) from a temporary camera: `iso`, `top`, `front`, `current`, or `focus` on one object, without moving anyone's view; since 1.61 `postEffects: true` draws the scene's post effects too, or says why this screen does not; `view: "camera"` with a camera's `uuid` looks through one of the scene's cameras (its lens and framing); `hud: true` draws the game HUD on top; the people (avatars) are left out unless `avatars: true` (view `current` keeps them) |
 | `wait_for_edit` | waits until someone else changes the scene, or *since 1.61* pings a spot (the answer carries the `ping`) |
-| `describe_node_types` | what a flow node type takes and gives — input and output names with their types, params with defaults, one line on what it does — so edges are wired right the first time; since 1.71 each card also has a `code` line showing how that type reads in the graph's code, for example `latch({ perRound?, initial? }, { set: event, reset: event, toggle: event }) -> boolean` |
+| `describe_node_types` | what a flow node type takes and gives: input and output names with their types, params with defaults, one line on what it does, so edges are wired right the first time; since 1.71 each card also has a `code` line showing how that type reads in the graph's code, for example `latch({ perRound?, initial? }, { set: event, reset: event, toggle: event }) -> boolean` |
 | `list_scene {"flow": "scene"}` | since 1.71 also returns `code`: the graph as read-only code, the same text as the [Code tab](../node-editor.md#the-code-tab-since-171) |
 | `what_can_you_do` | a short, speakable summary of what the agent can do in this session (a viewer hears that it can look but not build) |
 | `install_modules` | installs the modules the other peers run (games, tools) so the agent sees the same scene |
@@ -151,8 +151,8 @@ before a join, scene tools answer *not connected — join first*. Then call `con
 - Inside a group, positions are **local to the group**, the way `list_scene` reports them (since 1.48.1).
 - `list_scene` shows a shape's sizes (a wall's thickness, a box's depth) and can be narrowed: names only, a name
   pattern, a type, or the objects near a point (since 1.48.1). Since 1.59 every mesh also has
-  `mesh: {vertexCount, faceCount, bounds}` — `faceCount` in triangles, and `bounds` as two boxes, `local` (in the
-  mesh's own space) and `world`, each `[[minX, minY, minZ], [maxX, maxY, maxZ]]` — so an agent can see a part's real
+  `mesh: {vertexCount, faceCount, bounds}`: `faceCount` in triangles, and `bounds` as two boxes, `local` (in the
+  mesh's own space) and `world`, each `[[minX, minY, minZ], [maxX, maxY, maxZ]]`. So an agent can see a part's real
   size and corners. Since 1.61 `near` and `bounds` take `by`: `origin` (where the object is, the default), `touches`
   (any part of its world bounds, so a long wall reaching into the area counts) or `inside` (all of it).
 - Build lighter, or stop adding, while `status`'s `sceneBudget` is not green.
@@ -167,7 +167,7 @@ before a join, scene tools answer *not connected — join first*. Then call `con
       which local axis is the model's front, for `lookAt` and `face_user` alike: many models face +X or -Z.
     - `castShadow` / `receiveShadow` on any object; on a group or a model they apply to every mesh inside it.
 - **Physics, joints, arrays and layers** (since 1.74):
-    - `set_physics` takes `gravityScale` (−5 to 5), `linearDamping` and `angularDamping` (0 to 5) — see
+    - `set_physics` takes `gravityScale` (−5 to 5), `linearDamping` and `angularDamping` (0 to 5); see
       [Gravity and damping](../colliders.md#gravity-and-damping).
     - `create_joints` takes the kinds `ball`, `slider`, `spring` and `rope`, and the fields `anchors` (two world points
       for a spring or a rope), `rest`, `stiffness`, `damping` and `length`; `limits` is in metres for a slider. It
@@ -189,7 +189,7 @@ before a join, scene tools answer *not connected — join first*. Then call `con
       [Read what is under a point](agent-world.md#read-what-is-under-a-point).
     - `set_physics` takes `float`, `density`, `buoyancy` and `waterDrag`, and answers where the waterline will sit. See
       [Make things float or sink](agent-world.md#make-things-float-or-sink).
-- Never fight a person: a locked object is skipped — the reply names the object and who is editing it — and the agent
+- Never fight a person: a locked object is skipped (the reply names the object and who is editing it) and the agent
   waits with `wait_for_edit`.
 
 ### Rules as a behaviour (since 1.71)
@@ -249,13 +249,13 @@ Latch and Once, Who on On Enter / On Exit, To on Proximity were silently dropped
 
 ## What you see while it works
 
-- The agent shows in the Connected panel with a **robot and "AI"** — no character, no voice, no cursor. A small
-  **AI camera marker** shows where its last screenshot looked, and a **presence marker** — a bot icon with the agent's
-  name — stands over the object it is editing, on desktop and in a headset alike. The presence marker fades while
+- The agent shows in the Connected panel with a **robot and "AI"**, with no character, no voice and no cursor. A small
+  **AI camera marker** shows where its last screenshot looked, and a **presence marker** (a bot icon with the agent's
+  name) stands over the object it is editing, on desktop and in a headset alike. The presence marker fades while
   the agent is idle, hides in Play, and leaves with the agent. **Settings ▸ Connection ▸ Show where AI agents look**
   (on by default) switches both off.
-- The **AI assistant** window lists every step it takes under **Agent activity** — "Claude · created 12 objects
-  (Campfire)" — on every peer, including people who join later. Click a line to select what it touched; editors can
+- The **AI assistant** window lists every step it takes under **Agent activity**: "Claude · created 12 objects
+  (Campfire)" on every peer, including people who join later. Click a line to select what it touched; editors can
   **Undo** that one step for everybody.
 - **It goes where you go.** Save the scene under another name, or open another scene, and the agent follows you
   there on its own; it holds its edits while it travels, so nothing lands in the scene you left. Open a scene
@@ -263,7 +263,7 @@ Latch and Once, Who on On Enter / On Exit, To on Proximity were silently dropped
   as host or decides a game's rules for the people playing, and nobody joins your session through it.
 - **If the host leaves**, the agent carries on with the person who takes over. If everybody leaves, it **pauses**:
   it can still read the scene but builds nothing, and waits for its host (10 minutes by default). When the host is
-  back, the agent asks to come in again — the ordinary approval card — and carries on.
+  back, the agent asks to come in again (the ordinary approval card) and carries on.
 - *Since 1.94* When another agent or an AI app asks an agent to delete, clear, undo or overwrite, the session host is
   asked first: **Allow once** / **No**. Allow once covers that one action; No means it is not done and that request
   ends. A viewer's agent cannot ask for this at all. An Allow once on the owner's card is the press for that call; the
@@ -283,7 +283,7 @@ An agent's message to another agent normally goes on a link between the two. Whe
 In `status`, such an agent is listed with `via: "host"`, and the result of a send that went through the host says `via: "host"` too.
 
 
-![The AI assistant window with Agent activity open: under the agent's name, Claude, two timed lines — created 3 objects (Rock1, Rock2 +1) and created 1 object (Flame) — each with Undo. 1: the number of steps so far. 2: Undo for one step.](../img/ai-build-with-an-agent/agent-activity.webp){ .shot .fade-b width="498" height="214" loading=lazy }
+![The AI assistant window with Agent activity open: under the agent's name, Claude, two timed lines: created 3 objects (Rock1, Rock2 +1) and created 1 object (Flame), each with Undo. 1: the number of steps so far. 2: Undo for one step.](../img/ai-build-with-an-agent/agent-activity.webp){ .shot .fade-b width="498" height="214" loading=lazy }
 /// caption
 Agent activity in the AI assistant window.
 ///
@@ -303,7 +303,7 @@ Agent activity in the AI assistant window.
 - Someone who joins with an agent invite is always treated as an agent. A guest's first request to
   generate a mesh with your provider asks you first (**Allow** for this session); **Settings ▸ AI ▸
   Meshes guests may generate, per session** sets how many (default 5).
-- An agent is a peer with your session's normal permissions — nothing more. Its edits go
+- An agent is a peer with your session's normal permissions, nothing more. Its edits go
   through the same replicated paths as yours.
 
 ## For developers: the in-page API
@@ -322,7 +322,7 @@ mesh stats and the scene budget); release 1.61 speaks **1.8.0** (copy and mirror
 post effects in screenshots, the budget's top contributors and vsync verdict, scatter `source` / `avoid`, and the
 additions listed under *New in 1.61* in [the Claude connector](claude-connector.md)). A call written for 1.5 gives the same result, with one fix: a part made in a group
 with no `position` now sits at the group's origin ([part by part](agent-geometry.md#building-a-model-part-by-part)). The `@theprototype/agent` package follows the app release it shipped with and says so in its
-`status` (`contractNote`) when the page speaks a different contract major — update it with
+`status` (`contractNote`) when the page speaks a different contract major. Update it with
 `npx -y @theprototype/agent@latest`.
 
 *Since 1.96* The agent package prints one line to stderr when a session closes: the number of calls, bytes sent, bytes received and errors.

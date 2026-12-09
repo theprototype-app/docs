@@ -1,6 +1,6 @@
 # Local & Small Models
 
-The assistant runs fine against a self-hosted endpoint — that's the point of the
+The assistant runs fine against a self-hosted endpoint, which is the point of the
 **Custom** provider preset. But local setups have two recurring failure modes worth
 knowing about: a **mismatched tool-call parser** on the server, and a **model too small**
 for the multi-step work you're asking of it. This page covers both, plus what the
@@ -16,9 +16,9 @@ inside `<tool_call>` tags.
 What that mismatch looks like from the app:
 
 - **Unstreamed**, the call arrives as plain *text* (`<tool_call><function=…`) with no
-  `tool_calls` field — the assistant recovers these itself.
+  `tool_calls` field. The assistant recovers these itself.
 - **Streamed**, the server swallows the call and emits a single delta with an **invented
-  tool name** (often the object's own name — "Cube") and **empty arguments**. Symptom:
+  tool name** (often the object's own name, "Cube") and **empty arguments**. Symptom:
   *"Applied N action(s)"* with an empty viewport.
 
 Fix it server-side for Qwen3.5:
@@ -41,7 +41,7 @@ suggested value at startup).
 !!! tip "The app defends itself either way"
     The client detects an unusable streamed turn, retries it **unstreamed**, and stops
     streaming for the rest of the session. You can also turn **Stream responses** off
-    permanently for a provider in **Settings ▸ AI** — recommended for any server whose
+    permanently for a provider in **Settings ▸ AI**, recommended for any server whose
     tool calls only work unstreamed. Fixing the parser is still better: streaming feels
     much more responsive.
 
@@ -51,7 +51,7 @@ Tool use is the bottleneck, not prose quality. Rough guide:
 
 | Model class | What works |
 |---|---|
-| **~4B** (e.g. Qwen3.5-4B) | Creating and arranging primitives; single behavior nodes ("make it spin"). The floor — below this, tool calls get unreliable. |
+| **~4B** (e.g. Qwen3.5-4B) | Creating and arranging primitives; single behavior nodes ("make it spin"). The floor: below this, tool calls get unreliable. |
 | **8–14B** | Multi-node behaviors, path patrols, basic physics tuning. |
 | **14B–32B quantized / hosted** | Joints, motors, multi-step assemblies ("a moving spider", "a door that swings"). Materially better at chaining tools and reading their results. |
 
@@ -71,25 +71,25 @@ vllm serve Qwen/Qwen3.5-32B-AWQ \
 ## The "Physics tools" checkbox
 
 Behavior (flow-node) tools are always available to the assistant. **Physics tools are a
-per-provider opt-in** — the *Physics tools (advanced)* checkbox in the provider's form,
+per-provider opt-in**: the *Physics tools (advanced)* checkbox in the provider's form,
 next to *Stream responses*. It gates:
 
-- `set_physics` — body params (dynamic mass / static scenery / bounciness / friction /
+- `set_physics`: body params (dynamic mass / static scenery / bounciness / friction /
   collider shape; since 1.74 gravity scale and drag),
-- `create_joints` — welds and hinges (with motors), and since 1.74 ball joints, sliders, springs and ropes,
-- `control_simulation` — the assistant **may start the simulation on its own** after a
+- `create_joints`: welds and hinges (with motors), and since 1.74 ball joints, sliders, springs and ropes,
+- `control_simulation`: the assistant **may start the simulation on its own** after a
   physics build, so the result comes alive without you pressing Play,
 - the physics *node* types (mass, bounciness, friction, angular velocity, motor) inside
   its flow-node vocabulary.
 
-Why gated: a small local model fumbles multi-step physics — wrong hinge axes, jointing
-rotated parts, re-sending the same call — and the failure is a launched assembly rather
+Why gated: a small local model fumbles multi-step physics (wrong hinge axes, jointing
+rotated parts, re-sending the same call), and the failure is a launched assembly rather
 than a misplaced box. Enable it for 14B+ or hosted models; leave it off for a 4B.
 
 Two semantics worth knowing:
 
 - **Undo does not stop a running simulation.** A prompt is still one undo step, but
-  starting/stopping the sim is not part of it — stop or reset the sim first, then undo
+  starting/stopping the sim is not part of it. Stop or reset the sim first, then undo
   reverts the objects, nodes, physics params and joints together.
 - New primitives already spawn **dynamic with mass 1**, so `set_physics` is mostly for
   tuning or pinning scenery (`static` ground and walls).

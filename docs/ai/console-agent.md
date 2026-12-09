@@ -1,7 +1,7 @@
 # Console Agent
 
 The console agent is a small Node.js tool that **joins a session as a peer** from a terminal
-and builds or edits the scene — no browser needed. Use it to drive the scene from your own
+and builds or edits the scene, with no browser needed. Use it to drive the scene from your own
 LLM (REPL mode), or to expose the scene as tools an MCP host like Claude Code can call (MCP
 mode).
 
@@ -19,7 +19,7 @@ on supported platforms (tested on Node 20, Windows x64).
 
 ## Joining a session
 
-The agent connects by **peer id** — the id shown in the app's Connect box — and a person in
+The agent connects by **peer id** (the id shown in the app's Connect box), and a person in
 the session must **Approve** the join, exactly like any other peer:
 
 1. In the app, copy your session peer id (Connect box).
@@ -33,7 +33,7 @@ A stable `--id` that has already been approved rejoins **without** another promp
     rapid reconnects (HTTP 429). Reuse a stable `--id` to avoid re-approval churn, or run a
     local PeerServer and pass `--peer-server host:port` for development.
 
-## REPL mode — drive with your own LLM
+## REPL mode: drive with your own LLM
 
 Point the agent at any OpenAI-compatible endpoint (Grok, Gemini, vLLM, Ollama, …):
 
@@ -58,7 +58,7 @@ scene> now make the middle one red and twice as tall
 
 Slash commands: `/status`, `/list`, `/raw <json>`, `/quit`.
 
-## MCP mode — drive from Claude Code or another MCP host
+## MCP mode: drive from Claude Code or another MCP host
 
 ```
 node src/cli.js --mcp --peer <hostId>
@@ -77,7 +77,7 @@ Tools exposed: `connect` (supply a peer id at runtime), `list_scene`, `create_ob
 
 ## Smoke test
 
-Prove the connection without an LLM — it scripts create → move → color → delete of one box:
+Prove the connection without an LLM. It scripts create → move → color → delete of one box:
 
 ```
 node src/cli.js --smoke --peer <hostId>
@@ -89,7 +89,7 @@ node src/cli.js --smoke --peer <hostId>
 |---|---|
 | `--peer <hostId>` | session peer id to join (required for `--repl` / `--smoke`) |
 | `--name <display>` | display name in the session (default `agent`) |
-| `--id <id>` | stable peer id — a whitelisted id rejoins without re-approval |
+| `--id <id>` | stable peer id; a whitelisted id rejoins without re-approval |
 | `--peer-server h:p[:insecure]` | use a local PeerServer instead of the public cloud |
 | `--approval-timeout <s>` | seconds to wait for approval (default 120) |
 | `--api-url / --api-key / --model` | OpenAI-compatible endpoint for `--repl` (or `AGENT_API_URL/KEY/MODEL`) |
@@ -99,7 +99,7 @@ node src/cli.js --smoke --peer <hostId>
 
 The agent creates and edits objects and tracks what it has done, plus mutations it observes
 from other peers. It does **not** parse full scene syncs (large GLTF transfers), so objects
-that existed before it joined show up as *stubs* in `list_scene` — enough to reference by
+that existed before it joined show up as *stubs* in `list_scene`, enough to reference by
 uuid, but without full detail. For scene-building and editing from a prompt this is rarely a
 limitation.
 

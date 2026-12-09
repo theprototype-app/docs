@@ -128,7 +128,7 @@ ones.
 | `randomRotation`, `tint`, `sink` | a random turn (on by default), colour variation 0 to 1, metres pushed into the ground |
 | `collider` | physics for the copies: `none` (default), `box`, `sphere` or `hull` |
 | `seed` | another arrangement (the same seed gives the same one) |
-| `avoid` | *since 1.61*: up to 16 places to keep clear — an object uuid (nothing lands on its footprint: a path, a house, a portal), `{uuid, radius}` (a clear circle round an object) or `{position, radius}` (a clear circle round a spot). `rules.avoid` takes the same list. |
+| `avoid` | *since 1.61*: up to 16 places to keep clear: an object uuid (nothing lands on its footprint: a path, a house, a portal), `{uuid, radius}` (a clear circle round an object) or `{position, radius}` (a clear circle round a spot). `rules.avoid` takes the same list. |
 | `id` | *since 1.61*: a name for the set. All the assets of one call are one set. |
 | `source` | *since 1.61*: the uuid of an object you built, instead of `asset`: up to 200 **real copies** of it, each one editable, at the spots the rules pick |
 | `remove` | a set's id, to delete that set instead |

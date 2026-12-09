@@ -1,6 +1,6 @@
 # Pixel art with Pixling and Claude Code
 
-*Recipe — [Pixling](https://github.com/trinity-works/pixling) is a third-party tool (MIT). theprototype does not bundle or
+*Recipe: [Pixling](https://github.com/trinity-works/pixling) is a third-party tool (MIT). theprototype does not bundle or
 run it; your agent does, on your own machine.*
 
 [Pixling](https://github.com/trinity-works/pixling) (MIT) makes game sprites from a JSON spec, on
