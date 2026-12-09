@@ -73,7 +73,7 @@ Ambient occlusion and wireframe are **desktop-only** and never shown to peers. A
 
 These are SHADING modes. They are not how you see the scene's own look. A
 [scene look](https://docs.theprototype.app/post-processing.md) renders for everyone in every mode except Wireframe, and
-you switch it off for yourself under **Overrides — this device**. If the scene sets its own
+you switch it off for yourself under **Overrides (this device)**. If the scene sets its own
 ambient occlusion, **Shaded + AO** switches off and says so: the scene's setting is used
 instead of yours.
 
@@ -109,7 +109,7 @@ camera marker you move and turn like any object; selecting it opens **Properties
 | **Align view** | fly *your* view to look through this camera (it stays your camera) |
 | **Capture** | render one frame through this camera and download it as a PNG at the framing aspect |
 | **Preview window while selected** | the picture-in-picture window (below), on by default |
-| **Show camera frustums — this device** | draw every camera's viewing pyramid |
+| **Show camera frustums (this device)** | draw every camera's viewing pyramid |
 
 The camera itself (including its *Letterbox guide* and *Preview window while selected* switches) is shared with
 everyone; previewing and the frustum lines are yours alone. The object's right-click menu has **Preview camera** and **Set from current view** too.

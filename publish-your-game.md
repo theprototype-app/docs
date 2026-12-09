@@ -67,7 +67,7 @@ The checks run twice: once on the plan, before anything is fetched, and once on 
 After a build, the result lists the **15 biggest files and what uses them** (an object, a pack piece, the sky, a
 module); press a row to select that object in the editor. A refused build lists them too, so you can see what to shrink.
 
-![The Export tab with the CrazyGames preset: the CrazyGames notes, and a red check row "About 61 MB loads before the game starts — CrazyGames allows 50 MB" listing Huge statue first.](https://docs.theprototype.app/img/publish-your-game/crazygames-refused.webp)
+![The Export tab with the CrazyGames preset: the CrazyGames notes, and a red check row "About 61 MB loads before the game starts. CrazyGames allows 50 MB" listing Huge statue first.](https://docs.theprototype.app/img/publish-your-game/crazygames-refused.webp)
 *Figure: Too big for CrazyGames: the check names the limit and lists what weighs what.*
 **Use CDN for packs** makes a smaller zip, but then the game needs the internet to start, and the checks say so.
 

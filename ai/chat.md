@@ -37,8 +37,28 @@ Hover a message (or tap it) for a small row of buttons.
 | A message you sent | **Resend**, **Edit & resend**: your words go back into the box, and Send replaces that message and everything after it |
 | A reply | **Retry**, **Retry with another model** |
 
+*Since 1.99* **Retry**, **Resend** and **Edit & resend** show an **Undo** button: it puts the rows that were cut
+(and the saved chat) back. With a keyboard, Tab reaches the action row, on a touch screen too.
+
 ![The assistant window with a message and its reply, and under the reply a small row of buttons: Copy, Details, Raw, Retry and Retry with another model.](https://docs.theprototype.app/img/ai-chat/message-actions.webp)
 *Figure: Click or hover a reply for its actions.*
+## History: a menu on every chat
+
+*New in 1.99.* The clock button opens **History**. Each chat there has a **...** button; a right-click or a long
+press opens the same menu:
+
+| Entry | What it does |
+|---|---|
+| **Rename** | Gives the chat your own title. It stays: later replies no longer re-title it |
+| **Continue in new chat** | Starts a new chat that carries this one on |
+| **Save to Explorer** | Puts the chat into the scene's **Chats** folder as a chat file and shows "Saved to Chats folder" with a **Show** button. Saving the same chat again updates that file, it does not make a copy. A chat that already lives there offers **Show in Chats folder** |
+| **Download as** | **Chat file (.tpchat)** or **Markdown (.md)** |
+| **Delete** | Removes the chat (this was the bin button on the row) |
+
+Chats with the in-app assistant carry the line **Kept on this device only** until you save one to the Explorer or
+download it. Session logs of other scenes offer one choice, **Delete**. To send chats along with a project, see
+[Save options](https://docs.theprototype.app/saving.md#save-options).
+
 ## Details
 
 For a **message you sent**: its words and characters, the tokens sent with an estimate by part (system, tools, history,

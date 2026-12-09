@@ -61,7 +61,7 @@ and copy from them. If the code workspace cannot show a module's file, the **Mod
 
 ### Make editable copy
 
-A Script or Behaviour node that a module ships bound to one of its own files says *a module's code — read-only*, with
+A Script or Behaviour node that a module ships bound to one of its own files says *a module's code, read-only*, with
 **Make editable copy**. The code is copied into a new Explorer script (`<name> (copy).js`) and the node now uses your
 copy, which you can edit freely. The game keeps running the same code until you change it.
 

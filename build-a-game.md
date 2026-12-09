@@ -252,7 +252,7 @@ use, and progress an exported game remembers. The steps below are the hand-wired
    next level in.
 2. Where the first level should end (a door, a portal, a Finish button) add a
    **Travel** node (Game group) and pick the destination level on its card. Wire any
-   trigger into it, or use **Actions ▸ Level complete — travel to a level** on a button.
+   trigger into it, or use **Actions ▸ Level complete: travel to a level** on a button.
 3. Press it and **everyone travels together**: each player loads the level themselves,
    and anyone missing the file pulls it from whoever has it first. The game (state,
    round, score variables) **carries across the hop**; the new level's own collectibles

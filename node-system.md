@@ -38,8 +38,8 @@ bindings**:
 
 | | Left drag on the canvas | Dragging a node | Pan |
 |---|---|---|---|
-| **Classic — left-drag pans** | pans the view; <kbd>Shift</kbd>+drag draws a selection box | moves that node | left drag |
-| **Select-first — left-drag selects, right-drag pans** | draws a selection rectangle | moves the **whole selection** if that node is in it | middle or right button |
+| **Classic: a left drag pans** | pans the view; <kbd>Shift</kbd>+drag draws a selection box | moves that node | left drag |
+| **Select-first: a left drag selects and a right drag pans** | draws a selection rectangle | moves the **whole selection** if that node is in it | middle or right button |
 
 **Classic** is the default and is what every version so far has done, so nothing changes
 until you switch. **Select-first** is the convention most other 3D and node tools use.

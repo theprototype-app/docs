@@ -135,7 +135,7 @@ itself is not narrated.
 What is read aloud:
 
 - **Toasts**: every notice is spoken politely, after whatever the reader is saying; errors ("Could not …",
-  "… failed", "Something went wrong") interrupt. Toasts you moved into the Connect drawer are still read.
+  "… failed", "Unexpected error: …") interrupt. Toasts you moved into the Connect drawer are still read.
 - **Connection requests**: "Connection request ABC123", plus the room's label when there is one.
 - **Selection**: selecting an object says its name and kind ("Crate, box", "Sun, directional light",
   "Pillars, group"); several objects say "3 objects selected"; clearing says "Nothing selected".

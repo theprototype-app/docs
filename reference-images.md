@@ -6,7 +6,7 @@ the way of the objects you are placing.
 
 ## Add one
 
-- **Drop an image on the viewport** and pick **Use as reference — on the ground** or **Use as reference — facing the
+- **Drop an image on the viewport** and pick **Use as reference, on the ground** or **Use as reference — facing the
   view**. (**Add to the Explorer** keeps it in your library instead, as before.)
 - Or **Tools ▸ Reference images…** (viewport menu) ▸ **Add image…**.
 - An image [shared into the app](https://docs.theprototype.app/sharing-into-the-app.md) shows a toast with **Use as reference**.

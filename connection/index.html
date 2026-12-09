@@ -8423,7 +8423,7 @@ another app, keeps its link for up to a minute.</p>
 <p>A few cases ask first, or refuse with a message:</p>
 <ul>
 <li><strong>Already in a session</strong>: <em>You're in a session with Ada (75F41). Leave it and join 3B0C2?</em> with <strong>Leave &amp; join</strong> and <strong>Stay</strong>.</li>
-<li><strong>Your own link</strong>: <em>That's your own invite link — send it to somebody else to have them join you.</em></li>
+<li><strong>Your own link</strong>: <em>That's your own invite link. Send it to somebody else to have them join you.</em></li>
 <li><strong>Someone you are already with</strong>: <em>Already connected to Ada (75F41).</em></li>
 <li><strong>A link that names another signaling server</strong>: <em>Join 3B0C2 on peerjs.example.com?</em> with <strong>Join</strong> and <strong>Cancel</strong>; joining switches server without a reload, exactly like <strong>Apply</strong> below. If that server cannot be reached you are back online on your previous server within a second, with the same session id, so the invite link you shared keeps working.</li>
 </ul>
@@ -8670,10 +8670,10 @@ address instead of yours.</p>
 <li><strong>TURN URLs / username / credential</strong>: a TURN relay for peers behind strict NATs. Blank means STUN-only (direct connections only).</li>
 <li><strong>STUN URLs</strong>: optional extra STUN servers.</li>
 </ul>
-<p>Press <strong>Apply</strong> (the <strong>Apply changes</strong> row) to switch now: the app leaves any open session, reconnects to the server you chose and <strong>keeps your session id</strong>, so an invite link you already sent stays valid. A toast confirms <em>Connected to … — your session id is unchanged.</em> If the new server cannot be reached within a few seconds you are put back on the previous one and told so; the <strong>Reload</strong> link beside the button is the fallback if anything looks stuck.</p>
+<p>Press <strong>Apply</strong> (the <strong>Apply changes</strong> row) to switch now: the app leaves any open session, reconnects to the server you chose and <strong>keeps your session id</strong>, so an invite link you already sent stays valid. A toast confirms <em>Connected to …. Your session id is unchanged.</em> If the new server cannot be reached within a few seconds you are put back on the previous one and told so; the <strong>Reload</strong> link beside the button is the fallback if anything looks stuck.</p>
 <div class="admonition tip">
 <p class="admonition-title">The fallback</p>
-<p>In Default mode, if your self-hosted server can't be reached the app switches to the public cloud on its own and tells you: <em>"Your peer server is unreachable — switching to the public PeerJS server."</em> Custom and Public modes never fall back.</p>
+<p>In Default mode, if your self-hosted server can't be reached the app switches to the public cloud on its own and tells you: <em>"Your peer server is unreachable. Switched to the public PeerJS server."</em> Custom and Public modes never fall back.</p>
 </div>
 <h2 id="running-a-local-build">Running a local build</h2>
 <p>If you run a local or self-built copy of the app, the first time you open it you'll see a one-time notice:</p>
@@ -8711,11 +8711,11 @@ address instead of yours.</p>
 <td>Everyone connects to everyone, so a session has a ceiling. Someone has to leave before another person can join. <strong>Try again</strong> on the toast re-asks.</td>
 </tr>
 <tr>
-<td><em>Could not reach … — back on your previous peer server.</em></td>
+<td><em>Could not reach …. Back on your previous peer server.</em></td>
 <td><strong>Apply</strong> (or an invite link that names another server) could not open that server, so nothing changed: you are back online on your previous server with the same session id, and your invite link still works — check the host, port and path.</td>
 </tr>
 <tr>
-<td>A <strong>red</strong> status dot, and one <em>Can't reach the peer server — still retrying.</em> entry in the notification centre</td>
+<td>A <strong>red</strong> status dot, and one <em>Can't reach the peer server, still retrying</em> entry in the notification centre</td>
 <td>The link to the signaling server has been down for about a minute; the app keeps retrying on its own and never gives up, and the dot turns green or grey again once it is back. Shorter drops (a tab switch, a moment offline) reconnect silently. Your open session keeps going meanwhile.</td>
 </tr>
 <tr>

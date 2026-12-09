@@ -8260,7 +8260,7 @@ tank, so a pool sunk into the ground works, and nothing rests on an invisible li
 </tr>
 </tbody>
 </table>
-<p>One toast reports a whole burst ("3 objects fell out of bounds — returned to spawn") rather than one per object.</p>
+<p>One toast reports a whole burst ("3 objects fell out of bounds: returned to spawn") rather than one per object.</p>
 <h3 id="defaults-advanced">Defaults (advanced)</h3>
 <p><strong>Material</strong> fills in friction and bounce for every object that does not set its own. It is the fastest way to make a whole scene icy, rubbery, wooden or metallic. <strong>Drag</strong> and <strong>spin drag</strong> (linear and angular damping) are what turn a jittery tower stable and stop crates sliding forever. <strong>Continuous collision</strong> is off by default and costs a little speed (each body can <a href="#continuous-collision-per-object">override it</a>); thrown objects switch it on for themselves regardless, because a 20 m/s throw travels 0.33 m per step and would otherwise pass through a thin wall.</p>
 <div class="admonition tip">
@@ -8286,7 +8286,7 @@ Only switching an object's <strong>Body</strong> (Auto / Static / Dynamic) waits
 <p><em>Since 1.64</em> a level made <strong>only of static objects</strong> (walls, floors, a sensor doorway) runs its physics world when
 Play starts, so walls stop you and <a href="../nodes/onenter/">On Enter</a> zones notice you without a simulation of your own. For
 gravity, jumps and climbing onto boxes, add a <a href="../nodes/charcontroller/">Character Controller</a> node set to walk.</p>
-<p>If nothing has physics when you press play, the app helps you out: with an object selected it simulates just that object at mass 1 and tells you <em>"No Mass nodes wired — simulating the selected object with mass 1"</em>; with nothing selected it prompts you to wire a Mass node or select something first.</p>
+<p>If nothing has physics when you press play, the app helps you out: with an object selected it simulates just that object at mass 1 and tells you <em>"No objects have physics yet. Simulating the selected object with mass 1. Make it permanent in Inspector ▸ Physics."</em>; with nothing selected it prompts you to wire a Mass node or select something first.</p>
 <h3 id="the-simulation-controls-hud">The simulation controls HUD</h3>
 <p>The bottom-right transport (<strong>Play</strong>, <strong>Pause</strong>, <strong>Stop</strong>, <strong>Reset</strong>) is <strong>off by default</strong> so it isn't confused with the main play button. Turn it on in <strong>Settings ▸ Scene ▸ Simulation controls</strong>. The <kbd>P</kbd> shortcut works whether or not the HUD is visible; the first time you use <kbd>P</kbd> while it's hidden, a toast reminds you where to enable it.</p>
 <p>In a scene that has <a href="#start-simulation-on-load">Start simulation on load</a> on, the transport is always there. Since 1.25
@@ -8692,7 +8692,7 @@ player sees it. Detaching while no simulation runs is quiet.</p>
 <p>Physics uses an <strong>authoritative</strong> model: the peer who starts the run is the only one stepping the simulation, and it broadcasts the resulting motion. Everyone else just watches.</p>
 <ul>
 <li><strong>One run at a time</strong>: if someone else is simulating, your play button is disabled and a toast names who's running it.</li>
-<li><strong>Two people pressing play at the same moment</strong> both start a run for an instant; the one with the lower peer id keeps it, and the other sees <em>"‹name› is simulating too — handing the physics over (lower id keeps it)"</em>.</li>
+<li><strong>Two people pressing play at the same moment</strong> both start a run for an instant; the one with the lower peer id keeps it, and the other sees <em>"‹name› is simulating too, handing the physics over (lower id keeps it)"</em>.</li>
 <li><strong>Someone joining mid-run is told the run is happening</strong>, so their grab and their <a href="#the-knock">knock</a> work from the first second instead of after the next restart.</li>
 <li><strong>Watching peers interpolate.</strong> The simulating peer sends about ten poses a second per moving body; everyone else eases between them instead of snapping, so a fast throw looks smooth rather than stepped. It costs nothing on the wire and never changes <em>where</em> an object ends up, only how it gets there. <em>Since 1.91</em> this holds on a screen that draws slowly too (a background tab, a slow device): bodies no longer crawl and jump there.</li>
 <li><strong>A throw you make is applied exactly.</strong> When you are not the peer running the simulation, releasing an object sends the release velocity itself, so the object leaves your hand immediately and in the direction you threw it rather than being reconstructed from position updates.</li>

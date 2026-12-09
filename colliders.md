@@ -35,7 +35,7 @@ Select an object and open **Properties ▸ Physics**:
 | **Drag** (Dynamic only) | 0 – 5 | the scene's drag. It slows its movement over time |
 | **Spin drag** (Dynamic only) | 0 – 5 | the scene's spin drag. It slows its spinning over time |
 | **Floats** (Dynamic only) | Auto · Foam · Cork · Wood · Ice · Rubber · Stone · Metal · From mass ÷ volume · Off | Auto. See [Things float](https://docs.theprototype.app/physics.md#things-float) |
-| **Show collider — this device** | draws the collider as a wireframe | off |
+| **Show colliders (this device)** | draws the collider as a wireframe | off |
 
 With several objects selected, every change applies to all of them as **one undo step**. Everything here replicates and
 saves with the scene, except *Show collider*, which is only for you.
@@ -189,7 +189,7 @@ simulation. A scene that never sets them behaves exactly as before. The agent to
 
 ## Seeing the collider
 
-**Show collider — this device** draws the collision shape as a wireframe over the object: **green** for a solid
+**Show colliders (this device)** draws the collision shape as a wireframe over the object: **green** for a solid
 collider, **amber** for a sensor. It is local to you (peers do not see your debug wireframes) and it is hidden in the
 Wireframe render mode and in Interact and Play. **Configure Scene ▸ View ▸ Show colliders** shows every object's at once, and
 draws the ground plane as a translucent sheet.
@@ -255,7 +255,7 @@ Select an object, open the radial menu's **Selected** ring and pick **Edit colli
 - **Vertices** and **Faces** tabs edit the collider shape, never the object.
 - **+ Box piece** and **+ Sphere piece** add a primitive piece.
 - **Decompose (auto)** runs [Decompose](#decompose-concave-dynamic-bodies).
-- **Done — save collider** stores it; **Cancel** (or ✕) throws the edit away.
+- **Done: save collider** stores it; **Cancel** (or ✕) throws the edit away.
 
 Grip a face of the green collider to pull it. See the [VR Guide](https://docs.theprototype.app/vr.md#selected).
 

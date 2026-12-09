@@ -7892,12 +7892,16 @@ properties:</p>
   (<code>.tpscene</code>).</li>
 <li><strong>Download all versions (.zip)</strong> in the panel header bundles every version of the scene as <code>.tpscene</code> files;
   versions whose bytes are no longer on this machine are reported.</li>
-<li><strong>Restore</strong> first checkpoints your current scene, then moves the pointer back to
-  the old version and loads it; nothing is ever destroyed, and your peers see the
-  update and can travel to it.</li>
+<li><strong>Restore</strong> loads the old version; nothing is ever destroyed, and your peers see the
+  update and can travel to it. <em>Since 1.99</em> Restore adds no row to the list: unsaved changes are
+  checkpointed first, an untouched scene adds nothing, and a new version appears when you change
+  something and save. (Before, each restore added a row, and two restores could push two real
+  versions out of the ones that are kept.)</li>
 <li><strong>Delete</strong> frees the local bytes only. The manifest keeps the hash, so a peer who
   still holds the version can serve it back.</li>
-<li><strong>Pin</strong> a version to keep it beyond the retention window.</li>
+<li><strong>Pin</strong> a version to keep it beyond the retention window. <em>Since 1.99</em> each row has a labelled
+  <strong>Pin</strong> / <strong>Unpin</strong> button, a pinned row carries a <strong>Pinned</strong> badge, and the <strong>Pinned</strong> filter in
+  the header lists only the pinned rows.</li>
 <li><strong>Settings ▸ Explorer ▸ "Keep versions per scene"</strong> (default 10, <code>0</code> turns
   auto-versioning off; explicit saves and "Save version…" always work).</li>
 </ul>

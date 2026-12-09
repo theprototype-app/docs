@@ -16,7 +16,7 @@ are two ways in:
 
 The Games tab lists Football beside the other games (see [The Games tab](https://docs.theprototype.app/games.md)). A game there is a scene *plus* a
 module, so its card names what it needs: *Each player needs this module; loading will offer to
-install it*, and *Installed — every player needs their own copy* once you have it. The row is
+install it*, and *Installed: every player needs their own copy* once you have it. The row is
 generated from the module's own definition rather than written out separately, so the scene and
 the module cannot drift apart between releases.
 

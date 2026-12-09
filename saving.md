@@ -20,7 +20,10 @@ GLTF and JSON join them once you offer them in Save options.
 
 - **Save as**: **Project** (`.tp`) or **Scene** (`.tpscene`), plus GLTF and JSON once you offer them.
 - **A scene (.tpscene) includes**: Assets, Imported packs, Flow graph (see [below](#scene-tpscene-recommended)).
-- **A project (.tp) includes**: Scene version history.
+- **A project (.tp) includes**: Scene version history, and *since 1.99* **Assistant and agent chats**:
+  **None** (the default), **Pick** (tick the chats in a list) or **All**. The chats kept on this device
+  (the chat window's [History](https://docs.theprototype.app/ai/chat.md#history-a-menu-on-every-chat)) then travel in the `.tp` as chat files in the
+  scene's Chats folder, and the file says how many it left out.
 - **More formats**: **Offer GLTF** and **Offer JSON** (both off by default) add those formats.
 - **Optimize for**: **Full quality** or **For Quest / web** (1.37): compressed textures and LOD chains in a GLTF or
   Scene export. See [Publish & Export](https://docs.theprototype.app/publish-export.md#optimize-for-quest-web).
@@ -109,6 +112,7 @@ A `.tpscene` file is a zip bundle containing everything a scene needs:
 | Imported packs | off |
 | Flow graph (nodes + edges) | on |
 | Project (.tp) includes: Scene version history | on. Off exports each scene's current version only |
+| Project (.tp) includes: Assistant and agent chats | None. **Pick** or **All** puts chats kept on this device into the file |
 
 **Repeated meshes are saved once** *(since 1.74)*: ten crates of one mesh store that mesh one time and point at it
 nine times, so a scene full of copies is much smaller. Nothing changes in the scene itself: each object still owns

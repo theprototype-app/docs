@@ -7915,7 +7915,10 @@
 <ul>
 <li><strong>Save as</strong>: <strong>Project</strong> (<code>.tp</code>) or <strong>Scene</strong> (<code>.tpscene</code>), plus GLTF and JSON once you offer them.</li>
 <li><strong>A scene (.tpscene) includes</strong>: Assets, Imported packs, Flow graph (see <a href="#scene-tpscene-recommended">below</a>).</li>
-<li><strong>A project (.tp) includes</strong>: Scene version history.</li>
+<li><strong>A project (.tp) includes</strong>: Scene version history, and <em>since 1.99</em> <strong>Assistant and agent chats</strong>:
+  <strong>None</strong> (the default), <strong>Pick</strong> (tick the chats in a list) or <strong>All</strong>. The chats kept on this device
+  (the chat window's <a href="../ai/chat/#history-a-menu-on-every-chat">History</a>) then travel in the <code>.tp</code> as chat files in the
+  scene's Chats folder, and the file says how many it left out.</li>
 <li><strong>More formats</strong>: <strong>Offer GLTF</strong> and <strong>Offer JSON</strong> (both off by default) add those formats.</li>
 <li><strong>Optimize for</strong>: <strong>Full quality</strong> or <strong>For Quest / web</strong> (1.37): compressed textures and LOD chains in a GLTF or
   Scene export. See <a href="../publish-export/#optimize-for-quest-web">Publish &amp; Export</a>.</li>
@@ -8009,6 +8012,10 @@ no Cancel button: to stop a load, open something else (or <strong>Clear scene</s
 <tr>
 <td>Project (.tp) includes: Scene version history</td>
 <td>on. Off exports each scene's current version only</td>
+</tr>
+<tr>
+<td>Project (.tp) includes: Assistant and agent chats</td>
+<td>None. <strong>Pick</strong> or <strong>All</strong> puts chats kept on this device into the file</td>
 </tr>
 </tbody>
 </table>

@@ -77,14 +77,14 @@ view.
 - Views are yours: they are not sent to other players and do not mark the scene changed.
 
 **Settings ▸ Input ▸ Node editor ▸ Node editor opens** chooses *Where it was left (framed when new)* (the default) or
-*Framed — every node in view*, which ignores saved views and always frames. Search **framed** in Settings to find it.
+*Framed* (every node in view), which ignores saved views and always frames. Search **framed** in Settings to find it.
 
 ## The breadcrumb bar
 
 Since 1.32 one line across the top of the node editor says where you are: **⌂ Scene › Angelfish 1 › ⧉ Movement**. It
 sits above the graph, so it never covers a node. Tap or click a crumb to see what sits beside it and jump there:
 
-- **Scene** or the **object** crumb lists every flow in the scene: *Main — the Scene graph* and each object that has its
+- **Scene** or the **object** crumb lists every flow in the scene: *Main: the Scene graph* and each object that has its
   own flow. The one you are on is ticked; picking it takes you back to the top of that flow.
 - A **group** crumb (⧉) lists the other groups at the same level.
 
