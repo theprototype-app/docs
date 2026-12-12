@@ -566,7 +566,7 @@ Worlds ([Worlds with an agent](agent-world.md)):
   on them ([The AI and your references](../reference-images.md#the-ai-and-your-references)).
 - **This device's preferences**: `show` `preference` changes a short list of this device's own settings, by group:
   **quality** (the Quality preset), **controls** (mouse, trackpad, pen and gamepad rows such as Pinch zoom, Invert
-  look Y or Look sensitivity), **gizmo** (Gizmo style and Handle size) and a few **layout** rows (the sidebar handles,
+  look Y or Look sensitivity), **gizmo** (Gizmo style, Handle size and, *since 1.99.1*, Hold on gizmo centre opens) and a few **layout** rows (the sidebar handles,
   the Panels and Undock buttons). It asks once per app: *Change this device's preferences*, with **Always**, **This
   time** or **No**, and **Settings ▸ Privacy** lists it with **Revoke**. Privacy, safety, sign-in, your account, AI
   keys, the connection and sharing are never within reach. `set_look` `quality` now asks the same question once per
