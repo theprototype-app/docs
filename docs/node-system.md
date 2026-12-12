@@ -114,7 +114,7 @@ Flow motion (Spin, Bounce, Orbit, Path patrol, Wander and the other movers) play
 see the scene alive. Switch **Animate in editor** off and every flow-moved object rests at its authored pose while you
 work on it; its card says *resting until Play*. Play runs everything as before.
 
-The switch is in the node editor's controls and, as an optional button, on the [toolbar](controls.md#arranging-the-buttons).
+The switch is in the node editor's controls and, as an optional button, on the [toolbar](controls/toolbar-and-shortcuts.md#arranging-the-buttons).
 It is your own setting, on by default: it changes nothing for anyone else.
 
 ## The right panel: Params and Settings

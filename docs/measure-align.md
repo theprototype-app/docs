@@ -37,7 +37,7 @@ the exact point under the pointer.
 
 ### Kept measurements
 
-A kept measurement appears in the [object list](controls.md#selection) with a ruler icon, named **Measurement**. Move,
+A kept measurement appears in the [object list](controls/selection.md#selection) with a ruler icon, named **Measurement**. Move,
 rename, hide, delete and undo it like any object.
 
 ![Two kept measurements: a 2 m + 1 m chain along the top of a box with its 90° corner and a 3 m total, and in front of it a chain of short 6 cm segments whose labels step aside so none overlap. 1: the 90° corner. 2: the short segments' labels.](img/measure-align/measure-items.webp){ .shot .fade-l .fade-r .fade-t .fade-b width="688" height="500" loading=lazy }

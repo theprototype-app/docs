@@ -70,5 +70,5 @@ to an https texture given to `set_material`.
   hash on the floor's material.
 - **"Undo that":** the agent calls `undo_last`; if it refuses, it tells you who changed what instead of trying again.
 
-On claude.ai these tools are reached through the connector's [tool families](claude-connector.md#tool-families):
+On claude.ai these tools are reached through the connector's [tool families](claude-connector/see-and-undo.md#tool-families):
 `edit_shape` (pivot, pivot_group), `assets` (image), and `undo_last` as itself.

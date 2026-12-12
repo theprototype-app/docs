@@ -206,11 +206,11 @@ The header's **Thumbnails / List** toggle switches views. The list has sortable 
 - While you **rename** an item, the selected text is readable in every theme.
 - The Explorer's toolbar **scrolls sideways** when it does not fit, so the project name is always reachable.
 
-On a phone the Explorer is a tab of the bottom dock, like Properties, Objects and the other windows; see [The dock on a phone](interface.md#the-dock-on-a-phone).
+On a phone the Explorer is a tab of the bottom dock, like Properties, Objects and the other windows; see [The dock on a phone](interface/on-a-phone.md#the-dock-on-a-phone).
 Its sidebar starts hidden so the files get the screen; open it with its edge button and it stays open next time.
 on a folded phone the Explorer shows a header instead of side panes: **Folder tree**, **Files**,
 **Properties**, **File history** and **Settings**, one at a time; tap the view in front again to go back. See
-[On a phone](interface.md#on-a-phone).
+[On a phone](interface/on-a-phone.md#on-a-phone).
 
 ### Selecting several
 
@@ -283,7 +283,7 @@ The **Settings** (cog) tab holds local preferences: single-click opens folders, 
 ## File history
 
 The right-hand panels (**Properties**, **File history** and **Settings**) are tabs behind one handle
-on the window's edge (see [Windows with side panes](interface.md#windows-with-side-panes)). Pick a file, then the
+on the window's edge (see [Windows with side panes](interface/windows-and-tabs.md#windows-with-side-panes)). Pick a file, then the
 **File history** tab:
 
 - an **image** lists its saved versions (the original and the last saves, kept on this device), each with **Restore**;

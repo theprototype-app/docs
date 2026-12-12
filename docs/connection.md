@@ -6,7 +6,7 @@ ThePrototype is peer-to-peer: once two browsers connect they talk **directly** o
 
 ## The Connect panel
 
-The Connect panel is the bar at the top of the screen. It is either **pinned** (a full-width bar along the top edge, the default on a touch screen) or **floating** (the centred pill, the default with a mouse); switch with the **Pinned / Float** button in its drawer's header (see [The Connect bar](controls.md#the-connect-bar)). A floating bar with no room on the top row shrinks to a compact dot and chevron, and grows back when room returns. You can move it anywhere and hide it in [Edit positions](controls.md#the-connect-bar) or by unticking **Connect bar** in *Customize toolbar…*; on a folded phone the Connect chip stays.
+The Connect panel is the bar at the top of the screen. It is either **pinned** (a full-width bar along the top edge, the default on a touch screen) or **floating** (the centred pill, the default with a mouse); switch with the **Pinned / Float** button in its drawer's header (see [The Connect bar](controls/toolbar-and-shortcuts.md#the-connect-bar)). A floating bar with no room on the top row shrinks to a compact dot and chevron, and grows back when room returns. You can move it anywhere and hide it in [Edit positions](controls/toolbar-and-shortcuts.md#the-connect-bar) or by unticking **Connect bar** in *Customize toolbar…*; on a folded phone the Connect chip stays.
 
 It shows your ID, then two verbs, **Invite** and **Join…**:
 

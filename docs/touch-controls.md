@@ -24,7 +24,7 @@ The touch controls layout editor, Jump selected.
 </div>
 
 For the phone layout itself (the bottom bar, the selection toolbar, the dock and its tabs, and the sheets), see
-[The Interface: On a phone](interface.md#on-a-phone).
+[The Interface: On a phone](interface/on-a-phone.md#on-a-phone).
 
 ## When they show
 

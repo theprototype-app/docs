@@ -4,7 +4,7 @@ Everything about how the scene *looks on your screen* (the camera lens, render m
 
 ## Opening Configure Scene
 
-Click **Configure Scene** in the sidebar menu. It opens as a tab of the [sidebar](interface.md#sidebars) on the right
+Click **Configure Scene** in the sidebar menu. It opens as a tab of the [sidebar](interface/windows-and-tabs.md#sidebars) on the right
 (drag its tab to the left to keep it there). Its sections are in two groups: **The scene** (shared,
 everyone sees them) and **This device** (only you), and only Environment and Scene look start open:
 
@@ -441,7 +441,7 @@ Light helpers show where each light is and where it shines; they are editor-only
 
 ### A light with an origin
 
-Lights have an [origin](controls.md#each-objects-origin) like any other object. Give a sun one (type it in the Transform section's Origin block, or press **World 0**) and **Rotate** swings the light around that point instead of turning it in place: a sun on an orbit, in one gesture. *Move* still moves the light and carries its origin along.
+Lights have an [origin](controls/transform-gizmo.md#each-objects-origin) like any other object. Give a sun one (type it in the Transform section's Origin block, or press **World 0**) and **Rotate** swings the light around that point instead of turning it in place: a sun on an orbit, in one gesture. *Move* still moves the light and carries its origin along.
 
 ### Helpers hide in Play
 

@@ -24,8 +24,8 @@ The object count in the status line carries a coloured dot:
 Hover it and it names what is over (*Scene budget: over on draw calls / frame, triangles /
 frame*). Click it and the **Statistics** window opens. It is the same window as the burger
 menu ▸ **Statistics**. On a folded phone, **More ▸ Statistics** opens it as a tab of the bottom
-dock (see [The dock on a phone](interface.md#the-dock-on-a-phone)), and on a computer it can be
-a [sidebar tab](interface.md#any-window-in-a-sidebar) too.
+dock (see [The dock on a phone](interface/on-a-phone.md#the-dock-on-a-phone)), and on a computer it can be
+a [sidebar tab](interface/windows-and-tabs.md#any-window-in-a-sidebar) too.
 
 ## Judge for: will it fit on a Quest?
 
@@ -40,7 +40,7 @@ beside them.
 **Quest** and **PC**: each one you tick shows as a part of the pill with its icon and percent, so you can judge for
 several devices at once. Nothing is ticked at first; **This device** ticks itself once, the first time the scene goes
 over 100 % of this device's budget, and Quest is never ticked for you. The device you picked on the old **budget chip**
-(1.37 to 1.78) carries over, and so do its place and a hide in [Edit positions](controls.md#moving-the-clusters). On a
+(1.37 to 1.78) carries over, and so do its place and a hide in [Edit positions](controls/toolbar-and-shortcuts.md#moving-the-clusters). On a
 folded phone there is no pill: **More ▸ Tools & View ▸ Budget** shows the device, the percentage and a coloured dot,
 and opens Statistics ▸ Budget (hold and drag it onto the bottom bar if you want it there).
 

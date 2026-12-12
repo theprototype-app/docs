@@ -40,4 +40,4 @@ A **bare number** means the unit on display. So in a centimetre field, `250` is 
 
 The number of decimals follows the unit, so the field keeps roughly the precision it had. A position showing `1.50` m shows `150` in centimetres, the same centimetre of control, just written without a fractional part. Inches and feet keep a decimal place for the same reason: a whole inch is a coarser step than a centimetre, so the field does not round that far.
 
-The arrow keys always step the **last visible digit**, with <kbd>Ctrl</kbd> for ten times that and <kbd>Shift</kbd> for a hundred. See [Numeric fields](controls.md#numeric-fields).
+The arrow keys always step the **last visible digit**, with <kbd>Ctrl</kbd> for ten times that and <kbd>Shift</kbd> for a hundred. See [Numeric fields](controls/transform-gizmo.md#numeric-fields).

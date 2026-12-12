@@ -140,7 +140,7 @@ Throw speed is capped at 20 m/s, and the cap applies to the *magnitude*, so a ha
 
 ### Carrying things in Interact
 
-With a simulation running, press on a dynamic object in [Interact mode](controls.md#edit-and-interact) and drag: the
+With a simulation running, press on a dynamic object in [Interact mode](controls/selection.md#edit-and-interact) and drag: the
 object is held at the **exact point you touched** and moves with your finger or cursor, at the same distance from the
 camera, near or far, so it no longer jumps toward the camera when you take it. Let go while still moving to throw it;
 a slow release puts it down. Throws from Interact are capped at **8 m/s**. With a mouse, the wheel pushes the held object

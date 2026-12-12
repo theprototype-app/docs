@@ -20,7 +20,7 @@ The Presets row with Wood applied.
 
 ## Using presets
 
-- **Apply**: click a swatch. With [several objects selected](controls.md#editing-a-multi-selection) it applies to all
+- **Apply**: click a swatch. With [several objects selected](controls/selection.md#editing-a-multi-selection) it applies to all
   of them (the row says *applies to all N*), and one **Undo** puts every object's previous material back. The swatch of
   the preset an object is wearing is outlined.
 - **Save the current look**: press **+**, type a name and press <kbd>Enter</kbd>. The name must be new: if it is taken,
@@ -99,7 +99,7 @@ is named in a message, so you can set it on its own row. The whole set is one un
 
 ### Shared, saved, undone
 
-- With [several objects selected](controls.md#editing-a-multi-selection) the heading says *applies to all N*, and
+- With [several objects selected](controls/selection.md#editing-a-multi-selection) the heading says *applies to all N*, and
   every change reaches all of them.
 - Everyone in the session sees maps the moment you set them, each change is one **Undo** step, and they are saved in
   scenes, in your [presets](#using-presets) and in a glTF export.

@@ -18,7 +18,7 @@ nodes; click the 3D view and the same letters mean what they always meant there.
 - Text fields and code editors keep every key for themselves.
 
 The node editor draws a thin accent outline while it has the keyboard. Every other panel and tool window
-owns its keys the same way. See [Keys follow the panel you are in](controls.md#keys-follow-the-panel-you-are-in).
+owns its keys the same way. See [Keys follow the panel you are in](controls/toolbar-and-shortcuts.md#keys-follow-the-panel-you-are-in).
 Sliders and number fields inside a node (and the knobs in a behaviour's **Open view**) drag their value, never the node
 and never the whole graph.
 

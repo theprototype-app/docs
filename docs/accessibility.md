@@ -32,7 +32,7 @@ Every panel, sheet, dock, toolbar, menu, toast and the phone layout grows or shr
   everywhere.
 - On a touch screen, small buttons, tabs and menu rows also answer a tap a little outside their drawn
   edge (up to about 44 px), without growing and without taking a tap meant for the control next to them; see
-  [On a phone](interface.md#on-a-phone). If you want them bigger on screen too, raise the UI scale.
+  [On a phone](interface/on-a-phone.md#on-a-phone). If you want them bigger on screen too, raise the UI scale.
 
 ![The Accessibility page at 150 % on a folded phone: bigger type and bigger controls, with nothing pushed off the screen.](img/accessibility/scale-150-phone.webp){ .shot .fade-b width="390" height="640" loading=lazy }
 /// caption

@@ -30,7 +30,7 @@ the **Dock** button in the window's header to put it back). Everything on this p
 hidden, and one you open stays open next time.
 
 When the workspace has the keyboard, it keeps it: <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> never fly the camera
-from here (see [Keys follow the panel you are in](controls.md#keys-follow-the-panel-you-are-in)). In the undocked
+from here (see [Keys follow the panel you are in](controls/toolbar-and-shortcuts.md#keys-follow-the-panel-you-are-in)). In the undocked
 window the tabs sit in the title bar and can be clicked; the title bar around them still drags the window.
 
 ## Editing and saving
@@ -118,7 +118,7 @@ The code workspace in its own window.
 - The window follows the app's theme, **High contrast** and UI scale, and remembers its size and place for next time.
 - If the browser blocks pop-ups, a notice says so with **Try again** (or allow pop-ups for the site).
 - Since 1.46 every other panel can pop out the same way, and the code window takes more tabs. See
-  [Windows on several monitors](interface.md#windows-on-several-monitors).
+  [Windows on several monitors](interface/windows-and-tabs.md#windows-on-several-monitors).
 
 ## Sidebars
 
@@ -136,7 +136,7 @@ The code workspace.
 ### Left: Open editors and Project
 
 <kbd>Ctrl</kbd>+<kbd>B</kbd> shows or hides the left sidebar. (Outside the code workspace the same keys, and
-<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>B</kbd>, show and hide the app's own [sidebars](interface.md#sidebars).)
+<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>B</kbd>, show and hide the app's own [sidebars](interface/windows-and-tabs.md#sidebars).)
 
 - **Open editors** lists every open tab, in the same order as the tab strip. Drag a row to reorder (the strip follows);
   **✕** closes it (unsaved files ask first).

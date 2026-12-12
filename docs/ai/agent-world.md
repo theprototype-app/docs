@@ -291,7 +291,7 @@ See [Materials and looks](agent-look.md).
 ## On claude.ai
 
 In claude.ai and the other AI apps these tools are reached through the connector's
-[tool families](claude-connector.md#tool-families):
+[tool families](claude-connector/see-and-undo.md#tool-families):
 
 - `assets` has `search`, `place`, `prefab` and `image`.
 - `effects` has `terrain`, `scatter`, `water`, `particles`, `sound` and `music`.

@@ -46,7 +46,7 @@ Configure scene is what the scene **is**: saved, and everyone sees it.
 this device's budget; Quest is never ticked for you. A device you picked on the old budget chip carries over. You can
 judge for several devices at once.
 
-The pill moves and hides like the other controls (right-click it, or [Edit positions](controls.md#moving-the-clusters));
+The pill moves and hides like the other controls (right-click it, or [Edit positions](controls/toolbar-and-shortcuts.md#moving-the-clusters));
 a place or a hide you gave the budget chip carries over. **Phones** have no pill: add the optional **Preview** item
 (**More ▸ Windows** on a folded phone, **Customize toolbar** on an unfolded one) for a drawer with Draw as and Quality.
 

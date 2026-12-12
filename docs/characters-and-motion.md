@@ -297,7 +297,7 @@ longer than 90° between two keys is split so a full turn spins. `play: false` a
 It also poses a whole character by joint name ("raise her right arm", "turn his head left", "crouch"):
 each pose is one undo step, saved with the scene and seen by everyone, and a second request changes only the joints it
 names. It can put one character's clip on another ("use the knight's walk on the robot") and set up the Locomotion
-preset ([the connector's list](ai/claude-connector.md#tool-families)).
+preset ([the connector's list](ai/claude-connector/see-and-undo.md#tool-families)).
 
 ## Re-rigged in another tool?
 

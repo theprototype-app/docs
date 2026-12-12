@@ -259,7 +259,7 @@ amber pin where you stand.
 
 In Edit, gripping any object that is part of a selection of two or more carries the **whole selection**: move your hand
 to move them all, twist your wrist to turn them, push the thumbstick left / right to scale them, about the
-[pivot point](controls.md#the-pivot-of-a-multi-selection), which you set in **Settings ▸ Editing ▸ Pivot point**
+[pivot point](controls/transform-gizmo.md#the-pivot-of-a-multi-selection), which you set in **Settings ▸ Editing ▸ Pivot point**
 (*Active object* is the one you grip). Letting go is one undo step.
 
 Grid and surface snapping, and the stick's push / pull reel, apply to single-object grabs only.

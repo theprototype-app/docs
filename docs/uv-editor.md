@@ -56,9 +56,9 @@ Scaling with the arrows is **per axis**: left/right scales in U, up/down in V, a
 The UV editor has its own rows in **Settings ▸ Shortcuts**:
 
 - **Tool keys** for Select, Box, Lasso and Paint: no key by default; the Blender style
-  [keymap](controls.md#keymap-presets) puts them on <kbd>W</kbd> / <kbd>B</kbd> / <kbd>C</kbd> / <kbd>P</kbd>.
+  [keymap](controls/toolbar-and-shortcuts.md#keymap-presets) puts them on <kbd>W</kbd> / <kbd>B</kbd> / <kbd>C</kbd> / <kbd>P</kbd>.
 - **Move now, Rotate now, Resize now**: the selected points follow the pointer at once, as in the
-  [3D view](controls.md#move-now-rotate-now-resize-now). <kbd>X</kbd> / <kbd>Y</kbd> lock U / V, <kbd>Shift</kbd> moves
+  [3D view](controls/transform-gizmo.md#move-now-rotate-now-resize-now). <kbd>X</kbd> / <kbd>Y</kbd> lock U / V, <kbd>Shift</kbd> moves
   fine and <kbd>Ctrl</kbd> snaps; <kbd>Enter</kbd> or a click keeps it, <kbd>Esc</kbd> or a right click cancels it (a
   right click now cancels a middle-click grab too). No key by default; the Blender preset puts them on <kbd>G</kbd> /
   <kbd>R</kbd> / <kbd>S</kbd>, and <kbd>1</kbd> still arms Move.

@@ -166,7 +166,7 @@ The knife cuts along a **polyline**, not only a straight line:
 
 - Click where the cut starts.
 - **Shift+click** places each corner (so does <kbd>Ctrl</kbd>+click, or a tap with the touch
-  [Multi-select](controls.md#selecting-without-a-keyboard) button on). Corners you place on the mesh become real
+  [Multi-select](controls/selection.md#selecting-without-a-keyboard) button on). Corners you place on the mesh become real
   vertices, and the cut runs along mesh edges between them.
 - A plain click on the last point ends the cut. <kbd>Enter</kbd> ends it at the last corner you placed.
 - <kbd>Backspace</kbd> takes the last corner back; <kbd>Esc</kbd> drops the whole cut.
@@ -621,9 +621,9 @@ The same list lives behind the **?** button in the toolbox.
 
 The *Mesh edit* group also has **Move now**, **Rotate now** and **Resize now** (no key by default): the
 picked vertices, edges or faces follow the pointer at once, as in the
-[3D view](controls.md#move-now-rotate-now-resize-now). The axis locks use the object's own axes (Local) or the world's
+[3D view](controls/transform-gizmo.md#move-now-rotate-now-resize-now). The axis locks use the object's own axes (Local) or the world's
 (Global), the gesture is one undo step, and <kbd>Esc</kbd> leaves the geometry and the undo history as they were with
-the session still open. The Blender style [keymap](controls.md#keymap-presets) puts them on <kbd>G</kbd> /
+the session still open. The Blender style [keymap](controls/toolbar-and-shortcuts.md#keymap-presets) puts them on <kbd>G</kbd> /
 <kbd>R</kbd> / <kbd>S</kbd>: then <kbd>G</kbd> no longer arms Move (the toolbox button stays) and Subdivide moves to
 <kbd>Shift</kbd>+<kbd>S</kbd>, so smooth Subdivide has no key there (tick **smooth**, or give it a key in Settings).
 

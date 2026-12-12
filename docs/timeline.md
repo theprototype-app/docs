@@ -23,7 +23,7 @@ The Timeline docked under the viewport.
 ## Opening it
 
 - <kbd>Alt</kbd>+<kbd>T</kbd>, or the dock's **+** menu ▸ **Timeline**.
-- A toolbar button (the video icon) can be added from **Customize toolbar…** (see [The toolbar](controls.md#the-toolbar)).
+- A toolbar button (the video icon) can be added from **Customize toolbar…** (see [The toolbar](controls/toolbar-and-shortcuts.md#the-toolbar)).
 - On a phone it opens as a tab of the bottom sheet: **More ▸ Timeline**.
 - A [Play Sequence](nodes/playseq.md) node's **Open in Timeline** link jumps to its sequence.
 

@@ -1,6 +1,6 @@
 # Rotate / Motor
 
-Turns the connected object about its own local axis, and about its [origin](../controls.md#each-objects-origin), so a
+Turns the connected object about its own local axis, and about its [origin](../controls/transform-gizmo.md#each-objects-origin), so a
 wheel turns on its hub, at a set rpm. Paddles and scoops it turns carry water from [Fluid](../fluids.md) emitters. On a
 dynamic physics body during a simulation it becomes a real motor: torque-limited, so a load slows it.
 

@@ -4,8 +4,15 @@ nav:
   - Getting Started:
     - Welcome: index.md
     - What's new: whats-new.md
-    - Controls: controls.md
-    - The Interface: interface.md
+    - Controls:
+        - Overview: controls.md
+        - Selecting objects: controls/selection.md
+        - The transform gizmo: controls/transform-gizmo.md
+        - The toolbar and keyboard shortcuts: controls/toolbar-and-shortcuts.md
+    - The Interface:
+        - Overview: interface.md
+        - Windows and tabs: interface/windows-and-tabs.md
+        - The interface on a phone: interface/on-a-phone.md
     - New menus and panels: menus-and-panels.md
     - Touch Controls: touch-controls.md
     - Tours: tours.md
@@ -313,7 +320,9 @@ nav:
     - Shapes and modelling with an agent: ai/agent-geometry.md
     - Worlds with an agent: ai/agent-world.md
     - Use any AI: ai/use-any-ai.md
-    - Use theprototype from claude.ai and voice: ai/claude-connector.md
+    - Use theprototype from claude.ai and voice:
+        - Overview: ai/claude-connector.md
+        - See and undo what the AI did: ai/claude-connector/see-and-undo.md
     - Your files, screen and scenes: ai/your-files-and-screen.md
     - Providers: ai/providers.md
     - Local & Small Models: ai/local-models.md

@@ -111,7 +111,7 @@ The **Notes** button in the top-right chrome (just left of the bell) opens a rig
   and open it; the pencil edits it and the bin deletes it.
 - The eye button in the header **shows or hides the note pins** in the viewport (on your screen only).
 **On a phone** the notes are the **Notes** tab of the bottom dock (**More ▸ Notes**; see
-[The dock on a phone](interface.md#the-dock-on-a-phone)), and the dock's grab bar resizes it. Opening a note shows it as a
+[The dock on a phone](interface/on-a-phone.md#the-dock-on-a-phone)), and the dock's grab bar resizes it. Opening a note shows it as a
 **page of the Notes tab**: its ‹ › step through the notes, and closing it (✕, or swiping it down) returns to the list
 exactly where you left it. The note page and the list share one height, and neither covers **Play**.
 
@@ -188,7 +188,7 @@ In the chat, a line that mentions you is ringed.
 A ping is a momentary "look here!" pulse everyone sees at once, great for pointing during a call.
 
 - **<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+click** anywhere in the scene to ping that exact spot. (Before 1.25 this was
-  <kbd>Alt</kbd>+click, which now [cycles the selection](controls.md#inside-and-behind-water).)
+  <kbd>Alt</kbd>+click, which now [cycles the selection](controls/selection.md#inside-and-behind-water).)
 - Right-click the viewport ▸ **Ping here**.
 - Right-click an object ▸ **Ping this object** (or **Ping selection** for several). This flashes a highlight box around the object as well as the pulse.
 - In VR, click the right thumbstick (or **Tools ▸ Ping** in the radial menu) to ping where you're pointing.
