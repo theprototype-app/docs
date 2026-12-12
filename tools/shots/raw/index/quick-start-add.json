@@ -2,10 +2,10 @@
  "id": "quick-start-add",
  "spec": "6ca7e913b0ae",
  "dpr": 2,
- "shotAt": "2026-11-11T13:27:11.437Z",
+ "shotAt": "2026-12-12T18:40:45.528Z",
  "app": {
-  "version": "1.65.0",
-  "sha": "a71c3ad8"
+  "version": "1.99.1",
+  "sha": "93d90b2da"
  },
  "uiHits": [
   "div.fixed",
@@ -16,8 +16,8 @@
   "span.flex-1",
   "span.flex",
   "div.ctx-scroll",
-  "span.ctx-chev",
-  "div.cursor-pointer"
+  "div.cursor-pointer",
+  "span.ctx-chev"
  ],
  "width": 1376,
  "height": 880,
@@ -40,11 +40,11 @@
   "1": {
    "x": 112,
    "y": 104.5,
-   "w": 317,
+   "w": 312,
    "h": 39
   },
   "2": {
-   "x": 928.75,
+   "x": 923.75,
    "y": 128.5,
    "w": 224,
    "h": 39

@@ -2,10 +2,10 @@
  "id": "connect-bar-menu",
  "spec": "732eb037cdbc",
  "dpr": 2,
- "shotAt": "2026-11-11T13:17:40.539Z",
+ "shotAt": "2026-12-12T18:41:09.656Z",
  "app": {
-  "version": "1.65.0",
-  "sha": "a71c3ad8"
+  "version": "1.99.1",
+  "sha": "93d90b2da"
  },
  "uiHits": [
   "div.fixed",
@@ -18,7 +18,7 @@
   "div.relative",
   "span.flex-1",
   "span.flex",
-  "span.ctx-hint"
+  "span.key-glyphs"
  ],
  "width": 1120,
  "height": 460,

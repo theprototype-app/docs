@@ -276,10 +276,10 @@ shots:
     focus in the tab row, and the viewport picture-in-picture shows the scene in the bottom-right corner'
 - id: menu-project-compact
   replaces: img/interface/menu-project-compact.png
-  caption: The main menu's Project section in the Compact layout.
+  caption: The main menu's File section in the Compact layout.
   alt: >-
-    The main menu's Project section in the Compact layout: New from template… across the top, then Load beside Save
-    with its ▾, then Import beside Export…, and Cloud saves.
+    The main menu in the Compact layout: Search commands on top, then the File section with New from template…,
+    Open… beside Save and Save as… with its ▾, and Import beside Export….
   setup:
   - click: '#logo-menu'
   - wait: 900

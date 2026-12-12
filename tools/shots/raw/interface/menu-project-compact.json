@@ -2,24 +2,24 @@
  "id": "menu-project-compact",
  "spec": "e5e19f9f99a4",
  "dpr": 2,
- "shotAt": "2026-11-11T13:30:14.514Z",
+ "shotAt": "2026-12-12T18:40:16.598Z",
  "app": {
-  "version": "1.65.0",
-  "sha": "a71c3ad8"
+  "version": "1.99.1",
+  "sha": "93d90b2da"
  },
  "uiHits": [
   "nav#sidebar70.app-sidebar",
   "button#open-command-palette.side-row",
+  "div.side-top",
   "div.side-label",
   "button#open-templates.side-row",
+  "div#project-actions.pa-grid",
   "button#project-load.side-row",
   "button#project-import.side-row",
-  "button#tp-cloud-saves-row.side-row",
+  "button#logo-menu.burger",
   "svg.lucide",
-  "path",
-  "span.side-ico",
-  "span.flex-1",
-  "span.pa-label"
+  "rect",
+  "path"
  ],
  "width": 660,
  "height": 360,
