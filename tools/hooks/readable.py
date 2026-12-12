@@ -154,7 +154,7 @@ def _walk(items, trail=()):
 START_HERE = [
     ("ai/build-with-an-agent.md", "how an AI builds a scene: the tools, the rules, a first build"),
     ("ai/agent-scene.md", "HUD, sky and play through the connector"),
-    ("ai/claude-connector.md", "Use theprototype from claude.ai: connecting and what the AI can and cannot do and what the AI can and cannot do"),
+    ("ai/claude-connector.md", "Use theprototype from claude.ai: connecting and what the AI can and cannot do"),
     ("ai/use-any-ai.md", "any other AI through the agent package"),
     ("node-system.md", "the flow graph: nodes, wires, events"),
 ]
