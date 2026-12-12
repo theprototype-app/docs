@@ -66,7 +66,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Settings", "url": "https://docs.theprototype.app/settings/", "description": "Since 1.35 Settings opens beside your work: an open sidebar, the docked windows and the Node editor stay where they are on a computer and an unfolded phone. On a folded phone Settings is a…", "dateModified": "2026-12-09", "about": {"@type": "SoftwareApplication", "name": "ThePrototype", "softwareVersion": "1.65.0"}, "image": [{"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/settings/interface-desktop.webp", "caption": "Settings on a computer, the grouped menu beside the page."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/settings/home-phone.webp", "caption": "On a phone, Settings opens on the list of categories."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/settings/rows-phone.webp", "caption": "Rows on a narrow screen: long choices wrap under the name, short ones stay beside it."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/settings/notifications.webp", "caption": "The Notifications switches in Settings ▸ Interface."}]}</script>
+        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Settings", "url": "https://docs.theprototype.app/settings/", "description": "Since 1.35 Settings opens beside your work: an open sidebar, the docked windows and the Node editor stay where they are on a computer and an unfolded phone. On a folded phone Settings is a…", "dateModified": "2026-12-12", "about": {"@type": "SoftwareApplication", "name": "ThePrototype", "softwareVersion": "1.65.0"}, "image": [{"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/settings/interface-desktop.webp", "caption": "Settings on a computer, the grouped menu beside the page."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/settings/home-phone.webp", "caption": "On a phone, Settings opens on the list of categories."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/settings/rows-phone.webp", "caption": "Rows on a narrow screen: long choices wrap under the name, short ones stay beside it."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/settings/notifications.webp", "caption": "The Notifications switches in Settings ▸ Interface."}]}</script>
 </head>
   
   
@@ -8022,6 +8022,9 @@ device. Each one is on until you switch it off.</p>
 <p><em>What's new</em> after an update has its own switch (<strong>Announce new versions</strong>). Questions someone must answer (a
 connection request, a take-control or role request, an agent asking permission) and safety notices cannot be switched
 off. Search finds <em>notifications</em> and every switch by name. <strong>Reset Interface</strong> turns them all back on.</p>
+<p><em>Since 1.99.1</em> a tab left open across an update reloads once by itself when a new part of the app fails to load and
+nothing is unsaved. With unsaved changes it shows <em>A new version is ready</em> with a <strong>Reload</strong> button instead, so you can
+save first.</p>
 <h2 id="account">Account</h2>
 <p><em>On theprototype.app.</em> <strong>Settings ▸ Account</strong> holds your account: its emails, the ways you sign in, your devices,
 your data and the apps you connected. Since 1.76 it has five groups:</p>
@@ -8314,6 +8317,11 @@ cache uses the older Cache Storage, and where neither exists everything download
 <td><strong>Controls ▸ Gizmo ▸ Show axis and orientation chips</strong>: <strong>Off</strong> / <strong>Compact</strong> / <strong>Always open</strong>, for each gizmo style, this device only; also in the <a href="../controls/#the-gizmo-menu">gizmo menu</a>. See <a href="../controls/#gizmo-styles">Gizmo styles</a></td>
 </tr>
 <tr>
+<td>Hold on gizmo centre opens</td>
+<td>new in 1.99.1</td>
+<td><strong>Controls ▸ Gizmo ▸ Hold on gizmo centre opens</strong>: <strong>Gizmo menu</strong> (the default) / <strong>Object menu</strong>, this device only; see <a href="../controls/#the-gizmo-menu">The gizmo menu</a></td>
+</tr>
+<tr>
 <td>Play starts from</td>
 <td>new in 1.90</td>
 <td><strong>Scene ▸ Play ▸ Play starts from</strong>: <strong>Start point</strong> / <strong>Where I am</strong> / <strong>Where I look</strong>, this device only; see <a href="../play-here/#play-starts-from">Play starts from</a></td>
@@ -8360,7 +8368,7 @@ cache uses the older Cache Storage, and where neither exists everything download
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    2026-12-09
+    2026-12-12
   </span>
 
     

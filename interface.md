@@ -465,6 +465,8 @@ shortcuts right-aligned, quiet section labels.
 then **Focus**, **Ping** and **Add note**, then the editing modes. Rarer work is one level down: **Transform ▸**
 (align to ground, origin, pivot…), **Mesh ▸** (convert, boolean…), **Physics & effects ▸** (joints, particles, flow
 effects), **Prefab ▸** on a placed prefab copy, and **Save as… ▸**. Every action and its shortcut is still there.
+*Since 1.99.1* the editing modes and the add rows share an **Edit & add ▸** submenu, and **Transform ▸** also holds
+the [gizmo menu](https://docs.theprototype.app/controls.md#the-gizmo-menu)'s controls.
 
 ### The main menu
 
@@ -472,6 +474,11 @@ effects), **Prefab ▸** on a placed prefab copy, and **Save as… ▸**. Every 
 commands…** (<kbd>Ctrl</kbd>+<kbd>K</kbd>, the [command palette](#the-command-palette-ctrlk)) sits on top, and
 **Settings** with the app's version at the bottom. The version opens the release notes (*since 1.66* the menu has no
 *What's new* row; a **dot** on the version means this version's notes are still unread).
+
+*Since 1.99.1* the Search row and the Settings row stay fixed on a computer and an unfolded phone, and the list scrolls
+between them: rows fade where they slide under a fixed row, section labels stay at the top while their rows scroll, and
+the <kbd>↑</kbd> and <kbd>↓</kbd> keys reach the fixed rows too. A **Connect** section (Info, Rooms, Toasts) shows
+while the Connect bar's More button is [removed](https://docs.theprototype.app/controls.md#the-connect-bar).
 
 - **File**: **Load** is now **Open…**. On the Save row, **Save** is greyed until something changed; **Save as…** opens
   the formats.
