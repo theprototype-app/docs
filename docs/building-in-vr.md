@@ -1,6 +1,6 @@
 # Building in VR
 
-Since 1.45 you can build a whole scene with the headset on: measure and line things up, paint terrain and scatter, pull
+You can build a whole scene with the headset on: measure and line things up, paint terrain and scatter, pull
 models off your wrist and drop them in, and shrink the world to a miniature to work on it from above. Since the next
 release you can also [edit the game logic](#logic-in-the-headset) (the node graph) without taking the headset off. Everything here
 works in **Edit**; the radial menu, grabbing and getting around are on the [VR Guide](vr.md).

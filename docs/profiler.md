@@ -105,7 +105,7 @@ in the scene** and a row only fills Details.
 
 ### Details and Settings
 
-Since 1.32 the Profiler has a sidebar on each side. The **left** one lists the recordings; it hides and comes back with
+The Profiler has a sidebar on each side. The **left** one lists the recordings; it hides and comes back with
 its edge button, like the Explorer's. The **right** one has two tabs:
 
 - **ⓘ Details**: what the selection cost. With nothing selected it is the whole recording, after a click on the graph
@@ -150,7 +150,7 @@ ordinary recording from then on: rename it, pin it, compare it.
 
 <a id="report-a-problem"></a><a id="report-this-moment"></a>
 When something is wrong (a bug, a hitch, a corner where the frame rate drops), **Menu ▸ Help ▸ Report a bug** sends
-it to the theprototype team with a picture of what you saw. *Since 1.66* this is the one report view: *Report a
+It to the theprototype team with a picture of what you saw. this is the one report view: *Report a
 problem* and *Report this moment* were merged into it. In a headset it is the radial menu's **Tools ▸ Profile ▸
 Report a problem** (or **Report moment**).
 

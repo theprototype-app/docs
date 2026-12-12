@@ -16,7 +16,7 @@ True while two things are within a radius of each other: a distance sensor with 
 | Parameter | Default | Where |
 |---|---|---|
 | radius | 3 | number field on the card |
-| to | object | **object** = the object wired into **b**; **player** = *your* player's body (feet to eye): *since 1.64* |
+| to | object | **object** = the object wired into **b**; **player** = *your* player's body (feet to eye): |
 
 With **to: player** each peer measures from **a** to its own player, so the output can differ between players: a sign
 that lights for whoever stands close. For one shared reaction (a door everyone sees open) use a sensor zone and

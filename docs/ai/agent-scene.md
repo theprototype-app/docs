@@ -75,7 +75,7 @@ what each element is wired to in the flow graph.
 | field | what it does |
 |---|---|
 | `preset` | a [look preset](../camera.md#environment-presets) by name, such as `Daylight` or `Night` |
-| `hdri` | a [sky image](../camera.md#sky-images-hdri): `clearsky`, `meadow`, `sunrise`, `starlight` or `photostudio`, or `{name, rotation, intensity, blur, background, quality, minQuality}`. `{hash}` is an HDR file in your library; *since 1.61* also `"cc0:polyhaven/<id>"` from `search_assets` (fetched into the library first), and an HDR the agent sends with `assets upload`. A web address is refused. `null` removes the sky image. |
+| `hdri` | a [sky image](../camera.md#sky-images-hdri): `clearsky`, `meadow`, `sunrise`, `starlight` or `photostudio`, or `{name, rotation, intensity, blur, background, quality, minQuality}`. `{hash}` is an HDR file in your library; also `"cc0:polyhaven/<id>"` from `search_assets` (fetched into the library first), and an HDR the agent sends with `assets upload`. A web address is refused. `null` removes the sky image. |
 | `background` | a colour, such as `"#0b1020"` or `"navy"` |
 | `gradient` | `{"top": colour, "bottom": colour}` |
 | `fog` | `{color, near, far}` in metres, or `{color, density}` (0.01 thin, 0.1 thick), or `null` for none |
@@ -95,7 +95,7 @@ The app's fog is a linear fog, so a `density` becomes a fog that is gone by `2 Ã
 | `ambient` | `{sky, ground, intensity}`: the soft light from above and below. `null` switches it off. |
 | `add` | `[{kind, color, intensity, position, groundColor}]`, where `kind` is `directional`, `point` or `hemisphere`. Up to 8 environment lights. |
 | `update` / `remove` | change or remove environment lights by id (`get_environment` lists them) |
-| `shadowQuality` | *since 1.79*: the scene's [shadow quality](../camera.md#shadow-quality) for everyone: `off`, `basic` (the default), `soft` or `far`. A phone or headset may draw less. |
+| `shadowQuality` |: the scene's [shadow quality](../camera.md#shadow-quality) for everyone: `off`, `basic` (the default), `soft` or `far`. A phone or headset may draw less. |
 
 The result lists each new light's id. Spot lights, area lights and lights you place as objects are made with
 `create_objects` (`kind: light`), which also takes `castShadow` and a `shadowQuality` of `low`, `medium` or `high`.
@@ -104,7 +104,7 @@ The result lists each new light's id. Spot lights, area lights and lights you pl
 
 `get_environment` gives the look preset, exposure, background, sky image, fog, sun, ambient light, environment
 lights, the lights placed as objects, where Play starts, the opening view, and the names of the presets and
-skies. *Since 1.79* it also reports `shadowQuality` (what the scene asks) and `shadowQualityDrawnHere` (what this device
+Skies. It also reports `shadowQuality` (what the scene asks) and `shadowQualityDrawnHere` (what this device
 draws). Viewers can use it.
 
 ### place_spawn: where Play starts
@@ -137,7 +137,7 @@ or orbit camera, or a camera object with **Set Active Camera** for a fixed shot.
 
 ### Levels, portals, checkpoints and loading screens
 
-*Since 1.64.* Four `game_setup` actions build a game of several levels around the one
+Four `game_setup` actions build a game of several levels around the one
 [Levels table](../levels-and-progress.md). Each call is one undo step.
 
 | action | what it does |

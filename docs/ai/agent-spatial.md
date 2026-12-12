@@ -1,6 +1,6 @@
 # Here, this and you: pings and building around people
 
-*"Put a lamp here"*, *"hang it on this wall"*, *"a table at my hip height in front of me"*. Since 1.60 an agent
+*"Put a lamp here"*, *"hang it on this wall"*, *"a table at my hip height in front of me"*. An agent
 ([Build with an AI agent](build-with-an-agent.md), [Claude on claude.ai and voice](claude-connector.md)) knows where
 **here** is: you point at it with a **ping**, and it builds at your pings and around the people in the session.
 
@@ -39,7 +39,7 @@ distance.
 
 ## The camera you look through
 
-Since 1.81, when you look through a scene camera full-screen, *"where am I"* knows it. Your row in `where_are_users`
+When you look through a scene camera full-screen, *"where am I"* knows it. Your row in `where_are_users`
 then names the camera (`through`) and how you came to look through it:
 
 | kind | you are looking through |

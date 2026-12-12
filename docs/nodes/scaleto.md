@@ -2,7 +2,6 @@
 
 Grows or shrinks the connected object to a size and back: a pop-up, a growing plant, a button that swells.
 
-*Since 1.64.*
 
 **Output:** effect (wire into an [Object Selector](objectselector.md), or leave it in an object's own flow)
 

@@ -23,7 +23,7 @@ editor and Animation:
 
 ## On a phone
 
-Since 1.30 the Shader editor gives a phone (or any window narrower than 640 px) the whole canvas: the node palette
+The Shader editor gives a phone (or any window narrower than 640 px) the whole canvas: the node palette
 and the properties open as sheets from the **Nodes** and **Properties** buttons, and you drag a wire from socket to
 socket with a finger. The tool row scrolls sideways when it does not fit.
 
@@ -69,7 +69,7 @@ so the order is *own graph → scene default → the object's real material*.
 
 ### One slot, or all slots
 
-*New in 1.79.* An object with several [material slots](materials.md#material-slots) can take a node shader on **one
+An object with several [material slots](materials.md#material-slots) can take a node shader on **one
 slot**, or **one shader for all its slots**. Pick the slot in **Inspector ▸ Material** and open the Shader editor
 (**Edit shader**): the chip in the header, **All slots | ‹slot›**, says what **Create** makes. On an existing shader,
 **Only this slot** and **All slots** move it between the two in one undo step.
@@ -81,7 +81,7 @@ The order is then *the slot's own shader → the all-slots shader → the scene 
 
 The left pane carries a collapsible **Shaders** section above the node palette. It lists
 **Scene** at the root, then every object that actually has a shader graph of its own. It is a way
-to get *to* a graph, not a second object list, so an object with none is not in it. *Since 1.79* slot shaders are
+To get *to* a graph, not a second object list, so an object with none is not in it. slot shaders are
 listed under their object.
 
 Click a row to select that object and switch the editor to its graph; click **Scene** to
@@ -164,7 +164,7 @@ error appears in a strip at the top of the tab, naming the node and the problem.
 The [Set Shader Uniform](nodes/setuniform.md) node in the [Node editor](node-system.md)
 writes one of a graph's numbers, so a proximity trigger, a timer or a counter can drive a
 shader parameter. Select the node in the Shader editor and its info pane lists the uniform
-names to paste in. *Since 1.79* it can target one [slot](#one-slot-or-all-slots).
+Names to paste in. it can target one [slot](#one-slot-or-all-slots).
 
 ## Saving, sharing and undo
 
@@ -179,7 +179,7 @@ names to paste in. *Since 1.79* it can target one [slot](#one-slot-or-all-slots)
 
 ## When an object cannot take a graph
 
-*Since 1.79* an object with several material slots takes a graph per slot or for all slots; see
+An object with several material slots takes a graph per slot or for all slots; see
 [One slot, or all slots](#one-slot-or-all-slots). Before 1.79 such objects were declined.
 
 ## The Material section while a shader is active

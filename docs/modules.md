@@ -4,11 +4,11 @@ Modules plug playable content into the app (instruments, mini-games, generators,
 
 ## The Modules manager
 
-Open it from **Menu ▸ Modules**. Since 1.30 **Install from file…** sits in the header, the **Core / User / Browse** tabs
+Open it from **Menu ▸ Modules**. **Install from file…** sits in the header, the **Core / User / Browse** tabs
 show counts, a **Filter modules** field narrows whatever the tab lists (name, description, author, tags), and each module
 is one row: name, version, description, its actions, the download-as-example icon and its on/off switch.
 
-Since 1.32 every row is laid out the same way at any width, a phone included: the name and description on the left, the
+Every row is laid out the same way at any width, a phone included: the name and description on the left, the
 controls on the **right**: on **Core**, the download icon and the switch; on **User**, **Remove** and the switch; on
 **Browse**, **Install** (or **Retry**). A module's own actions (Button & door's **+ Button**, Pong's **spawn / remove**,
 **Update**) sit under its name and description. A description that is cut short ends in a chevron: tap the text to read

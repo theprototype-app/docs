@@ -24,8 +24,8 @@ The object count in the status line carries a coloured dot:
 Hover it and it names what is over (*Scene budget: over on draw calls / frame, triangles /
 frame*). Click it and the **Statistics** window opens. It is the same window as the burger
 menu ▸ **Statistics**. On a folded phone, **More ▸ Statistics** opens it as a tab of the bottom
-dock (see [The dock on a phone](interface.md#the-dock-on-a-phone)), and on a computer it can be
-a [sidebar tab](interface.md#any-window-in-a-sidebar) too.
+dock (see [The dock on a phone](interface/on-a-phone.md#the-dock-on-a-phone)), and on a computer it can be
+a [sidebar tab](interface/windows-and-tabs.md#any-window-in-a-sidebar) too.
 
 ## Judge for: will it fit on a Quest?
 
@@ -40,7 +40,7 @@ beside them.
 **Quest** and **PC**: each one you tick shows as a part of the pill with its icon and percent, so you can judge for
 several devices at once. Nothing is ticked at first; **This device** ticks itself once, the first time the scene goes
 over 100 % of this device's budget, and Quest is never ticked for you. The device you picked on the old **budget chip**
-(1.37 to 1.78) carries over, and so do its place and a hide in [Edit positions](controls.md#moving-the-clusters). On a
+(1.37 to 1.78) carries over, and so do its place and a hide in [Edit positions](controls/toolbar-and-shortcuts.md#moving-the-clusters). On a
 folded phone there is no pill: **More ▸ Tools & View ▸ Budget** shows the device, the percentage and a coloured dot,
 and opens Statistics ▸ Budget (hold and drag it onto the bottom bar if you want it there).
 
@@ -63,7 +63,7 @@ largest share of a budget, with their triangles, calls and texture memory, and w
 [optimizing them on import](import-optimize.md) would save (≈, by your **Settings ▸ Import** numbers). Click a row to
 select that object.
 
-*Since 1.64* Statistics also has a **Baked light** line: the lightmap atlas size, its memory and how many objects are
+Statistics also has a **Baked light** line: the lightmap atlas size, its memory and how many objects are
 baked out of those shown (for example *256 px · < 0.1 MB · 3 baked / 3 shown*), or *none* for an unbaked scene. A bake
 leaves draw calls and triangles as they were and only adds texture memory. See [Baked light](baked-light.md).
 
@@ -115,7 +115,7 @@ last few seconds. The refresh button re-reads everything and resets the wire cou
 !!! note "Three profiles"
     The same scene is comfortable on a desktop and fatal on a headset, so the ceilings come in
     sets. The line at the top of the window says which you are being judged against:
-    **desktop**, **VR** or (*since 1.64*) **phone**. A phone keeps the headset's limits for what a
+    **desktop**, **VR** or **phone**. A phone keeps the headset's limits for what a
     scene holds (draw calls, triangles, memory, lights) but its own for frames: a steady 30 fps is
     fine on a phone. While quality is already lowered to keep a heavy scene smooth, the dot beside
     the object count is a calm grey note instead of a warning.
@@ -125,7 +125,7 @@ The whole set rides along in the [diagnostics bundle](connection.md#diagnostics-
 ### Shadows redraw only when something changes
 
 <!-- mac-shadow-cubes -->
-*Since 1.89* a light's shadow is redrawn only when the light, or something near it, changes, so shadows cost nothing
+A light's shadow is redrawn only when the light, or something near it, changes, so shadows cost nothing
 while nothing moves: on the Tavern starter a still frame drops from 426 to 67 draw calls. While things move,
 shadowed point lights catch up a few per frame on the lower **Shadow detail** settings. In Play, the sun's shadow is no
 longer redrawn every frame because of resting physics objects or a slowly moving camera. Statistics shows the shadow
@@ -141,7 +141,7 @@ reversible.
 Objects are created in slices rather than all at once, the viewport is refreshed once a frame
 instead of once per object, and an object list of thousands of rows draws only the rows you can
 actually see. A scene that used to take minutes to land while the tab sat frozen now arrives
-while you watch it. Since 1.35 opening or restoring a big scene on a phone no longer freezes the window in steps
+while you watch it. Opening or restoring a big scene on a phone no longer freezes the window in steps
 longer than about 200 ms. The object list's icons cost far less to draw.
 
 ### 2. Something oversized asks before it lands
@@ -197,14 +197,14 @@ and a panel explains it rather than leaving you looking at a tab that appears to
   (shadows, ambient occlusion and the scene look off, 50 % resolution). These are the same levels a game's own
   **Quality** setting uses; a game's setting wins while you play it.
 - **Shadow detail** (Off / Low / Medium / High; called *Shadows* before 1.79): this device's cap on shadow-map size.
-  *Since 1.79* it caps the scene's own [shadow quality](camera.md#shadow-quality) here.
+  It caps the scene's own [shadow quality](camera.md#shadow-quality) here.
 - **Shadow detail**, **Simplify distant models** and **Draw repeated kit pieces together** are the same switches as
-  **Settings ▸ Scene ▸ Performance**, which has the **Quality preset** row too. *Since 1.64* **Reduce quality when the
+  **Settings ▸ Scene ▸ Performance**, which has the **Quality preset** row too. **Reduce quality when the
   scene is heavy** is only in Settings; Configure Scene has a line that says what **Auto** does instead.
 
 The preset is saved on this device only; it is never sent to peers or saved in a scene.
 
-*Since 1.79* the preset is also in the Preview pill's menu (**Quality**), and in the phone's Preview drawer.
+The preset is also in the Preview pill's menu (**Quality**), and in the phone's Preview drawer.
 
 ![Configure Scene with Quality first: Preset Auto / High / Medium / Low, Reduce quality when the scene is heavy, Shadows, Simplify distant models and Draw repeated kit pieces together, above Environment; one Lowered resolution to keep it smooth notice with Keep full quality at the top](img/performance/configure-scene-quality.webp){ .shot .fade-b width="340" height="700" loading=lazy }
 /// caption
@@ -221,7 +221,7 @@ soon as frames recover.
 **Shadows go first**, then resolution, then effects, measured rather than guessed, because the
 shadow pass draws every mesh a second time and so is where the cost actually is:
 
-*Since 1.82*, if you turned [contact shadows](camera.md#contact-shadows-this-device) on, they go before anything else.
+, if you turned [contact shadows](camera.md#contact-shadows-this-device) on, they go before anything else.
 
 1. Shadows off
 2. Resolution 85%
@@ -267,24 +267,24 @@ for each thing it lowers: *Lowered water quality to keep it smooth · **Keep ful
 device, whether or not the object list is open. It never shows in Play or in a headset; a drop there is announced when
 you are back.
 
-Since 1.33 there is only ever **one** such card: when quality drops further, the card you already have is reworded to
+There is only ever **one** such card: when quality drops further, the card you already have is reworded to
 say what is lowered now, instead of a second card stacking under it.
 
 **Keep full quality** gives full quality back and keeps it for the rest of this visit. Your
 **Reduce quality when the scene is heavy** switch is unchanged, so the next visit is protected again.
 
-**No switching back and forth.** Since 1.32, if a step came back once and the frames dropped again, it stays lowered for
+**No switching back and forth.** if a step came back once and the frames dropped again, it stays lowered for
 the rest of the scene instead of switching off and on. The chip's tooltip says so. Opening another scene, **Keep full
 quality**, or turning automatic quality off and on gives it a fresh start.
 
 ## Faster start
 
-*Since 1.82* the editor loads about 265 KB less before it starts and the play page about 140 KB less (compressed).
+The editor loads about 265 KB less before it starts and the play page about 140 KB less (compressed).
 Nothing to switch on: the mesh editor's face and edge tools, ambient occlusion, the *What's new* text, the file preview
 window, the KTX2 texture reader and the FBX importer now arrive the first time you use them. The editor fetches the mesh
 tools quietly in the background right after it opens, so the first double-click into Edit Mesh is not a wait.
 
-*Since 1.86* the **Animation, UV, Shader, HUD and Timeline editors**, the mesh toolbox and **Settings ▸ AI** load in the
+The **Animation, UV, Shader, HUD and Timeline editors**, the mesh toolbox and **Settings ▸ AI** load in the
 background once the editor is up, instead of before it: about 120 KB less to download before the editor appears. With
 **Save-Data** on, or on a 2G link, they load the first time you open them instead.
 
@@ -293,7 +293,7 @@ longer, once. A phone in plain **Shaded** view never downloads the ambient occlu
 
 ## 3D view does not start
 
-*Since 1.54.3.* If the page opens on **"This browser can't show the 3D view"** instead of the editor, the browser refused
+If the page opens on **"This browser can't show the 3D view"** instead of the editor, the browser refused
 to give the page a **WebGL 2** context, the graphics interface every scene is drawn with. Nothing else can run without
 it, so the app stops there rather than showing a blank page. It is usually a browser setting, not your device. Try, in
 this order:
@@ -319,7 +319,7 @@ is what the app needs; *Disabled* or *Unavailable* says the browser has switched
 
 This card appears when the browser takes the page's graphics away while you are using it: after a graphics driver
 reset, for example. Your scene is still there: press **Save scene**, then **Reload**. Often the view comes back by
-itself. Since 1.59 the card waits until the view has stayed stopped for **3 seconds** on a page you can see, so a phone
+itself. The card waits until the view has stayed stopped for **3 seconds** on a page you can see, so a phone
 that hands the graphics back a moment after you return to the browser shows nothing at all.
 
 ## Budgets in CI

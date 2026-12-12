@@ -20,7 +20,7 @@ The Presets row with Wood applied.
 
 ## Using presets
 
-- **Apply**: click a swatch. With [several objects selected](controls.md#editing-a-multi-selection) it applies to all
+- **Apply**: click a swatch. With [several objects selected](controls/selection.md#editing-a-multi-selection) it applies to all
   of them (the row says *applies to all N*), and one **Undo** puts every object's previous material back. The swatch of
   the preset an object is wearing is outlined.
 - **Save the current look**: press **+**, type a name and press <kbd>Enter</kbd>. The name must be new: if it is taken,
@@ -43,7 +43,7 @@ Editing your presets.
 
 ## Maps
 
-*New in 1.59.* Beside its colour image (**Set texture…**), a material can carry five more image maps that give a
+Beside its colour image (**Set texture…**), a material can carry five more image maps that give a
 surface real detail: worn edges that shine, grooves between planks, a glowing panel. They are in the same
 **Material** section, under the texture row, headed **Maps**:
 
@@ -66,9 +66,9 @@ The Maps rows in the Material section.
 - **Set…** picks an image from your device: PNG, JPEG or WebP (an iPhone HEIC photo is converted to a JPEG first).
   You can also drop an image from the [Explorer](explorer.md) or from your computer onto a row. Large images are
   scaled to 1024 pixels on the long side.
-- The **folder button** beside **Set texture…** and on every map row (*since 1.79*) picks the image from your
+- The **folder button** beside **Set texture…** and on every map row picks the image from your
   Explorer instead; see [Textures from the Explorer](#textures-from-the-explorer).
-- The **wand button**, **Fill with noise** (*since 1.79*), on the texture row and on every map row fills that map
+- The **wand button**, **Fill with noise**, on the texture row and on every map row fills that map
   with generated noise; see [Fill with noise](#fill-with-noise).
 - Once a map is set, its **thumbnail** replaces Set…: click it to choose another image, or press **Remove**. A map
   that came with an imported model says *From the model*.
@@ -99,7 +99,7 @@ is named in a message, so you can set it on its own row. The whole set is one un
 
 ### Shared, saved, undone
 
-- With [several objects selected](controls.md#editing-a-multi-selection) the heading says *applies to all N*, and
+- With [several objects selected](controls/selection.md#editing-a-multi-selection) the heading says *applies to all N*, and
   every change reaches all of them.
 - Everyone in the session sees maps the moment you set them, each change is one **Undo** step, and they are saved in
   scenes, in your [presets](#using-presets) and in a glTF export.
@@ -109,7 +109,7 @@ is named in a message, so you can set it on its own row. The whole set is one un
 
 ## Material slots
 
-*New in 1.79.* An object can wear several materials, one per **slot**, such as an imported model with several materials, or
+An object can wear several materials, one per **slot**, such as an imported model with several materials, or
 a mesh you gave slots in the [UV editor](uv-editor.md#material-slots). When it has two or more, **Inspector ▸ Material**
 starts with a **slot list**: a swatch, the slot's name, badges (*Shader*, *Off*, *Shared · used by N*), an eye and a
 **⋯** menu per row.
@@ -148,7 +148,7 @@ Shader editor** and **Detach** (*Detach all slots* when the all-slots shader dra
 
 ## Textures from the Explorer
 
-*New in 1.79.* Any image in your [Explorer](explorer.md) can become a texture without leaving the app.
+Any image in your [Explorer](explorer.md) can become a texture without leaving the app.
 
 - **Pick:** press the folder button (*Pick … from the Explorer*) beside **Set texture…** or on a map row (Normal,
   Roughness, Metalness, Emission, AO). The picker shows every image as a thumbnail; type to search, choose a folder (its
@@ -171,7 +171,7 @@ device yet says so instead of applying.
 
 ## Fill with noise
 
-*New in 1.79.* Every map row has a wand button, **Fill with noise**. On a row that already has an image it opens the
+Every map row has a wand button, **Fill with noise**. On a row that already has an image it opens the
 [Image editor's Noise panel](image-editor.md#noise) on that image; on an empty row it asks for a size (**1024 px**, the
 default, 512 or 2048), puts a new noise texture on the material at once (one undo step) and opens the editor on it so
 you can tune it. **Save** there writes the row again. On an object with several slots it acts on the active slot.
@@ -207,7 +207,7 @@ material, so saving on a headset and opening on a desktop shows the full look ag
 
 - Your presets live **on this device** (browser storage). They are not part of the scene file. An object that wears a
   preset keeps that look in the scene, for everyone, like any other material edit.
-- Your library is shared with the people in your session while you are connected, and leaves with you. Since 1.39 that
+- Your library is shared with the people in your session while you are connected, and leaves with you. That
   includes large presets: a [free CC0 material](free-assets.md) with megabytes of maps arrives in their **From ‹name›**
   row in the background a few seconds after they connect, in the same order as your own row, and is sent only once.
   Saving a preset is quicker too when your library already holds big ones.
@@ -217,7 +217,7 @@ material, so saving on a headset and opening on a desktop shows the full look ag
 ## Limits
 
 - The Presets row applies to objects with **one material**. On an object with several
-  [material slots](#material-slots), use **⋯ ▸ Switch material…** on the slot (*since 1.79*). Objects driven by a [shader graph](shader-graph.md) are skipped with a note.
+  [material slots](#material-slots), use **⋯ ▸ Switch material…** on the slot. Objects driven by a [shader graph](shader-graph.md) are skipped with a note.
 - In a [glTF export](publish-export.md) every slot is a plain material: a slot's node shader is not carried, and an off
   slot exports its own material.
 - Applying a preset keeps the object's **Side** (front / back / double) and **Wireframe** setting.

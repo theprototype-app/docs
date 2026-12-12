@@ -42,7 +42,7 @@ the parts of an arm about a shoulder, a shade and a bulb about the lamp's joint.
 `top` of the objects together; the objects stay where they are. Objects that share a parent group keep it (the pivot
 goes inside). Up to 500 objects.
 
-Since 1.59 the point can also be `local`: `[x, y, z]` in the space of the group the objects are already in: the
+The point can also be `local`: `[x, y, z]` in the space of the group the objects are already in: the
 numbers `list_scene` shows inside it (at the top of the scene that is world space). That is the easy way for parts an
 agent built [inside a group](agent-geometry.md#building-a-model-part-by-part).
 
@@ -70,5 +70,5 @@ to an https texture given to `set_material`.
   hash on the floor's material.
 - **"Undo that":** the agent calls `undo_last`; if it refuses, it tells you who changed what instead of trying again.
 
-On claude.ai these tools are reached through the connector's [tool families](claude-connector.md#tool-families):
+On claude.ai these tools are reached through the connector's [tool families](claude-connector/see-and-undo.md#tool-families):
 `edit_shape` (pivot, pivot_group), `assets` (image), and `undo_last` as itself.

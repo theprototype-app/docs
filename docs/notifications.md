@@ -8,15 +8,15 @@ A **bell** button sits in the top-right chrome. Click it to open a dropdown list
 
 Every toast the app shows (connection events, simulation start/stop, imports, warnings) is recorded here with a relative timestamp (*just now*, *5m ago*, *2h ago*, *1d ago*), so a message you missed while it was on screen is never lost. The list keeps the most recent **50** entries and survives reloads. Opening the panel clears the unread badge; **Clear all** empties the history.
 
-Since 1.30 a message that repeats is **one entry with ×N** and the latest time; click it to see each time it arrived.
-Since 1.32 reconnecting to the peer server says nothing at all; only a link that stays down for about a minute leaves
+A message that repeats is **one entry with ×N** and the latest time; click it to see each time it arrived.
+Reconnecting to the peer server says nothing at all; only a link that stays down for about a minute leaves
 one entry here (see [The status dot](connection.md#the-status-dot)).
 
 The center is a read-only log. Connection requests are actioned from the toast itself (see below), not from here.
 
 ## Toasts
 
-Toasts pop up briefly for feedback: the outcome of something you did (*Saved*, *Copied*, *Exported…*). Since 1.32 a
+Toasts pop up briefly for feedback: the outcome of something you did (*Saved*, *Copied*, *Exported…*). A
 question that needs your decision, such as *Delete flow* or *Restore previous session?*, is a
 [dialog](interface.md#dialogs) instead of a toast. Two things are worth knowing:
 
@@ -72,8 +72,8 @@ Editing a note beside the notes drawer.
 | **Label** | a group name such as *mechanics* or *art*; suggestions come from the labels already in the scene; the drawer groups notes by it |
 | **Camera ▸ Save camera view** | stores your current view with the note; **Update saved view** replaces it, **✕** forgets it |
 | **Follow the pin when opened** | opening the note flies the camera to it and keeps following the pin as its object moves; <kbd>Esc</kbd> stops following |
-| **Show to visitors in Play** | *since 1.74*: makes the note an [info point](#info-points-for-visitors) for people who play the scene |
-| **Add picture** | *since 1.74*: one picture shown with the note (PNG, JPEG or WebP); **Replace picture** swaps it |
+| **Show to visitors in Play** |: makes the note an [info point](#info-points-for-visitors) for people who play the scene |
+| **Add picture** |: one picture shown with the note (PNG, JPEG or WebP); **Replace picture** swaps it |
 
 **Save** keeps it, **Delete** removes it. Notes replicate to every peer with your name attached.
 
@@ -94,7 +94,7 @@ A note with a thread of replies.
 Clicking a saved note's marker opens it to read: its text, label, author and date, with **Delete**, **Follow** (fly to
 the pin and keep following it) and **Edit**, which brings back the card above.
 
-Since 1.32 an open note has **‹ ›** in its header that step through **all** the scene's notes in pin order (wrapping
+An open note has **‹ ›** in its header that step through **all** the scene's notes in pin order (wrapping
 round), with *n/N* showing where you are, on a computer and on a phone.
 
 **Markers.** On a desktop a note is a small badge beside its exact spot, joined to it by a thin leader line. A note that
@@ -111,7 +111,7 @@ The **Notes** button in the top-right chrome (just left of the bell) opens a rig
   and open it; the pencil edits it and the bin deletes it.
 - The eye button in the header **shows or hides the note pins** in the viewport (on your screen only).
 **On a phone** the notes are the **Notes** tab of the bottom dock (**More ▸ Notes**; see
-[The dock on a phone](interface.md#the-dock-on-a-phone)), and the dock's grab bar resizes it. Opening a note shows it as a
+[The dock on a phone](interface/on-a-phone.md#the-dock-on-a-phone)), and the dock's grab bar resizes it. Opening a note shows it as a
 **page of the Notes tab**: its ‹ › step through the notes, and closing it (✕, or swiping it down) returns to the list
 exactly where you left it. The note page and the list share one height, and neither covers **Play**.
 
@@ -132,7 +132,7 @@ If there are no notes yet, the drawer tells you to select an object and add one 
 
 ### Info points for visitors
 
-*New in 1.74.* A note can be an **info point**: a short text, with a picture if you like, for people who visit your
+A note can be an **info point**: a short text, with a picture if you like, for people who visit your
 scene in Play: a museum label, a stop on a tour, a hint in a level.
 
 1. Write a note on any object as usual: name, text and, if you like, **Save camera view**.
@@ -156,7 +156,7 @@ picture, made smaller to fit (longest side 960 px).
 ## Chat
 
 <kbd>C</kbd> (from the 3D view) or the chat button opens the session's text chat: the **Session** tab of the Chat
-window. Since 1.65 the [AI assistant](ai/assistant.md) is the window's other tab, **Assistant**. If the window is open on
+window. The [AI assistant](ai/assistant.md) is the window's other tab, **Assistant**. If the window is open on
 the other tab, the button switches to its tab; if its own tab is showing, the button closes the window. A dot on a tab
 means something new arrived there while you were on the other tab.
 
@@ -188,7 +188,7 @@ In the chat, a line that mentions you is ringed.
 A ping is a momentary "look here!" pulse everyone sees at once, great for pointing during a call.
 
 - **<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+click** anywhere in the scene to ping that exact spot. (Before 1.25 this was
-  <kbd>Alt</kbd>+click, which now [cycles the selection](controls.md#inside-and-behind-water).)
+  <kbd>Alt</kbd>+click, which now [cycles the selection](controls/selection.md#inside-and-behind-water).)
 - Right-click the viewport ▸ **Ping here**.
 - Right-click an object ▸ **Ping this object** (or **Ping selection** for several). This flashes a highlight box around the object as well as the pulse.
 - In VR, click the right thumbstick (or **Tools ▸ Ping** in the radial menu) to ping where you're pointing.

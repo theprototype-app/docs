@@ -10,7 +10,7 @@ live on every player's screen.
 | Parameter | Default | Options |
 |---|---|---|
 | name | `score` | the variable to read: the same name the Set Variable writes |
-| output | number | `number`, or `text` (*since 1.74*) for a variable that holds words |
+| output | number | `number`, or `text` for a variable that holds words |
 
 A name nothing has written yet reads as 0 (as text: empty).
 

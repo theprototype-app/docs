@@ -22,10 +22,10 @@ greyed out until the next save drops it.
 
 - **Palette**: the left sidebar lists every node by group with a filter box; drag a node onto the canvas. The palette can be collapsed or moved to the other side with the tabs on its edge.
 - **Right-click the canvas**: a grouped Add menu, plus **Search nodes…**; just start typing while the menu is open to jump into search (<kbd>Arrow</kbd> keys + <kbd>Enter</kbd> to place, <kbd>Esc</kbd> back to the menu).
-- **Drag a wire into empty space** (*since 1.64*): a search opens where you let go, listing only the nodes that fit the
+- **Drag a wire into empty space**: a search opens where you let go, listing only the nodes that fit the
   wire; see [Drag a wire into space](#drag-a-wire-into-space). With one node selected, <kbd>Tab</kbd> opens the same
   search for what can follow it.
-- **Recipes** (*since 1.64*): the same right-click menu (and the node search) has a **Recipes** entry: a door, a
+- **Recipes**: the same right-click menu (and the node search) has a **Recipes** entry: a door, a
   walk-up door, a bell and a guard, built into the selected object's flow in one step. See
   [Starter recipes](starter-recipes.md).
 
@@ -62,7 +62,7 @@ Drag from a node's output (right side) to another node's input (left side). Ever
 | event | <span style="color:#e2e8f0">➤</span> `#e2e8f0` | arrow | a short trigger pulse |
 | effect | <span style="color:#fb923c">★</span> `#fb923c` | star | a per-frame scene effect |
 
-Since 1.41 every socket type has a **shape** as well as a colour, so wiring never depends on telling hues apart, and
+Every socket type has a **shape** as well as a colour, so wiring never depends on telling hues apart, and
 Light and High contrast use darker / brighter tints of the same set. While you drag, a socket that cannot take the wire
 turns into a red **cross**. See [Accessibility](accessibility.md#status-colours-you-can-tell-apart).
 
@@ -70,7 +70,7 @@ Sensible conversions are allowed automatically: numbers ↔ booleans, numbers �
 
 ### Drag a wire into space
 
-*Since 1.64.* Let go of a wire anywhere on the node editor's background and a search opens right there, listing only
+Let go of a wire anywhere on the node editor's background and a search opens right there, listing only
 the nodes that fit: **exact matches first**, then the ones the wire **converts** into (an event wire into a number input
 counts its pulses, for example), and **Show all nodes** last. Picking one adds the node *and* the wire, and a single
 undo takes both away. It works with touch too.
@@ -83,7 +83,7 @@ output. <kbd>Tab</kbd> still enters a selected group, and still leaves the group
 
 Triggers feed the [Object Selector](nodes/objectselector.md), never the reverse. A wire **from** an Object Selector
 **into** On Click (or On Grab, On Hit, On Impact, On Enter / On Exit, Animation Finished / Marker / State) means the
-trigger never fires. *Since 1.64* such a wire is drawn **dashed red** with a warning chip. The chip explains the
+Trigger never fires. such a wire is drawn **dashed red** with a warning chip. The chip explains the
 problem and offers **Reverse wire**, which fixes it in one undo step; the wire's right-click menu offers Reverse as well.
 *Since 1.91* a wire into an Object Selector that matches no objects offers **Pick the selector** instead: it selects
 that card, so you can change its tag, group or name.
@@ -100,21 +100,21 @@ sources (Input) → logic → effect nodes → Object Selector
 - **Source nodes** (Slider, Number, Time, Random, Toggle…) produce values.
 - **Logic nodes** (Math, Compare, Map Range, Select…) transform them; unwired inputs fall back to the value typed on the card.
 - **Effect nodes** (Spin, Bounce, Pulse, Set Color, Visibility, Sound, Script…) turn values into scene behavior, but they act on nothing by themselves.
-- The **[Object Selector](nodes/objectselector.md)** is the sink: an effect only touches the scene when its output is wired into an Object Selector that has a scene object picked (or the effect sits in an object's own graph). *Since 1.74* an effect in the scene graph that reaches no object says so under its card (**acts on nothing: add an Object Selector**) and **Check scene** for agents (`validate_scene`) lists it.
+- The **[Object Selector](nodes/objectselector.md)** is the sink: an effect only touches the scene when its output is wired into an Object Selector that has a scene object picked (or the effect sits in an object's own graph). an effect in the scene graph that reaches no object says so under its card (**acts on nothing: add an Object Selector**) and **Check scene** for agents (`validate_scene`) lists it.
 
 Cards show live value readouts, updated several times a second.
 
-**Live state on node cards** (*since 1.64*). While the node editor is open, cards also say what they are doing right
+**Live state on node cards**. While the node editor is open, cards also say what they are doing right
 now, under their title: *count 3*, *on*, *fired 1.2 s ago*, *to point 3*, *placing points*, *resting until Play*.
 Trigger nodes say why they did not fire: *blocked: not the player*, *won't fire: in Edit mode (use Play)*.
 
 ## Animate in editor
 
-*Since 1.64.* Flow motion (Spin, Bounce, Orbit, Path patrol, Wander and the other movers) plays while you edit, so you
+Flow motion (Spin, Bounce, Orbit, Path patrol, Wander and the other movers) plays while you edit, so you
 see the scene alive. Switch **Animate in editor** off and every flow-moved object rests at its authored pose while you
 work on it; its card says *resting until Play*. Play runs everything as before.
 
-The switch is in the node editor's controls and, as an optional button, on the [toolbar](controls.md#arranging-the-buttons).
+The switch is in the node editor's controls and, as an optional button, on the [toolbar](controls/toolbar-and-shortcuts.md#arranging-the-buttons).
 It is your own setting, on by default: it changes nothing for anyone else.
 
 ## The right panel: Params and Settings
@@ -144,13 +144,13 @@ toast, or reload without `#safe`.
 ## Flow Code: the graph as text
 
 **Flow Code** (<kbd>Alt</kbd>+<kbd>F</kbd>) shows the graph the editor is showing as text you can read, edit and
-**Apply**. *Since 1.64* it is not its own window: it opens in the [code workspace](code-workspace.md#flow-code) from the
+**Apply**. it is not its own window: it opens in the [code workspace](code-workspace.md#flow-code) from the
 graph's **flow code** entry in the Project tree, and **Save** (<kbd>Ctrl</kbd>+<kbd>S</kbd>) applies it. (The code
 workspace can also open the graph as [JSON](code-workspace.md#graph-json) in a tab, beside the graph's scripts.) A **Text | JSON** toggle above it picks the
 format; your choice is remembered on this device. Switching format drops edits you have not
 applied.
 
-**Text** (the default since 1.20) is the same data as the JSON, only written once instead of
+**Text** (the default) is the same data as the JSON, only written once instead of
 repeated, about 2.1 to 2.4 times shorter, and nothing is lost:
 
 ```

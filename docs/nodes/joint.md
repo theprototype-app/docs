@@ -15,7 +15,7 @@ That is the difference between this and the rest of the physics nodes. [Impulse]
 
 | Parameter | Default | Meaning |
 |---|---|---|
-| kind | revolute | `revolute` = a hinge that turns about one axis; `weld` = rigidly fixed together; `ball` = swings and twists every way; `slider` = moves along one axis; `spring` = pulls back to the distance it was made at; `rope` = can get no further apart than it was made at (the last four *since 1.74*) |
+| kind | revolute | `revolute` = a hinge that turns about one axis; `weld` = rigidly fixed together; `ball` = swings and twists every way; `slider` = moves along one axis; `spring` = pulls back to the distance it was made at; `rope` = can get no further apart than it was made at |
 | axis | y | which axis the hinge turns about or the slider moves along |
 | vel | 0 | motor speed (rad/s). Leave at 0 for a free-swinging hinge |
 | maxForce | 100 | how hard the motor may push to reach that speed |
@@ -35,7 +35,7 @@ Spring stiffness, rope length and slider limits are tuned afterwards in **Proper
 **A door that installs itself.**
 
 1. A thin box for the door with a **Dynamic** body, a wall with a **Static** one.
-2. Put the door's [origin](../controls.md#each-objects-origin) on its hinge edge: a revolute joint anchors on the origin, which is what makes it swing on the hinge rather than the middle.
+2. Put the door's [origin](../controls/transform-gizmo.md#each-objects-origin) on its hinge edge: a revolute joint anchors on the origin, which is what makes it swing on the hinge rather than the middle.
 3. **On Click** (the wall) → **Joint** `trigger`, `kind` = *revolute*, `axis` = `y`.
 4. **Object Selector** (wall) → `a`; **Object Selector** (door) → `b`.
 5. Press <kbd>P</kbd> and click the wall. The door is hinged for everyone, and it stays hinged in the saved scene.

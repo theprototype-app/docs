@@ -11,7 +11,7 @@ Sky Run on a folded phone.
 
 On a narrow phone the game's own bar (stage, timer, score) sits **below** the ✕, the **Playing** chip and the **Menu**
 pill, and anything the game puts at the very bottom moves up above the play view's links, so nothing the game shows is
-hidden behind the app's buttons (*since 1.57*).
+Hidden behind the app's buttons.
 
 ![The touch controls layout editor on a folded phone, with the Jump button selected: This game or All games, Hide, Size and Opacity sliders, Default place, Reset, Cancel and Save at the top, the move stick and the Jump button below with their names. 1: save for this game or all games. 2: the selected Jump button.](img/touch-controls/layout-editor.webp){ .shot width="390" height="896" loading=lazy }
 /// caption
@@ -24,7 +24,7 @@ The touch controls layout editor, Jump selected.
 </div>
 
 For the phone layout itself (the bottom bar, the selection toolbar, the dock and its tabs, and the sheets), see
-[The Interface: On a phone](interface.md#on-a-phone).
+[The Interface: On a phone](interface/on-a-phone.md#on-a-phone).
 
 ## When they show
 
@@ -95,7 +95,7 @@ Open the layout editor from **Settings ▸ Touch controls ▸ Edit layout**, or 
 - **Drag** any control to move it. **Select** it to change its **Size** and **Opacity** or **Hide** it. Resize also with
   the round corner grip, or by pinching it with a second finger. **Default place** puts it back.
 - **This game / All games** chooses where **Save** stores the layout; a game's own layout wins over the all-games one.
-- **For players** (*since 1.74*) saves the layout **in the scene**, for everyone who plays it. It shows only to people who
+- **For players** saves the layout **in the scene**, for everyone who plays it. It shows only to people who
   can edit the scene, never in the play view or for a viewer. See below.
 - **Reset** returns to the default arrangement; **Cancel** (or <kbd>Esc</kbd>) discards your changes.
 
@@ -103,7 +103,7 @@ Open the layout editor from **Settings ▸ Touch controls ▸ Edit layout**, or 
 
 ### A layout that travels with your game
 
-*Since 1.74.* Arrange the stick and buttons, pick **For players** and press **Save**. The layout is saved **in the
+Arrange the stick and buttons, pick **For players** and press **Save**. The layout is saved **in the
 scene**, so everyone who opens it (in the editor, in a shared play link, in an exported game) starts from your
 arrangement. **Reset** with **For players** picked removes it from the scene.
 
@@ -134,7 +134,7 @@ Search Settings for *touch*, *joystick*, *buttons*, *haptic* or *vibration* to f
 
 ### Touch feedback
 
-*New in 1.79*, in **Settings ▸ Touch controls ▸ Touch feedback** (this device). It replaces **Haptic tick**: your
+, in **Settings ▸ Touch controls ▸ Touch feedback** (this device). It replaces **Haptic tick**: your
 choice carries over (on becomes Light, off becomes Off).
 
 Phones give a light touch of feedback as you use the editor: a tick as a slider or a dragged number moves, a firmer
@@ -187,7 +187,7 @@ register(api) {
 - `pointer: 'press' | 'tap'` makes a button a primary click at the crosshair (held, or a single tap).
 - `onPress` / `onRelease` run **on this peer only**; send your own message if others must know.
 - A second call replaces your set; everything is removed when the module unloads.
-- `preset: 'drive'` (since 1.26) is the vehicle layout: the stick steers, there is no look drag, and the pedals sit
+- `preset: 'drive'` is the vehicle layout: the stick steers, there is no look drag, and the pedals sit
   under the right thumb. A stick the module declared stays live under its own `claimInput('keys')`.
 - `api.input().touch` reads the on-screen move stick as `{x, y}` from -1 to 1 (up is -y).
 - Feature-detect (`api.input?.actions?.(…)`) to stay compatible with older cores.

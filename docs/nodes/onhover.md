@@ -4,7 +4,6 @@ Fires when a player's pointer goes **over** its object, **leaves** it, or stays 
 in Interact, the crosshair in Play, a tap on a phone, the laser in VR. The bell that swings when you point at it, the
 sign that lights up as you look at it.
 
-*Since 1.64.*
 
 **Output:** event (wire it into an [Object Selector](objectselector.md) to say which object it watches, and into
 whatever should react: a [Hover Animate](hoveranimate.md), a [Highlight](highlight.md) **on**, a

@@ -1,6 +1,6 @@
 # Node Graph Debugger
 
-*New in 1.39.* The debugger lets you watch your flow graphs while you play: pause the game when an event reaches a
+The debugger lets you watch your flow graphs while you play: pause the game when an event reaches a
 node, step through what happens event by event, read the value on every wire into and out of a node, and keep an eye
 on variables in a watch list.
 
@@ -52,7 +52,7 @@ The debugger works in Play (and Test play). In the editor it lists your breakpoi
 
 ## Why did this not fire?
 
-*New in 1.64.* The trigger nodes ([On Enter](nodes/onenter.md), [On Exit](nodes/onexit.md),
+The trigger nodes ([On Enter](nodes/onenter.md), [On Exit](nodes/onexit.md),
 [On Hover](nodes/onhover.md), [On Click](nodes/onclick.md), **Collect pickup** ([Game kit](game-kit.md#pickups)) and
 [Timer](nodes/timer.md)) remember their **last check** on this device: when it was, who or what it was about (*the
 player*, an object's name), and whether it fired or what blocked it.
@@ -106,7 +106,7 @@ An AI agent asks the same question with `inspect_runtime` ([Test and fix a game]
 
 ## The Console
 
-*New in 1.64.* An [Announce](nodes/announce.md) in Edit draws no banner: its line goes to the Debugger's **Console**
+An [Announce](nodes/announce.md) in Edit draws no banner: its line goes to the Debugger's **Console**
 instead, newest first, with the time and the node that said it. Press the node's name to focus it and see its wires.
 Messages from modules show here too. **Clear console** empties it. In Play, Announce shows its banner as before.
 

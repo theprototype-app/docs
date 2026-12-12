@@ -221,7 +221,7 @@ once if you fire it anyway.
 
 ## In a headset
 
-*New in 1.59.* A scene's look now shows in a [VR headset](vr.md) too. A headset cannot afford the desktop's extra
+A scene's look now shows in a [VR headset](vr.md) too. A headset cannot afford the desktop's extra
 full-screen passes, so the colour effects are worked into the way every object is drawn, with no extra rendering pass.
 Effects that need to read the pixels around each pixel, or the depth of the scene, stay desktop-only.
 

@@ -39,7 +39,7 @@ Items are capped at **25 MB** each. Images and models get generated thumbnails; 
 
 ### Add files… and New file
 
-*Since 1.54.3.* Phones and the Quest browser have no drag and drop, so the Explorer also opens your device's own file
+Phones and the Quest browser have no drag and drop, so the Explorer also opens your device's own file
 picker. **Add files…** is in the right-click menu of the grid background, of a folder, of a mounted
 project and of a folder inside one, and an empty folder shows it as a button under *Nothing here yet*. The files you pick
 land where the same files dropped there would: in that folder, in a mounted project's unsaved changes until you press
@@ -71,7 +71,7 @@ A model's **Properties** (ⓘ) hold its own **Import settings** and **Reimport**
 
 ### HEIC / HEIF photos
 
-*New in 1.37.* Photos from an iPhone or a modern Android (`.heic`, `.heif`, Canon `.hif`) import like any image: drop
+Photos from an iPhone or a modern Android (`.heic`, `.heif`, Canon `.hif`) import like any image: drop
 them on the Explorer, or pick one in a texture slot (Properties ▸ Material ▸ Texture, the UV editor's material slots, a
 Shader Texture node, a HUD image).
 
@@ -206,11 +206,11 @@ The header's **Thumbnails / List** toggle switches views. The list has sortable 
 - While you **rename** an item, the selected text is readable in every theme.
 - The Explorer's toolbar **scrolls sideways** when it does not fit, so the project name is always reachable.
 
-On a phone the Explorer is a tab of the bottom dock, like Properties, Objects and the other windows; see [The dock on a phone](interface.md#the-dock-on-a-phone).
+On a phone the Explorer is a tab of the bottom dock, like Properties, Objects and the other windows; see [The dock on a phone](interface/on-a-phone.md#the-dock-on-a-phone).
 Its sidebar starts hidden so the files get the screen; open it with its edge button and it stays open next time.
-*New in 1.64:* on a folded phone the Explorer shows a header instead of side panes: **Folder tree**, **Files**,
+on a folded phone the Explorer shows a header instead of side panes: **Folder tree**, **Files**,
 **Properties**, **File history** and **Settings**, one at a time; tap the view in front again to go back. See
-[On a phone](interface.md#on-a-phone).
+[On a phone](interface/on-a-phone.md#on-a-phone).
 
 ### Selecting several
 
@@ -259,7 +259,7 @@ Right-click a file or a folder for **Duplicate** (**Duplicate folder**), **Copy*
 ### The preview window
 
 The preview is one window for any file: an image, a sound, a 3D model, a text file or a folder. Images open zoomable
-(**−** / **＋** / **1:1**, drag to pan; *since 1.79* the wheel and a pinch zoom toward the pointer or your fingers, and on
+(**−** / **＋** / **1:1**, drag to pan; the wheel and a pinch zoom toward the pointer or your fingers, and on
 a tablet fingers on an image zoom and pan the image; move the window by its title bar), sounds open with a player, and 3D models open on a turntable with an **animation transport**: play, step a frame with <kbd>,</kbd> and <kbd>.</kbd>, scrub, pick a clip, and a mesh-stats line. Text files show read only (the first 256 KB); double-click opens them in the code editor. The **←** / **→** buttons (or keys) page through the folder without closing the window, <kbd>Enter</kbd> goes into a folder, and **⌐** or <kbd>Backspace</kbd> goes up a level. Keys never fire while you type in a field.
 
 **View | Edit** (*1.65*). On an image in your Library, **Edit** in the header opens the [Image editor](image-editor.md)
@@ -282,8 +282,8 @@ The **Settings** (cog) tab holds local preferences: single-click opens folders, 
 
 ## File history
 
-*New in 1.64.* The right-hand panels (**Properties**, **File history** and **Settings**) are tabs behind one handle
-on the window's edge (see [Windows with side panes](interface.md#windows-with-side-panes)). Pick a file, then the
+The right-hand panels (**Properties**, **File history** and **Settings**) are tabs behind one handle
+on the window's edge (see [Windows with side panes](interface/windows-and-tabs.md#windows-with-side-panes)). Pick a file, then the
 **File history** tab:
 
 - an **image** lists its saved versions (the original and the last saves, kept on this device), each with **Restore**;
@@ -296,7 +296,7 @@ Properties and File history share the right-hand panel as tabs.
 
 ## Prefabs that are files
 
-Right-click an object in the viewport ▸ **Save as…** and choose the format. **Prefab** is the classic snapshot; **Prefab (.glb)** and **Prefab (.tpscene)** make a prefab that *is* a file: the `.glb` carries geometry, materials and baked animation, the `.tpscene` also carries animation clips, object flow graphs, shader graphs and joints, so it can be dragged into the Library, shared, and exported as the exact bytes it was saved as (**Export ▸ The original file**). **glTF binary (.glb)** and **glTF (.gltf)** are plain downloads. See [Prefabs](prefabs.md). *Since 1.75* the list ends with **3D print (.stl)**, **3D print (.3mf)** and **AR (.usdz)**: see [Simplify and export for print or AR](simplify-and-export.md#export-for-3d-printing-and-ar).
+Right-click an object in the viewport ▸ **Save as…** and choose the format. **Prefab** is the classic snapshot; **Prefab (.glb)** and **Prefab (.tpscene)** make a prefab that *is* a file: the `.glb` carries geometry, materials and baked animation, the `.tpscene` also carries animation clips, object flow graphs, shader graphs and joints, so it can be dragged into the Library, shared, and exported as the exact bytes it was saved as (**Export ▸ The original file**). **glTF binary (.glb)** and **glTF (.gltf)** are plain downloads. See [Prefabs](prefabs.md). the list ends with **3D print (.stl)**, **3D print (.3mf)** and **AR (.usdz)**: see [Simplify and export for print or AR](simplify-and-export.md#export-for-3d-printing-and-ar).
 
 ## A session you joined
 
@@ -345,7 +345,7 @@ and your Library: **"<Host>'s session"**, with a banner over it: *You're in <Hos
 
 ## Storage
 
-The chip in the Explorer header reads *used / granted* for everything this app keeps in your browser. Click it (or **Storage used…** under **Disk** in the right-click menu, or **Settings ▸ Explorer ▸ Storage used**) for the **Storage** breakdown: library files, old scene versions, deleted files, saved scenes and projects, autosave, prefabs, [material presets](materials.md), installed modules and the rest, each with a size, and, since 1.31, **Pack downloads** per pack with **Clear all pack downloads**. Tick what you want gone and press **Reclaim**; nothing is removed until you do, and it asks once more.
+The chip in the Explorer header reads *used / granted* for everything this app keeps in your browser. Click it (or **Storage used…** under **Disk** in the right-click menu, or **Settings ▸ Explorer ▸ Storage used**) for the **Storage** breakdown: library files, old scene versions, deleted files, saved scenes and projects, autosave, prefabs, [material presets](materials.md), installed modules and the rest, each with a size, and **Pack downloads** per pack with **Clear all pack downloads**. Tick what you want gone and press **Reclaim**; nothing is removed until you do, and it asks once more.
 
 ## Files in and out
 
@@ -353,7 +353,7 @@ A session downloads as a **`.tpscene`**, a whole project as a **`.tp`**, and bot
 
 ## Placing objects
 
-New in 1.31: drag any object (a pack item, one of your Library models, a prefab) from **Explorer ▸ Packs** or
+Drag any object (a pack item, one of your Library models, a prefab) from **Explorer ▸ Packs** or
 **Explorer ▸ Library** onto the viewport, and a **ghost** shows where it will land and how big it is before you let go.
 
 ![Dragging the Duck from the starter pack in the Explorer onto the viewport: a box ghost where it will land, and beside the pointer a chip with its name, width × depth × height, triangles and download size. 1: the size.](img/explorer/place-box-ghost.webp){ .shot .fade-l .fade-r .fade-t width="600" height="360" loading=lazy }
@@ -440,7 +440,7 @@ A pack item's menu.
 ### Images, audio and text
 
 - **Images** dropped onto an object become its **texture**. A big photo is scaled down to 1024 px on its longest side
-  instead of being refused; see [Big photos as textures](image-editor.md#big-photos-as-textures). *Since 1.79* the
+  Instead of being refused; see [Big photos as textures](image-editor.md#big-photos-as-textures). the
   image becomes the colour map of the material **under the pointer**: on an object with several material slots, only
   that slot changes, and one **Undo** takes it back. An image card also drops onto a **map row** in Inspector ▸ Material
   (it becomes that map) and onto the **UV editor canvas** (the colour map of the slot you work on). On a touch screen,

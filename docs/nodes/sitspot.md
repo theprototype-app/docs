@@ -2,7 +2,6 @@
 
 Makes the connected object a seat: click it (the Play crosshair, a VR trigger) and you sit on top of it, facing its front. A move key, jump or a push of the stick stands you up again. Each player sits for themselves; the others see your avatar sit. A seat someone is already sitting on says so.
 
-*Since 1.64.*
 
 **Output:** none. A declaration (wire it into an [Object Selector](objectselector.md), or leave it in the object's own flow)
 

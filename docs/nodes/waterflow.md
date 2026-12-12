@@ -2,7 +2,6 @@
 
 Makes the connected surface flow like water: the ripples scroll in one direction and the surface swells gently. Pair it with the **Water** material preset. A shader effect: it composes with other shader effects on the same object.
 
-*Since 1.64.*
 
 **Output:** effect (wire into an [Object Selector](objectselector.md), or leave it in an object's own flow)
 

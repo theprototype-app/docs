@@ -1,6 +1,6 @@
 # Paths
 
-*New in 1.64.* **Add ▸ Path** puts a Path in the scene: a thin amber line through a few points. Things walk along it:
+**Add ▸ Path** puts a Path in the scene: a thin amber line through a few points. Things walk along it:
 guards, animals, a camera, a moving platform. Every person in the session sees each walker in the same place at the
 same moment.
 
@@ -13,7 +13,7 @@ Select the Path and press **Edit points** in the Inspector.
 
 - Drag a point to move it. Click the small marker halfway between two points to add a point there.
 - **Add points** (toolbar): each click in the scene adds a point at the end. <kbd>Esc</kbd> stops adding (the
-  [click banner](controls.md#one-banner-for-click-to-place-tools) at the top of the view says it is armed).
+  [click banner](controls/toolbar-and-shortcuts.md#one-banner-for-click-to-place-tools) at the top of the view says it is armed).
 - <kbd>Ctrl</kbd>-click or <kbd>Shift</kbd>-click picks several points; <kbd>Ctrl</kbd>+<kbd>A</kbd> picks them all.
   With more than one point picked, the gizmo moves, turns or scales them together.
 - <kbd>Delete</kbd> removes the picked points (a Path keeps at least two).

@@ -42,7 +42,7 @@ Like On Click, the node acts on the object it *reaches* in the graph: wire it in
 Wire an [Object Selector](objectselector.md) into **only with** and the node fires only when the *other* body is that
 object (or a spawned copy of it). The **other** output carries the body it touched. Wire it into [Look At](lookat.md),
 [Distance](distance.md) and the like. The other body travels with the trigger, so every peer reads the same object. A
-contact with the ground plane reports an empty *other*. Since 1.22 the node sits in the palette's **Physics** group. See
+contact with the ground plane reports an empty *other*. The node sits in the palette's **Physics** group. See
 [Contact filters](../colliders.md#contact-filters-only-with-and-other).
 
 ## Practical example

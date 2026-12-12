@@ -2,7 +2,6 @@
 
 Makes the connected object live: it wanders inside a box or an **area** object, stops to rest, turns to look at the nearest player while it rests, and (if you want) shies away from a player who comes close. Animated models play their idle, walk and run clips on their own.
 
-*Since 1.64.*
 
 **Output:** effect (wire into an [Object Selector](objectselector.md), or leave it in an object's own flow)
 

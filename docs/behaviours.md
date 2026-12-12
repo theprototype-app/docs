@@ -76,7 +76,7 @@ is won. (Adapted from `static/behaviours/waves-spawner.js` in the core repo; its
 | `params` | Numbers you want to tune: a literal (`waves: 5`) or `{value, min, max, step, unit}`. Read as `this.params.waves`. Each one becomes a knob in the node view. |
 | `state` | Plain JSON the game keeps. Every peer can read it. |
 | `on` | Event handlers: `start` (once per session), `load` (1.23: once on every peer, read-only; since 1.48.1 a joiner runs it once the host's scene has arrived, and editing the behaviour releases what its last `load` registered), every kit event (`go`, `won`, `lost`, `died`, `damaged`, `spawned`, `emptied`, `scored`, `collected`, `stuck`, `grabRefused`…, or the full `'piece.event'` name), and `grabRequest`, the grab veto, see below. |
-| `inputs` / `outputs` | (1.23, optional) Sockets on the node: event inputs that run the handler of the same name, and outputs that carry a state field or an event fired by `this.emit(name)`. Since 1.71 the handler hears who fired it, `on.pressed({by})` (a peer id, `''` when unknown), for per-person results such as a coin for the toucher; and an input fed by a held key runs once per press, so a P toggle does not pause and resume in one press. |
+| `inputs` / `outputs` | (1.23, optional) Sockets on the node: event inputs that run the handler of the same name, and outputs that carry a state field or an event fired by `this.emit(name)`. The handler hears who fired it, `on.pressed({by})` (a peer id, `''` when unknown), for per-person results such as a coin for the toucher; and an input fed by a held key runs once per press, so a P toggle does not pause and resume in one press. |
 | methods | Any other function in the file (`startWave` above), called as `this.startWave(…)`. |
 
 Inside the file, `this` offers:
@@ -126,7 +126,7 @@ Loops run under the loop guard: a runaway handler throws and the game goes on.
 
 ## When a handler throws
 
-*Since 1.64* a handler that throws is **rolled back**: its changes to the behaviour's state, the
+A handler that throws is **rolled back**: its changes to the behaviour's state, the
 `after()` timers it set and the events it emitted are undone, as if it never ran. Kit calls it had
 already sent stay sent. The error names the handler and says "(its changes were rolled back)"; an
 AI agent reads the same line, with `rolledBack: true`.

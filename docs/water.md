@@ -45,7 +45,7 @@ A pool in daylight.
 Every edit replicates to the session, and one slider drag is one undo step. The water object stays a normal object: move,
 scale and rotate it with the gizmo.
 
-Since 1.25 every Water setting changes the picture on every preset and shape (a test fails if one ever stops). A few
+Every Water setting changes the picture on every preset and shape (a test fails if one ever stops). A few
 that used to do little:
 
 - **Opacity**: 0 is clear glass, 1 is a solid colour; the presets keep their value.
@@ -98,10 +98,10 @@ the ground works too: the scene ground has a hole wherever water goes below it. 
 
 ### Selecting things in the water
 
-Since 1.25 a click selects what is **inside or behind** the water (a fish in the Aquarium, a toy in a pool) and
+A click selects what is **inside or behind** the water (a fish in the Aquarium, a toy in a pool) and
 <kbd>Alt</kbd>+click cycles through everything under the cursor, front to back. **Configure Scene ▸ Advanced ▸ Selection
 passes through ▸ Water** (on by default) turns this off for a scene. See
-[Inside and behind water](controls.md#inside-and-behind-water).
+[Inside and behind water](controls/selection.md#inside-and-behind-water).
 
 ![Configure Scene ▸ Advanced ▸ Selection passes through, with Water ticked, beside the Aquarium example, where an Alt+click in the tank shows the chip 1 of 2 · Aquarium water. 1: the Water switch. 2: the Alt+click chip.](img/water/selection-passes-through.webp){ .shot .fade-l .fade-t .fade-b width="673" height="720" loading=lazy }
 /// caption
@@ -157,10 +157,10 @@ They work like every other emitter; see [Particle Effects](particles.md).
 |---|---|
 | **High** | refraction, caustics, shoreline foam and the planar mirror at full resolution |
 | **Medium** | the same at half resolution |
-| **Low** | the headset look: waves, ripples, colour by depth, foam on crests and the sky reflection, with no refraction of the scene and no planar mirror. Since 1.25 it still bends the light: lensing bands follow the waves and ripples (one side of a band tints, the other focuses light onto the floor) and caustic glints play on the floor seen through the water |
+| **Low** | the headset look: waves, ripples, colour by depth, foam on crests and the sky reflection, with no refraction of the scene and no planar mirror. It still bends the light: lensing bands follow the waves and ripples (one side of a band tints, the other focuses light onto the floor) and caustic glints play on the floor seen through the water |
 | **Auto** (default) | follows this device's current quality level: Low in a headset or when the scene is heavy |
 
-**On a phone** (since 1.25) water and [fluid tanks](simulation.md#fluid-tank) follow the device's current quality level
+**On a phone** water and [fluid tanks](simulation.md#fluid-tank) follow the device's current quality level
 live. At a phone's start level the water refracts at half resolution. A phone that keeps its frames steps the quality
 back up by itself in the seconds after a scene has loaded: full refraction on the water, a smooth surface on the fluid
 tanks; one that cannot keep up gets the lighter look. On the lighter look, **Refraction**, **Ripples** and **Caustics**
@@ -168,7 +168,7 @@ control the lensing bands and glints.
 
 When the device lowers the water on its own, the one [quality notice](performance.md#when-quality-is-lowered-for-you)
 says so once per session: *Lowered water quality to keep it smooth*, with **Keep full quality** to have full water
-back for the rest of the visit. Since 1.32 the water no longer switches its refraction off and on by itself: if full
+back for the rest of the visit. The water no longer switches its refraction off and on by itself: if full
 quality came back once and the frames dropped again, it stays lowered for the rest of the scene.
 
 Search Settings for *water*, *caustics* or *refraction* to find the row.
@@ -177,7 +177,7 @@ Search Settings for *water*, *caustics* or *refraction* to find the row.
 
 A [fluid tank](simulation.md#pouring-into-a-pool) pouring onto a pool's surface joins the pool and ripples it (1.40).
 
-**Menu ▸ Templates ▸ Examples** has three water scenes: **Aquarium**, **Pool party** (its toys float like foam since 1.40) and **Island ocean** (its boat
+**Menu ▸ Templates ▸ Examples** has three water scenes: **Aquarium**, **Pool party** (its toys float like foam) and **Island ocean** (its boat
 floats and rides the swell). Pool party and Island ocean have
 [Start simulation on load](physics.md#start-simulation-on-load) on, so they move as soon as they open. Since 1.32
 the Aquarium is a reef, with fish from the [Aquarium Kit](packs.md#aquarium-kit-132) pack. For particle
@@ -201,5 +201,5 @@ disturb the surface with ripples, burst bubbles, and listen for changes. See [Mo
 - Pour drops settle on the ground and on the tops of objects' bounding boxes, not on slopes.
 - One planar mirror at a time: the nearest water that asks for it gets it, and the others use the sky reflection.
 - An imported model made into water keeps its own look; the water draws inside its bounds.
-- *Since 1.82* water draws in the [Cinematic view](cinematic-view.md#water) with the same look; in water-heavy scenes
+- Water draws in the [Cinematic view](cinematic-view.md#water) with the same look; in water-heavy scenes
   the Cinematic view may step its quality down on integrated GPUs.

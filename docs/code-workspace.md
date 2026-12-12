@@ -18,7 +18,7 @@ The code workspace docked beside the Explorer and the Node editor.
 It opens by itself when you ask for code:
 
 - **Edit code** on a Script node, **Code** on a Behaviour node, or a double-click on any node that has code (see
-  [Open code](main-graph.md#open-code)), and since 1.25 that includes a game's [Player](#the-players-code);
+  [Open code](main-graph.md#open-code)), and that includes a game's [Player](#the-players-code);
 - a double-click on a `.js` file in the [Explorer](explorer.md), or right-click it ▸ **Open in code editor**;
 - the dock's **＋** menu ▸ **Code**, or the optional `{}` toolbar button (add it with *Customize the toolbar*);
 - **Graph JSON** in the workspace's header opens the graph the Node editor is showing.
@@ -30,7 +30,7 @@ the **Dock** button in the window's header to put it back). Everything on this p
 hidden, and one you open stays open next time.
 
 When the workspace has the keyboard, it keeps it: <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> never fly the camera
-from here (see [Keys follow the panel you are in](controls.md#keys-follow-the-panel-you-are-in)). In the undocked
+from here (see [Keys follow the panel you are in](controls/toolbar-and-shortcuts.md#keys-follow-the-panel-you-are-in)). In the undocked
 window the tabs sit in the title bar and can be clicked; the title bar around them still drags the window.
 
 ## Editing and saving
@@ -63,7 +63,7 @@ peer; an open tab follows them.
 
 ## Editing together
 
-Since 1.42, when two or more people in a session open the same code (a Script node, a Behaviour node, a script file,
+When two or more people in a session open the same code (a Script node, a Behaviour node, a script file,
 or a [text document](#text-documents)) they type into **one shared text**. Everyone sees the others' typing as it
 happens, and two people typing in the same line both keep what they typed: nothing is overwritten.
 
@@ -98,7 +98,7 @@ its preview, double-click it, or right-click ▸ **Edit in the Code tab**, and t
 
 **Pop out** (↗) in the floating window's header opens the whole code workspace in its **own browser window**. Drag it to a
 second monitor and keep the 3D view full-size in the app. Desktop browsers only (hidden on phones, touch screens and in
-VR). *Since 1.66* Code docked or in a sidebar has no header row: **Undock** it first, then pop it out.
+VR). Code docked or in a sidebar has no header row: **Undock** it first, then pop it out.
 
 ![The code workspace in its own browser window: Code and Dock back in its header, the sidebars and the Bob Script node's code below. 1: Dock back.](img/code-workspace/pop-out-window.webp){ .shot width="688" height="640" loading=lazy }
 /// caption
@@ -118,7 +118,7 @@ The code workspace in its own window.
 - The window follows the app's theme, **High contrast** and UI scale, and remembers its size and place for next time.
 - If the browser blocks pop-ups, a notice says so with **Try again** (or allow pop-ups for the site).
 - Since 1.46 every other panel can pop out the same way, and the code window takes more tabs. See
-  [Windows on several monitors](interface.md#windows-on-several-monitors).
+  [Windows on several monitors](interface/windows-and-tabs.md#windows-on-several-monitors).
 
 ## Sidebars
 
@@ -136,7 +136,7 @@ The code workspace.
 ### Left: Open editors and Project
 
 <kbd>Ctrl</kbd>+<kbd>B</kbd> shows or hides the left sidebar. (Outside the code workspace the same keys, and
-<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>B</kbd>, show and hide the app's own [sidebars](interface.md#sidebars).)
+<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>B</kbd>, show and hide the app's own [sidebars](interface/windows-and-tabs.md#sidebars).)
 
 - **Open editors** lists every open tab, in the same order as the tab strip. Drag a row to reorder (the strip follows);
   **✕** closes it (unsaved files ask first).
@@ -153,7 +153,7 @@ The code workspace.
 
 ### Files and folders
 
-Since 1.46 the **Files** group of the Project tree is a real file tree: what you make here are ordinary
+The **Files** group of the Project tree is a real file tree: what you make here are ordinary
 [Explorer](explorer.md) files, so they follow the Explorer's sharing rules and everyone in the session sees them.
 
 ![The Project tree's menu on the wobble.js script file: Rename, Move to, Cut, Delete, New file, New folder and Show in Explorer. 1: the file. 2: the menu.](img/code-workspace/files-menu.webp){ .shot .fade-r .fade-t width="688" height="640" loading=lazy }
@@ -209,7 +209,7 @@ The Project tree's menu on a script.
 
 ## The Player's code
 
-Since 1.25 the **Player** card in a game's graph (a *Character Controller*, such as *Player: walk* in Mini Golf, Escape
+The **Player** card in a game's graph (a *Character Controller*, such as *Player: walk* in Mini Golf, Escape
 Room, Sky Run and Towers) opens its code like any other code node: **double-click it**, or right-click ▸ **Open code**.
 The code runs every frame on each player's own machine and decides how *that* player moves:
 
@@ -265,7 +265,7 @@ compact text.)
 
 ## Flow code
 
-*New in 1.64.* Flow code is no longer its own window: in the **Project** tree each graph has a **flow code** entry
+Flow code is no longer its own window: in the **Project** tree each graph has a **flow code** entry
 beside `graph.json`. Open it, edit the text and press **Save** (<kbd>Ctrl</kbd>+<kbd>S</kbd>).
 <kbd>Alt</kbd>+<kbd>F</kbd> opens it. The text format is described in
 [Flow Code: the graph as text](node-system.md#flow-code-the-graph-as-text).

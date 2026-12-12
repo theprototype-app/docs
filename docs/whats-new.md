@@ -416,9 +416,9 @@ invite's Review gives them the invite's role.
 while you watch, and play an edit slowly with Pause, Slower, Faster, Step and Skip. Edit Mesh has
 [Parts](mesh-editing.md#parts), named picks saved on the mesh, and [Shear](mesh-editing.md#shear). The puck gizmo shows
 one compact pill, an axis lock rules its handles, and holding the gizmo's centre opens the
-[gizmo menu](controls.md#the-gizmo-menu). [Trace](reference-images.md#trace) turns a shape on a reference image into
+[gizmo menu](controls/transform-gizmo.md#the-gizmo-menu). [Trace](reference-images.md#trace) turns a shape on a reference image into
 a flat shape, and the AI can [see and draw on your references](reference-images.md#the-ai-and-your-references) after
-asking. The AI checks its work in numbers, [checks a whole scene](ai/claude-connector.md#tool-families)
+asking. The AI checks its work in numbers, [checks a whole scene](ai/claude-connector/see-and-undo.md#tool-families)
 for things that float, sink or intersect, lines things up along a wall, writes
 [style sheets and shot lists](timeline.md#style-sheets-and-shot-lists), builds [tours](timeline.md#tours-by-the-ai),
 and can change this device's preferences after asking once. Fixes: an edge bevel bevels a whole run of edges, Loop cut
@@ -443,9 +443,9 @@ macOS writes them, and a browser that is too old gets one plain sentence.
 [Play starts from](play-here.md#play-starts-from) is a choice kept on this device. Published games, play links, guests
 and VR always start at the scene's start point. People you let in as viewers can now
 [play your game with you](connection.md#the-request-and-how-it-ends), and in a scene that is not a game the host can
-answer a join request without leaving Play. The gizmo is [All in one](controls.md#gizmo-styles) on every device, with
+answer a join request without leaving Play. The gizmo is [All in one](controls/transform-gizmo.md#gizmo-styles) on every device, with
 the puck in Settings ▸ Controls ▸ Gizmo style; on phones and tablets it starts with the current tool's handles, each
-one big enough for a finger. New: a [gizmo orientation](controls.md#gizmo-orientation) (World, Local, Face, Custom)
+one big enough for a finger. New: a [gizmo orientation](controls/transform-gizmo.md#gizmo-orientation) (World, Local, Face, Custom)
 and axis chips on the puck.
 
 **1.89 — Walls for every player.** In a shared game, every player now collides with the level's walls, gates and
@@ -454,27 +454,27 @@ stands on it at once ([how it stays in sync](physics.md#how-it-stays-in-sync)). 
 leaving, a failed save, a paused game) now show in Play too. Bodies with legs [walk on them](constraints-and-ik.md#walk-on-legs),
 joints get servos and stroke stops, and a clip file opens as keys you can edit
 ([Edit as keys](characters-and-motion.md#edit-as-keys)). New [Sweep and loft](vector-shapes.md#sweep-and-loft) shapes, number
-fields that [do maths](controls.md#maths-in-number-fields), Configure Scene and the Inspector by
+fields that [do maths](controls/transform-gizmo.md#maths-in-number-fields), Configure Scene and the Inspector by
 [keyboard alone](accessibility.md#keyboard-navigation), and shadows that cost nothing while nothing moves. An AI app
 ([the connector](ai/claude-connector.md)) can point at things on your screen, read your open panels (it asks first),
 pose characters by joint name, fix how a texture sits, preview shaders before using them (each one is test-compiled
 first), find in your files, go back to a scene version, record this device's performance and hand a task to your own
-Assistant ([what is new](ai/claude-connector.md#tool-families)).
+Assistant ([what is new](ai/claude-connector/see-and-undo.md#tool-families)).
 
 **1.88 — Claude works the editors like you do.** An AI app ([the connector](ai/claude-connector.md)) can unplug,
 move, tidy and group nodes in the Node and Shader editors, use your own Debugger, line up and duplicate HUD elements,
 copy a whole material and size textures in metres, start Play on your screen and press your game's buttons to test
 it, and arrange your whole layout in one step. Every exported game now carries the engine's MIT licence
-([what is new](ai/claude-connector.md#tool-families)).
+([what is new](ai/claude-connector/see-and-undo.md#tool-families)).
 
 **1.87 — Claude changes anything by name.** An AI app ([the connector](ai/claude-connector.md)) can read and change
 every Inspector setting of an object, the scene's physics and Play settings, cameras and joints by name, rig motion
 with constraints, make cutscenes and animate objects on the Timeline, and tell you what your undo steps were and press
-your own Undo after asking ([what is new](ai/claude-connector.md#tool-families)).
+your own Undo after asking ([what is new](ai/claude-connector/see-and-undo.md#tool-families)).
 
 **1.86 — A lighter start.** The editor appears sooner: the Animation, UV, Shader, HUD and Timeline editors load in the
 background once it is up ([Faster start](performance.md#faster-start)), and the tool list an AI app reads at the start
-of every chat is about 40 % smaller ([the connector](ai/claude-connector.md#tool-families)).
+of every chat is about 40 % smaller ([the connector](ai/claude-connector/see-and-undo.md#tool-families)).
 
 **1.85 — AI apps that know your screen.** An AI app working in your tab ([the connector](ai/claude-connector.md)) can now:
 
@@ -552,10 +552,10 @@ mesh finishes about three times faster. AI agents can bisect and smooth-subdivid
 
 **1.79 — hands-on editing: keymaps, new gizmos, touch feedback, material slots and scene shadows.**
 
-- **Keyboard and gizmo**: [keymap presets](controls.md#keymap-presets) (ThePrototype, Blender style, Unity / Maya
-  style); [Move now, Rotate now, Resize now](controls.md#move-now-rotate-now-resize-now) with axis locks and typed
+- **Keyboard and gizmo**: [keymap presets](controls/toolbar-and-shortcuts.md#keymap-presets) (ThePrototype, Blender style, Unity / Maya
+  style); [Move now, Rotate now, Resize now](controls/transform-gizmo.md#move-now-rotate-now-resize-now) with axis locks and typed
   numbers, in the 3D view, the UV editor and Edit Mesh; Fly with WASD and Fly direction; and
-  [new gizmo styles](controls.md#gizmo-styles) — with a mouse you now get **All in one**, on a touch screen the
+  [new gizmo styles](controls/transform-gizmo.md#gizmo-styles) — with a mouse you now get **All in one**, on a touch screen the
   **Touch puck** (Settings ▸ Controls ▸ Gizmo picks **Separate** for the classic one). Press a tool again to step its
   handles; press a tool button and drag to transform at once.
 - **Painting and the UV editor**: [pen pressure](uv-editor.md#pen-pressure) tints with Opacity and gains Size +
@@ -639,17 +639,17 @@ makes an object look at, copy or follow another, and bends an arm, a leg or a ta
   snapping with <kbd>B</kbd>, [layers](arrange.md#layers), and Select similar, Rename and Randomise.
 - **Play**: a [touch layout saved with the scene](touch-controls.md#a-layout-that-travels-with-your-game),
   [info points](notifications.md#info-points-for-visitors) for visitors, a screen that
-  [stays awake](physics.md#the-screen-stays-awake) while you play, and a [colour dropper](controls.md#pick-a-colour-from-the-screen).
-- **Paper cuts**: [rounded boxes](controls.md#rounded-boxes), repeated meshes saved once
+  [stays awake](physics.md#the-screen-stays-awake) while you play, and a [colour dropper](controls/transform-gizmo.md#pick-a-colour-from-the-screen).
+- **Paper cuts**: [rounded boxes](controls/selection.md#rounded-boxes), repeated meshes saved once
   ([Saving](saving.md#scene-tpscene-recommended)), [fog kinds](camera.md#fog-kinds), [cube-map skies](camera.md#cube-map-skies)
   and [Script events](nodes/script.md#firing-an-event).
 
-**1.71 — [the Code tab](node-editor.md#the-code-tab-since-171) and [convert to code](node-editor.md#convert-a-node-to-code).** The Nodes editor shows the graph as code, read-only (press a line to select its node). Right-click a Math, Compare, Gate, Select, Map
+**1.71 — [the Code tab](node-editor.md#the-code-tab) and [convert to code](node-editor.md#convert-a-node-to-code).** The Nodes editor shows the graph as code, read-only (press a line to select its node). Right-click a Math, Compare, Gate, Select, Map
 Range, Random or HUD Text node ▸ **Convert to code**: it becomes a Script node that does the same thing, every wire
 kept, and **Convert back** returns it while the code is unchanged. Custom nodes keep their definitions in saved scenes,
 the animation and grab trigger nodes fire again, and games built with nodes and [behaviours](behaviours.md) work more
 often (a held key fires once, [Collect pickup](game-kit.md#pickups) can hide what was taken). AI agents get six
-[worked builds](ai/build-with-an-agent.md#rules-as-a-behaviour-since-171). The [Cinematic view](cinematic-view.md)
+[worked builds](ai/build-with-an-agent.md#rules-as-a-behaviour). The [Cinematic view](cinematic-view.md)
 shows 3D text and labels, and the editor downloads about 145 KB less before it starts.
 
 **1.69 — the [Cinematic view](cinematic-view.md).** **Preview** at the top right of the 3D view (or
@@ -664,8 +664,8 @@ and save or share a GIF or MP4. It is off in VR and on low-memory devices, **Set
 players of a [published game](share-a-moment.md#published-games) get it only when the author allows it.
 
 **1.66 — polish on the new menus and panels.** Properties [follows your selection without taking
-over](interface.md#sidebars) and keeps the last object when you deselect; its lock and pin are gone and the filter box
-is [always on top](interface.md#panel-headers). Configure Scene moves to the other sidebar on its own, sidebar tabs keep
+over](interface/windows-and-tabs.md#sidebars) and keeps the last object when you deselect; its lock and pin are gone and the filter box
+is [always on top](interface/windows-and-tabs.md#panel-headers). Configure Scene moves to the other sidebar on its own, sidebar tabs keep
 their whole names with a **…** list when they overflow, and every floating window has an icon **Dock** button and,
 where it can, **Pop out**. The main menu puts **Layouts** on top of Window, lays Help out two to a row, and the version
 number (with a dot when there is news) opens the release notes. **Report a bug** is [one view](profiler.md#report-a-bug)
@@ -690,8 +690,8 @@ with waits and events; [Levels and progress](levels-and-progress.md) brings one 
 loading screens and saved progress in exported games (try **Templates ▸ Two levels and a portal**). Drag a wire into
 empty space for a [search of the nodes that fit](node-system.md#drag-a-wire-into-space), and a backwards wire is flagged
 with a one-press fix. Also: small controls are easier to tap on touch screens, tab rows scroll with a swipe, the profile
-menu is regrouped, floating windows have [Small, Half and Full sizes](controls.md#the-window-menu), on a folded
-phone Chat, the AI assistant and Free assets are [dock tabs](interface.md#the-dock-on-a-phone),
+menu is regrouped, floating windows have [Small, Half and Full sizes](controls/transform-gizmo.md#the-window-menu), on a folded
+phone Chat, the AI assistant and Free assets are [dock tabs](interface/on-a-phone.md#the-dock-on-a-phone),
 [Settings ▸ Interface ▸ Notifications](settings.md#notifications) switches pop-ups off, the fastest
 device in a session runs the physics, and the interface uses icons, not emoji.
 
@@ -762,7 +762,7 @@ from your library, a free CC0 material by name or an https image — node shader
 change to the whole scene's look asks the host first. Say ["undo that"](ai/agent-assist.md#undo-that-undo_last) and
 the agent takes back its own last step, or tells you who changed it since. It can also set the point a thing turns about
 and put images into your library. On claude.ai the new tools come as five: `create_shape`, `edit_shape`, `set_look`,
-`assets` and `undo_last` ([tool families](ai/claude-connector.md#tool-families)). To try them, open
+`assets` and `undo_last` ([tool families](ai/claude-connector/see-and-undo.md#tool-families)). To try them, open
 **Templates ▸ Agent workshop**, a plain room with a table, a lamp and a door to ask things of.
 
 **1.55 — give the AI pictures and shaders.** [Generate 3D model from a picture](ai/pictures-and-shaders.md#picture-3d-model):
@@ -799,7 +799,7 @@ tags, makers' @handles) and opens on Featured, with All and Top beside them. On 
 [change your handle](community.md#changing-your-handle) once every 30 days, and a click-to-load **3D preview** on
 scene pages. Signing in is one screen, GitHub or Google, with the Terms box.
 Signed out, the [AI assistant](ai/claude-connector.md#connect-your-tab-each-time-you-build) sends you to your profile with **Sign in to connect**.
-Scripts get `elapsed`, and Claude can take a [screenshot from any angle](ai/claude-connector.md#see-and-undo-what-it-did).
+Scripts get `elapsed`, and Claude can take a [screenshot from any angle](ai/claude-connector/see-and-undo.md#see-and-undo-what-it-did).
 
 **1.53 — your tools, connected.** Replace a model from a file and keep the object: its place, flows, physics and clips. **Edit in
 Blender** downloads the model, and the file you export comes back with *Update "<name>"?*, wherever you drop it; Chrome and Edge
@@ -858,7 +858,7 @@ they do, and an unfolded phone's Play menu offers the AR table and Join the room
 **1.46 — every panel in its own window.** Pop out any panel — or a whole dock — into its own browser window and
 spread the editor over two monitors: the Explorer on one screen, the Node editor and Timeline on another, the 3D view
 full-size in the app. Drag tabs between windows and docks; a panel lives in one place, and your windows come back on
-the next visit ([Windows on several monitors](interface.md#windows-on-several-monitors)). The Code tab now makes,
+the next visit ([Windows on several monitors](interface/windows-and-tabs.md#windows-on-several-monitors)). The Code tab now makes,
 renames, moves and deletes [files and folders](code-workspace.md#files-and-folders) itself — a new script opens from a
 behaviour template. Also: renaming a shared file reaches everyone, and saving a shared file no longer leaves a copy of
 its old version in the Library.
@@ -941,11 +941,11 @@ are now kept in the scene: in the object list, shared and saved, and <kbd>Tab</k
 and trees can be [solid](terrain.md#scatter-collider) for every player. The app sends
 [anonymous error reports](privacy.md#anonymous-error-reports) — no account, no IP, no scene content; **Settings ▸
 Privacy** turns them off — and [status.theprototype.app](connection.md#the-status-page) says whether the service is up.
-Also: the [budget chip](controls.md#moving-the-clusters) moves and hides in Edit positions,
+Also: the [budget chip](controls/toolbar-and-shortcuts.md#moving-the-clusters) moves and hides in Edit positions,
 [large CC0 materials](materials.md#what-gets-saved-and-where) reach every peer,
 [Settings ▸ About ▸ Third-party licences](settings.md#third-party-licences) lists every library the app uses, small
 models [skip the optimizer](import-optimize.md#what-happens-on-import), Statistics groups with other windows and a
-floating window [drops into a split dock pane](interface.md#splitting-the-dock).
+floating window [drops into a split dock pane](interface/windows-and-tabs.md#splitting-the-dock).
 
 **1.38 — build precisely.** [Measure](measure-align.md#measure) snaps to corners, edges and faces, chains segments
 with a running total and the angle between them, and pins dimension labels only you see; [Align, Distribute and Drop to
@@ -967,34 +967,34 @@ Quest, a phone or a desktop, and **Statistics ▸ Budget** lists the heaviest ob
 [HEIC / HEIF photos](explorer.md#heic-heif-photos) import as images and textures, and [Race](race.md#in-vr) keeps its
 shadows in VR — inside the Quest budget.
 
-**1.36 — your 1.35 review.** Right-click the [Connect bar](controls.md#the-connect-bar) — or press and hold it on a
+**1.36 — your 1.35 review.** Right-click the [Connect bar](controls/toolbar-and-shortcuts.md#the-connect-bar) — or press and hold it on a
 touch screen — for **Move**, **Pin to top row** / **Float**, **Reset position** and **Reset all**, in or out of Edit
 positions; a moved Connect bar stays where you put it. The buttons beside the logo, hidden by default on a computer,
-come back from [Edit positions](controls.md#moving-the-clusters): their menu's **Show cluster** turns them on and their
+come back from [Edit positions](controls/toolbar-and-shortcuts.md#moving-the-clusters): their menu's **Show cluster** turns them on and their
 grip moves them like every other cluster. When a sidebar is pinned, unpinned or closed, the logo, the buttons beside
 it, the corner buttons, the profile and the Connect bar jump to their new place at once instead of sliding, and the
 [profile menu](interface.md#the-main-hud) opens under the profile button wherever it is. Hold <kbd>Ctrl</kbd>
-(<kbd>Cmd</kbd> on a Mac) while dragging a floating window to [place it without docking](controls.md#moving-a-floating-window)
+(<kbd>Cmd</kbd> on a Mac) while dragging a floating window to [place it without docking](controls/transform-gizmo.md#moving-a-floating-window)
 — over a sidebar or the dock; docking stays the default, and on touch a docked tab's **Undock into a floating window**
 takes a window out. Fixed: switching dock tabs no longer flashes a docked Statistics, Objects, Chat or AI assistant
 window full screen for a frame, and the empty dock's tab strip no longer shows a sliver of a tab bar left of its **+**. Under the hood: the
 open security alerts are cleared, Node is pinned, and every release ships an SBOM.
 
-**1.35 — your 1.34 review.** A floating window now [moves by any empty part of it](controls.md#floating-windows), not
+**1.35 — your 1.34 review.** A floating window now [moves by any empty part of it](controls/transform-gizmo.md#floating-windows), not
 only its header, and **docks by drag** — onto the dock's tab strip, the bottom edge or either sidebar, with the mouse
 and on an unfolded phone by touch; right-click (or press and hold) its header or a group tab for the
-[window menu](controls.md#the-window-menu): Dock to bottom, Move to the left / right sidebar, Float, Group with…,
-Bring to front, Reset size, Close. <kbd>T</kbd> opens an [empty dock](interface.md#docked-windows) that takes a drop,
-and [every **+**](interface.md#the-menus) lists every window: one that is already open is ticked, says where it is and
+[window menu](controls/transform-gizmo.md#the-window-menu): Dock to bottom, Move to the left / right sidebar, Float, Group with…,
+Bring to front, Reset size, Close. <kbd>T</kbd> opens an [empty dock](interface/windows-and-tabs.md#docked-windows) that takes a drop,
+and [every **+**](interface/windows-and-tabs.md#the-menus) lists every window: one that is already open is ticked, says where it is and
 comes to the front there — no second copy — and <kbd>Ctrl</kbd>- or <kbd>Shift</kbd>-click picks several.
-[Sidebars](interface.md#sidebars) get a **+** too, stay open when you empty them, and <kbd>Ctrl</kbd>+<kbd>B</kbd> /
+[Sidebars](interface/windows-and-tabs.md#sidebars) get a **+** too, stay open when you empty them, and <kbd>Ctrl</kbd>+<kbd>B</kbd> /
 <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>B</kbd> show and hide the left and right sidebar with their tabs kept open. The
-[dock splits side by side](interface.md#splitting-the-dock): **Split** puts two windows in one *A / B* tab with a
+[dock splits side by side](interface/windows-and-tabs.md#splitting-the-dock): **Split** puts two windows in one *A / B* tab with a
 draggable divider, and splits are remembered. Every docked window — Statistics, Chat and the AI assistant too — stops
-at a Full-height sidebar. [Edit positions](controls.md#moving-the-clusters) arranges every button cluster — the toolbar,
+at a Full-height sidebar. [Edit positions](controls/toolbar-and-shortcuts.md#moving-the-clusters) arranges every button cluster — the toolbar,
 both corner stacks, the buttons beside the logo, the top-right group and the Connect bar: drag one anywhere, it snaps
 and never overlaps, and **Rotate to vertical** stands the toolbar on the left edge; **Move toolbar** works by touch.
-The [Connect bar](controls.md#the-connect-bar) is **Pinned** or **Float**, and a floating one with no room turns
+The [Connect bar](controls/toolbar-and-shortcuts.md#the-connect-bar) is **Pinned** or **Float**, and a floating one with no room turns
 compact. In [focus mode](interface.md#the-viewport-picture-in-picture) a **Viewport** button beside Exit focus shows or
 hides the 3D preview, and the choice is remembered; [Settings](settings.md) no longer closes your sidebars or docked
 windows. Fixed: a [Profiler](profiler.md) selection counts exactly the frames you picked, an invite link to a server
@@ -1003,48 +1003,48 @@ no longer stalls a phone while it opens, and repeated lines in [Copy diagnostics
 are counted (×N).
 
 **1.34 — your 1.33 review.** Right-click any value in Properties or Configure Scene (press and hold on a touch screen)
-to [copy, paste or reset it](controls.md#copy-paste-and-reset-values) — one number, a whole vector or just its X, Y or
+to [copy, paste or reset it](controls/transform-gizmo.md#copy-paste-and-reset-values) — one number, a whole vector or just its X, Y or
 Z, a colour, a choice, or a whole section from its header (also *Copy as JSON*); <kbd>Ctrl</kbd>+<kbd>C</kbd> /
 <kbd>Ctrl</kbd>+<kbd>V</kbd> over a field skips the menu, a section pastes to every selected object, and every paste is
 one undo. It is plain text, so `1, 2, 3`, `Vector3(1, 2, 3)`, `#ff8800` and JSON all paste back. Sidebar tabs get an
-**×**, a [right-click menu](interface.md#sidebars) and sideways scrolling; [drag a tab](interface.md#dragging-a-tab)
+**×**, a [right-click menu](interface/windows-and-tabs.md#sidebars) and sideways scrolling; [drag a tab](interface/windows-and-tabs.md#dragging-a-tab)
 into the 3D view to float it, onto the dock or onto the other side, with every drop highlighted first. [Any
-window](interface.md#any-window-in-a-sidebar) — Node editor, Code, Explorer, Statistics… — can live in a sidebar, with
-no second header, and the [header lock](interface.md#panel-headers) sits beside Full height. Toolbar buttons that do not
-fit fold into a [**»** menu](controls.md#when-the-buttons-do-not-fit) and come back by themselves; a right-click
-anywhere on the toolbar opens its menu; the [**…** button](controls.md#the-button) and the
-[Connect bar](controls.md#the-connect-bar) can be hidden, and the Connect bar takes its own row only when the top is
-full. The toolbar [keeps clear of full-height sidebars](controls.md#the-toolbar-and-sidebars), and with a mouse
-[Edit positions](controls.md#edit-positions) arranges the row beside the logo too. [Focus mode](interface.md#focus-mode)
+window](interface/windows-and-tabs.md#any-window-in-a-sidebar) — Node editor, Code, Explorer, Statistics… — can live in a sidebar, with
+no second header, and the [header lock](interface/windows-and-tabs.md#panel-headers) sits beside Full height. Toolbar buttons that do not
+fit fold into a [**»** menu](controls/toolbar-and-shortcuts.md#when-the-buttons-do-not-fit) and come back by themselves; a right-click
+anywhere on the toolbar opens its menu; the [**…** button](controls/toolbar-and-shortcuts.md#the-button) and the
+[Connect bar](controls/toolbar-and-shortcuts.md#the-connect-bar) can be hidden, and the Connect bar takes its own row only when the top is
+full. The toolbar [keeps clear of full-height sidebars](controls/toolbar-and-shortcuts.md#the-toolbar-and-sidebars), and with a mouse
+[Edit positions](controls/toolbar-and-shortcuts.md#edit-positions) arranges the row beside the logo too. [Focus mode](interface.md#focus-mode)
 on a docked window now fills the whole window while the sidebars step aside, and the 3D view stays with you as a live,
 resizable [picture-in-picture](interface.md#the-viewport-picture-in-picture) you can orbit, select in and transform
 with <kbd>W</kbd> / <kbd>E</kbd> / <kbd>R</kbd>. The [camera preview](camera.md#camera-objects) resizes too. On a phone
-[Statistics is a dock tab](interface.md#the-dock-on-a-phone), and the tip in More goes away once you have arranged the
+[Statistics is a dock tab](interface/on-a-phone.md#the-dock-on-a-phone), and the tip in More goes away once you have arranged the
 bar (**Settings ▸ Interface ▸ Reset tips** brings it back).
 
-**1.33 — your 1.32 review.** On a computer each side of the screen has [one sidebar](interface.md#sidebars), and
+**1.33 — your 1.32 review.** On a computer each side of the screen has [one sidebar](interface/windows-and-tabs.md#sidebars), and
 Configure Scene, Properties, Objects and any window you dock to an edge are its **tabs** — opening one brings its tab
 forward instead of a second column. Drag a tab to the other side to dock it there, and the **↕** button runs a sidebar
 from the top edge to the bottom. A lock in the Properties and Configure Scene headers lets the name and *Filter
-properties* [scroll away](interface.md#panel-headers). On a phone you [arrange the bottom bar from More](interface.md#the-phone-bar-and-more):
+properties* [scroll away](interface/windows-and-tabs.md#panel-headers). On a phone you [arrange the bottom bar from More](interface/on-a-phone.md#the-phone-bar-and-more):
 press and hold any item and drag it onto the bar, along it or off it — Play too — up to seven items, with Inspect, Move,
 Rotate, Scale, Statistics, Tools & View and Focus mode all placeable, and **Show** switches for the selection toolbar,
 the dock's tab row and the grab handle; *Edit bar…* is gone and a 1.32 bar carries over. [Every floating
-window docks](interface.md#docked-windows) by dropping it on the dock's tab row — Objects, Statistics, the Live profiler,
+window docks](interface/windows-and-tabs.md#docked-windows) by dropping it on the dock's tab row — Objects, Statistics, the Live profiler,
 Chat and the AI assistant too — and floating windows can overlap the dock. [Focus mode](interface.md#focus-mode)
 (<kbd>Ctrl</kbd>+<kbd>Space</kbd>) gives the screen to the 3D view or to the docked window under the pointer;
-<kbd>Esc</kbd> brings everything back. [Edit positions](controls.md#edit-positions) now reaches the top-right icons
+<kbd>Esc</kbd> brings everything back. [Edit positions](controls/toolbar-and-shortcuts.md#edit-positions) now reaches the top-right icons
 and the touch tools, with up to four buttons a corner; **Lift corner buttons above docked panels** joins the
-[toolbar's menu](controls.md#the-toolbar), and [workspace layouts](controls.md#workspace-layouts) keep the toolbar —
+[toolbar's menu](controls/toolbar-and-shortcuts.md#the-toolbar), and [workspace layouts](controls/transform-gizmo.md#workspace-layouts) keep the toolbar —
 the desktop one and the phone bar separately. Configure Scene starts with a [Quality preset](performance.md#the-quality-preset)
 (Auto / High / Medium / Low, this device), the auto-quality notice is [one card](performance.md#when-quality-is-lowered-for-you)
 instead of a stack, the unsaved-scene notice no longer flickers while a peer edits, and
 [Save options](saving.md#save-options) open full screen on a phone.
 
-**1.32 — your 1.31 review, fixed.** On a phone every sheet has [one grab bar](interface.md#sheets-on-a-phone): drag
+**1.32 — your 1.31 review, fixed.** On a phone every sheet has [one grab bar](interface/on-a-phone.md#sheets-on-a-phone): drag
 it to resize the sheet, swipe it down to close it, and no sheet covers **Play**. **Customize character** and **Profile
 settings** open again from the profile menu, and in the Explorer you [press and hold](explorer.md#on-a-phone) a file
-or folder for its actions. [Docked windows](interface.md#docked-windows) close from their tab; **Undock** sits beside
+or folder for its actions. [Docked windows](interface/windows-and-tabs.md#docked-windows) close from their tab; **Undock** sits beside
 *Minimize the dock* (**Settings ▸ Interface ▸ Windows & chrome ▸ Undock button** can take every tab out as one
 window), a floating window with tabs can **Dock all tabs**, a tab dragged onto a floating window joins it, and the
 phone's **+** opens a **Windows** sheet. Long names stay on one line, and **Layouts** is a regular dialog (a dock tab on a phone). Automatic
@@ -1059,14 +1059,14 @@ four new motion nodes — [Follow Path](nodes/followpath.md), [Wander](nodes/wan
 scenes with water.
 
 **…and from your review of the 1.32 preview.** Right-click (or press and hold) a toolbar button ▸
-[Edit positions](controls.md#edit-positions) to drag the toolbar and corner buttons into place — **−** removes, **+**
-adds, **✓** applies. On a phone the [selection toolbar](interface.md#the-selection-toolbar)'s **Inspect** opens *and
+[Edit positions](controls/toolbar-and-shortcuts.md#edit-positions) to drag the toolbar and corner buttons into place — **−** removes, **+**
+adds, **✓** applies. On a phone the [selection toolbar](interface/on-a-phone.md#the-selection-toolbar)'s **Inspect** opens *and
 closes* the properties, a tap on a selected object deselects it, adding an object no longer opens the properties, and
-[Interact](controls.md#edit-and-interact) gives your selection back when you leave it and
+[Interact](controls/selection.md#edit-and-interact) gives your selection back when you leave it and
 [carries things](physics.md#carrying-things-in-interact) from the point you grabbed. Phone sheets
-[pull down to close](interface.md#sheets-on-a-phone) from their list, the main menu closes on a press outside it, and a
+[pull down to close](interface/on-a-phone.md#sheets-on-a-phone) from their list, the main menu closes on a press outside it, and a
 note steps through [all the notes](notifications.md#adding-a-note). Tabbed windows drag by touch, and on a computer you
-can [drop a window onto the dock's tab bar](interface.md#docked-windows) exactly where you want it; the dock's **+**
+can [drop a window onto the dock's tab bar](interface/windows-and-tabs.md#docked-windows) exactly where you want it; the dock's **+**
 lists every window, the [Image editor](image-editor.md#in-the-dock) included. **Customize character** opens a
 [studio](avatars.md#the-studio) around your character, and **Surprise me** deals a new look on every press.
 [Dialogs](interface.md#dialogs) cover the whole screen, and questions — *Delete flow*, *Restore previous session?* —
@@ -1075,10 +1075,10 @@ reconnecting after a tab switch no longer toasts. The node editor has a one-line
 [breadcrumb bar](node-editor.md#the-breadcrumb-bar), and the Profiler a [Details and Settings](profiler.md#details-and-settings)
 sidebar and a resizable split. And from the second look at the preview:
 
-- On a phone, **Properties, Objects, Notes, Configure Scene and Layouts** are [tabs of the bottom dock](interface.md#the-dock-on-a-phone)
+- On a phone, **Properties, Objects, Notes, Configure Scene and Layouts** are [tabs of the bottom dock](interface/on-a-phone.md#the-dock-on-a-phone)
   beside the Explorer, instead of drawers behind it. **Inspect** brings Properties to the front, nothing covers **Play**,
   and unfolding the phone puts each panel back in its sidebar or window — folding brings the tabs back.
-- Tapping the bottom-bar button of the view on screen [minimizes the dock](interface.md#on-a-phone); the main menu closes
+- Tapping the bottom-bar button of the view on screen [minimizes the dock](interface/on-a-phone.md#on-a-phone); the main menu closes
   as Configure Scene opens on a phone (on a computer it stays open).
 - **More** can come off the phone's bottom bar, and **Play** can move along it. Play starts as plain Play on a phone;
   pick VR or AR from its press-and-hold menu and its icon follows.
@@ -1107,14 +1107,14 @@ mark what is downloaded, and a pack item's Delete is now
 [Delete cache](explorer.md#downloaded-pack-items-and-delete-cache) — the item stays in the pack.
 
 **1.30 — a calm new look, on a desk and in a pocket.** Every window, menu, dialog, the main HUD and the phone layout
-now share [one interface](interface.md): one window header and [one tab strip](interface.md#windows-and-tabs), one menu
+now share [one interface](interface.md): one window header and [one tab strip](interface/windows-and-tabs.md#windows-and-tabs), one menu
 style with a [shorter object menu](interface.md#menus) (rare actions one level down, nothing removed), calmer dialogs,
 and one accent colour — blue for what you can act on, orange only for Play and live states. The HUD is one glass
 toolbar, the [Connect bar collapses to a chip](connection.md#the-connect-panel) once you are connected, toasts stack three
 at a time, and <kbd>Ctrl</kbd>+<kbd>K</kbd> opens a [command palette](interface.md#the-command-palette-ctrlk) over every
 tool, window, menu and setting. While you play a small [banner](physics.md#play-mode-is-interact-mode) says how to stop
 (a scene can hide it or use its own words). [Customize character](avatars.md#customize-character) is a resizable drawer
-that puts your view back exactly. On a phone, a [decluttered layout](interface.md#on-a-phone) keeps the logo, a Connect
+that puts your view back exactly. On a phone, a [decluttered layout](interface/on-a-phone.md#on-a-phone) keeps the logo, a Connect
 chip and a bottom bar you can rearrange — Add · Objects · Play · Explorer · More — with windows as bottom sheets that
 remember their height. Light and custom [themes](appearance.md) restyle everything. Every shortcut, setting, scrub field
 and panel works as before.
@@ -1153,22 +1153,22 @@ ends of a joint](physics.md#duplicating-jointed-objects) copies the joint, and [
 run](physics.md#breaking-a-joint-during-a-simulation) breaks it with sparks. The [Drivable Car](modules.md#drivable-car)
 steers with its front wheels, [Blocks](modules.md#blocks) drops a hundred blocks in one draw call, and modules get
 [angle motors, joint limits and their own physics world](module-sdk.md#for-module-authors-joints-and-your-own-physics-world).
-Every [number field](controls.md#number-fields-and-undo) is one undo step per drag or typed edit, <kbd>Esc</kbd> cancels
+Every [number field](controls/transform-gizmo.md#number-fields-and-undo) is one undo step per drag or typed edit, <kbd>Esc</kbd> cancels
 typing, and on theprototype.app [What's New](community.md#whats-new-on-theprototypeapp) opens with the cloud's own news.
 
 **1.26 — editor productivity: edit many at once, prefabs that update, material presets, a new Settings.** With
-several objects selected, the [Inspector edits them all](controls.md#editing-a-multi-selection): rows that differ show a
+several objects selected, the [Inspector edits them all](controls/selection.md#editing-a-multi-selection): rows that differ show a
 dash, setting one sets every object, and one <kbd>Ctrl</kbd>+<kbd>Z</kbd> puts each back to its own value — lights and
-the visibility and shadow flags included. The [pivot point](controls.md#the-pivot-of-a-multi-selection) (Median, Active,
+the visibility and shadow flags included. The [pivot point](controls/transform-gizmo.md#the-pivot-of-a-multi-selection) (Median, Active,
 Individual, Parent) has a toolbar button, in VR a grip [carries the whole selection](vr.md#grabbing-a-selection), and
-[dragging a selection](controls.md#dragging-a-selection-in-the-object-list) in the object list drops it into a group or
+[dragging a selection](controls/selection.md#dragging-a-selection-in-the-object-list) in the object list drops it into a group or
 under a parent. Placed [prefab copies stay linked](prefabs.md#updating-every-copy): editing the prefab offers to update
 every copy, each keeping its own changes, in one undo step for everyone; copies carry their flow graphs, and the
 Prefabs tab gets [folders and tags](prefabs.md#folders-and-tags). [Material presets](materials.md) put Wood, Metal,
 Plastic, Glass, Stone, Rubber and Neon one click away in the Inspector, and you can save, import and share your own.
 [Settings](settings.md) is redesigned — a grouped menu, sub-pages with a breadcrumb, search that shows where each match
 lives, a reset per category, **About ▸ Danger zone** and a [Compact density](settings.md#density). Also new:
-[workspace layouts](controls.md#workspace-layouts) (**Menu ▸ Layouts**), [chat](notifications.md#chat) with @mentions,
+[workspace layouts](controls/transform-gizmo.md#workspace-layouts) (**Menu ▸ Layouts**), [chat](notifications.md#chat) with @mentions,
 emoji shortcodes, an unread badge and history for people who join, [threaded replies on
 notes](notifications.md#adding-a-note), [Report a problem](profiler.md#report-a-problem) with a picture you can mark up,
 an [Undo toast](notifications.md#undo-after-clear-delete-remove) after Clear scene, Delete, removing a module and
@@ -1180,7 +1180,7 @@ off](avatars.md#knocked-off-idle) (stars, a woozy sway, star eyes), and [flying 
 per game — a scene can also remove it.
 
 **1.25 — your feedback, fixed: panels that keep their keys, water that behaves.** [Keys follow the panel you are
-in](controls.md#keys-follow-the-panel-you-are-in): <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> no longer fly the
+in](controls/toolbar-and-shortcuts.md#keys-follow-the-panel-you-are-in): <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> no longer fly the
 camera from the Explorer, the Inspector, a node's graph view, the HUD editor or any tool window, the panel with the keys
 shows an outline, the object list keeps <kbd>Delete</kbd> / <kbd>F</kbd> / <kbd>Ctrl</kbd>+<kbd>D</kbd>, and sliders in
 nodes never drag the graph. The [code workspace](code-workspace.md) gains sidebars — Open editors and a searchable
@@ -1191,7 +1191,7 @@ before closing unsaved code, and a game's [Player has code](code-workspace.md#th
 The [node editor](node-editor.md#where-it-opens) opens with the whole graph in view, or where you left it (saved with
 the scene); [Tidy graph](node-editor.md#tidy-graph) (<kbd>L</kbd>, <kbd>Shift</kbd>+<kbd>L</kbd>) lays a graph out in one
 undo step, and [every game's Main graph](games.md#tidy-main-graphs) is tidied. A click now selects [what is inside or
-behind water](controls.md#inside-and-behind-water), <kbd>Alt</kbd>+click cycles everything under the cursor, and
+behind water](controls/selection.md#inside-and-behind-water), <kbd>Alt</kbd>+click cycles everything under the cursor, and
 **ping moved to <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+click**; opening a scene while another is loading [always gives you the
 newest one](saving.md#opening-another-scene-and-modules). Things under water [rise or sink by their
 density](physics.md#things-float), every [water setting](water.md#making-water) works on every preset, scenes can [start
@@ -1213,7 +1213,7 @@ points. [Edit Mesh](mesh-editing.md) gains slide edges, fill holes (<kbd>F</kbd>
 vertices, solidify and separate, mitered bevel corners and rounded vertex bevels, and two meshes can be combined with a
 [Boolean](mesh-editing.md#boolean) union, subtract or intersect from the object menu. [Checkpoints](checkpoints.md)
 (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>) keep named and automatic versions of your scene on this device, with a
-timeline that restores, compares, notes and pins them, and [Settings](controls.md#the-settings-window) is a window with a
+timeline that restores, compares, notes and pins them, and [Settings](controls/toolbar-and-shortcuts.md#the-settings-window) is a window with a
 section sidebar. **Tools ▸ [Recording…](recording.md)** films a turntable or a flythrough as a webm, and
 [Publish / Export ▸ Community gallery](publish-export.md#the-community-gallery-tab) builds a gallery submission for GitHub.
 Every game keeps [one permanent id](community.md#one-game-one-count), so re-exports and the play link count as one game in
@@ -1266,8 +1266,8 @@ HTML that plays on itch.io or any static host, or an iframe snippet — every on
 On a phone, games get [touch action buttons](touch-controls.md) you can rearrange and re-skin. A new
 [loading placeholder](loading.md) style fills up as each model downloads, can be moved while it waits, and turns red
 with **Retry** and **Replace model…** when a file fails. Every [theme](appearance.md) is readable now, Settings has a real
-[search](controls.md#keyboard-shortcuts) (names, groups and keywords), menus and panels no longer select text when you
-drag ([setting](controls.md#text-selection)), the logo menu fits and scrolls on short and folding phone screens, the
+[search](controls/toolbar-and-shortcuts.md#keyboard-shortcuts) (names, groups and keywords), menus and panels no longer select text when you
+drag ([setting](controls/transform-gizmo.md#text-selection)), the logo menu fits and scrolls on short and folding phone screens, the
 Live profiler moved into the [Profiler tab](profiler.md#watching-a-headset-live), a phone's automatic quality follows its
 own refresh rate, hand-set fog keeps its near and far, and Ctrl+D with nothing selected creates nothing.
 
@@ -1295,7 +1295,7 @@ twelve levels with stars, the [Stars Room](games.md#stars-room) makes stars with
 [On Clap](nodes/onclap.md), [Point Grab](nodes/pointgrab.md) and [Game Setting](nodes/gamesetting.md) — build games out
 of settings and gestures. A headset starts with lighter quality and [simplifies distant models](lod.md).
 
-**1.17 — games that look finished.** [Edit and Interact](controls.md#edit-and-interact) (the **I** key), click-through
+**1.17 — games that look finished.** [Edit and Interact](controls/selection.md#edit-and-interact) (the **I** key), click-through
 glass, a *Module content* section in the object list, and [Test play](build-a-game.md#test-play) that starts a game from
 its menu. Every game got a start screen, best scores saved on the device ([Store Value](nodes/storevalue.md)), game
 sounds, music, banners and controller buzz; four kit packs and three walkable levels arrived.

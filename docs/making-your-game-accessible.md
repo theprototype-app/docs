@@ -81,7 +81,7 @@ keep working whatever the player remaps.
 
 ## Shake and flash
 
-[Camera Shake](nodes/camerashake.md) and [Screen Flash](nodes/screenflash.md) (since 1.74) follow each player's own
+[Camera Shake](nodes/camerashake.md) and [Screen Flash](nodes/screenflash.md) follow each player's own
 **Motion** setting: with *Reduce*, the shake is a quarter as strong and the flash a third. You do not need to add a
 setting for it. Keep flashes short and rare all the same: fast, bright flashes that repeat are hard on players who are
 sensitive to light.

@@ -1,6 +1,6 @@
 # Your Character
 
-Since 1.24 everyone in a session appears as a **rigged, animated character** instead of a floating head. The body
+Everyone in a session appears as a **rigged, animated character** instead of a floating head. The body
 stands under the person's viewpoint, **walks, runs, strafes, jumps and idles** with the way they move, turns to face
 where they look, and, when they are in **VR**, reaches for their controllers with its arms. The classic floating head
 is still there as a choice.
@@ -67,7 +67,7 @@ The name label and your ping colour and sound are your own preferences: presets 
 | **Show my name above me** | your name label |
 | **Ping** | the colour and chime of *your* [pings](notifications.md#pinging); **Preview** pings beside your character (only you see and hear it) |
 
-Since 1.30 the panel is a **drawer** on the right (a bottom sheet on a phone): drag its inner edge to make it wider or
+The panel is a **drawer** on the right (a bottom sheet on a phone): drag its inner edge to make it wider or
 narrower. The keyboard works too (focus the edge, then the arrow keys; <kbd>Shift</kbd> for bigger steps), and the
 camera keeps your character in the part of the screen the drawer leaves free. The size is remembered on this device.
 
@@ -100,7 +100,7 @@ one extra draw call per idle character, none while awake.
 
 ## Feet on the ground
 
-Since 1.26 characters stand on the floor in Play. (Before, a walking player sank about 0.9 m into the ground on everyone
+Characters stand on the floor in Play. (Before, a walking player sank about 0.9 m into the ground on everyone
 else's screen.)
 
 - A walking player tells the others where their feet are, so the character stands on the same floor (steps and raised

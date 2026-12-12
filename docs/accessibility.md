@@ -28,11 +28,11 @@ Every panel, sheet, dock, toolbar, menu, toast and the phone layout grows or shr
   have to resize them again.
 - The scale is applied before the app draws its first frame, so a reload never flashes the old size.
 - On a small phone, 150 % leaves less room for the scene; 120–130 % is often the best balance there.
-- *New in 1.63.* The scale also grows the panel tab strips and menus, so a touch screen can have bigger targets
+- The scale also grows the panel tab strips and menus, so a touch screen can have bigger targets
   everywhere.
-- *New in 1.64.* On a touch screen, small buttons, tabs and menu rows also answer a tap a little outside their drawn
+- On a touch screen, small buttons, tabs and menu rows also answer a tap a little outside their drawn
   edge (up to about 44 px), without growing and without taking a tap meant for the control next to them; see
-  [On a phone](interface.md#on-a-phone). If you want them bigger on screen too, raise the UI scale.
+  [On a phone](interface/on-a-phone.md#on-a-phone). If you want them bigger on screen too, raise the UI scale.
 
 ![The Accessibility page at 150 % on a folded phone: bigger type and bigger controls, with nothing pushed off the screen.](img/accessibility/scale-150-phone.webp){ .shot .fade-b width="390" height="640" loading=lazy }
 /// caption
@@ -123,7 +123,7 @@ Everything in the editor can be reached and used from the keyboard.
   menu, notifications, the Connect drawer, notes and the peers panel close with <kbd>Esc</kbd> too.
 - **Number fields** in Properties: type a value and <kbd>Enter</kbd> commits and keeps your place, so the next
   <kbd>Tab</kbd> goes to the next field.
-- **Rows of pills are one stop** (*since 1.89*): in Configure Scene, the Inspector and the other windows (the Shader
+- **Rows of pills are one stop**: in Configure Scene, the Inspector and the other windows (the Shader
   editor, the Explorer's view, the Profiler, File preview, Export 3D, Recording, People, the Touch controls layout and
   the clip tools), a row of pill buttons is one <kbd>Tab</kbd> stop. The arrow keys move along it without pressing,
   and <kbd>Enter</kbd> or <kbd>Space</kbd> picks.

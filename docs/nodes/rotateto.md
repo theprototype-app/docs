@@ -2,7 +2,6 @@
 
 Turns the connected object to an angle and back: a door on its hinge, a lid, a lever, a drawbridge.
 
-*Since 1.64.*
 
 **Output:** effect (wire into an [Object Selector](objectselector.md), or leave it in an object's own flow)
 

@@ -78,7 +78,7 @@ tune deadzone, sensitivity and invert-Y under **Settings ▸ Input**.
 Scrolling changes your speed, and because a controller node is present a **Move Speed**
 node can read or set that same value, so a sprint key is just a key press wired into it.
 
-Since 1.25 the controller card also has **code**: double-click it to steer speed, jump height, eye height, gravity or
+The controller card also has **code**: double-click it to steer speed, jump height, eye height, gravity or
 walk/fly every frame from this player's keys. See [The Player's code](code-workspace.md#the-players-code).
 
 !!! note
@@ -193,7 +193,7 @@ no jump.
     music and sound effects on/off with their volumes, vibration and its strength (since 1.79 on gamepads and Android
     phones too; see [Vibration](make-it-feel-like-a-real-game.md#vibration)), **Show FPS**,
     VR turning (snap / smooth / off and the snap angle), a comfort vignette and a quality
-    preset (Auto / Low / Medium / High), and since 1.59 a **Sky quality** (Auto / Standard / High / Max) that counts
+    preset (Auto / Low / Medium / High), and a **Sky quality** (Auto / Standard / High / Max) that counts
     while the scene's [sky quality](camera.md#sky-quality-for-the-scene) is Auto. Your own Pause screen keeps working beside it; a
     scene that is not a game still leaves play on Esc.
 
@@ -239,7 +239,7 @@ and the Jam Room play this way. The editor grid is hidden in Play either way.
 
 ## 8. A second level
 
-One scene is one level; a game can have many. *Since 1.64* the
+One scene is one level; a game can have many. the
 [Levels table, portals, checkpoints and loading screens](levels-and-progress.md) do most of
 what follows for you: one list of levels that portals, the Kit: Levels nodes and Claude all
 use, and progress an exported game remembers. The steps below are the hand-wired way.

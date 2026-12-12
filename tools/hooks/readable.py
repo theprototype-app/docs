@@ -149,6 +149,29 @@ def _walk(items, trail=()):
             yield from _walk(it.children, trail + (it.title,))
 
 
+# DOCS-19: llms-full.txt is about 2 MB (hundreds of thousands of tokens), too big to read in one go. These five pages
+# are what an AI building with the app needs first; llms.txt lists them, with their sizes, before everything else.
+START_HERE = [
+    ("ai/build-with-an-agent.md", "how an AI builds a scene: the tools, the rules, a first build"),
+    ("ai/agent-scene.md", "HUD, sky and play through the connector"),
+    ("ai/claude-connector.md", "Use theprototype from claude.ai: connecting and what the AI can and cannot do"),
+    ("ai/use-any-ai.md", "any other AI through the agent package"),
+    ("node-system.md", "the flow graph: nodes, wires, events"),
+]
+
+
+def _start_here(base):
+    out = ["## Start here for agents", "",
+           "llms-full.txt is about 2 MB: do not read it whole. Read these five pages first, then fetch only the page a task needs "
+           "from the list below (every page has a Markdown copy).", ""]
+    for src, why in START_HERE:
+        info = _pages.get(src)
+        if info:
+            kb = max(1, round(len(info["md"].encode("utf-8")) / 1024))
+            out.append(f"- [{info['title']}]({base}{src}) ({kb} KB): {why}" if "claude.ai" not in why else f"- [Use theprototype from claude.ai]({base}{src}) ({kb} KB): {why.split(': ',1)[1]}")
+    return out + [""]
+
+
 def on_post_build(config, **_):
     base = config.site_url or "/"
     site = config.site_dir
@@ -160,7 +183,8 @@ def on_post_build(config, **_):
     if not _nav:
         return
     lines = [f"# {config.site_name}", "", f"> {SUMMARY}", "",
-             f"Every page in one file: {base}llms-full.txt", ""]
+             f"Every page in one file (about 2 MB, so read the start-here pages first): {base}llms-full.txt", ""]
+    lines += _start_here(base)
     full = [f"# {config.site_name}", "", f"> {SUMMARY}", ""]
     section = None
     for sec, prefix, pg in _walk(_nav[0].items):

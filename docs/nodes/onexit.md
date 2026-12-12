@@ -8,7 +8,7 @@ Fires a pulse when something **leaves** a trigger volume: the other half of [On 
 
 Needs a **sensor** collider, exactly like [On Enter](onenter.md) (Inspector ▸ *Physics ▸ Sensor*, or a [Collider](collider.md) node with *sensor* on). While a simulation runs, the peer stepping the physics notices the overlap ending and pulses the node for everyone through the same replicated trigger stamp.
 
-*Since 1.64* a player walking out fires it too (**other** = `player`), on any peer; leaving Play while you stand inside
+A player walking out fires it too (**other** = `player`), on any peer; leaving Play while you stand inside
 does **not** fire it.
 
 ## Parameters
@@ -27,7 +27,7 @@ Wire it into an [Object Selector](objectselector.md), or leave it unwired inside
 Wire an [Object Selector](objectselector.md) into **only with** and the node fires only when the *other* body is that
 object (or a spawned copy of it). The **other** output carries the body it touched. Wire it into [Look At](lookat.md),
 [Distance](distance.md) and the like. The other body travels with the trigger, so every peer reads the same object. A
-contact with the ground plane reports an empty *other*. Since 1.22 the node sits in the palette's **Physics** group. See
+contact with the ground plane reports an empty *other*. The node sits in the palette's **Physics** group. See
 [Contact filters](../colliders.md#contact-filters-only-with-and-other).
 
 ## Practical example

@@ -30,7 +30,7 @@ bar. It stays hidden until you summon it, so it never gets in the way.
 
 ### The Assistant tab of the Chat window
 
-*Since 1.65* the assistant is not a window of its own: it is the **Assistant** tab of the one **Chat** window, beside
+The assistant is not a window of its own: it is the **Assistant** tab of the one **Chat** window, beside
 **Session** (the people in this session). The window floats, docks in a sidebar or the bottom dock, and on a phone
 opens as one sheet. It keeps the conversation, so you can refine across turns: "make them taller", "now paint the
 front one blue". Use **Stop** to cancel a run in progress.

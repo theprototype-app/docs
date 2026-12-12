@@ -1,6 +1,6 @@
 # Recipe: a door you click
 
-*New in 1.64.* A door that opens with a click and closes with the next one, the same for everyone in the session, and
+A door that opens with a click and closes with the next one, the same for everyone in the session, and
 still open for someone who joins later.
 
 ## Make it
@@ -21,7 +21,7 @@ All of it is one undo step. Open or closed is shared and saved with the scene.
 ## Make it your own
 
 - **Swing on the hinge.** The quarter turn is about the door's **origin**. For a box door that is its middle, so move
-  the origin to the hinge edge first ([Each object's origin](controls.md#each-objects-origin)), or open the door the
+  the origin to the hinge edge first ([Each object's origin](controls/transform-gizmo.md#each-objects-origin)), or open the door the
   way you want by hand and press **Set** beside *open* on the Toggle Animation card.
 - **Slower, or the other way**: change **duration** on the card, or Set a different open pose.
 - **Closes by itself**: set **autoClose** to a few seconds.

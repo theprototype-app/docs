@@ -16,7 +16,7 @@ None.
 
 On Click watches the object picked by the **Object Selector it is connected to**. That connection is what tells it *which* object to listen on. A desktop click or a VR trigger press on that object fires the pulse. The click travels as one tiny replicated message with a shared timestamp, so every peer's downstream logic agrees.
 
-The wire goes **from** On Click **into** the Object Selector. *Since 1.64* a wire the other way round (Object Selector
+The wire goes **from** On Click **into** the Object Selector. a wire the other way round (Object Selector
 into On Click: the trigger would never fire) is drawn dashed red with a warning chip; **Reverse wire** on the chip
 fixes it in one undo step. See [Backwards wires](../node-system.md#backwards-wires).
 

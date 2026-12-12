@@ -3,7 +3,7 @@
 An agent joined to your session ([Build with an AI agent](build-with-an-agent.md)) and Claude on claude.ai
 ([Use theprototype from claude.ai and voice](claude-connector.md)) can now see what a game **does**, not only what is in
 the scene: why a node did not fire, what is wrong with the wiring, what the last errors were, and (on the agent's own
-page) what happens when a player walks in and clicks things. Added in 1.60.
+Page) what happens when a player walks in and clicks things.
 
 None of these tools change your scene, except that `playtest` plays the agent's own copy of it for a moment. On
 claude.ai they are grouped as **run** (`inspect`, `validate`, `logs`).

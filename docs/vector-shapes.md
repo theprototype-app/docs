@@ -94,7 +94,7 @@ In the [2D view](2d-scenes.md), the toolbar's **Extrude** makes the selection 10
 ## Sweep and loft
 
 <!-- 108-loft -->
-*New in 1.89.*
+
 
 - **Shape ▸ Sweep along path** sweeps a shape along another shape or a [Path](paths.md), with twist and taper.
 - **Shape ▸ Loft through sections** makes a solid through several shapes in a row, such as a vase through rings.

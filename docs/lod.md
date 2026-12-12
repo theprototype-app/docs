@@ -55,7 +55,7 @@ automatic behaviour.
 
 ## Generated on import
 
-*New in 1.37.* A model over 50,000 triangles gets its LOD chain **when you import it**. By default three lighter
+A model over 50,000 triangles gets its LOD chain **when you import it**. By default three lighter
 levels at 50 %, 25 % and 10 % of the triangles. The levels are built on each device from the same numbers, so nothing
 extra travels to your peers. The thresholds and ratios are in **Settings ▸ Import**, and a file's own **Import
 settings** override them. See [Importing Big Models](import-optimize.md).

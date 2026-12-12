@@ -9,7 +9,7 @@ replicated to everyone and undoable, exactly like a person's edits.
     Use the [Claude connector](claude-connector.md) instead: add it once, press **Connect Claude** in
     your tab, and build by chat or voice, with no link to paste.
 
-!!! info "New in 1.48"
+!!! info "New"
     Agents join from a link, see the scene through screenshots, and get the app's full tool set
     (objects, flow nodes, physics, and mesh generation through *your* provider).
 
@@ -101,9 +101,9 @@ before a join, scene tools answer *not connected — join first*. Then call `con
 | undo, pivots and images | `undo_last`, `set_pivot`, `create_pivot`, `add_image` (see [Undo, pivots and images with an agent](agent-assist.md)) |
 | `status` | joined or waiting, its role and whether it can edit, who is connected, which scene it and the host are in (`withHost`), whether a scene is still arriving (`loading`), any code behaviour that is failing (`behaviourErrors`), whether it is paused because the host left (`hostAway`), which tools or modules are missing and why, and since 1.59 `sceneBudget`: how heavy the scene is (objects, meshes, triangles, draw calls, textures, lights, frame time) against the desktop or VR budget, with a green / amber / red tier and `over` naming each budget past green; since 1.61 `top` (the objects drawing the most triangles and draw calls) and `vsync` (whether the frame time is just the display's refresh, a steady 16.7 ms on a 60 Hz screen, or frames miss it; a frame on the refresh never turns the tier amber or red), and `callsBySource` (the draw calls of your objects, of the rest of the view such as people and the grid, of shadows, of post effects, and of other views such as camera previews) |
 | `screenshot` | a clean picture (no gizmo, grid or helpers) from a temporary camera: `iso`, `top`, `front`, `current`, or `focus` on one object, without moving anyone's view; since 1.61 `postEffects: true` draws the scene's post effects too, or says why this screen does not; `view: "camera"` with a camera's `uuid` looks through one of the scene's cameras (its lens and framing); `hud: true` draws the game HUD on top; the people (avatars) are left out unless `avatars: true` (view `current` keeps them) |
-| `wait_for_edit` | waits until someone else changes the scene, or *since 1.61* pings a spot (the answer carries the `ping`) |
+| `wait_for_edit` | waits until someone else changes the scene, or pings a spot (the answer carries the `ping`) |
 | `describe_node_types` | what a flow node type takes and gives: input and output names with their types, params with defaults, one line on what it does, so edges are wired right the first time; since 1.71 each card also has a `code` line showing how that type reads in the graph's code, for example `latch({ perRound?, initial? }, { set: event, reset: event, toggle: event }) -> boolean` |
-| `list_scene {"flow": "scene"}` | since 1.71 also returns `code`: the graph as read-only code, the same text as the [Code tab](../node-editor.md#the-code-tab-since-171) |
+| `list_scene {"flow": "scene"}` | since 1.71 also returns `code`: the graph as read-only code, the same text as the [Code tab](../node-editor.md#the-code-tab) |
 | `what_can_you_do` | a short, speakable summary of what the agent can do in this session (a viewer hears that it can look but not build) |
 | `install_modules` | installs the modules the other peers run (games, tools) so the agent sees the same scene |
 | `pending_offers` / `accept_offer` | answers questions the app asks (for example an admin-role offer) |
@@ -156,12 +156,12 @@ before a join, scene tools answer *not connected — join first*. Then call `con
 - Code behaviours (`create_behaviour`) explain their own format with a working example. The checker refuses code that
   would silently do nothing: a `this.` member that does not exist (a behaviour drives effect nodes through its
   outputs; it does not move objects itself) or a per-frame hook such as `onTick` (repeat with `this.after`).
-- Inside a group, positions are **local to the group**, the way `list_scene` reports them (since 1.48.1).
+- Inside a group, positions are **local to the group**, the way `list_scene` reports them.
 - `list_scene` shows a shape's sizes (a wall's thickness, a box's depth) and can be narrowed: names only, a name
-  pattern, a type, or the objects near a point (since 1.48.1). Since 1.59 every mesh also has
+  pattern, a type, or the objects near a point. Every mesh also has
   `mesh: {vertexCount, faceCount, bounds}`: `faceCount` in triangles, and `bounds` as two boxes, `local` (in the
   mesh's own space) and `world`, each `[[minX, minY, minZ], [maxX, maxY, maxZ]]`. So an agent can see a part's real
-  size and corners. Since 1.61 `near` and `bounds` take `by`: `origin` (where the object is, the default), `touches`
+  size and corners. `near` and `bounds` take `by`: `origin` (where the object is, the default), `touches`
   (any part of its world bounds, so a long wall reaching into the area counts) or `inside` (all of it).
 - Build lighter, or stop adding, while `status`'s `sceneBudget` is not green.
 - **Copies, facing and shadows** (since 1.59, on `create_objects` / `update_objects`):
@@ -171,10 +171,10 @@ before a join, scene tools answer *not connected — join first*. Then call `con
       group, one undo step, uuids in order, and the same seed makes the same copies. This is copying, not
       [scatter](../scatter.md) over a surface.
     - `lookAt`: a world point `[x, y, z]` or another object's uuid. The object turns so its front (local +Z) faces it,
-      with +Y kept up. Lights point with `aim` instead. Since 1.61 `front` (`+x`, `-x`, `+z`, `-z`, `+y`, `-y`) says
+      with +Y kept up. Lights point with `aim` instead. `front` (`+x`, `-x`, `+z`, `-z`, `+y`, `-y`) says
       which local axis is the model's front, for `lookAt` and `face_user` alike: many models face +X or -Z.
     - `castShadow` / `receiveShadow` on any object; on a group or a model they apply to every mesh inside it.
-- **Physics, joints, arrays and layers** (since 1.74):
+- **Physics, joints, arrays and layers**:
     - `set_physics` takes `gravityScale` (−5 to 5), `linearDamping` and `angularDamping` (0 to 5); see
       [Gravity and damping](../colliders.md#gravity-and-damping).
     - `create_joints` takes the kinds `ball`, `slider`, `spring` and `rope`, and the fields `anchors` (two world points
@@ -183,15 +183,15 @@ before a join, scene tools answer *not connected — join first*. Then call `con
     - `update_objects` takes `array: {mode, count, step, …}` (`null` removes it), `makeReal: true`, and
       `layer: "<name>"` (a new name makes the layer, `null` takes the object off it). `list_scene` reports an object's
       array and its layer by name. See [Arrays, Layers & Tidy](../arrange.md).
-- **Tags** (since 1.82): `update_objects` takes `tags: ["coin", "pickup"]` (it replaces the object's tags; `[]` clears
+- **Tags**: `update_objects` takes `tags: ["coin", "pickup"]` (it replaces the object's tags; `[]` clears
   them). One flow then drives every object with a tag: an `objectselector` with `{pick: "tag", match: "coin"}`. See
   [One flow, many objects](../object-flows.md#one-flow-many-objects).
-- **Decals** (since 1.75): `create_objects` with `kind: "decal"` puts an image on a surface. `on` is the object's uuid;
+- **Decals**: `create_objects` with `kind: "decal"` puts an image on a surface. `on` is the object's uuid;
   `normal` (`[x, y, z]`) aims it at that object from that side, or `point` + `normal` place it at a spot on the surface
   (world). `image` is a Library hash or file name (none = a placeholder frame), `size` is metres (a number, or
   `[width, height]`), plus `depth` (default 0.25 m), `opacity` (0-1) and `tint` (`#rrggbb`). Not on skinned characters
   or scattered copies. See [Decals](../decals.md).
-- **Ground, water and floating** (since 1.81):
+- **Ground, water and floating**:
     - `probe` reads the ground height, slope and surface and any water's surface and depth under up to 64 points, or
       along a ray. It only reads, so a viewer's agent may use it too. See
       [Read what is under a point](agent-world.md#read-what-is-under-a-point).
@@ -200,7 +200,7 @@ before a join, scene tools answer *not connected — join first*. Then call `con
 - Never fight a person: a locked object is skipped (the reply names the object and who is editing it) and the agent
   waits with `wait_for_edit`.
 
-### Rules as a behaviour (since 1.71)
+### Rules as a behaviour
 
 The split that makes an agent's game work, the same rule `describe_node_types` hands it:
 

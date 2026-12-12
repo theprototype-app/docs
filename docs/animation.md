@@ -29,7 +29,7 @@ A **clip** owns a length, a loop mode (*once*, *loop* or *ping-pong*) and any nu
 | **Visibility** | `visible`, a *stepped* channel: it holds its value until the next key instead of fading |
 | **Look** | `opacity`, `color.r/g/b`, `metalness`, `roughness`, `Emission` |
 | **Lights** | `light.intensity` |
-| **Camera** | **Field of view** (`camera.fov`, in degrees), on a perspective [camera object](camera.md#camera-objects); *new in 1.59* |
+| **Camera** | **Field of view** (`camera.fov`, in degrees), on a perspective [camera object](camera.md#camera-objects); |
 | **Deform** | a row per saved [form](deform.md#forms) (how strongly it is on) and X / Y / Z rows for control points you picked or moved, on a deformed object; *since 1.97* |
 
 A **key** is a value at a time. Click a channel row at the playhead to add one; drag it to move it; <kbd>Del</kbd> removes the selection. Whatever you change (adding a channel, typing a value, retiming, moving a marker), the object re-poses straight away, so you see the result without touching the timeline.
@@ -41,7 +41,7 @@ A **key** is a value at a time. Click a channel row at the playhead to add one; 
     Emission is a *strength* multiplied by an emission colour, and a default material's is black, so turning the strength up alone would light nothing. The properties panel has one **Emission** block with both Strength and Colour; leave the colour alone and the object glows in its own.
 
 A character's clip file (`.tpanim`, VRMA, glTF) can be edited here as keys too: **Edit as keys** in its clip tools,
-then **Save as clip file** ([Edit as keys](characters-and-motion.md#edit-as-keys), *since 1.89*).
+then **Save as clip file** ([Edit as keys](characters-and-motion.md#edit-as-keys)).
 
 ### Movements play from where the object is
 
@@ -112,7 +112,7 @@ The clipboard is held **by channel** and relative to the earliest key copied, so
 
 ## On a phone
 
-Since 1.30 the Animation window fits a phone (and any window narrower than 640 px): it shows one pane at a time:
+The Animation window fits a phone (and any window narrower than 640 px): it shows one pane at a time:
 **Channels**, **Timeline**, **Key** or **Clip**, from a switch in its header. Drag keys and easing handles with a
 finger, two fingers pan and pinch-zoom the timeline, and a long press opens the key or plot menu (the right-click
 menu on a desktop). Tool rows that do not fit scroll sideways.
@@ -169,7 +169,7 @@ start it with [Play Sequence](nodes/playseq.md).
 
 ## Saving and export
 
-Clips are part of the object, so they travel in your `.tpscene` files and autosaves. Saving a **glTF** samples every clip into real keyframe tracks, so other tools play them back. Since 1.59 that includes the look channels too:
+Clips are part of the object, so they travel in your `.tpscene` files and autosaves. Saving a **glTF** samples every clip into real keyframe tracks, so other tools play them back. That includes the look channels too:
 
 | Channel | Leaves in the glTF file as |
 |---|---|

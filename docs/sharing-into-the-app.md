@@ -1,6 +1,6 @@
 # Sharing into the App
 
-*New in 1.44.* Once theprototype is **installed** (your browser's *Install app*, or *Add to Home screen* on a
+Once theprototype is **installed** (your browser's *Install app*, or *Add to Home screen* on a
 phone), files can come into it from the rest of your device.
 
 ## Share from your phone

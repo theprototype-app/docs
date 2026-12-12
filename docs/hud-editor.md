@@ -7,7 +7,7 @@ The **HUD** is the 2D layer over the game: a score, a health bar, a start menu, 
 ## Opening it
 
 Press <kbd>Alt</kbd>+<kbd>H</kbd>, or the **＋** in the bottom dock's tab strip ▸ **HUD editor** (the toolbar can carry a
-HUD button too; see [The toolbar](controls.md#the-toolbar)). Like every editor window it docks at the bottom or floats.
+HUD button too; see [The toolbar](controls/toolbar-and-shortcuts.md#the-toolbar)). Like every editor window it docks at the bottom or floats.
 
 ![The HUD editor on the Stars Room's menu screen: the toolbar with the arrange buttons and Snap along the top, and the stage below with the menu card, its title, Start round, Restart round, More stars, Resume and Quit to free play, the start button selected. 1: the selected start button. 2: the Snap box.](img/hud-editor/hud-editor.webp){ .shot .fade-l .fade-r .fade-b width="597" height="593" loading=lazy }
 /// caption
@@ -93,7 +93,7 @@ A small mark on an element on the stage means something is wired to it, so a but
 
 | Kind | What it is |
 |---|---|
-| **Button** | fires an event when pressed. Give it an action, or read it with a [HUD Button](nodes/hudbutton.md) node. *Since 1.74*: **sound** plays a press sound for the player who pressed (*none* by default), and **value** is what the button passes on to its HUD Button node |
+| **Button** | fires an event when pressed. Give it an action, or read it with a [HUD Button](nodes/hudbutton.md) node. **sound** plays a press sound for the player who pressed (*none* by default), and **value** is what the button passes on to its HUD Button node |
 | **Slider** | drag for a number |
 | **Toggle** | on or off (reads as 1 or 0) |
 | **Dropdown** | one of a list (read its index or its text) |
@@ -120,7 +120,7 @@ editor and extend it.
 
 ## Show a game value
 
-*Since 1.74* a **Game Value** node (node palette ▸ Game) shows the common game values with no code: the score, your
+A **Game Value** node (node palette ▸ Game) shows the common game values with no code: the score, your
 score, the best score, the round's clock, the time left, the countdown, the round, the level and its name, stars,
 lives, a variable, a stored value or a value a module publishes. It writes the value as words in the format you pick:
 
@@ -145,8 +145,8 @@ a **HUD Bar**. Every read is local and needs no network. See [Game Value](nodes/
 | **HUD Text** | puts a value into a Text element, like a live score |
 | **HUD Timer** | runs a Timer element's countdown on the shared clock: duration, display format, start automatically or on a pulse |
 | **HUD Bar** | drives a bar's (or radial's, icon row's, hotbar's) value from a number |
-| **HUD Button** | fires a pulse when a button is pressed. With no element and a **screen** picked, one node answers every button on that screen, and its **value** output says which one (*since 1.74*) |
-| **Show / Hide Element** | shows, hides or toggles **one** element on a pulse, or follows a wired **visible** (above 0 = shown); per player, like screens (*since 1.74*) |
+| **HUD Button** | fires a pulse when a button is pressed. With no element and a **screen** picked, one node answers every button on that screen, and its **value** output says which one |
+| **Show / Hide Element** | shows, hides or toggles **one** element on a pulse, or follows a wired **visible** (above 0 = shown); per player, like screens |
 | **Game Value** | writes a game value as words for a HUD Text. See [Show a game value](#show-a-game-value) |
 | **HUD List** / **HUD Rows** | fill a list, or append rows to it, like a log or a scoreboard feed |
 | **HUD Input** / **HUD Set Input** | read what a player typed, picked or dragged, or set it |
@@ -156,7 +156,7 @@ runtime. See the [HUD nodes](nodes.md#hud).
 
 ## Game feel: shake, flash and hit pause
 
-*Since 1.74* three Game nodes make hits and pickups feel strong. Each fires on a pulse and works on each player's own
+Three Game nodes make hits and pickups feel strong. Each fires on a pulse and works on each player's own
 screen; nothing is saved in the scene.
 
 | Node | Does |
@@ -173,7 +173,7 @@ With [reduced motion](accessibility.md#motion) on, the shake is a quarter as str
 ## In VR
 
 A game's menu-like screens (menu, pause, results) appear on a **game board** in front of you; buttons there answer the
-laser and a poke. Since 1.24 the playing screen you lay out here also shows in the headset, arranged as you placed it,
+laser and a poke. The playing screen you lay out here also shows in the headset, arranged as you placed it,
 on a curved band in front of the player (or on their wrist). See
 [The game HUD in a headset](vr.md#the-game-hud-in-a-headset). The band is read-only; a crosshair, a minimap and a
 full-screen flash have no headset form.

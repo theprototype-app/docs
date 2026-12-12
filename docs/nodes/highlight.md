@@ -4,7 +4,6 @@ Makes the connected object glow while **you** point at it: the mouse in Interact
 laser or the Play crosshair, or while a boolean wired into **on** is true. Each player sees what they point at; nothing
 is sent.
 
-*Since 1.64.*
 
 **Output:** effect (wire into an [Object Selector](objectselector.md), or leave it in an object's own flow)
 

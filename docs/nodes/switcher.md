@@ -38,7 +38,7 @@ passes on the selected item's input: a speed, a colour, a target object.
 
 ## Practical example
 
-Build a two-speed fan switch. Since 1.27 the shortest way is the **value** output: rename the items to `slow` and
+Build a two-speed fan switch. The shortest way is the **value** output: rename the items to `slow` and
 `fast`, wire a **Number** of 0.5 into the `slow` input and one of 4 into `fast`, and wire **value** → a **Spin** node's
 **speed** (Spin → an **Object Selector** targeting the fan, as below). The classic way, with the index and a [Select](select.md) node, still works:
 

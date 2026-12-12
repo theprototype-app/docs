@@ -29,7 +29,7 @@ The host must allow cross-origin requests (CORS); if a URL fails, try a direct `
 
 - **Built-in packs** can't be deleted (they're bundled), but right-click ▸ **Hide pack** removes one from view. It is reversible via *Show N hidden packs* in the **Settings** (cog) tab, which also has a *Hide built-in packs* toggle.
 - **Imported packs** can be right-click ▸ **Delete**d (their item files stay in your library).
-- New in 1.31: a pack **item**'s menu has **Delete cache (size)** in place of Delete. It frees that item's download on
+- A pack **item**'s menu has **Delete cache (size)** in place of Delete. It frees that item's download on
   this device and the item stays in the pack; a pack's menu has **Delete downloads**. Downloaded items carry a ✓ and the
   Packs filter has **Downloaded**. See [Placing objects](explorer.md#downloaded-pack-items-and-delete-cache).
 - Right-click any pack ▸ **ⓘ Attribution / license** shows authors, sources and the license (also available from the pack's Properties panel). Licenses use SPDX ids (`CC-BY-4.0`, `CC0-1.0`, `MIT`, …) and per-item licenses can override the pack license.

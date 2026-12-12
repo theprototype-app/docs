@@ -2,7 +2,6 @@
 
 Pushes the connected object in along one of its own axes and springs it back each time a pulse arrives: a button, a key, a pressure plate. Every player sees the same press at the same moment.
 
-*Since 1.64.*
 
 **Output:** effect (wire into an [Object Selector](objectselector.md), or leave it in an object's own flow)
 

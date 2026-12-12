@@ -4,7 +4,6 @@ Swings, wobbles or pops its object when its trigger pulses. Wire an [On Hover](o
 when you point at it, a sign that wobbles, a button that pops. Every player sees the same motion: each peer works it out
 from the same shared pulses.
 
-*Since 1.64.*
 
 **Output:** effect (wire into an [Object Selector](objectselector.md), or leave it in an object's own flow)
 

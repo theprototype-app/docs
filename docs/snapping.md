@@ -47,11 +47,11 @@ With **Align to normal** on, snapping to a face or a surface also **turns** the 
 
 By default an object snaps by its own origin. Often that is the wrong point: you want *this corner* of the shelf to meet *that corner* of the wall.
 
-With exactly one object selected, choose **Pick snap origin**, then click a point on it. That point becomes the anchor for your drags, so snapping now moves *it* onto the target. The anchor is temporary and purely local: it is not part of the object, it is never replicated or saved, and it does not touch the object's real [origin](controls.md#each-objects-origin).
+With exactly one object selected, choose **Pick snap origin**, then click a point on it. That point becomes the anchor for your drags, so snapping now moves *it* onto the target. The anchor is temporary and purely local: it is not part of the object, it is never replicated or saved, and it does not touch the object's real [origin](controls/transform-gizmo.md#each-objects-origin).
 
 ## Corner to corner (hold B)
 
-*New in 1.74.* While you drag an object with the move gizmo, **hold** <kbd>B</kbd>. The corner of your object nearest to
+While you drag an object with the move gizmo, **hold** <kbd>B</kbd>. The corner of your object nearest to
 the spot under the pointer snaps onto a corner, or the middle of an edge, of the object under the pointer: a shelf
 lands flush in the corner of a wall, a tile meets the next tile.
 

@@ -1,7 +1,7 @@
 # Game Value
 
 Reads one game value and writes it as words, ready for a [HUD Text](hudtext.md): the score, the round clock, the best,
-the level, its stars, lives. A HUD needs no code to show them. *Since 1.74.*
+The level, its stars, lives. A HUD needs no code to show them. 
 
 **Output:** the value as text · `value` (the raw number) · `max` (the max it was written against)
 

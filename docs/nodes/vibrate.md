@@ -1,7 +1,7 @@
 # Vibrate
 
 Vibrates the player's **gamepad**, **Android phone** or **VR controllers** when a pulse arrives: a hit, a landing, a
-pickup. *Since 1.79.*
+Pickup. 
 
 **Output:** none (an action)
 

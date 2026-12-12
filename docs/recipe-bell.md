@@ -1,12 +1,12 @@
 # Recipe: a bell
 
-*New in 1.64.* A bell (or a sign, a lantern, a wind chime) that swings and rings when someone clicks it, points at it
+A bell (or a sign, a lantern, a wind chime) that swings and rings when someone clicks it, points at it
 or knocks it. Everyone sees the same swing and hears the ring.
 
 ## Make it
 
 1. Select the bell. For a nice swing, put its origin at the top, where it hangs
-   ([Each object's origin](controls.md#each-objects-origin)).
+   ([Each object's origin](controls/transform-gizmo.md#each-objects-origin)).
 2. In the node editor, right-click the pane ▸ **Recipes ▸ Bell**.
 3. Press Play and point at it, click it, or walk into it.
 

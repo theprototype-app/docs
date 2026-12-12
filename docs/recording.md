@@ -44,7 +44,7 @@ and about how big the file will be before you start.
 
 ## Sound
 
-*New in 1.82.* MP4 and WebM videos carry the **scene's own sound**: music, sound effects and instrument sounds, never
+MP4 and WebM videos carry the **scene's own sound**: music, sound effects and instrument sounds, never
 voices or a microphone. **Scene sound** in the dialog is on by default; turn it off for a silent video. GIF, WebP and
 PNG files have no sound.
 

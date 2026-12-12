@@ -4,9 +4,9 @@ Typing a GitHub or Google password on a headset, or in someone else's browser, i
 new device in **from a device where you are already signed in**: the new device shows a short code, you type it on
 your phone or computer, check which device is asking, and approve it.
 
-!!! info "New in 1.62"
+!!! info "New"
     Sign in from another device, and **Account ▸ Devices**: every device signed in to your account, with a Sign out
-    for each. Since 1.65 Devices and Sign-in methods live in **Settings ▸ Account** (the account menu's **Manage** opens
+    for each. Devices and Sign-in methods live in **Settings ▸ Account** (the account menu's **Manage** opens
     it).
 
 It works in every direction: a Quest from your PC or phone, a PC from your phone, a phone from your PC, one browser
