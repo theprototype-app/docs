@@ -97,6 +97,10 @@ The Notifications switches in Settings ▸ Interface.
 connection request, a take-control or role request, an agent asking permission) and safety notices cannot be switched
 off. Search finds *notifications* and every switch by name. **Reset Interface** turns them all back on.
 
+*Since 1.99.1* a tab left open across an update reloads once by itself when a new part of the app fails to load and
+nothing is unsaved. With unsaved changes it shows *A new version is ready* with a **Reload** button instead, so you can
+save first.
+
 ## Account
 
 *On theprototype.app.* **Settings ▸ Account** holds your account: its emails, the ways you sign in, your devices,
@@ -220,6 +224,7 @@ cache uses the older Cache Storage, and where neither exists everything download
 | Keymap preset · Fly with WASD · Fly direction | new in 1.79 | **Shortcuts ▸ Keymap**: **ThePrototype** (the default) / **Blender style** / **Unity / Maya style**, and the two fly rows, this device only; see [Keymap presets](controls.md#keymap-presets) |
 | Gizmo style · Handle size · Show | new in 1.79, in **Scene ▸ Gizmo** (until 1.89) | **Controls ▸ Gizmo**: **All in one** (the default on every device) / **Puck** / **Separate** / **Box**, this device only; see [Gizmo styles](controls.md#gizmo-styles) |
 | Show axis and orientation chips | new in 1.92 | **Controls ▸ Gizmo ▸ Show axis and orientation chips**: **Off** / **Compact** / **Always open**, for each gizmo style, this device only; also in the [gizmo menu](controls.md#the-gizmo-menu). See [Gizmo styles](controls.md#gizmo-styles) |
+| Hold on gizmo centre opens | new in 1.99.1 | **Controls ▸ Gizmo ▸ Hold on gizmo centre opens**: **Gizmo menu** (the default) / **Object menu**, this device only; see [The gizmo menu](controls.md#the-gizmo-menu) |
 | Play starts from | new in 1.90 | **Scene ▸ Play ▸ Play starts from**: **Start point** / **Where I am** / **Where I look**, this device only; see [Play starts from](play-here.md#play-starts-from) |
 | Haptic tick | Touch controls (until 1.78) | **Touch controls ▸ Touch feedback**: **Off** / **Light** / **Medium** / **Strong** and four switches, this device only; your old choice carries over. See [Touch feedback](touch-controls.md#touch-feedback) |
 | Pen only draws | new in 1.79 | **Controls ▸ Pen and touch**: on by default, this device only; also in the UV editor's Brush panel. See [Touch](uv-editor.md#touch) |

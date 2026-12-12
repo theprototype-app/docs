@@ -362,6 +362,13 @@ a touch screen, under the gizmo with a mouse.
 **Gizmo settings…**. A hold on a handle further out stays a drag of that handle. The orientation pill's menu also ends
 with **Gizmo menu…**.
 
+*Since 1.99.1* the menu starts with **Object ▸**, which opens the object's own menu (the same rows as a right-click),
+and **Drop to ground** sits beside **Reset rotation** and **Reset scale**: it rests the whole selection on the surface
+below, or on the ground, in one undo step.
+
+**Settings ▸ Controls ▸ Gizmo ▸ Hold on gizmo centre opens** (*new in 1.99.1*) chooses what the hold opens: the
+**Gizmo menu** (the default) or the **Object menu**. It is a setting of this device.
+
 ### Gizmo orientation
 
 *New in 1.90.* The orientation decides which axes the handles follow:
@@ -932,7 +939,10 @@ chip in the phone's top bar, unchanged.
   **+ Connect** stays in its place until you press **✓**, and brings it back whenever you edit again. Or untick
   **Connect bar** in *Customize toolbar…* (section *Top*). On a folded phone the Connect chip stays.
 - **Hidden stays hidden**: buttons you hide (for example **Notifications**) stay hidden everywhere, even after a reload and
-  on the folded phone as well.
+  on the folded phone as well. *Since 1.99.1* a removed Connect bar no longer shows for a moment while the page loads.
+- **Remove only More** (*since 1.99.1*): in **Edit positions** the **More** button (the small arrow at the end of the
+  Connect bar) has its own red **−**. The bar stays, a **+ More** brings the button back, and while it is removed the
+  [main menu](interface.md#the-main-menu) shows a **Connect** section with **Info**, **Rooms** and **Toasts**.
 
 See also [The Connect panel](connection.md#the-connect-panel).
 
@@ -1089,6 +1099,12 @@ places keys belong to.
 - **Camera bookmarks**: Save current view, the saved views, *Manage saved views…*, Clear bookmarks.
 
 **An object** (viewport or object list): Focus camera, Duplicate, Group selection / Ungroup, Origin and Pivot point, Convert to mesh, Transform ▸ ([Drop to ground, Align, Distribute](measure-align.md#align-distribute-and-drop-to-ground)), Preview camera (on a [camera](camera.md#camera-objects)); **Edit**: Properties, Rename, Edit shader, [Edit mesh](mesh-editing.md), Edit spline, Sculpt mesh; **Physics & effects**: Physics ▸ Weld / Hinge, Effects, Enable / Disable flow effects; **Share**: Add note, Ping this object, [Save as…](prefabs.md); and Delete. <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+click pings anywhere in the scene (since 1.25; <kbd>Alt</kbd>+click now [cycles the selection](#inside-and-behind-water)).
+
+*Since 1.99.1* **Edit mesh**, **Edit shader**, **Edit spline**, **Sculpt**, **Add note** and **Add decal here** sit
+together in an **Edit & add ▸** submenu, with the same names, so typing still finds each. **Transform ▸** ends with the
+controls of the [gizmo menu](#the-gizmo-menu) (Show chips, Orientation, Lock, Gizmo style, Handle size, Snap, Reset
+rotation, Reset scale, Gizmo settings…). **Release** and **Keep holding** are gone: deselecting an object already lets
+go of it.
 
 **Every right-click menu can be typed into.** Start typing and the menu turns into a filtered list of every entry in it,
 submenus included; <kbd>↑</kbd>/<kbd>↓</kbd> walk the rows, <kbd>Enter</kbd> runs one, and with nothing typed
