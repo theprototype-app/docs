@@ -20,7 +20,7 @@ The rest of the section (the **collider** shape, the **material** (bounciness an
 axes** and **Show collider**) is described on its own page: **[Colliders](colliders.md)**. In short: the collider shape
 is inferred from the object (a sphere rolls, a ramp is a ramp), a *Sensor* stops colliding and fires
 [On Enter](nodes/onenter.md) / [On Exit](nodes/onexit.md) instead, and every one of these settings can be changed while
-the simulation runs. A dynamic object can also [float](#things-float) in water, and since 1.74 it can have its own
+the simulation runs. A dynamic object can also [float](#things-float) in water, and it can have its own
 [gravity scale and drag](colliders.md#gravity-and-damping): a feather, a balloon, a parachute.
 
 To give a whole selection physics at once, **Configure Scene ▸ Physics** lists every object that will get a body
@@ -29,7 +29,7 @@ that makes the selected objects dynamic.
 
 ### Continuous collision, per object
 
-*New in 1.40.* A dynamic body has its own **Continuous collision** row in **Properties ▸ Physics**:
+A dynamic body has its own **Continuous collision** row in **Properties ▸ Physics**:
 
 | Choice | What it does |
 |---|---|
@@ -56,7 +56,7 @@ Everything in **Configure Scene ▸ Physics** is shared with your peers, saved w
 
 A **ground plane** is on by default at height 0. You can move it, give it **grip** (friction) and **bounce** (restitution): a slick floor and a rubber floor are one slider apart. You can also switch it off entirely to build a pit. With colliders shown (Configure Scene ▸ View ▸ *Show colliders*) it draws as a translucent sheet so you can see where it is.
 
-Since 1.25 the ground has a **hole wherever [water](water.md) goes below it**, with a floor at the bottom of the pool or
+The ground has a **hole wherever [water](water.md) goes below it**, with a floor at the bottom of the pool or
 tank, so a pool sunk into the ground works, and nothing rests on an invisible lid at the water's surface.
 
 **Out of bounds below Y** catches anything that falls past a limit, and you choose what happens:
@@ -95,7 +95,7 @@ You can start and stop the sim three ways:
 
 While running, dynamic objects fall under gravity and collide; **Reset** restores the initial layout without an undo entry, **Pause/Resume** freezes the sim, and **Stop** ends it, after which <kbd>Ctrl</kbd>+<kbd>Z</kbd> restores the layout you started from.
 
-*Since 1.64* a level made **only of static objects** (walls, floors, a sensor doorway) runs its physics world when
+A level made **only of static objects** (walls, floors, a sensor doorway) runs its physics world when
 Play starts, so walls stop you and [On Enter](nodes/onenter.md) zones notice you without a simulation of your own. For
 gravity, jumps and climbing onto boxes, add a [Character Controller](nodes/charcontroller.md) node set to walk.
 
@@ -177,7 +177,7 @@ A module can override these for its own world by publishing them on its scene gr
 
 ### The screen stays awake
 
-*Since 1.74.* While you play, film ([Film mode](film.md)), [record a video](recording.md), or watch another player (for
+While you play, film ([Film mode](film.md)), [record a video](recording.md), or watch another player (for
 example while someone else wears the headset), the screen does not dim or lock. A paused game and leaving Play let it
 sleep again. There is no setting.
 
@@ -186,7 +186,7 @@ Elsewhere nothing changes.
 
 ### Flying
 
-Since 1.26 players **walk** in Play unless the game allows flying. (Before, every scene without *Keep players on the
+Players **walk** in Play unless the game allows flying. (Before, every scene without *Keep players on the
 ground* ticked flew on a desktop.) **Configure Scene ▸ Play ▸ Flying**:
 
 | Choice | What it means |
@@ -256,7 +256,7 @@ Drop a dynamic object into [water](water.md) while a simulation runs and it floa
 up by as much water as it displaces, slows it down, carries it along in its flow (the River preset), and tips it back
 upright. Hitting the surface makes a ripple.
 
-Since 1.25 that works wherever the object starts: put it anywhere in a pool, a tank or the ocean and press <kbd>P</kbd>
+That works wherever the object starts: put it anywhere in a pool, a tank or the ocean and press <kbd>P</kbd>
 (or open a scene with [Start simulation on load](#start-simulation-on-load)). A light thing (foam, a beach ball)
 shoots up and bobs at the surface, wood floats lower, a stone sinks to the bottom. **Properties ▸ Water ▸ Flow &
 physics** on the water adds **Flow up** (an upward current) and **Bob damping** (lower = things keep bobbing longer).
@@ -294,7 +294,7 @@ Select the object and open **Properties ▸ Physics** (Body: *Dynamic*) ▸ **Fl
 | **From mass ÷ volume** | from the object | works it out from the object's mass and size |
 | **Off** | — | ignores water |
 
-**Density** (kg/m³; water is 1000) and **Buoyancy ×** fine-tune it. **Water drag ×** (since 1.81) sets how hard the
+**Density** (kg/m³; water is 1000) and **Buoyancy ×** fine-tune it. **Water drag ×** sets how hard the
 water slows it: lower drifts on, higher holds still. The hint under the sliders says how deep it will sit, in metres
 since 1.81: *Floats about 60% under: 0.6 m of its 1 m height (600 kg/m³; water is 1000).* How deep something floats
 depends on its density, not its mass, so a light and a heavy crate of the same wood float equally. **From mass ÷
@@ -331,7 +331,7 @@ attached one (*b*).
 
 Ball joint, Slider, Spring and Rope are new in 1.74.
 
-Joints replicate to everyone, undo as a single step, persist in saved scenes and `.tpscene` files and, since 1.74,
+Joints replicate to everyone, undo as a single step, persist in saved scenes and `.tpscene` files and
 across a reload of the page (before, a reload restored the objects but not their joints). They are removed
 automatically if one of their objects is deleted. Hinges can also be motorized programmatically (for example by the
 drivable-car module) to spin under power, or [driven to an angle](module-sdk.md#for-module-authors-joints-and-your-own-physics-world) to steer.
@@ -369,13 +369,13 @@ and are hidden in Interact and Play.
 
 ### Duplicating jointed objects
 
-Since 1.27, duplicating **both** objects of a joint (select both, <kbd>Ctrl</kbd>+<kbd>D</kbd>) copies the joint onto
+Duplicating **both** objects of a joint (select both, <kbd>Ctrl</kbd>+<kbd>D</kbd>) copies the joint onto
 the copies too. Duplicating only one end does not: the copy is a free object, as before. One <kbd>Ctrl</kbd>+<kbd>Z</kbd>
 removes the copied joint, the next one the copies.
 
 ### Breaking a joint during a simulation
 
-Since 1.27 **Detach joints** while a simulation runs breaks the joint for real: the objects come apart at once (before,
+**Detach joints** while a simulation runs breaks the joint for real: the objects come apart at once (before,
 the joint held until you restarted the simulation), sparks fly from where it was attached, and any
 [particle emitter](particles.md#continuous-burst-and-on-impact) set to **On impact** on either object fires. Every
 player sees it. Detaching while no simulation runs is quiet.
@@ -389,12 +389,12 @@ Physics uses an **authoritative** model: the peer who starts the run is the only
 - **Someone joining mid-run is told the run is happening**, so their grab and their [knock](#the-knock) work from the first second instead of after the next restart.
 - **Watching peers interpolate.** The simulating peer sends about ten poses a second per moving body; everyone else eases between them instead of snapping, so a fast throw looks smooth rather than stepped. It costs nothing on the wire and never changes *where* an object ends up, only how it gets there. *Since 1.91* this holds on a screen that draws slowly too (a background tab, a slow device): bodies no longer crawl and jump there.
 - **A throw you make is applied exactly.** When you are not the peer running the simulation, releasing an object sends the release velocity itself, so the object leaves your hand immediately and in the direction you threw it rather than being reconstructed from position updates.
-- **The fastest device runs the physics** (*since 1.64*). While a simulation runs, every peer reports its frame time;
+- **The fastest device runs the physics**. While a simulation runs, every peer reports its frame time;
   when another device is clearly faster (at most 60 % of the runner's frame time, for 3 s), the run moves there.
   Bodies keep their speed, and Stop's undo and Reset still go back to where the run began. It never moves to an AI
-  agent's tab or a view-only peer. *Since 1.89* it never moves in the middle of Play either: a device that is playing
+  Agent's tab or a view-only peer. it never moves in the middle of Play either: a device that is playing
   keeps running its own physics even when it is slow, and the run waits until that player leaves Play.
-- **Every player collides with the level** (*since 1.89*). In a shared game, each player's own device keeps them out
+- **Every player collides with the level**. In a shared game, each player's own device keeps them out
   of walls, gates and steps, and moving objects another device simulates block you where you see them. The
   simulation itself (falling crates, pushes, joints) still runs on one device. Pickups, sensors, checkpoints and
   portals are judged by each player's own device for their own player, and counted once. If the player whose device
@@ -407,7 +407,7 @@ Physics uses an **authoritative** model: the peer who starts the run is the only
 - **Physics stopped in Play** (too slow for this device, or a step that failed) holds you in place instead of letting
   you walk through every wall, and a card says why, with **Resume** (or <kbd>P</kbd>). Looking around still works.
 - The sim uses a fixed timestep, so it runs at the same speed for everyone even when a browser tab is throttled in the
-  background. *Since 1.64* a slow device that runs the physics alone keeps real time too. It takes more catch-up steps
+  Background. a slow device that runs the physics alone keeps real time too. It takes more catch-up steps
   per frame, sized from what a step costs on that device, instead of falling into slow motion.
 - Kinematic platforms that are themselves animated by the flow graph need no extra traffic, because every peer computes their motion identically.
 

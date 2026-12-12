@@ -3,7 +3,7 @@
 Fires once when Play begins, by default when the **first** player presses Play (every peer pulses), or with *who: me*
 when **you** press Play. The place to reset the score, spawn the gems and arm timers.
 
-*Since 1.64.* Before 1.64 people reached for *Game Start* here; that node is now called
+Before 1.64 people reached for *Game Start* here; that node is now called
 [Start camera](gamestart.md), because it is a camera setting and never pulses.
 
 **Output:** event

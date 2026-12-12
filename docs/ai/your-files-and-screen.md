@@ -1,6 +1,6 @@
 # Your files, your screen and your scenes
 
-*"Fix line 12 of door.js"*, *"show me the crates"*, *"save this and open the forest scene"*. Since 1.81 an AI app
+*"Fix line 12 of door.js"*, *"show me the crates"*, *"save this and open the forest scene"*. An AI app
 working in your tab ([the connector](use-any-ai.md)) and the in-app [Assistant](assistant.md) can do three more things
 for you, the person whose tab it is:
 
@@ -102,9 +102,9 @@ app*) is offered no **Always**, and an earlier **Always** does not count for it.
 
 **Settings ▸ Privacy ▸ Assistant on your screen** has one switch per kind for Claude: **Open and close my panels**,
 **Move my view** and **Open code for me**. On is the same as **Always**; off asks again next time. All three are off to
-start with, and they apply to this device only. *Since 1.88* two more are asked on their own and listed here with
+Start with, and they apply to this device only. Two more are asked on their own and listed here with
 **Revoke**: **Start and stop Play for me** and **Press game buttons for me** (an earlier "allow everything" does not
-cover them). *Since 1.89* two more are asked on their own in the same way: **See the names and values of controls in
+Cover them). Two more are asked on their own in the same way: **See the names and values of controls in
 your open panels** and **Give tasks to my Assistant** ([below](#reading-your-panels-and-pointing)). Below them, every
 other permission you gave (another app's, or a
 **This time**) has its own line with **Revoke**, and **Revoke all** takes everything back: every app asks again.
@@ -131,7 +131,7 @@ Statistics judges for (Quest, phone or desktop) on this device only, and you get
 ### Reading your panels and pointing
 
 <!-- 108-tree 108-grants-read 108-marks 108-assistant -->
-*Since 1.89* Claude can read the controls in your open panels (their names, states and values) to tell you what to
+Claude can read the controls in your open panels (their names, states and values) to tell you what to
 press and where, and ring one control for two seconds to show you. It never presses anything.
 
 - **It asks first.** The first time an app reads your open panels, your tab asks: *See the names and values of
@@ -162,7 +162,7 @@ new empty scene and opens it. Opening replaces what is on your screen.
 - Say nothing, and your tab asks: **Save and open** / **Open without saving** / **Cancel**.
 - When other people are in your session, your tab always asks, whatever the request said.
 
-*Since 1.89* `scene` also lists the scene's saved versions and this device's checkpoints, names and pins a version,
+`scene` also lists the scene's saved versions and this device's checkpoints, names and pins a version,
 and goes back to one. A restore always asks you on your screen first, and with others in the scene everyone accepts it.
 It can rename a scene (the Travel nodes follow) or copy one without opening it.
 

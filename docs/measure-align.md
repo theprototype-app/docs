@@ -1,7 +1,7 @@
 # Measure, Align & Distribute
 
-Since 1.38 the Measure tool snaps to the geometry and chains segments, and a selection can be lined up, spaced out
-and dropped onto the ground in one click. Since 1.39 the measurements you keep are scene items everyone sees.
+The Measure tool snaps to the geometry and chains segments, and a selection can be lined up, spaced out
+and dropped onto the ground in one click. The measurements you keep are scene items everyone sees.
 
 ## Measure
 

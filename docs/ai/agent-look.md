@@ -24,7 +24,7 @@ get a prompt with **Allow** and **Deny**, and nothing changes until you answer.
    runs inside that call, so it is still one undo step. If you pressed Deny, the call says so and nothing
    changed.
 3. Every answer carries a `status`: `pending` (no answer yet: ask again with the same `confirmId`), `allowed`,
-   `denied` or `expired`. *Since 1.61* the repeat works through the Claude connector's families too (it used to
+   `denied` or `expired`. the repeat works through the Claude connector's families too (it used to
    open a new question each time), and going back to a checkpoint is asked as exactly that.
 
 A question stays open for 10 minutes. With the [Claude connector](claude-connector.md) the prompt appears in
@@ -48,13 +48,13 @@ change by hand.
 | `maps` | texture slots `albedo`, `normal`, `roughness`, `metalness`, `emissive`, `ao`: a library image hash, an https URL, or `null` to clear |
 | `preset` | a [preset](../materials.md) by name: **Wood**, **Metal**, **Plastic**, **Glass**, **Stone**, **Rubber**, **Fish scales**, **Neon**, or one the person saved (`list_materials` names them all) |
 | `cc0` | fetches a free CC0 material by name, such as `"Wood051"` or `"brown planks"` |
-| `pattern` | a texture drawn by name, put in the albedo slot (since 1.60): `wood`, `planks`, `brick`, `tiles`, `marble`, `stone`, `concrete`, `metal`, `grass`, `sand`, `fabric`, `checker`, `stripes`, `noise`, or `{name, colors, scale, seed, size}`. A map slot takes one as `{pattern: …}`. ([Textures by name](agent-world.md#textures-by-name)) |
+| `pattern` | a texture drawn by name, put in the albedo slot: `wood`, `planks`, `brick`, `tiles`, `marble`, `stone`, `concrete`, `metal`, `grass`, `sand`, `fabric`, `checker`, `stripes`, `noise`, or `{name, colors, scale, seed, size}`. A map slot takes one as `{pattern: …}`. ([Textures by name](agent-world.md#textures-by-name)) |
 | `patternScale` | how many times the pattern repeats across the surface |
-| `slot` | which material slot of a multi-material object (default 0): *since 1.79* its index (0 = the first), or its id or name from `list_materials`. A `preset` or `type` change then goes to that one slot. |
-| `slotName` | *since 1.79*: renames that slot |
-| `slotOff` | *since 1.79*: `true` switches the slot [off](../materials.md#material-slots) (it draws the plain default; its own material is kept), `false` shows its material again |
-| `removeSlot` | *since 1.79*: `{to}` removes the slot and moves its faces to slot `to` (index, id or name; default the first other slot). Give nothing else in the call. |
-| `noise` | *since 1.79*: a generated [noise](../image-editor.md#noise) colour texture, instead of `pattern`: `{kind, scale, octaves, roughness, seed, contrast, invert, tileable, colors, size}` with `kind` `perlin`, `simplex`, `worley` or `value`, 2 to 5 `colors` and `size` 1024 by default. Another map takes one as `maps.<map>: {noise: {…}}` (`maps.normal` makes a normal map). The answer lists what it wrote. |
+| `slot` | which material slot of a multi-material object (default 0): its index (0 = the first), or its id or name from `list_materials`. A `preset` or `type` change then goes to that one slot. |
+| `slotName` |: renames that slot |
+| `slotOff` |: `true` switches the slot [off](../materials.md#material-slots) (it draws the plain default; its own material is kept), `false` shows its material again |
+| `removeSlot` |: `{to}` removes the slot and moves its faces to slot `to` (index, id or name; default the first other slot). Give nothing else in the call. |
+| `noise` |: a generated [noise](../image-editor.md#noise) colour texture, instead of `pattern`: `{kind, scale, octaves, roughness, seed, contrast, invert, tileable, colors, size}` with `kind` `perlin`, `simplex`, `worley` or `value`, 2 to 5 `colors` and `size` 1024 by default. Another map takes one as `maps.<map>: {noise: {…}}` (`maps.normal` makes a normal map). The answer lists what it wrote. |
 | `faces` | gives just those faces their own new material slot ([how to pick faces](#picking-faces)) |
 
 **Texture URLs** must be https and CORS-enabled, at most 16 MB, and really be a PNG, JPEG, WebP, GIF or AVIF:
@@ -62,7 +62,7 @@ the bytes are checked, not the file name. A local or private address is refused.
 item first, the same as an upload, and the result lists it in `assets`. A plain file name such as
 `"wood.png"` is refused, because a guess would give you an empty texture.
 
-An object wearing a shader graph refuses `set_material`. Edit the shader, or take it off first. *Since 1.79* that
+An object wearing a shader graph refuses `set_material`. Edit the shader, or take it off first. that
 holds per slot: a slot with its own shader refuses it, the others take it.
 
 The maps are the same ones as the Inspector's [Maps](../materials.md#maps) rows. `update_objects` can set them too,
@@ -72,7 +72,7 @@ for the tiling, offset and rotation of all the material's maps.
 
 ### list_materials and get_material: read what is there
 
-`list_materials` gives each object's slots (type, colour, numbers, which maps; *since 1.79* each slot's `id`, whether it
+`list_materials` gives each object's slots (type, colour, numbers, which maps; each slot's `id`, whether it
 is `off`, and its own shader), its shader, and the preset
 names: the eight starters and any the person saved. `get_material` gives one object in full: each map's tiling, offset, rotation, size and hash, and its
 shader graph as text with the uniforms a flow can drive. Viewers can use both.
@@ -94,12 +94,12 @@ c -> out.emissive
 | `text` | the graph |
 | `replace` | replaces a graph the object already has. Without it, that object is skipped. |
 | `scene` | `true` makes the default for every object, which asks first |
-| `slot` | *since 1.79*: a shader for one [material slot](../shader-graph.md#one-slot-or-all-slots) (index, id or name) instead of the whole object |
+| `slot` |: a shader for one [material slot](../shader-graph.md#one-slot-or-all-slots) (index, id or name) instead of the whole object |
 
 Errors come back in the result and nothing is written: an unknown type, a socket that does not exist, a graph
 with nothing connected, or the compiler's own message.
 
-*Since 1.61* there are three more UV nodes, `polarCoordinates` (distance and angle around a centre), `twirl` (a
+There are three more UV nodes, `polarCoordinates` (distance and angle around a centre), `twirl` (a
 swirl, stronger further out) and `rotateUV` (wire **Time** into its `angle` to spin it). The `glsl` expression node
 keeps the type wired into `a`, `b` and `c` (float, vec2, vec3 or vec4) and returns the `type` it declares.
 
@@ -114,7 +114,7 @@ new wires), `removeNodes`, or `text` for the whole graph. A refused edit changes
 
 `assign_shader` copies a graph onto other objects, or takes a shader off with `"shader": null`.
 
-*Since 1.79* both take `slot` (index, id or name) to edit, copy onto or take off one slot's shader. No tool names
+Both take `slot` (index, id or name) to edit, copy onto or take off one slot's shader. No tool names
 changed.
 
 ### set_post, get_post and create_post_graph: the scene's look
@@ -131,14 +131,14 @@ camera's own look instead of the scene's.
 
 `set_post` and `create_post_graph` always ask first, including for a camera's own look.
 
-*Since 1.61* `set_post` and `get_post` say whether **this screen** draws the effects (`shownHere`). When it does not,
+`set_post` and `get_post` say whether **this screen** draws the effects (`shownHere`). When it does not,
 `reason` says why: `quality tier` (a phone switched post effects off to stay smooth, by design), `switched off here`,
 `browser`, `wireframe` or `no effects`, and `how` says where to change it. `screenshot` with `postEffects: true` draws
 the picture through the same effects and answers `postEffects: "applied"`, or `"unavailable"` with the reason.
 
 ### bake_light: baked corner shadows and bounced light
 
-*New in 1.63.* `bake_light` bakes [Baked Light](../baked-light.md) for everything that does not move:
+`bake_light` bakes [Baked Light](../baked-light.md) for everything that does not move:
 `{"do": "bake", "quality": "normal"}` (`draft`, `normal`, `high`) runs the bake on this device and waits up to `wait`
 seconds (default 60, max 120) for the result; a longer bake answers "still baking" and `{"do": "status"}` reports
 it later. `status` also says whether the bake is `stale` (things moved since), how many objects got corner shadows
@@ -149,20 +149,20 @@ A bake, a clear and a strength change ask the host first like `set_post`, and ea
 
 ### set_look_preset: a pro look in one call
 
-*New in 1.63.* `set_look_preset {"preset": "product"}` (or `cinematic`, `stylised`) applies a [pro preset](../pro-look.md):
+`set_look_preset {"preset": "product"}` (or `cinematic`, `stylised`) applies a [pro preset](../pro-look.md):
 the sky, light, exposure, tone mapping and post effects together, as one Undo step that everyone in the session sees. It
 asks the host first like `set_post`. Through the [Claude connector](claude-connector.md) it is `set_look` with
 `action: "preset"`.
 
 ### take_photo: a path-traced still
 
-*New in 1.63.* `take_photo` renders a [photo](../photo-mode.md) of the person's view (`samples`, `seconds`, `denoise`;
+`take_photo` renders a [photo](../photo-mode.md) of the person's view (`samples`, `seconds`, `denoise`;
 `save: true` files it under Scene shots) and answers with the image like a screenshot. On a headset or a phone a PC in
 the session renders it. Through the connector it is `run` with `action: "photo"`.
 
 ### set_quality: ask for higher quality on the person's own device
 
-*New in 1.61.* When a phone hides the post effects to stay smooth, an agent does **not** change that on its own. It
+When a phone hides the post effects to stay smooth, an agent does **not** change that on its own. It
 can ask with `set_quality {"level": "high"}` (also `medium`, `auto`): a card on **that person's own screen** says
 "Claude wants High quality on this device so the post effects show" with **Allow** and **Keep**. Only that device
 changes, never anybody else's. After Allow, the card's Undo or `set_quality {"level": "restore"}` puts the old preset

@@ -16,7 +16,7 @@ While a simulation runs, the peer stepping the physics detects each real contact
 | minStrength | 1 | minimum impact speed (m/s, along the contact; downward with *landing only*). Raise it so only hard hits count |
 | direction (**From**) | any side | *any side*: a hit from any direction: a ball thrown at a wall or a target; *landing only*: landings only (before 1.45 every On Impact worked this way) |
 
-*New in 1.45.* **From: any side** is the default for a new node. On Impact nodes in scenes saved before 1.45 keep
+**From: any side** is the default for a new node. On Impact nodes in scenes saved before 1.45 keep
 *landing only*, so they fire exactly as they did.
 
 ## Targeting
@@ -28,12 +28,12 @@ Like On Click, the node fires for the object it *reaches* in the graph: wire it 
 Wire an [Object Selector](objectselector.md) into **only with** and the node fires only when the *other* body is that
 object (or a spawned copy of it). The **other** output carries the body it touched. Wire it into [Look At](lookat.md),
 [Distance](distance.md) and the like. The other body travels with the trigger, so every peer reads the same object. A
-contact with the ground plane reports an empty *other*. Since 1.22 the node sits in the palette's **Physics** group. See
+contact with the ground plane reports an empty *other*. The node sits in the palette's **Physics** group. See
 [Contact filters](../colliders.md#contact-filters-only-with-and-other).
 
 ## On the object that was hit
 
-*New in 1.40.* On Impact also fires on a **static** or **kinematic** (flow-animated) object when a falling body lands on
+On Impact also fires on a **static** or **kinematic** (flow-animated) object when a falling body lands on
 it (a pressure plate, a target, a moving platform) with **other** = the body that landed. Put On Impact in the
 plate's own flow and it fires when a crate drops onto it. Two **dynamic** bodies still fire only for the one that was
 falling, so nothing fires twice.
@@ -43,7 +43,7 @@ With **From: landing only** it counts only downward speed, so a ball thrown side
 
 ## Where it touched: Stamp Decal
 
-*New in 1.75.* On Impact has no new output, but it carries where the contact happened. Wire it into a
+On Impact has no new output, but it carries where the contact happened. Wire it into a
 [Stamp Decal](decalstamp.md) `trigger` and the mark lands at the contact point, facing out of the surface that was
 hit, on the object that was hit (a footprint, a scorch, a splat). A landing on the built-in ground leaves no mark.
 

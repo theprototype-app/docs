@@ -1,6 +1,6 @@
 # Node editor: keyboard, groups and notes
 
-Since 1.23 the node editor has its own keyboard: shortcuts go to the panel you are working in, so the same letter can
+The node editor has its own keyboard: shortcuts go to the panel you are working in, so the same letter can
 mean one thing among the nodes and another in the 3D view. Nodes can be **grouped** into one card and opened like a
 folder, **notes** explain a graph in markdown, and right-click menus carry everything for the canvas, a node, a
 selection and a group.
@@ -17,7 +17,7 @@ nodes; click the 3D view and the same letters mean what they always meant there.
   has focus.
 - Text fields and code editors keep every key for themselves.
 
-The node editor draws a thin accent outline while it has the keyboard. Since 1.25 every other panel and tool window
+The node editor draws a thin accent outline while it has the keyboard. Every other panel and tool window
 owns its keys the same way. See [Keys follow the panel you are in](controls.md#keys-follow-the-panel-you-are-in).
 Sliders and number fields inside a node (and the knobs in a behaviour's **Open view**) drag their value, never the node
 and never the whole graph.
@@ -52,7 +52,7 @@ The cheat sheet.
 | <kbd>M</kbd> | Mute: the node does nothing until unmuted (drawn faded) |
 | <kbd>H</kbd> | Collapse / expand a card (a note collapses to its title) |
 | <kbd>Ctrl</kbd>+<kbd>G</kbd> / <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>G</kbd> | Group / ungroup |
-| <kbd>Tab</kbd> | With one node selected, search what can follow it and wire your pick to its output (*since 1.64*, [Drag a wire into space](node-system.md#drag-a-wire-into-space)); open the selected group; with nothing selected, leave the group you are in |
+| <kbd>Tab</kbd> | With one node selected, search what can follow it and wire your pick to its output ([Drag a wire into space](node-system.md#drag-a-wire-into-space)); open the selected group; with nothing selected, leave the group you are in |
 | <kbd>Esc</kbd> | Leave the group you are in |
 | <kbd>N</kbd> / <kbd>Shift</kbd>+<kbd>N</kbd> | Add a note at the cursor / a note framing the selection |
 | <kbd>Q</kbd> / <kbd>E</kbd> | Align the selection into a column / a row |
@@ -68,7 +68,7 @@ own *Mesh edit* group there since 1.23.
 
 ## Where it opens
 
-Since 1.25, opening the node editor (<kbd>N</kbd>), or switching to another graph, or loading a scene while it is open,
+Opening the node editor (<kbd>N</kbd>), or switching to another graph, or loading a scene while it is open,
 shows the **whole graph framed**, the same as pressing <kbd>A</kbd>, unless somebody left that graph at a particular
 view.
 
@@ -85,7 +85,7 @@ view.
 
 ## The breadcrumb bar
 
-Since 1.32 one line across the top of the node editor says where you are: **⌂ Scene › Angelfish 1 › ⧉ Movement**. It
+One line across the top of the node editor says where you are: **⌂ Scene › Angelfish 1 › ⧉ Movement**. It
 sits above the graph, so it never covers a node. Tap or click a crumb to see what sits beside it and jump there:
 
 - **Scene** or the **object** crumb lists every flow in the scene: *Main: the Scene graph* and each object that has its
@@ -185,7 +185,7 @@ dragging the frame carries them, and moving a framed node stretches the frame to
 
 ## Convert a node to code
 
-Since 1.71, seven built-in nodes can turn into a [Script](nodes/script.md) node that does exactly the same thing, so
+Seven built-in nodes can turn into a [Script](nodes/script.md) node that does exactly the same thing, so
 you can read how they work or take them further in code: **Math, Compare, Gate, Select, Map Range, Random and HUD
 Text**.
 
@@ -213,7 +213,7 @@ When Convert says no, one line says why and nothing changes:
 | "This HUD Text already has a format script in front of it" | it is converted already |
 | **Convert back** greyed out: "The code was edited since Convert to code, so the built-in cannot do what it does now" | an edited script is yours now |
 
-## The Code tab (since 1.71)
+## The Code tab
 
 The **Code** tab in the Nodes editor's side panel shows the current flow graph as code, read-only. Each node is
 one line: the node type, the settings you changed from its defaults, and what is wired into it. Sources come

@@ -1,6 +1,6 @@
 # Timeline (cutscenes)
 
-*New in 1.39.* The **Timeline** is a sequencer for cutscenes and scripted moments. A **sequence** is a set of tracks
+The **Timeline** is a sequencer for cutscenes and scripted moments. A **sequence** is a set of tracks
 laid out over time: camera shots, animation clips, sounds and events for your node graph.
 
 Sequences are part of the scene: they are saved with it, shared live with everyone in the session (late joiners too),
@@ -29,7 +29,7 @@ The Timeline docked under the viewport.
 
 ## Sequences, tracks and Properties
 
-*Since 1.65* the Timeline has three panes.
+The Timeline has three panes.
 
 - **Sequences** (left): every cutscene in the scene. Click one to edit it; double-click renames it. The **⋯** button (or
   a right-click) duplicates it, deletes it or grows it to fit its items. **+** adds a new one. A small play mark means
@@ -56,7 +56,7 @@ it.
 | **Title** | *New in 1.95.* Text drawn over the picture: a title, a lower third, an end card. |
 | **Captions** | *New in 1.95.* Subtitle cues, one item per line, shown to everyone with captions on. |
 | **Event** | Fires a named event into the node graph. The [On Sequence Event](nodes/onseqevent.md) node pulses. |
-| **Property** | *New in 1.58.* Keys one value over time, such as a camera's zoom, roll, focus or aperture. A [Film](film.md) take records these; each key shows as a diamond. *Since 1.82* it can key an object's position, rotation, scale or visibility too, and opens as a [curve](#curves). |
+| **Property** | Keys one value over time, such as a camera's zoom, roll, focus or aperture. A [Film](film.md) take records these; each key shows as a diamond. it can key an object's position, rotation, scale or visibility too, and opens as a [curve](#curves). |
 
 ## Building a sequence
 
@@ -119,7 +119,7 @@ is: it is shared and saved back unchanged, but this version cannot play or edit 
 
 ## Curves
 
-*New in 1.82.* A property track opens as a **curve**, so you can shape how a value moves between its keys right on the
+A property track opens as a **curve**, so you can shape how a value moves between its keys right on the
 Timeline. Press the curve button (the spline icon) in the track's header, or the track's **…** menu ▸ **Show curve**.
 The curve opens under the track and shares the Timeline's time axis, zoom and playhead.
 

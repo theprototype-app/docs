@@ -79,7 +79,7 @@ when the race ends.
 
 ## The game HUD in a headset
 
-Since 1.24, when you play a game in VR its HUD (the score, the timer, the level, the hints its author laid out) floats
+When you play a game in VR its HUD (the score, the timer, the level, the hints its author laid out) floats
 in front of you on a gently curved band, arranged the way the author arranged it on the desktop: the score card up and
 to the left, the clock up and to the right, the hint along the bottom. It replaces the single strip of short text lines
 earlier versions showed.
@@ -156,7 +156,7 @@ The names and icons match the desktop menus:
 | **Settings ▸** | every VR setting, the microphone, the welcome tour and Exit VR ([below](#settings)) |
 | **Back to 1:1** | only while the world is scaled, turned or moved; puts it back to life size ([miniature mode](building-in-vr.md#shrink-the-world-miniature-mode)) |
 
-Since 1.28 **Add ▸ Terrain** puts a terrain in front of you and starts [sculpting](#sculpting-terrain-in-vr) it, and
+**Add ▸ Terrain** puts a terrain in front of you and starts [sculpting](#sculpting-terrain-in-vr) it, and
 **Add ▸ Architecture ▸** lists the same twelve pieces as the desktop's
 [Add ▸ Architecture](architecture.md#adding-a-piece): **Wall**, **Wall with door**, **Wall with windows**, **Wall with
 door and windows**, **Door**, **Double door**, **Window**, **Casement window**, **Stairs (straight)**, **Stairs (L)**,
@@ -224,13 +224,13 @@ The Search tab.
 - **Move**: push the left thumbstick. With **VR flying** on, forward follows where your controller aims; otherwise it stays level. Hold the **left grip** to switch the stick to panning and elevation.
 - **Teleport**: push the **right thumbstick up** to arc a beam, release to blink to the landing spot (in Edit: the ground or any upward-facing surface; in a game, only walkable ground inside the play area; a red arc is refused). Toggle teleport in Settings.
 - **Turn**: push the right thumbstick left/right. **Turning** is *Snap* (fixed steps of the **Snap angle**, 15–90°, default 45°), *Smooth* (a steady turn at the **Smooth speed**) or *Off*, in **Settings ▸ Comfort**; **Mirror turn** flips the direction, and the **Comfort vignette** darkens the edges of your view while you turn or move. This works in Edit and in games alike.
-- **World grab**: grip with **both hands** to grab the whole world. Since 1.45 it works wherever you point, even over objects: pull your hands apart/together to scale (down to a 1:50 [miniature](building-in-vr.md#shrink-the-world-miniature-mode)), twist to rotate, move to reposition. The turn and the scale [snap to steps](#snapping-the-world-while-you-grab-it). **Scene ▸ World 1:1** snaps it back to normal. Holding the world with **one** grip, push the stick **up/down** to send it away or bring it closer, as with an object.
+- **World grab**: grip with **both hands** to grab the whole world. It works wherever you point, even over objects: pull your hands apart/together to scale (down to a 1:50 [miniature](building-in-vr.md#shrink-the-world-miniature-mode)), twist to rotate, move to reposition. The turn and the scale [snap to steps](#snapping-the-world-while-you-grab-it). **Scene ▸ World 1:1** snaps it back to normal. Holding the world with **one** grip, push the stick **up/down** to send it away or bring it closer, as with an object.
 - **Dollhouse**: **Scene ▸ Dollhouse** shows the whole scene as a model in front of you; point into it to [stand anywhere](#dollhouse-teleport).
 
 ### Snapping the world while you grab it
 
-Since 1.28, when you hold **both grips in empty air** and pull your hands apart or together, or twist them, the world
-**turns in 15° steps** and **sticks at 1×, 2×, 5× and 10×** (and at ½, ⅕, ⅒ and, since 1.45, 1:50). Each step gives a light tick in your
+When you hold **both grips in empty air** and pull your hands apart or together, or twist them, the world
+**turns in 15° steps** and **sticks at 1×, 2×, 5× and 10×** (and at ½, ⅕, ⅒ and 1:50). Each step gives a light tick in your
 hands, and a readout between your hands says where you are, for example *2× · 45°*.
 
 To move the world freely again, turn off **Settings ▸ VR ▸ Controls ▸ World grab snapping** (also radial **Settings ▸
@@ -238,7 +238,7 @@ Controls**). It is on by default.
 
 ### Dollhouse teleport
 
-Radial menu ▸ **Scene ▸ Dollhouse** (since 1.28) shows the whole scene as a model on a table in front of you, with an
+Radial menu ▸ **Scene ▸ Dollhouse** shows the whole scene as a model on a table in front of you, with an
 amber pin where you stand.
 
 - Point into the model: a green ring marks where you would land. **Pull the trigger** to stand there, at full size.
@@ -250,7 +250,7 @@ amber pin where you stand.
 ## Grabbing, scaling and stretching
 
 - **Grip** an object to grab it. The default *rigid* grab treats the controller as a handle: the grabbing hand's thumbstick reels the object nearer/farther and scales it. (Other grab styles: **Settings ▸ Controls ▸ Grab style**.)
-- **Two hands** on the same object scales it uniformly by the distance between them. Since 1.45, grab it with one hand and move it a little first, then add the second grip. Two grips that arrive together grab the world ([why](building-in-vr.md#shrink-the-world-miniature-mode)). Two hands on **two different** objects hold one each (Towers' blocks): letting go of one never freezes the other.
+- **Two hands** on the same object scales it uniformly by the distance between them. grab it with one hand and move it a little first, then add the second grip. Two grips that arrive together grab the world ([why](building-in-vr.md#shrink-the-world-miniature-mode)). Two hands on **two different** objects hold one each (Towers' blocks): letting go of one never freezes the other.
 - In **Edit**, walls and floors are scenery and a grip on them moves the world, so **select** one first to grip it.
 - **VR Stretch**: non-uniform, per-axis scaling. From the Edit menu, grab the **W/H/D slider handles** and drag horizontally to stretch that axis; the result is baked when you confirm.
 - **Box select** (Tools ▸ Box select): pull the trigger to anchor one corner, drag out a box, release to select everything inside it.
@@ -276,7 +276,7 @@ VR supports both face and vertex editing:
 
 ## Sculpting terrain in VR
 
-Since 1.28 you can shape [terrain](terrain.md#sculpting-by-hand) from the headset with the desktop's Raise, Lower,
+You can shape [terrain](terrain.md#sculpting-by-hand) from the headset with the desktop's Raise, Lower,
 Smooth and Flatten brush.
 
 - **Start**: radial menu ▸ **Add ▸ Terrain** puts a 24 m terrain in front of you (its middle about 6 m ahead) and starts
@@ -288,7 +288,7 @@ Smooth and Flatten brush.
   down** the strength (5 – 100 %). A label on that hand shows the tool and both numbers. While you sculpt, that stick
   does not walk or turn you; the other stick still does.
 - **Tools**: while you sculpt, the radial menu opens on the **Sculpt** ring: **Raise**, **Lower**, **Smooth**,
-  **Flatten** and **Done**, plus (since 1.45) **Paint ▸** terrain layers and **Scatter ▸** brushes; see
+  **Flatten** and **Done**, plus **Paint ▸** terrain layers and **Scatter ▸** brushes; see
   [Brushes on the controller](building-in-vr.md#brushes-on-the-controller). **Back** goes to the usual menu.
 
 !!! note "Limits"
@@ -301,7 +301,7 @@ Smooth and Flatten brush.
 The menu opens follower panels that hang in space: Objects, Properties, Color palette, Prefabs, Keyboard, Chat, Stats, plus the Edit/Snap/Settings menus. Every panel is **grip-grabbable**: hold the grip on a panel to detach and reposition it, and the gripping hand's stick resizes it. Your layout is remembered; **Reset panel positions** (VR Settings, or the desktop Settings button) restores the defaults.
 
 Typing uses the **VR keyboard**: it pops up for renaming an object, for chat messages and for **Ask AI**; point at keys
-with the laser and press with the trigger, or walk the keys with the stick. Since 1.24 it has
+with the laser and press with the trigger, or walk the keys with the stick. It has
 <kbd>-</kbd> <kbd>'</kbd> <kbd>;</kbd> <kbd>,</kbd> <kbd>.</kbd> <kbd>?</kbd> (with Shift: <kbd>_</kbd> <kbd>"</kbd>
 <kbd>:</kbd> <kbd><</kbd> <kbd>></kbd> <kbd>/</kbd>) and a **clear** key.
 
@@ -343,7 +343,7 @@ Cylinder and Torus, then your own slots.
 **Taking a shape.** Point at a slot and pull the **trigger** (a **pinch** with tracked hands), or reach over with your
 taking hand and **grip** (or pinch) right at a slot.
 
-**Pulling it out** (*since 1.54.3*). The shape starts at ghost size in your hand and **grows to its true size as you draw
+**Pulling it out**. The shape starts at ghost size in your hand and **grows to its true size as you draw
 your hand away from the sleeve wrist**. Full size about 40 cm out. It is held out along your hand's ray, far enough that
 it never fills your view. Reaching full size **latches** it with a click you feel in the controller; from then on it is
 held like any grab: the **grip-move sticks reel it** in and out (forward and back) and **scale it** (left and right).

@@ -2,7 +2,6 @@
 
 Walks the colour of the lights in the connected object round the colour wheel, or through a list of colours: a disco light, a warning beacon, a mood lamp.
 
-*Since 1.64.*
 
 **Output:** effect (wire into an [Object Selector](objectselector.md), or leave it in an object's own flow)
 

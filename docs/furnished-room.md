@@ -2,7 +2,7 @@
 
 A room that feels alive, built from nodes: a door you open, a lamp you switch, a doorbell you press, a sofa you sit on,
 a cat that wanders, plants in a breeze and a little pond. Every piece is the same for everyone in the session, and an
-agent can build all of it for you (see [Ask an agent](#ask-an-agent) at the end). *Since 1.64.*
+Agent can build all of it for you (see [Ask an agent](#ask-an-agent) at the end). 
 
 Each step gives the object its own flow: select the object, open the node editor, add the nodes there (an effect node
 in an object's own flow drives that object; no Object Selector needed).

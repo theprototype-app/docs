@@ -12,15 +12,15 @@ near it, a glow that pulses when something is picked up, dissolve that runs on a
 |---|---|---|
 | uniform | *(empty)* | the name of the value to write, as shown in the Shader editor |
 | value | 0 | the number to write (usually wired, not typed) |
-| slot | *(empty)* | *since 1.79*: which [material slot](../materials.md#material-slots)'s shader to write: its number (0 = the first), id or name. Empty = every slot of the object that has this uniform (on a one-material object, its one shader, as before) |
+| slot | *(empty)* |: which [material slot](../materials.md#material-slots)'s shader to write: its number (0 = the first), id or name. Empty = every slot of the object that has this uniform (on a one-material object, its one shader, as before) |
 
 ## Inputs
 
 | Handle | Type | Drives |
 |---|---|---|
 | value | number | a **float** uniform; on a colour or vector uniform it sets every component (a grey, a uniform scale) |
-| color | color | a **colour** (vec3) uniform: *since 1.74* |
-| vector | vector3 | a **vec2 / vec3 / vec4** uniform: x, y, z in order (a vec2 takes x and y; a vec4 keeps its own fourth value): *since 1.74* |
+| color | color | a **colour** (vec3) uniform |
+| vector | vector3 | a **vec2 / vec3 / vec4** uniform: x, y, z in order (a vec2 takes x and y; a vec4 keeps its own fourth value) |
 
 On a colour or vector uniform, a wired **vector** wins over a **colour**, and a colour over the number.
 

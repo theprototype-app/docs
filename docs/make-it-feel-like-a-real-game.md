@@ -1,6 +1,6 @@
 # Make it feel like a real game
 
-*New in 1.77.0.* A scene becomes a game when it starts like one, stops like one and talks to its players. This
+A scene becomes a game when it starts like one, stops like one and talks to its players. This
 page covers the pieces players expect. None of them needs code.
 
 | Players expect | Where you make it |
@@ -118,7 +118,7 @@ A button that a **Gamepad Button** node uses belongs to that game instead. **Mov
 
 ## Vibration
 
-*New in 1.79.* Games vibrate **gamepads** and **Android phones**, not only Quest controllers.
+Games vibrate **gamepads** and **Android phones**, not only Quest controllers.
 
 - The **[Vibrate](nodes/vibrate.md)** node plays a pattern or your own strength and length, on one hand or both, for
   the player who did it or for everyone.

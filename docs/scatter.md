@@ -1,8 +1,8 @@
 # Scatter
 
-*New in 1.43.* Scatter places many copies of a model (rocks, trees, grass, crates, barnacles) over a surface and
+Scatter places many copies of a model (rocks, trees, grass, crates, barnacles) over a surface and
 draws them all together, so thousands cost about as much as a handful of objects. It works on a
-[Terrain](terrain.md#scatter) and, since 1.43, on **any object**.
+[Terrain](terrain.md#scatter) and on **any object**.
 
 A scatter set is **its settings + a seed + your hand edits**. Every computer in your session builds the same instances
 from those, and so does every reload: a set of thousands of instances travels as a few hundred bytes.

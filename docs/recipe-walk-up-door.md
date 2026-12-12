@@ -1,6 +1,6 @@
 # Recipe: a door that opens when you walk up
 
-*New in 1.64.* The door opens as a player walks up to it and closes when they walk away. This is the **"On Near"**
+The door opens as a player walks up to it and closes when they walk away. This is the **"On Near"**
 pattern: a sensor zone around the door, with [On Enter](nodes/onenter.md) to open and [On Exit](nodes/onexit.md) to
 close. Because the zone is checked by the physics, everyone sees the same door move.
 

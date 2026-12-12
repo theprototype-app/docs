@@ -4,7 +4,7 @@ An agent joined to your session ([Build with an AI agent](build-with-an-agent.md
 boxes and spheres. Nine tools let it change an object's shape in place, turn a profile into a vase, sweep a
 rail along a path, cut a sign out of an outline, build a mesh from raw data, copy or mirror an object, bring in a
 glTF / GLB / OBJ file, write [3D text](../3d-text.md) and model a mesh the way
-[Edit Mesh](../mesh-editing.md) does. Since 1.75, `simplify_mesh` also makes a heavy model lighter
+[Edit Mesh](../mesh-editing.md) does. `simplify_mesh` also makes a heavy model lighter
 ([below](#simplify_mesh-fewer-triangles)). The in-app [Assistant](assistant.md) has the same tools.
 
 Every call works like the agent's other tools:
@@ -17,7 +17,7 @@ Every call works like the agent's other tools:
 
 ## Building a model part by part
 
-*New in 1.59.* An agent can build a model the way you would: a group for the whole thing, and parts made inside it.
+An agent can build a model the way you would: a group for the whole thing, and parts made inside it.
 
 - **Inside a group, everything is the group's own space.** With `parentUuid`, a part's `position`, `rotation` and
   `scale` **and its own points** (a lathe profile, an outline, a tube's path, a mesh's vertices) are measured in the
@@ -29,10 +29,10 @@ Every call works like the agent's other tools:
 - **Colour as you make it:** `create_mesh` takes a colour per vertex or a material per face, and a flat low-poly look
   ([below](#create_mesh-a-mesh-from-raw-data)).
 - **Shadows:** every shape tool takes `castShadow` and `receiveShadow` (both on by default).
-- **A group that is not there is an error** (*since 1.61*): a `parentUuid` that names nothing makes nothing, and the
+- **A group that is not there is an error**: a `parentUuid` that names nothing makes nothing, and the
   error says so. Before, the part was made at the middle of the scene with a warning. Any object can hold parts, a
   restored group included; a light or a camera cannot.
-- **Tiny parts** (*since 1.61*): every primitive goes down to 1 mm (`0.001`).
+- **Tiny parts**: every primitive goes down to 1 mm (`0.001`).
 - **Copies and mirror images** with `duplicate` ([below](#duplicate-copies-and-mirror-images)), and **model files**
   with `import_shape` ([below](#import_shape-a-gltf-glb-or-obj-file)).
 
@@ -114,18 +114,18 @@ For shapes that none of the other tools make.
 | `flatShading` | `true` for hard facets: one flat normal per triangle, the low-poly look |
 | `materials` | up to 16 material slots, each `{color, roughness, metalness, opacity, emissive, emissiveIntensity, name}` |
 | `faceMaterials` | the slot of each face (0 = the first), one per face in the order of `faces`: parts in different colours |
-| `colors` | one colour per vertex, in the order of `vertices`: `[r, g, b]` (0 to 1) or `"#rrggbb"`. A painted gradient. Since 1.61 the numbers are **sRGB**, like a colour picker and material colours, and with `colors` and no `color` the material is **white**, so the vertex colours show as given (before, a random pastel tinted them). |
+| `colors` | one colour per vertex, in the order of `vertices`: `[r, g, b]` (0 to 1) or `"#rrggbb"`. A painted gradient. The numbers are **sRGB**, like a colour picker and material colours, and with `colors` and no `color` the material is **white**, so the vertex colours show as given (before, a random pastel tinted them). |
 | `colorSpace` | `"srgb"` (default) or `"linear"`, for `[r, g, b]` numbers that are already linear. Hex is always sRGB. |
 | `name`, `position`, `rotation`, `scale`, `color`, `physics` | as in `create_objects` |
 | `parentUuid` | a group to make it in: the position, rotation, scale and the vertices are then in the group's own space |
 | `castShadow`, `receiveShadow` | shadows, on by default |
-| `subdivide` | `1` or `2` smooths the mesh (Catmull-Clark subdivision, since 1.60): corners round off, so a box of six quads becomes a rounded pebble and a few quads become a soft, organic shape. Each level makes about four times the faces, and the result must still fit the limits. Smooth shading comes with it unless `smooth: false`. |
+| `subdivide` | `1` or `2` smooths the mesh (Catmull-Clark subdivision): corners round off, so a box of six quads becomes a rounded pebble and a few quads become a soft, organic shape. Each level makes about four times the faces, and the result must still fit the limits. Smooth shading comes with it unless `smooth: false`. |
 
 The reply says how many triangles were made. A quad face stays one face in Edit Mesh, so the mesh is ready
 for `edit_mesh`. **Material slots last** through later `edit_mesh` calls; **vertex colours last** only while an edit
 keeps the number of vertices (an extrude, for example, drops them).
 
-### update_mesh: new data for a mesh (since 1.60)
+### update_mesh: new data for a mesh
 
 Changes a mesh `create_mesh` made, keeping its uuid, its place and its materials. The whole call is one undo step.
 
@@ -159,7 +159,7 @@ of the first bad one**, for example `colors[5] (the first bad one of 8 entries):
 
 ### duplicate: copies and mirror images
 
-*New in 1.61.* Copies an object with everything in it (children, materials, behaviour, physics), the way
+Copies an object with everything in it (children, materials, behaviour, physics), the way
 Duplicate in the object menu does, so nothing is sent again. One undo step.
 
 | field | what it does |
@@ -175,7 +175,7 @@ For tens or hundreds of copies spread over the ground, use `scatter` with `sourc
 
 ### simplify_mesh: fewer triangles
 
-*New in 1.75.* Lowers a mesh or imported model's triangle count, the way **Mesh ▸ Simplify…** does
+Lowers a mesh or imported model's triangle count, the way **Mesh ▸ Simplify…** does
 ([Simplify and export](../simplify-and-export.md#simplify-a-mesh)). UVs, normals, colours, skin weights and material
 slots are kept. One undo step. Over the connector it is `edit_shape {action: "simplify"}`.
 
@@ -191,7 +191,7 @@ simulation and an open mesh edit. The refusal says why.
 
 ### import_shape: a glTF, GLB or OBJ file
 
-*New in 1.61.* Brings in a model made elsewhere: **glTF 2.0** (a `.glb`, or a `.gltf` with everything embedded) or a
+Brings in a model made elsewhere: **glTF 2.0** (a `.glb`, or a `.gltf` with everything embedded) or a
 **Wavefront `.obj`**. One undo step; everyone sees it.
 
 | field | what it does |
@@ -211,7 +211,7 @@ The app reads what the file **is** from its bytes, not its name. A model is data
 at other files (an external buffer or texture), or at anything but an embedded PNG / JPEG / WebP image, is refused. An
 `.obj`'s `.mtl` material library is not inside it, so its parts get plain materials; colour them with `set_material`.
 
-### create_text: 3D text (since 1.61)
+### create_text: 3D text
 
 A sign, a title or a label. Over the connector this is `create_shape {action: "text"}`. The record travels and is saved, and every screen builds the letters from it. See [3D Text](../3d-text.md).
 

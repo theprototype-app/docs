@@ -1,7 +1,7 @@
 # Show / Hide Element
 
 Shows, hides or toggles **one** HUD element: a key icon that appears once the key is found, a hint that goes away.
-*Since 1.74.*
+
 
 **Output:** none (it writes into its element)
 

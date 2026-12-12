@@ -21,11 +21,11 @@ builds a Set Variable that adds 1 to `score`.
 | Parameter | Default | Options |
 |---|---|---|
 | name | `score` | the variable's name, up to 40 characters |
-| op | set | `set` (replace), `add`, `subtract`, `toggle`, `text` (both *since 1.74*, see below) |
+| op | set | `set` (replace), `add`, `subtract`, `toggle`, `text` (both, see below) |
 | text | (empty) | the words op `text` stores when nothing is wired into **value** |
 | scope | shared | `shared` (one number for the game), `player` (this player's own row) |
 
-## Flags and words (since 1.74)
+## Flags and words
 
 - Op **toggle** flips a flag between 0 and 1, once per event: a door that is open or shut, a switch, a "has the key".
 - Op **text** stores words: wired into **value**, or typed in the **text** field. A player name, the last message,
@@ -50,7 +50,7 @@ On Click) runs the node on every player's copy of the graph. Into a `player`-sco
 that adds to **everybody's** own number ("everyone scores when the boss falls"). A pulse only one
 player sees (an [On Hit](onhit.md) with who `me`) adds to that player's number alone.
 
-!!! note "One event, one change (since 1.48.1)"
+!!! note "One event, one change"
     A shared pulse runs the node on every player's copy, but a `shared` variable changes **once**
     for the whole session: one click adds 1 once, and a toggle (`set` to NOT the value) flips once.
     Before 1.48.1 every player applied the change itself, so `add` could count two or three times.

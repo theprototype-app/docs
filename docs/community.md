@@ -100,7 +100,7 @@ The flag lasts for the life of the page.
 
 #### Paste a link, get a game (oEmbed)
 
-*New in 1.44.* Paste a public scene's link (`https://theprototype.app/s/‹id›`) into a site that understands
+Paste a public scene's link (`https://theprototype.app/s/‹id›`) into a site that understands
 **oEmbed** (Notion, WordPress, Discourse, Ghost and the many sites that use Iframely) and the game plays in place,
 no snippet needed. Behind it is an oEmbed endpoint any developer can call:
 
@@ -178,7 +178,7 @@ Your games: visits over 30 days.
 
 ### Play statistics
 
-*New in 1.73.* Each published game has a **Play statistics** section under its row in **Your games & stats** (closed
+Each published game has a **Play statistics** section under its row in **Your games & stats** (closed
 by default; its summary line shows the plays and the median time), and a **Plays** total sits beside Visits. It shows,
 for 7 days, 30 days or all time:
 
@@ -249,7 +249,7 @@ Signed in, your own profile page has **Change handle**: type the new one (3–24
 
 Signing in and creating an account are one flow: the profile menu's **Sign in to cloud** opens one screen with GitHub, Google and,
 where it is on, an email code. Your first sign-in needs the **I agree to the Terms** box ticked (it links the
-[Terms](https://theprototype.app/terms) and the [Content policy](https://theprototype.app/content-policy)). That is the only box: *since 1.64* product updates by
+[Terms](https://theprototype.app/terms) and the [Content policy](https://theprototype.app/content-policy)). That is the only box: product updates by
 email are asked once afterwards, in the [profile menu](interface.md#the-profile-menu), and live in **Settings ▸
 Account ▸ Email**. An older account sees a small bar asking to accept the Terms once, and again if a new version comes
 out.
@@ -258,7 +258,7 @@ The site and the app share one sign-in. **Sign in** in the site header offers th
 
 ### Sign-in methods and "Can't sign in?"
 
-*New in 1.54.1.* theprototype.app has no passwords: you sign in with GitHub or Google. If you lose access to that one
+Theprototype.app has no passwords: you sign in with GitHub or Google. If you lose access to that one
 account, you lose the way in. Link both now and either one gets you back: **Settings ▸ Account ▸ Sign-in methods**
 (account menu ▸ **Manage**; it was in the account menu itself until 1.64).
 
@@ -278,7 +278,7 @@ verify. One identity per provider on an account; the review account can't link a
 
 Every scene page ends with **Report this scene**: pick a reason (**Spam**, **Not safe for work**, **Stolen work**, **Illegal content** or **Other**), add a note if you like, and send it (this needs a sign-in, and counts once per person per scene). A scene reported by three different people (counting only accounts older than three days) is hidden from every list and page until a maintainer has looked at it.
 
-**Report a room or a person** (*new in 1.44*): a public room's card in **Rooms** has a ⚑ **Report** button, and in
+**Report a room or a person**: a public room's card in **Rooms** has a ⚑ **Report** button, and in
 **Users** right-click someone's **Watch** ▸ **Report…**. The same reasons apply, plus **Harassment**. The person or
 host you report is never told who reported them; you can send up to 20 room and person reports an hour.
 
@@ -338,6 +338,6 @@ keepers can wake a room; others join it while it is live, as before.
 
 ## What's new on theprototype.app
 
-Since 1.27 the **What's New** window (logo menu) on theprototype.app starts with a **theprototype.app cloud** section:
+The **What's New** window (logo menu) on theprototype.app starts with a **theprototype.app cloud** section:
 what changed in the hosted service (publishing, community, rooms, hosted AI) above the app's own release notes. A
 self-hosted or local build shows no such section.

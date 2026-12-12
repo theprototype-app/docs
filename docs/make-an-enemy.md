@@ -1,6 +1,6 @@
 # Make an enemy
 
-*New in 1.72.* Any object can be an enemy: a guard that walks its round, notices you, chases you round the walls,
+Any object can be an enemy: a guard that walks its round, notices you, chases you round the walls,
 attacks when it reaches you and gives up when it loses you. It needs the [Navigation](navigation.md) module, which
 installs the first time you use it.
 

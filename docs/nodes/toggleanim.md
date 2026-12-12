@@ -4,7 +4,6 @@ Moves its object between **poses**: closed and open by default, or more named po
 drawer, a drawbridge. The state is shared and saved: everyone in the session, and anyone who joins later, sees the same
 door.
 
-*Since 1.64.*
 
 **Output:** effect (wire into an [Object Selector](objectselector.md), or leave it in an object's own flow), plus the
 values and pulses below

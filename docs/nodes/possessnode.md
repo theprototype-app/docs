@@ -42,7 +42,7 @@ While you hold an object, the keys drive **it** instead of you. The controls are
 <kbd>A</kbd> / <kbd>D</kbd> (or <kbd>←</kbd> / <kbd>→</kbd>) turn it. A gamepad's left stick does the same (and in VR,
 the left controller's stick). Your own movement pauses until you let go.
 
-**Jumping** (*since 1.54.3*). <kbd>Space</kbd> or a gamepad's **A** hops the object up to **Jump height** and the scene's
+**Jumping**. <kbd>Space</kbd> or a gamepad's **A** hops the object up to **Jump height** and the scene's
 gravity brings it back down to the height it jumped from. One hop at a time: a press in the air does nothing, and holding
 the key or button is still one jump. Set **Jump height** to 0 to switch jumping off (for a turret, say).
 

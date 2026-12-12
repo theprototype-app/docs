@@ -2,7 +2,6 @@
 
 Switches the lights in the connected object on and off with a fade: a light object, or a lamp model with a light inside. With **glow** on its glowing parts (emissive materials) dim with it, so a bulb goes dark with its light.
 
-*Since 1.64.*
 
 **Output:** effect (wire into an [Object Selector](objectselector.md), or leave it in an object's own flow)
 

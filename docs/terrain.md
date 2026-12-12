@@ -73,7 +73,7 @@ Drag on the terrain surface to sculpt. A ring cursor follows your pointer, huggi
 
 Each brush stroke (from pressing down to lifting the pointer) is **one undo step** (<kbd>Ctrl</kbd>+<kbd>Z</kbd>). While you drag, peers see a live preview several times a second; when you release, the final shape is committed and synced.
 
-Since 1.28 you can sculpt terrain from a VR headset too: radial menu ▸ **Add ▸ Terrain**, or select a terrain and
+You can sculpt terrain from a VR headset too: radial menu ▸ **Add ▸ Terrain**, or select a terrain and
 pick **Selected ▸ Sculpt terrain**. See [Sculpting terrain in VR](vr.md#sculpting-terrain-in-vr).
 
 ### Sculpting any mesh
@@ -85,7 +85,7 @@ The same brush works on **any** mesh, not just terrain: right-click an object �
 
 ## Painting layers
 
-Since 1.38 a Terrain can be **painted with four texture layers**. Select it ▸ right-click ▸ **Sculpt terrain** (or
+A Terrain can be **painted with four texture layers**. Select it ▸ right-click ▸ **Sculpt terrain** (or
 Inspector ▸ **Terrain paint ▸ Paint…**) and pick the **Paint** brush after Raise / Lower / Smooth / Flatten.
 
 ![The Sculpt terrain toolbox with the Paint brush and layer 3 picked, beside a fresh patch of layer 3 painted onto the terrain. 1: the Paint brush. 2: the layer it paints.](img/terrain/paint-layer.webp){ .shot .fade-r width="664" height="439" loading=lazy }
@@ -104,7 +104,7 @@ A painted layer on a terrain.
   give it a colour or texture (*Use the material for layer 1* goes back), so the first stroke on a fresh terrain only
   changes where you paint.
 - The coverage line shows how much of the terrain each layer covers; **Clear paint** removes all of it.
-- *New in 1.43:* **Detail** sets this terrain's paint resolution, 64 × 64 to 512 × 512 (default 128). What is painted
+- **Detail** sets this terrain's paint resolution, 64 × 64 to 512 × 512 (default 128). What is painted
   is resampled (edges get sharper or softer) and the next strokes paint at that detail; a bigger map costs more to send
   while you paint.
 - One drag = **one undo step**. Peers see the stroke while you paint and exactly your result when you let go; the
@@ -122,7 +122,7 @@ Properties of a terrain with its Terrain paint section.
 ## Scatter
 
 The **Scatter** brush paints instances of a primitive, a Library model, a pack item or a prefab's look (trees, rocks,
-grass tufts) onto the terrain. Since 1.43 a set can also **fill** the terrain by count or density with slope, height
+grass tufts) onto the terrain. A set can also **fill** the terrain by count or density with slope, height
 and painted-layer masks, mix several models, and be edited instance by instance: see [Scatter](scatter.md), which also
 covers scatter on any other object.
 
@@ -160,7 +160,7 @@ triangles.
 
 ### Scatter ▸ Collider
 
-*New in 1.39.* A scattered model (a rock, a tree trunk, a primitive) can be **solid** in a simulation. Each scattered
+A scattered model (a rock, a tree trunk, a primitive) can be **solid** in a simulation. Each scattered
 model has a **Collider**:
 
 | Collider | Shape |
@@ -216,5 +216,5 @@ Sculpting is its own mode, separate from the vertex/edge/face **mesh edit** mode
 They never overlap. Entering one doesn't affect the other. Sculpting never changes the number of vertices, so shape a mesh first and sculpt it after.
 
 !!! note "In a headset"
-    Terrain sculpting works in VR too (since 1.28): see [Sculpting terrain in VR](vr.md#sculpting-terrain-in-vr).
+    Terrain sculpting works in VR too: see [Sculpting terrain in VR](vr.md#sculpting-terrain-in-vr).
     Sculpting any other mesh is a desktop feature.

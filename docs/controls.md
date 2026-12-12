@@ -19,7 +19,7 @@ The 3D view with one object selected.
 
 - **Orbit**: drag with the left mouse button (right-drag also orbits; a quick right-click *tap* opens the context menu instead, when you let go, so a right-drag never opens it).
 - **Zoom**: mouse wheel. A two-finger swipe on a trackpad pans instead; see [The mouse wheel](#the-mouse-wheel) if yours does the wrong thing.
-- **Fly**: hold <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> to pan on the camera's horizontal plane, <kbd>Q</kbd>/<kbd>E</kbd> to fly down/up, hold <kbd>Shift</kbd> for 3× speed. These keys fly only while the 3D view has the keyboard. If a panel has it, click the 3D view first (see [Keys follow the panel you are in](#keys-follow-the-panel-you-are-in)). *Since 1.79* two settings shape it, in **Settings ▸ Shortcuts ▸ Keymap** and in the viewport menu ▸ **View**: **Fly with WASD**: **Always** (the default) or **Only while holding the right mouse button**, and **Fly direction**: **Level** (the default: W / S stay on the horizontal plane) or **Where I look** (W / S follow the view; Q / E still go straight down and up). The fly direction toggle can be given a key in **Settings ▸ Shortcuts**.
+- **Fly**: hold <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> to pan on the camera's horizontal plane, <kbd>Q</kbd>/<kbd>E</kbd> to fly down/up, hold <kbd>Shift</kbd> for 3× speed. These keys fly only while the 3D view has the keyboard. If a panel has it, click the 3D view first (see [Keys follow the panel you are in](#keys-follow-the-panel-you-are-in)). two settings shape it, in **Settings ▸ Shortcuts ▸ Keymap** and in the viewport menu ▸ **View**: **Fly with WASD**: **Always** (the default) or **Only while holding the right mouse button**, and **Fly direction**: **Level** (the default: W / S stay on the horizontal plane) or **Where I look** (W / S follow the view; Q / E still go straight down and up). The fly direction toggle can be given a key in **Settings ▸ Shortcuts**.
 - **Focus**: <kbd>F</kbd> frames the selected object.
 - **Camera bookmarks**: save the current view from the right-click menu (**Camera bookmarks ▸ Save current view**), recall with <kbd>Shift</kbd>+<kbd>1</kbd>…<kbd>5</kbd>.
 
@@ -88,7 +88,7 @@ and wraps round.
 
 ### Inside and behind water
 
-Since 1.25 a click selects what is **inside or behind** a water volume: the fish in the Aquarium, the duck in the Fluid
+A click selects what is **inside or behind** a water volume: the fish in the Aquarium, the duck in the Fluid
 tank toy, the stones on the seabed. With nothing behind it (the open ocean, the very edge of a surface) the click takes
 the water itself.
 
@@ -140,7 +140,7 @@ that content itself.
 
 ### The object list from the keyboard
 
-*Since 1.79* the object list takes the keyboard as soon as you bring it forward (opened, its toolbar button, <kbd>O</kbd>, or a press on its header), so the arrow keys work straight away (it never takes the keys from a text field you are typing in). The [Explorer](explorer.md) does the same. Clicking anywhere in the list gives it focus too, and the tree walks from the keyboard:
+The object list takes the keyboard as soon as you bring it forward (opened, its toolbar button, <kbd>O</kbd>, or a press on its header), so the arrow keys work straight away (it never takes the keys from a text field you are typing in). The [Explorer](explorer.md) does the same. Clicking anywhere in the list gives it focus too, and the tree walks from the keyboard:
 
 | Keys | Does |
 |---|---|
@@ -272,7 +272,7 @@ Properties with three objects selected: every value below applies to all of them
 - **Setting a dashed row sets every object** to the new value. Type into a dashed Roughness, tick an in-between
   **Cast shadow**, pick any entry in a dashed list.
 - **One edit is one undo step** for the whole selection, and <kbd>Ctrl</kbd>+<kbd>Z</kbd> puts each object back to
-  *its own* previous value. Since 1.26 **Visible**, **Cast / Receive shadow**, **Render order**, **Frustum culled** and
+  *its own* previous value. **Visible**, **Cast / Receive shadow**, **Render order**, **Frustum culled** and
   every **Light** row (colour, intensity, distance, decay, angle, penumbra, shadow bias / softness / map size) undo too.
 - **Several lights** selected together are edited together; a row only some light types have (a spot light's
   **Angle**) reaches the lights that have it.
@@ -285,7 +285,7 @@ moves the set as a whole instead of collapsing it onto one plane.
 
 ### Rounded boxes
 
-*New in 1.74.* A **Box** has two more Geometry rows: **Corner radius** rounds every edge and corner (0 = square,
+A **Box** has two more Geometry rows: **Corner radius** rounds every edge and corner (0 = square,
 the default; it stops at half the shortest side), and **Corner segs** (1 – 6, shown once the radius is above 0) sets
 how smooth the rounding is. While a box is rounded, the Width / Height / Depth segment rows are hidden: the rounding
 builds its own grid.
@@ -314,7 +314,7 @@ builds its own grid.
 
 ### Gizmo styles
 
-*New in 1.79.* The handles come in four styles. **Settings ▸ Controls ▸ Gizmo ▸ Gizmo style** (*since 1.90*; the
+The handles come in four styles. **Settings ▸ Controls ▸ Gizmo ▸ Gizmo style** (*since 1.90*; the
 Gizmo card was in Settings ▸ Scene before):
 
 | Style | What you get |
@@ -386,7 +386,7 @@ the selection moves, turns or resizes as you drag; let go to keep it. It works o
 
 ### Move now, Rotate now, Resize now
 
-*New in 1.79*, for keyboard users: the selection follows the pointer **at once**, with no handle to grab.
+, for keyboard users: the selection follows the pointer **at once**, with no handle to grab.
 
 - <kbd>X</kbd> / <kbd>Y</kbd> / <kbd>Z</kbd> lock an axis; press two of them to lock a plane; with no lock it moves in
   the plane of the view.
@@ -464,7 +464,7 @@ That includes the numbers inside **node editor cards**, **shader nodes** and the
 **animation window**. Dragging one of those scrubs the value without dragging the card.
 Scrubbing an animation key or a shader parameter is **one undo step**, not one per pixel.
 
-Since 1.25 that holds for **every slider and number field inside a node**, every node type, and the knobs in a
+That holds for **every slider and number field inside a node**, every node type, and the knobs in a
 behaviour's [Open view](behaviours.md#the-live-node-view): a drag changes the value, never the node and never the whole
 graph, and the behaviour view no longer flickers the cursor.
 
@@ -483,7 +483,7 @@ Fields that hold a distance or an angle also accept a typed **unit** (`12cm`, `4
 #### Maths in number fields
 
 <!-- mac-number-maths -->
-*Since 1.89* number fields do maths: type `2*(3+1)`, `10-2.5` or `(1+2)/4` in any number box (the Inspector, Configure
+Number fields do maths: type `2*(3+1)`, `10-2.5` or `(1+2)/4` in any number box (the Inspector, Configure
 Scene, tool windows, node cards) and press <kbd>Enter</kbd>. `+=2`, `-=1`, `*=1.5` and `/=2` change the value that is
 there, and with several objects selected they change each object's own value. A comma works as the decimal point.
 Maths that does not add up keeps the old value and says "Not a number". A plain number still applies as you type; a
@@ -492,7 +492,7 @@ keys; use a hardware keyboard for maths.
 
 #### Number fields and undo
 
-Since 1.27 every number field you can drag (the Inspector's **Position** / **Rotation** / **Scale** and its other
+Every number field you can drag (the Inspector's **Position** / **Rotation** / **Scale** and its other
 values, shader-node vectors, and the [Animation window](animation.md)'s length, speed, fps, step and key fields) works
 the same way with undo:
 
@@ -512,7 +512,7 @@ the same way with undo:
 
 ### Copy, paste and reset values
 
-Since 1.34 every value in the **Properties** panel and in **Configure Scene** can be copied, pasted and reset: one
+Every value in the **Properties** panel and in **Configure Scene** can be copied, pasted and reset: one
 number, a whole vector (Position / Rotation / Scale), a colour, a choice, an on/off switch, or a whole section (all of
 Transform, all of Material…). What you copy is plain text, so you can paste it into a notepad or a code editor, edit it
 there, and paste it back.
@@ -570,7 +570,7 @@ browser's own text menu.
 
 ### Pick a colour from the screen
 
-*New in 1.74.* Beside a colour field, a dropper button (*Pick a colour from the screen*) takes a colour from anywhere on
+Beside a colour field, a dropper button (*Pick a colour from the screen*) takes a colour from anywhere on
 the screen: the 3D view, a reference image, another panel. With a colour field focused, <kbd>I</kbd> does the same, and
 <kbd>Esc</kbd> cancels. It works in Chrome and Edge on a computer; where the browser cannot do it, there is no button.
 
@@ -598,7 +598,7 @@ visible scrollbar. On a folding phone it stays right through folding and unfoldi
 
 ### Floating windows
 
-The toolboxes, the Explorer, the flow and animation windows and the panels all behave the same way: drag the header (or, since 1.35, any empty part of the window) to move, drag the bottom-right corner to resize. A window can never be sized past the edge of the screen (the resize corner always stays reachable) and **double-clicking** the corner resets it to its default size while leaving it where you parked it. Size and position are remembered per window. *Since 1.64* Chat and the AI assistant (one Chat window since 1.65) resize the same way and keep their size, the text viewer and the 3D preview keep theirs, the corner is easier to grab with a finger, and a window that opens while a sidebar is open appears beside it rather than under it.
+The toolboxes, the Explorer, the flow and animation windows and the panels all behave the same way: drag the header (or any empty part of the window) to move, drag the bottom-right corner to resize. A window can never be sized past the edge of the screen (the resize corner always stays reachable) and **double-clicking** the corner resets it to its default size while leaving it where you parked it. Size and position are remembered per window. Chat and the AI assistant (one Chat window) resize the same way and keep their size, the text viewer and the 3D preview keep theirs, the corner is easier to grab with a finger, and a window that opens while a sidebar is open appears beside it rather than under it.
 
 A window also **keeps its header**: it cannot be dragged so far down that the header hides under the Controls pill, the bottom band on a touch or narrow screen, the dock, or a browser overlay. There is always something left to grab. A tall toolbox parked near the bottom scrolls its body instead of losing its head.
 
@@ -606,7 +606,7 @@ A **right-click while you drag a window** (by its title bar, a resize corner or 
 menu; a normal right-click elsewhere behaves as before. Tabs that sit in a window's title bar, like the undocked
 [Code](code-workspace.md) window's, can be clicked, while the title bar around them still drags the window.
 
-**Move a window by any empty part of it** (since 1.35): press and drag anywhere on a floating window that is not a
+**Move a window by any empty part of it**: press and drag anywhere on a floating window that is not a
 control (the filter row's padding, the empty space under a list, the space around a table) and the window moves,
 with a mouse or a finger. A plain click or tap still does what it always did: buttons press, filters toggle, rows
 select. Lists that scroll, text fields, sliders, graphs and 3D views keep their own drag. A window that is a tab of a
@@ -656,9 +656,9 @@ Right-click a floating window's header (or press and hold it on a touch screen) 
 | **Dock to bottom** | the window becomes a tab of the bottom dock |
 | **Move to left sidebar** / **Move to right sidebar** | the window becomes a tab of that [sidebar](interface.md#sidebars) |
 | **Float (undock)** | on a tab of a window group: takes that window out of the group |
-| **Group with…** | lists the other open windows that can share tabs (the toolbox cannot; Statistics can since 1.39) |
+| **Group with…** | lists the other open windows that can share tabs (the toolbox cannot; Statistics can) |
 | **Bring to front** | puts it above the other floating windows |
-| **Size ▸ Small / Half / Full** | *since 1.64*: a third of the free area, half of it, or all of it (the space between the sidebars and the dock) |
+| **Size ▸ Small / Half / Full** |: a third of the free area, half of it, or all of it (the space between the sidebars and the dock) |
 | **Reset size** | back to its default size, where it is |
 | **Close** | closes it |
 
@@ -684,11 +684,11 @@ Drag a window's header to the **left or right edge** of the screen and a blue st
 let go and it docks on that side, out of the way of the viewport. Drag its header back into the
 middle and it floats again, where it was before.
 
-Since 1.33 each side has **one sidebar**, and every window docked there is a **tab** of it, next
+Each side has **one sidebar**, and every window docked there is a **tab** of it, next
 to Configure Scene / Properties and the Objects list. Drop a window on a side that already has a
 sidebar (*Add as tab* lights up) and it joins as a tab; a second window on an edge no longer
 splits the column. A layout saved with two windows stacked on one edge comes back as two tabs.
-Since 1.34 **every** window that docks at the bottom can be a sidebar tab, with no second header,
+**every** window that docks at the bottom can be a sidebar tab, with no second header,
 and every drop is highlighted first (*Float here*, *Move to dock*, *Add as tab*). Switching tabs,
 the tab menu, dragging a tab, the width and **Full height** are described in
 [Sidebars](interface.md#sidebars).
@@ -713,8 +713,8 @@ phone it is the **Layouts** tab of the bottom dock instead (also on the dock's *
 
 Layouts are kept on this device. A reload still starts with a clean slate: a layout is applied only when you pick one.
 
-**A layout keeps the toolbar too** (since 1.33): which buttons are on it and where it sits, the corner buttons, the
-top-right group, the touch tools, and the lift and *Always on top* switches. Since 1.35 it also keeps where every
+**A layout keeps the toolbar too**: which buttons are on it and where it sits, the corner buttons, the
+top-right group, the touch tools, and the lift and *Always on top* switches. It also keeps where every
 [button cluster](#edit-positions) sits and whether it is rotated, the Connect bar's *Pinned* / *Float* choice, and the
 dock's [splits](interface.md#splitting-the-dock). The desktop and the phone are kept
 **separately in the same layout**: saving on a computer (or an unfolded phone) stores the desktop toolbar, saving on a
@@ -725,7 +725,7 @@ it is.
 
 ## The toolbar
 
-Since 1.30 the toolbar is one glass bar where the accent marks the armed tool or an open window and **Play** is the
+The toolbar is one glass bar where the accent marks the armed tool or an open window and **Play** is the
 only orange button; on a touch screen its buttons are 44 px. See [The Interface](interface.md#the-main-hud).
 
 Pressing a toolbar button never takes the keyboard: the keys stay with whatever had them. This holds for the bottom
@@ -754,21 +754,21 @@ button's own menu has:
 The two **Lift** switches are also in a corner button's right-click menu, next to *Always on top*, and in **Settings ▸
 Interface ▸ Windows & chrome**.
 
-**Animate in editor** (*since 1.64*) is an optional toolbar button. Add it from **Customize toolbar…**. Off, every
+**Animate in editor** is an optional toolbar button. Add it from **Customize toolbar…**. Off, every
 object moved by a flow (Spin, Bounce, Orbit, Path patrol, Wander…) rests at its authored pose while you edit; Play runs
 everything as before. It is your own setting, on by default; the same switch is in the node editor's controls
 ([Animate in editor](node-system.md#animate-in-editor)).
 
 ### One banner for click-to-place tools
 
-*Since 1.64.* Tools that take your next click in the scene (placing Path points or waypoints, measuring, drawing or
+Tools that take your next click in the scene (placing Path points or waypoints, measuring, drawing or
 placing a spline, picking a flatten point) share **one banner** at the top of the viewport. It names the tool that owns
 your next click and what is still armed underneath: only the newest tool takes clicks; the others wait underneath.
 <kbd>Esc</kbd> leaves only the top tool, so a second <kbd>Esc</kbd> leaves the next one.
 
 ### The "…" button
 
-The **…** at the right end of the bar opens *Customize toolbar…*. Since 1.34 it is a button like any other: right-click
+The **…** at the right end of the bar opens *Customize toolbar…*. It is a button like any other: right-click
 it for the toolbar menu, choose **Hide button** to take it off the bar, or untick **… (Customize toolbar)** in
 *Customize toolbar…*. In **Edit positions** it carries a red **−**, and the bar's green **+** offers it back. It always
 sits at the end of the bar. With it hidden, *Customize toolbar…* is still the last row of every toolbar button's
@@ -790,7 +790,7 @@ shows every button, wrapping onto more rows when it needs to.
 - **Edit positions** lays its bar beside any open sidebar, full height or not, moving the bar only as far as it has to;
   while it runs, the corner buttons and the buttons beside the logo sit beside any open sidebar too. Outside it, the
   buttons beside the logo follow a pinned (full-height) left sidebar, like the logo.
-- **The top of the screen jumps, it does not slide** (since 1.36): when a sidebar is pinned, unpinned or closed, the
+- **The top of the screen jumps, it does not slide**: when a sidebar is pinned, unpinned or closed, the
   logo, the buttons beside it, the corner buttons, the profile and the Connect bar move to their new place at once.
 - **Lift corner buttons above docked panels**, when on, also moves the corner buttons beside a full-height sidebar on
   their side, and back down to the bottom edge when the dock is hidden.
@@ -802,7 +802,7 @@ Every place you can arrange switches to edit mode at once.
 
 #### Moving the clusters
 
-Since 1.35 the screen has six **clusters** you can place anywhere: the **toolbar**, the **bottom-left** and
+The screen has six **clusters** you can place anywhere: the **toolbar**, the **bottom-left** and
 **bottom-right** corner buttons, the **buttons beside the logo**, the **top-right buttons** and the **Connect bar**. (The
 logo and your profile picture stay where they are.) In **Edit positions** every cluster has a small **grip**:
 
@@ -813,13 +813,13 @@ logo and your profile picture stay where they are.) In **Edit positions** every 
   vertical** / **Rotate to horizontal** (the toolbar stands on the left edge; corner buttons lie in a row), **Reset
   position**, **Reset all positions**, **Hide cluster** / **Show all** (the toolbar cannot be hidden; Play lives
   there). The Connect bar does not rotate; its menu has **Pin to top row** / **Float** instead.
-- **The Connect bar's menu works outside Edit positions too** (since 1.36): right-click the Connect bar (or press and
+- **The Connect bar's menu works outside Edit positions too**: right-click the Connect bar (or press and
   hold it on a touch screen) for **Move**, **Pin to top row** / **Float**, **Reset position** and **Reset all**. A moved
   Connect bar stays where you put it.
 - **The buttons beside the logo** are hidden by default on a computer. In **Edit positions** their menu's **Show
   cluster** turns them on (it switches on **Settings ▸ Interface ▸ Touch tools**), and their grip moves them like every
   other cluster.
-- **The Preview pill** (top right of the 3D view, *since 1.79*; it replaced the budget chip and the Cinematic switch,
+- **The Preview pill** (top right of the 3D view; it replaced the budget chip and the Cinematic switch,
   see [Cinematic view](cinematic-view.md)) is a cluster too. Drag its grip anywhere; it snaps like the others and keeps
   its place in your layouts. A place or a hide you gave the old budget chip carries over to the pill. Right-click it (
   or press and hold it on a touch screen) for **Hide this button**, **Show buttons** and **Customize buttons**.
@@ -856,7 +856,7 @@ Single buttons move between the clusters as before. The places that take buttons
   anywhere. Connected peers only shows while someone is connected, but in edit mode its place is always drawn so you
   can move it. Remove every button from this group and it disappears completely, with no empty box; in **Edit positions**
   it shows again, with a **+** to put buttons back.
-- **The row beside the logo** (the touch tools: Undo, Redo and Multi-select), since 1.34 with a mouse too, not only on
+- **The row beside the logo** (the touch tools: Undo, Redo and Multi-select), with a mouse too, not only on
   a touch screen. Reorder them, drag one onto the bottom toolbar or into a corner, remove them, or put other buttons
   beside the logo. Once you change that row it stays shown (this switches on **Settings ▸ Interface ▸ Touch tools**); an
   empty row shows nothing. Workspace layouts keep it.
@@ -909,7 +909,7 @@ press and hold Play for the phone's version of this menu: *Play as*, *Test play*
 
 ### The Connect bar
 
-Since 1.35 the Connect bar is either **pinned** or **floating**. Open its drawer (the chevron) and use the **Pinned /
+The Connect bar is either **pinned** or **floating**. Open its drawer (the chevron) and use the **Pinned /
 Float** button (the lock in the drawer's header), or right-click the Connect bar (press and hold it on a touch screen)
 since 1.36 in or out of [Edit positions](#moving-the-clusters), for **Move**, **Pin to top row** / **Float**,
 **Reset position** and **Reset all**:
@@ -939,7 +939,7 @@ See also [The Connect panel](connection.md#the-connect-panel).
 ## The Settings window
 
 **Settings** (logo menu ▸ Settings) is a window with a grouped menu of categories on the left (on a phone, a list you
-tap into), a search box in the header, and one row per setting. Changes save as you make them. Since 1.26 it has its
+tap into), a search box in the header, and one row per setting. Changes save as you make them. It has its
 own page: see [Settings](settings.md).
 
 ## Keyboard shortcuts
@@ -1005,7 +1005,7 @@ say Cmd and Option. Windows and Linux labels are unchanged.
 | <kbd>Ctrl</kbd>+<kbd>/</kbd> | Show the shortcut list |
 | <kbd>?</kbd> | Keyboard cheat sheet (every panel, the focused one first) |
 
-Inside an Edit Mesh session the bare letters <kbd>E</kbd> <kbd>I</kbd> <kbd>G</kbd> <kbd>S</kbd> <kbd>B</kbd> <kbd>F</kbd> <kbd>X</kbd> / <kbd>W</kbd> <kbd>J</kbd> and the loop keys (<kbd>L</kbd>, <kbd>Ctrl</kbd>+<kbd>+</kbd>/<kbd>-</kbd>, <kbd>Ctrl</kbd>+<kbd>I</kbd>) belong to the mesh tools; see [Mesh Editing](mesh-editing.md). That is why the panel shortcuts above use <kbd>Alt</kbd>: they keep working while a mesh session is open. Since 1.23 the mesh tools' keys can be rebound too, in their own *Mesh edit* group of **Settings ▸ Shortcuts**.
+Inside an Edit Mesh session the bare letters <kbd>E</kbd> <kbd>I</kbd> <kbd>G</kbd> <kbd>S</kbd> <kbd>B</kbd> <kbd>F</kbd> <kbd>X</kbd> / <kbd>W</kbd> <kbd>J</kbd> and the loop keys (<kbd>L</kbd>, <kbd>Ctrl</kbd>+<kbd>+</kbd>/<kbd>-</kbd>, <kbd>Ctrl</kbd>+<kbd>I</kbd>) belong to the mesh tools; see [Mesh Editing](mesh-editing.md). That is why the panel shortcuts above use <kbd>Alt</kbd>: they keep working while a mesh session is open. The mesh tools' keys can be rebound too, in their own *Mesh edit* group of **Settings ▸ Shortcuts**.
 
 **In the viewport picture-in-picture**: the small 3D view shown while a docked window is maximized (see
 [The viewport picture-in-picture](interface.md#the-viewport-picture-in-picture)). These keys work while the pointer is
@@ -1022,7 +1022,7 @@ paste that value (or a whole section over its header); see [Copy, paste and rese
 
 ### Keymap presets
 
-*New in 1.79.* **Settings ▸ Shortcuts ▸ Keymap ▸ Keymap preset** swaps the default keys for a set you may know from
+**Settings ▸ Shortcuts ▸ Keymap ▸ Keymap preset** swaps the default keys for a set you may know from
 another program:
 
 | Preset | What it does |
@@ -1052,7 +1052,7 @@ A shortcut fires only in the panel that has focus, the one you last clicked. The
 node editor has its own set: see [Node editor: keyboard, groups and notes](node-editor.md). Press <kbd>?</kbd> anywhere
 for a cheat sheet of every panel's keys, the focused panel first.
 
-Since 1.25 this covers **every panel and tool window**, docked or floating: the Explorer, the Inspector, the node
+This covers **every panel and tool window**, docked or floating: the Explorer, the Inspector, the node
 editor's chrome, a behaviour's graph view, the [code workspace](code-workspace.md), the HUD editor, Animation, UV,
 Shader, Code, the Profiler, previews, chat… Clicking in one gives it the keyboard, and the panel that has the keys
 shows an outline.

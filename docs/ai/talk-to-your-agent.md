@@ -1,6 +1,6 @@
 # Talk to your agent
 
-!!! info "New in 1.50"
+!!! info "New"
 
 Once an AI agent is in your session ([Build with an AI agent](build-with-an-agent.md)), you can talk to it from the
 app: the **AI assistant** window lists the agents in the session next to your own assistant. Pick one and type (or

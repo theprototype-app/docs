@@ -4,7 +4,7 @@ Write a small piece of code: the escape hatch when no built-in node fits. A Scri
 two ways:
 
 - **As an effect** (the default): code that runs every frame on the connected object.
-- **With typed sockets** (since 1.20): a small function with named, typed inputs and outputs,
+- **With typed sockets**: a small function with named, typed inputs and outputs,
   a value other nodes can read, like a Math or Compare node you wrote yourself.
 
 **Output:** effect (wire into an [Object Selector](objectselector.md)), or the outputs you
@@ -37,7 +37,7 @@ Errors show on the card.
 
 ## Edit code opens the code workspace
 
-Since 1.23 **Edit code** (or a double-click on the node) opens the script as a tab in the
+**Edit code** (or a double-click on the node) opens the script as a tab in the
 [code workspace](../code-workspace.md), the same place behaviours, script files and module code open. Type,
 then press <kbd>Ctrl</kbd>+<kbd>S</kbd> (or **Save**): code that does not parse is **not applied**, the
 banner names the line, and the node keeps running its last good version. Tick **Live** on the tab to apply
@@ -72,7 +72,7 @@ If a scene's scripts hang so badly that the editor never gets a frame, open it i
 
 ## Where your code runs
 
-*Since 1.43.1.* Scripts run in a **sandbox** (a separate JavaScript engine, not the app page) so a scene you open
+Scripts run in a **sandbox** (a separate JavaScript engine, not the app page) so a scene you open
 from someone else cannot read your keys or your sign-in, or send anything off your device
 ([Security](../security.md)). What that means for your code:
 
@@ -119,7 +119,7 @@ return { allow: gap <= inputs.reach, gap };
 
 ### Firing an event
 
-*Since 1.74.* Give an output the type **event** and wire it into anything that takes a trigger: a
+Give an output the type **event** and wire it into anything that takes a trigger: a
 [Counter](counter.md), a Latch, Set Game State, a HUD screen. The event **fires each time the value your code
 returns for it turns true**:
 
@@ -153,7 +153,7 @@ A script with typed sockets also gets `api`:
 | `api.self()` | this node's id, `{ id }` (1.71, `api.version` 2) | any script |
 | `api.stamp(input)` | when the newest pulse arrived on one of this node's inputs, in synced seconds; `null` = never (1.71, `api.version` 2) | any script |
 
-- `api.version` says what the api offers: **2** (since 1.71) adds `api.self()` and `api.stamp()`. Both read state
+- `api.version` says what the api offers: **2** adds `api.self()` and `api.stamp()`. Both read state
   every player shares, so a value script that uses them stays the same everywhere. Check before using them:
   `if ((api.version ?? 1) >= 2) …`. A node made with [Convert to code](../node-editor.md#convert-a-node-to-code)
   uses them.

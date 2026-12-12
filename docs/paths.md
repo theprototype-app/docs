@@ -1,6 +1,6 @@
 # Paths
 
-*New in 1.64.* **Add ▸ Path** puts a Path in the scene: a thin amber line through a few points. Things walk along it:
+**Add ▸ Path** puts a Path in the scene: a thin amber line through a few points. Things walk along it:
 guards, animals, a camera, a moving platform. Every person in the session sees each walker in the same place at the
 same moment.
 

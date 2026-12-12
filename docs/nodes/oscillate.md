@@ -2,7 +2,6 @@
 
 Swings or bobs the connected object back and forth on one axis: a sign hanging from a hook, a pendulum, a buoy, a struck bell. Without a trigger it runs forever; with one, each pulse starts a swing that dies away.
 
-*Since 1.64.*
 
 **Output:** effect (wire into an [Object Selector](objectselector.md), or leave it in an object's own flow)
 

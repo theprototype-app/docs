@@ -1,6 +1,6 @@
 # Navigation
 
-*New in 1.72.* The **Navigation** module lets things walk round your scene on their own: enemies that patrol and
+The **Navigation** module lets things walk round your scene on their own: enemies that patrol and
 chase, a pet that follows you, a crowd that wanders. It works out where the floor is (a *navmesh*) from your scene's
 colliders and finds a way round walls, crates and steps.
 

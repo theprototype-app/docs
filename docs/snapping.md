@@ -51,7 +51,7 @@ With exactly one object selected, choose **Pick snap origin**, then click a poin
 
 ## Corner to corner (hold B)
 
-*New in 1.74.* While you drag an object with the move gizmo, **hold** <kbd>B</kbd>. The corner of your object nearest to
+While you drag an object with the move gizmo, **hold** <kbd>B</kbd>. The corner of your object nearest to
 the spot under the pointer snaps onto a corner, or the middle of an edge, of the object under the pointer: a shelf
 lands flush in the corner of a wall, a tile meets the next tile.
 

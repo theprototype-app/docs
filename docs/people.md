@@ -3,12 +3,12 @@
 Everyone in your session is listed in the **Connected** panel (the people button, top right). Each person has a menu:
 find them, look at their character, mute or hide them for yourself, and, if you run the session, remove them.
 
-!!! info "New in 1.48"
+!!! info "New"
     The peer menu, Hide, and Remove / Remove and block with Allow back.
 
 ## The Person card
 
-*New in 1.65.* Press anyone in the People list (the **Connected** panel) for their **Person card**. The panel flips to
+Press anyone in the People list (the **Connected** panel) for their **Person card**. The panel flips to
 that person; the **People** arrow (or <kbd>Esc</kbd>) goes back to the list. The card holds, in one place:
 
 - **who**: their picture, name, role, status, device and how long they have been here;
@@ -61,7 +61,7 @@ character** and **Copy peer id**. On theprototype.app, **Report…** sits at the
 this session. They see "You were removed from this session". Blocked people are listed in the Connected panel with
 **Allow back**.
 
-A guest who is not signed in can come back with a new id. *New in 1.76:* the notice after **Remove and block** then
+A guest who is not signed in can come back with a new id. The notice after **Remove and block** then
 offers **Require approval to join** for the rest of the session; see [Blocking a guest](connection.md#blocking-a-guest).
 On theprototype.app, **Block this account…** keeps a signed-in person out of every session you host; see
 [Blocked people](account-and-data.md#blocked-people).

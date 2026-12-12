@@ -1,6 +1,6 @@
 # Architecture
 
-Since 1.27 you can build rooms and houses from parametric pieces: walls with doorways and window openings, doors and
+You can build rooms and houses from parametric pieces: walls with doorways and window openings, doors and
 windows that open, and four kinds of stairs. Every piece is a set of numbers you can change at any time, and doors swing
 open for everyone in the session.
 
@@ -30,7 +30,7 @@ Pieces from the Add menu land on the 1 m grid.
 
 ### In VR
 
-Since 1.28 the headset's radial menu has the same twelve pieces under **Add ▸ Architecture ▸**, with the same names.
+The headset's radial menu has the same twelve pieces under **Add ▸ Architecture ▸**, with the same names.
 Each one lands 3 m in front of you. See [The first ring](vr.md#the-first-ring).
 
 ## Editing a piece

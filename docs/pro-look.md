@@ -1,6 +1,6 @@
 # Pro Look
 
-*New in 1.63.* Make a scene look like a professional lit and shot it, mostly with one press each:
+Make a scene look like a professional lit and shot it, mostly with one press each:
 
 - **[Pro presets](#pro-presets)**: Product shot, Cinematic and Stylised set the sky, the light, the exposure and a
   whole stack of [post effects](post-processing.md) together.

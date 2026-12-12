@@ -1,6 +1,6 @@
 # Image Editor
 
-New in 1.32: the **Image editor** crops, rotates, flips, resizes and adjusts a picture (and since 1.79 fills it with
+The **Image editor** crops, rotates, flips, resizes and adjusts a picture (and since 1.79 fills it with
 [noise](#noise)) in your
 [Explorer](explorer.md) library. When you save, every texture made from that picture updates for everyone in the
 session.
@@ -68,7 +68,7 @@ Cropping on a computer in the light theme.
 
 ## Noise
 
-*New in 1.79.* **Edit ▸ Noise…** (or <kbd>N</kbd> with the canvas focused) fills or blends the image with generated
+**Edit ▸ Noise…** (or <kbd>N</kbd> with the canvas focused) fills or blends the image with generated
 noise: **Perlin**, **Simplex**, **Cells** (Worley) or **Value**, summed over octaves. The canvas shows a live preview;
 nothing changes until you press **Apply noise**, which is one step of the editor's own undo. **Save** then writes the
 image, and every texture made from it updates for everyone, as one scene undo step.
@@ -144,12 +144,12 @@ paint over your strokes.
 ## Big photos as textures
 
 Pick any photo as a texture with **Inspector ▸ Material ▸ Texture ▸ Set texture…**, or drop an Explorer image on the
-object. It is scaled down to fit 1024 px on its longest side and applied. Since 1.32 nothing is refused for being
+object. It is scaled down to fit 1024 px on its longest side and applied. Nothing is refused for being
 large. Only a file over 64 MB is turned away, because a phone cannot decode it.
 
 ## In the dock
 
-*Since 1.65* the editor docks with the preview. Press the **pin** in the preview's header (**Pin to dock**): the
+The editor docks with the preview. Press the **pin** in the preview's header (**Pin to dock**): the
 preview docks as the **Preview** tab and follows the file you select in the Explorer. On an image, **Edit** opens the
 editor in that tab. You can also press **+** on the dock's tab strip and pick **Preview**. The **Image editor** entry
 of the dock's **+** menu is gone. See [The preview window](explorer.md#the-preview-window).
@@ -168,7 +168,7 @@ The image editor in the docked Preview tab.
 
 The editor (the preview's Edit view) is a full-width sheet between the top bar and the bottom bar, so **Play** stays tappable. The Edit and
 Versions pages sit under the picture instead of beside it, and **Crop…** scrolls its **Apply crop** button into view.
-Since 1.32 they start **closed**, so the picture gets the screen: tap the pencil tab at the picture's edge to open
+They start **closed**, so the picture gets the screen: tap the pencil tab at the picture's edge to open
 them, and pick **Edit** or **Versions** at the top of the page; it stays open next time.
 
 ![The Image editor on a phone: the picture at the top, the Edit page under it, and the bottom bar with Play below. 1: the Edit page. 2: Play, still reachable.](img/image-editor/editor-phone.webp){ .shot width="390" height="896" loading=lazy }

@@ -1,6 +1,6 @@
 # Importing Big Models
 
-*New in 1.37.* A model straight out of a scanner, a marketplace or a CAD tool is often far heavier than a phone or a
+A model straight out of a scanner, a marketplace or a CAD tool is often far heavier than a phone or a
 headset can draw. ThePrototype now optimizes such a model **as it comes in**, the way a game engine's importer does, and
 keeps your original next to it.
 
@@ -22,7 +22,7 @@ When you import a model with **more than 50,000 triangles** or a **texture large
 
 The work runs in the background (a few seconds for a big model); the window stays usable meanwhile.
 
-A model **under both thresholds** is placed straight away (since 1.39): the optimizer is not even loaded. An asset
+A model **under both thresholds** is placed straight away: the optimizer is not even loaded. An asset
 whose [Import settings](#per-file-import-settings-and-reimport) say **Always** is still optimized whatever its size.
 
 Measured on a test model (65,024 triangles, one 4096 px JPEG texture):
@@ -86,7 +86,7 @@ LOD chain into a GLTF or a Scene file. See [Publish & Export](publish-export.md#
 
 ## Simplify one model by hand
 
-*New in 1.75.* To make one model lighter for good (not just at a distance), select it and press
+To make one model lighter for good (not just at a distance), select it and press
 <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>D</kbd> (**Mesh ▸ Simplify…**): pick how much to keep, preview it, apply it in one
 undo step. To take a model to a 3D printer or to AR on an iPhone, use **Save as… ▸ 3D print** or **AR**. See
 [Simplify and export for print or AR](simplify-and-export.md).

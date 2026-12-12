@@ -4,7 +4,7 @@ An **invite link** lets someone into your session without an approval card: a fr
 you paste it into. You decide what it allows (**View** or **Edit**, how long it lasts and how many may use it), and you
 can see who used it and take it back.
 
-!!! info "New in 1.48"
+!!! info "New"
     Invite links for people and for AI agents, one sheet with two tabs.
 
 A plain session link (your peer id, with no invite) works as before: whoever opens it knocks, and you get the
@@ -12,7 +12,7 @@ approval card. See [Inviting someone](connection.md#inviting-someone).
 
 ## Make an invite
 
-**Connect bar ▸ Invite** (the person-plus button) opens the invite sheet. *New in 1.64:* one Invite button replaces the
+**Connect bar ▸ Invite** (the person-plus button) opens the invite sheet. One Invite button replaces the
 robot "Request AI" button, and the sheet opens on **Person**. It has two tabs over one kind of link:
 
 | tab | made for | role preselected |
@@ -45,7 +45,7 @@ The invite sheet, open on the AI agent tab.
       `claude mcp add theprototype -- npx -y @theprototype/agent mcp '<link>'`;
     - a **sentence for any chat**: "Join my theprototype session and build with me: ‹link›".
 
-Whoever opens the link joins **straight away**, with the role the link carries. Since 1.65 they can also paste it into
+Whoever opens the link joins **straight away**, with the role the link carries. They can also paste it into
 **Connect bar ▸ Join…** in a tab that is already open. The sheet and Users then say who used it ("Used by Claude
 (E6F54)") and the join is announced by name (*Guest 2 joined with your invite (view-only).*), not by an id.
 
@@ -77,7 +77,7 @@ may do: an agent that hides it is just a guest, view-only like any other.
   live check to join.
 - **The real risk is a link forwarded on.** Single use, a short expiry, the "used by" line, **Revoke** and
   View-by-default for people are what limit it.
-- No valid proof means no automatic entry, ever. Since 1.76 a wrong, reused, expired or revoked invite is counted in
+- No valid proof means no automatic entry, ever. A wrong, reused, expired or revoked invite is counted in
   one [failed invite joins](connection.md#failed-invite-joins) row, saying why, where you can still **Let in** someone
   you expected.
 - A device keeps at most 20 invite links that still work and makes at most 10 in 10 minutes; see

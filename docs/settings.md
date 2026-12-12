@@ -4,11 +4,11 @@
 VR, AI and the connection. Open it from the **logo menu ▸ Settings**, or follow a link that names a page (the Connect
 drawer's *Connection settings*, the HUD's AI button, a VR edit-limit toast) and it opens on that page.
 
-Since 1.35 Settings opens **beside** your work: an open sidebar, the docked windows and the Node editor stay where they
+Settings opens **beside** your work: an open sidebar, the docked windows and the Node editor stay where they
 are on a computer and an unfolded phone. On a folded phone Settings is a full-screen sheet, and the dock comes back when
 you close it.
 
-Since 1.26 Settings has a new layout. No setting was lost or changed meaning: every switch keeps the value it had.
+Settings has a new layout. No setting was lost or changed meaning: every switch keeps the value it had.
 
 ![Settings on a computer: the grouped menu on the left (General, Workspace, Devices & Services) and the Interface page with its Appearance rows on the right, cut at the column's edge.](img/settings/interface-desktop.webp){ .shot .fade-r width="688" height="720" loading=lazy }
 /// caption
@@ -52,7 +52,7 @@ second <kbd>Esc</kbd> closes Settings.
 Every setting is one row: its name and a one-line description on the left, the control on the right. Switches are
 on / off; two to four choices are a segmented control; a value with a range is a slider with its number beside it.
 
-Since 1.32 each row decides its own layout from the room it really has in the **Settings window**, not from the size
+Each row decides its own layout from the room it really has in the **Settings window**, not from the size
 of the screen. A small control (a switch, a colour swatch, a key box, a short dropdown, a single button, a number, a
 segmented choice that fits) stays on the same line as its name. Only a control that cannot fit beside the name and its
 description (a wide segmented choice, a text field, a slider on a narrow phone) moves onto its own line underneath. So
@@ -71,7 +71,7 @@ Rows on a narrow screen: long choices wrap under the name, short ones stay besid
 
 ## Notifications
 
-*New in 1.64.* **Settings ▸ Interface ▸ Notifications** switches off the pop-ups and sounds you do not want, on this
+**Settings ▸ Interface ▸ Notifications** switches off the pop-ups and sounds you do not want, on this
 device. Each one is on until you switch it off.
 
 | Switch | What it turns off |
@@ -100,7 +100,7 @@ off. Search finds *notifications* and every switch by name. **Reset Interface** 
 ## Account
 
 *On theprototype.app.* **Settings ▸ Account** holds your account: its emails, the ways you sign in, your devices,
-your data and the apps you connected. Since 1.76 it has five groups:
+your data and the apps you connected. It has five groups:
 
 | Group | What it holds |
 |---|---|
@@ -114,7 +114,7 @@ Sign-in methods and Devices used to be in the profile menu, and Connected apps w
 its own. The [profile menu](interface.md#the-profile-menu) keeps the email-updates question and **Sign out**, with a
 **Manage** link to this page. Settings search finds every row.
 
-*New in 1.64.* **Settings ▸ Account ▸ Email ▸ Product updates**: product news by email, off by
+**Settings ▸ Account ▸ Email ▸ Product updates**: product news by email, off by
 default. It is the same choice as the one-time *Get product updates by email?* card in the
 [profile menu](interface.md#the-profile-menu); switching it either way counts as your answer. Signed out, the switch is
 greyed out with a hint to sign in.
@@ -142,7 +142,7 @@ Changes save as you make them: there is no Save button; **Done** closes the wind
 
 ## Third-party licences
 
-*New in 1.39.* **Settings ▸ About ▸ Third-party licences** opens a page listing every open-source library the app is
+**Settings ▸ About ▸ Third-party licences** opens a page listing every open-source library the app is
 built with, its licence and a link to its source, with the full licence text under each one. The page is generated when
 the app is built, so it always matches the version you are running; an exported game carries it too. The HEIC / HEIF
 photo decoder (libheif-js) is LGPL-3.0: it ships unmodified as its own file, loaded only when such a photo is opened.
@@ -156,11 +156,11 @@ photo decoder (libheif-js) is LGPL-3.0: it ships unmodified as its own file, loa
 
 ## Downloads kept on this device
 
-*New in 1.44.* Pack files, skies, converted textures (the optimized copy of an imported model) and files from the
+Pack files, skies, converted textures (the optimized copy of an imported model) and files from the
 CC0 browser are kept in the browser's private file storage, once per content. The next time a scene needs them they
 load from the device, which is faster, and without the network.
 
-*New in 1.53:* the five skies in Configure Scene ▸ Environment ([sky images](camera.md#sky-images-hdri)) are no longer part of the app. A sky downloads the first time
+the five skies in Configure Scene ▸ Environment ([sky images](camera.md#sky-images-hdri)) are no longer part of the app. A sky downloads the first time
 you pick one and stays here. Offline or with the download blocked, it shows its flat colours and tries again when you are back
 online. Exported games still carry their sky.
 
@@ -188,40 +188,40 @@ cache uses the older Cache Storage, and where neither exists everything download
 | Workspace layouts | new | **Interface ▸ Windows & chrome ▸ Workspace layouts**. See [Workspace layouts](controls.md#workspace-layouts) |
 | Knocked-off idle | new | **Interface ▸ Avatars ▸ Knocked-off idle**. See [Knocked-off idle](avatars.md#knocked-off-idle) |
 | Density | new | **Interface ▸ Density**. See [above](#density) |
-| Sky image quality | new in 1.27, sizes in 1.59 | **Scene ▸ Performance ▸ Sky image quality**: **Auto** / **Low (headset)** / **Standard (1K)** / **High (2K)** / **Max (4K)**, this device only; see [Sky image quality](camera.md#sky-image-quality-this-device) |
-| World grab snapping | new in 1.28 | **VR ▸ Controls ▸ World grab snapping**: on by default, this device only; see [Snapping the world while you grab it](vr.md#snapping-the-world-while-you-grab-it) |
-| Placement preview | new in 1.31 | **Scene ▸ Performance ▸ Placement preview**: **Full model** / **Within budget** / **Box only**, plus the preview triangle budget and **Show dimensions**, this device only; see [The Placement preview setting](explorer.md#the-placement-preview-setting) |
-| Undock button | new in 1.32 | **Interface ▸ Windows & chrome ▸ Undock button**: **Active window** / **All as one tabbed group**, this device only; see [Docked windows](interface.md#docked-windows) |
-| Project actions | new in 1.32 | **Interface ▸ Lists & menus ▸ Project actions**: **Auto** / **Compact** / **List**, this device only: how the main menu lays out New from template, Load, Save, Import and Export; Auto is List on a phone and Compact elsewhere. See [The main menu's Project actions](interface.md#the-main-menus-project-actions) |
-| Sticky panel headers | new in 1.33, removed in 1.66 | gone: the Properties and Configure Scene headers always stay on top. See [Panel headers](interface.md#panel-headers) |
-| Lift corner buttons above docked panels | new in 1.33 | **Interface ▸ Windows & chrome ▸ Lift corner buttons above docked panels**: off by default, beside *Lift toolbar above docked panels*; this device only. See [The toolbar](controls.md#the-toolbar) |
-| Selection toolbar · Dock tab row · Grab handle | new in 1.33 | **Interface**: the phone's Show switches, all on by default, this device only; also at the bottom of **More** on a phone. See [The phone bar and More](interface.md#the-phone-bar-and-more) |
-| Distant scatter | new in 1.43 | **Scene ▸ Performance ▸ Distant scatter**: **Auto** / **Headset** / **Phone** / **Desktop** / **All**, this device only: far scattered models fade out to stay inside the device's budget; nearby instances and colliders never thin. See [Distant scatter](scatter.md#distant-scatter-each-device) |
-| GPU fluid | new in 1.40 | **Scene ▸ Performance ▸ GPU fluid**: **Auto** / **Off**, this device only; Auto runs fluid tanks on the graphics card only where a one-time measurement says it is clearly faster, with **Measure again**. See [GPU fluid](simulation.md#gpu-fluid) |
-| Quality preset | new in 1.33 | **Scene ▸ Performance ▸ Quality preset**: **Auto** / **High** / **Medium** / **Low**, this device only; the same as **Configure Scene ▸ Quality ▸ Preset**. See [The Quality preset](performance.md#the-quality-preset) |
-| Reset tips | new in 1.34 | **Interface ▸ Reset tips**: brings back tips that have gone away (on a phone, the *Hold and drag items to or from the bar* line at the bottom of More, which hides itself once you have arranged the bar). See [The phone bar and More](interface.md#the-phone-bar-and-more) |
-| Show / hide left sidebar · Show / hide right sidebar | new in 1.35 | **Shortcuts ▸ Panels**: <kbd>Ctrl</kbd>+<kbd>B</kbd> and <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>B</kbd> (<kbd>⌘</kbd> on a Mac), rebindable like any shortcut; hiding keeps every tab open. See [Sidebars](interface.md#sidebars) |
-| Viewport picture-in-picture | new in 1.34 | **Shortcuts ▸ Viewport picture-in-picture**: the keys of the small 3D view shown while a docked window is maximized (<kbd>W</kbd> / <kbd>E</kbd> / <kbd>R</kbd>, <kbd>F</kbd>), rebindable like any shortcut. See [The viewport picture-in-picture](interface.md#the-viewport-picture-in-picture) |
-| Import | new in 1.37 | **Import ▸ Import defaults**: optimize big models automatically, the triangle and texture thresholds, max texture size, KTX2 compression and the LOD levels, this device only. See [Importing Big Models](import-optimize.md#settings-import-this-device) |
-| Optimize for | new in 1.37 | **Export ▸ Optimize for**: **Full quality** / **For Quest / web** (replaces the *Compress textures — not in this release* row), this device only; the same as **Save options ▸ Optimize for**. See [Optimize for Quest / web](publish-export.md#optimize-for-quest-web) |
-| Send anonymous error reports | new in 1.39 | **Privacy ▸ Send anonymous error reports**: on by default; see [Privacy & Error Reports](privacy.md#anonymous-error-reports) |
-| Third-party licences | new in 1.39 | **About ▸ Third-party licences**. See [above](#third-party-licences) |
-| Notifications | new in 1.64 | **Interface ▸ Notifications**: people leaving, the chat badge, ping sounds, AI assistant and auto-quality pop-ups (and room invites and contest reminders on theprototype.app), this device only; see [above](#notifications) |
-| Customize buttons | new in 1.64 | **Interface ▸ Customize buttons**: every hideable chrome button as a switch; see [Hiding buttons you do not use](interface.md#hiding-buttons-you-do-not-use) |
-| Product updates by email | new in 1.64 (was a box on the sign-in sheet) | **Account ▸ Email ▸ Product updates**, on theprototype.app; see [above](#account) |
+| Sky image quality | new | **Scene ▸ Performance ▸ Sky image quality**: **Auto** / **Low (headset)** / **Standard (1K)** / **High (2K)** / **Max (4K)**, this device only; see [Sky image quality](camera.md#sky-image-quality-this-device) |
+| World grab snapping | new | **VR ▸ Controls ▸ World grab snapping**: on by default, this device only; see [Snapping the world while you grab it](vr.md#snapping-the-world-while-you-grab-it) |
+| Placement preview | new | **Scene ▸ Performance ▸ Placement preview**: **Full model** / **Within budget** / **Box only**, plus the preview triangle budget and **Show dimensions**, this device only; see [The Placement preview setting](explorer.md#the-placement-preview-setting) |
+| Undock button | new | **Interface ▸ Windows & chrome ▸ Undock button**: **Active window** / **All as one tabbed group**, this device only; see [Docked windows](interface.md#docked-windows) |
+| Project actions | new | **Interface ▸ Lists & menus ▸ Project actions**: **Auto** / **Compact** / **List**, this device only: how the main menu lays out New from template, Load, Save, Import and Export; Auto is List on a phone and Compact elsewhere. See [The main menu's Project actions](interface.md#the-main-menus-project-actions) |
+| Sticky panel headers | new, removed in 1.66 | gone: the Properties and Configure Scene headers always stay on top. See [Panel headers](interface.md#panel-headers) |
+| Lift corner buttons above docked panels | new | **Interface ▸ Windows & chrome ▸ Lift corner buttons above docked panels**: off by default, beside *Lift toolbar above docked panels*; this device only. See [The toolbar](controls.md#the-toolbar) |
+| Selection toolbar · Dock tab row · Grab handle | new | **Interface**: the phone's Show switches, all on by default, this device only; also at the bottom of **More** on a phone. See [The phone bar and More](interface.md#the-phone-bar-and-more) |
+| Distant scatter | new | **Scene ▸ Performance ▸ Distant scatter**: **Auto** / **Headset** / **Phone** / **Desktop** / **All**, this device only: far scattered models fade out to stay inside the device's budget; nearby instances and colliders never thin. See [Distant scatter](scatter.md#distant-scatter-each-device) |
+| GPU fluid | new | **Scene ▸ Performance ▸ GPU fluid**: **Auto** / **Off**, this device only; Auto runs fluid tanks on the graphics card only where a one-time measurement says it is clearly faster, with **Measure again**. See [GPU fluid](simulation.md#gpu-fluid) |
+| Quality preset | new | **Scene ▸ Performance ▸ Quality preset**: **Auto** / **High** / **Medium** / **Low**, this device only; the same as **Configure Scene ▸ Quality ▸ Preset**. See [The Quality preset](performance.md#the-quality-preset) |
+| Reset tips | new | **Interface ▸ Reset tips**: brings back tips that have gone away (on a phone, the *Hold and drag items to or from the bar* line at the bottom of More, which hides itself once you have arranged the bar). See [The phone bar and More](interface.md#the-phone-bar-and-more) |
+| Show / hide left sidebar · Show / hide right sidebar | new | **Shortcuts ▸ Panels**: <kbd>Ctrl</kbd>+<kbd>B</kbd> and <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>B</kbd> (<kbd>⌘</kbd> on a Mac), rebindable like any shortcut; hiding keeps every tab open. See [Sidebars](interface.md#sidebars) |
+| Viewport picture-in-picture | new | **Shortcuts ▸ Viewport picture-in-picture**: the keys of the small 3D view shown while a docked window is maximized (<kbd>W</kbd> / <kbd>E</kbd> / <kbd>R</kbd>, <kbd>F</kbd>), rebindable like any shortcut. See [The viewport picture-in-picture](interface.md#the-viewport-picture-in-picture) |
+| Import | new | **Import ▸ Import defaults**: optimize big models automatically, the triangle and texture thresholds, max texture size, KTX2 compression and the LOD levels, this device only. See [Importing Big Models](import-optimize.md#settings-import-this-device) |
+| Optimize for | new | **Export ▸ Optimize for**: **Full quality** / **For Quest / web** (replaces the *Compress textures — not in this release* row), this device only; the same as **Save options ▸ Optimize for**. See [Optimize for Quest / web](publish-export.md#optimize-for-quest-web) |
+| Send anonymous error reports | new | **Privacy ▸ Send anonymous error reports**: on by default; see [Privacy & Error Reports](privacy.md#anonymous-error-reports) |
+| Third-party licences | new | **About ▸ Third-party licences**. See [above](#third-party-licences) |
+| Notifications | new | **Interface ▸ Notifications**: people leaving, the chat badge, ping sounds, AI assistant and auto-quality pop-ups (and room invites and contest reminders on theprototype.app), this device only; see [above](#notifications) |
+| Customize buttons | new | **Interface ▸ Customize buttons**: every hideable chrome button as a switch; see [Hiding buttons you do not use](interface.md#hiding-buttons-you-do-not-use) |
+| Product updates by email | new (was a box on the sign-in sheet) | **Account ▸ Email ▸ Product updates**, on theprototype.app; see [above](#account) |
 | Sign-in methods · Devices | the profile menu (until 1.64) | **Account ▸ Sign-in methods** and **Account ▸ Devices**, on theprototype.app; see [above](#account) |
 | Connected apps | its own page, **Settings ▸ Connected apps** (until 1.64); then **Account ▸ Connected apps** | **AI ▸ AI apps that work in your scene ▸ Connected apps**; Account keeps a link row. See [Use any AI](ai/use-any-ai.md#revoke-an-app) |
 | Tools & connections | the page's earlier name | **AI**, in two cards; see [Settings ▸ AI](tools-and-connections.md) |
-| Show my status | new in 1.65 | **Interface ▸ Show my status**: off by default, this device only: Available, Busy or Away beside your name in People; see [Show my status](people.md#show-my-status) |
-| Hide my IP | new in 1.76 | **Privacy ▸ Hide my IP**: off by default, this device only; see [Hide my IP](connection.md#hide-my-ip) |
-| Limit floods from peers | new in 1.76 | **Connection ▸ Limit floods from peers**: **Off** / **Normal** / **Strict**, this device only; see [Limit floods from peers](connection.md#limit-floods-from-peers) |
-| Require approval to join | new in 1.76 | **Connection ▸ Require approval to join**: this session only, off when you leave; see [Blocking a guest](connection.md#blocking-a-guest) |
-| New sign-in alerts · Your data | new in 1.76 | **Account ▸ Email ▸ New sign-in alerts** and **Account ▸ Your data**, on theprototype.app; see [Your account and data](account-and-data.md) |
-| Keymap preset · Fly with WASD · Fly direction | new in 1.79 | **Shortcuts ▸ Keymap**: **ThePrototype** (the default) / **Blender style** / **Unity / Maya style**, and the two fly rows, this device only; see [Keymap presets](controls.md#keymap-presets) |
-| Gizmo style · Handle size · Show | new in 1.79, in **Scene ▸ Gizmo** (until 1.89) | **Controls ▸ Gizmo**: **All in one** (the default on every device) / **Puck** / **Separate** / **Box**, this device only; see [Gizmo styles](controls.md#gizmo-styles) |
+| Show my status | new | **Interface ▸ Show my status**: off by default, this device only: Available, Busy or Away beside your name in People; see [Show my status](people.md#show-my-status) |
+| Hide my IP | new | **Privacy ▸ Hide my IP**: off by default, this device only; see [Hide my IP](connection.md#hide-my-ip) |
+| Limit floods from peers | new | **Connection ▸ Limit floods from peers**: **Off** / **Normal** / **Strict**, this device only; see [Limit floods from peers](connection.md#limit-floods-from-peers) |
+| Require approval to join | new | **Connection ▸ Require approval to join**: this session only, off when you leave; see [Blocking a guest](connection.md#blocking-a-guest) |
+| New sign-in alerts · Your data | new | **Account ▸ Email ▸ New sign-in alerts** and **Account ▸ Your data**, on theprototype.app; see [Your account and data](account-and-data.md) |
+| Keymap preset · Fly with WASD · Fly direction | new | **Shortcuts ▸ Keymap**: **ThePrototype** (the default) / **Blender style** / **Unity / Maya style**, and the two fly rows, this device only; see [Keymap presets](controls.md#keymap-presets) |
+| Gizmo style · Handle size · Show | new, in **Scene ▸ Gizmo** (until 1.89) | **Controls ▸ Gizmo**: **All in one** (the default on every device) / **Puck** / **Separate** / **Box**, this device only; see [Gizmo styles](controls.md#gizmo-styles) |
 | Show axis and orientation chips | new in 1.92 | **Controls ▸ Gizmo ▸ Show axis and orientation chips**: **Off** / **Compact** / **Always open**, for each gizmo style, this device only; also in the [gizmo menu](controls.md#the-gizmo-menu). See [Gizmo styles](controls.md#gizmo-styles) |
 | Play starts from | new in 1.90 | **Scene ▸ Play ▸ Play starts from**: **Start point** / **Where I am** / **Where I look**, this device only; see [Play starts from](play-here.md#play-starts-from) |
 | Haptic tick | Touch controls (until 1.78) | **Touch controls ▸ Touch feedback**: **Off** / **Light** / **Medium** / **Strong** and four switches, this device only; your old choice carries over. See [Touch feedback](touch-controls.md#touch-feedback) |
-| Pen only draws | new in 1.79 | **Controls ▸ Pen and touch**: on by default, this device only; also in the UV editor's Brush panel. See [Touch](uv-editor.md#touch) |
+| Pen only draws | new | **Controls ▸ Pen and touch**: on by default, this device only; also in the UV editor's Brush panel. See [Touch](uv-editor.md#touch) |
 | Shadow quality · Scene shadow quality | the Shadow quality row, now with a second | **Scene ▸ Performance ▸ Shadow quality** caps what this device draws; **Scene shadow quality** opens **Configure Scene ▸ Lights**, where the scene's own level is set for everyone. See [Shadow quality](camera.md#shadow-quality) |
 | Vertex dot size · Show triangulation | new in 1.94 | **Scene ▸ Colours**: how big vertex dots draw in [mesh editing](mesh-editing.md), and whether faces show their triangles; the AI can set them too (it asks once per app) |

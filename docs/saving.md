@@ -2,9 +2,9 @@
 
 How to save and load your work: the recommended `.tpscene` bundle, the whole-project `.tp`, GLTF interchange, named sessions, and autosave.
 
-The main menu (the logo button) has **Import** (bring 3D files into the scene), **Open…** (open a saved file; called **Load** before 1.64) and **Save** in its **File** section (**Project** before 1.64). Since 1.32 that section has two layouts (see [The File section's layouts](interface.md#the-main-menus-project-actions)):
+The main menu (the logo button) has **Import** (bring 3D files into the scene), **Open…** (open a saved file; called **Load** before 1.64) and **Save** in its **File** section (**Project** before 1.64). That section has two layouts (see [The File section's layouts](interface.md#the-main-menus-project-actions)):
 
-- **Compact** (a computer or an unfolded phone): **New from template…**, then **Open…** beside the Save row, then **Import** | **Export…**. **Save** saves straight away with your last-used options ([Save options](#save-options)). *New in 1.64:* **Save** is greyed until something changed, and **Save as…** opens the formats.
+- **Compact** (a computer or an unfolded phone): **New from template…**, then **Open…** beside the Save row, then **Import** | **Export…**. **Save** saves straight away with your last-used options ([Save options](#save-options)). **Save** is greyed until something changed, and **Save as…** opens the formats.
 - **List** (a folded phone): one row per action, with a format switch under **Save**: **Project | Scene | Save options**. The last one (a cog) opens the same Save options.
 
 Either way you save one of two things:
@@ -90,7 +90,7 @@ you unloaded offers to turn it back on.
 setup and unload its modules* to **Clear everything**: the game's menu, HUD, flow nodes, play and
 physics settings, sky and look go too, so no leftover Menu or Play button stays behind.
 
-Big scenes **load without freezing the app**: pieces stream in, and since 1.25 a scene draws its shapes first and its
+Big scenes **load without freezing the app**: pieces stream in, and a scene draws its shapes first and its
 water a moment later.
 
 **The scene you open last is the one you get.** Open Island Ocean and then, while it is still downloading, another
@@ -129,11 +129,11 @@ Rounded boxes are stored as numbers too (see [Rounded boxes](controls.md#rounded
 
 ## GLTF
 
-Turn it on first with **Save options ▸ Offer GLTF**. Exports the **selected objects** as standard GLTF. Use this to take your work into other 3D tools. With nothing selected it asks first and offers **Export all** for the whole scene. Loading accepts `.gltf` back. Animated flow effects are parked at their base pose during export so the file stores clean transforms. Animation clips leave as glTF animation. Since 1.59 they carry their material, visibility, light and field-of-view channels, and camera objects leave as glTF cameras (see [Animation ▸ Saving and export](animation.md#saving-and-export)).
+Turn it on first with **Save options ▸ Offer GLTF**. Exports the **selected objects** as standard GLTF. Use this to take your work into other 3D tools. With nothing selected it asks first and offers **Export all** for the whole scene. Loading accepts `.gltf` back. Animated flow effects are parked at their base pose during export so the file stores clean transforms. Animation clips leave as glTF animation. They carry their material, visibility, light and field-of-view channels, and camera objects leave as glTF cameras (see [Animation ▸ Saving and export](animation.md#saving-and-export)).
 
 ## 3D print and AR
 
-*New in 1.75.* Right-click ▸ **Save as…** also offers **3D print (.stl)**, **3D print (.3mf)** and **AR (.usdz)**
+Right-click ▸ **Save as…** also offers **3D print (.stl)**, **3D print (.3mf)** and **AR (.usdz)**
 (or press <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>E</kbd>): sized in millimetres for a slicer, or a file for AR Quick
 Look on an iPhone or iPad. See [Simplify and export for print or AR](simplify-and-export.md#export-for-3d-printing-and-ar).
 

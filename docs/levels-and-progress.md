@@ -1,6 +1,6 @@
 # Levels and progress
 
-*New in 1.64.* A game with more than one level needs four things: a list of the levels, a way from one to the next, a
+A game with more than one level needs four things: a list of the levels, a way from one to the next, a
 place to come back to after a fall, and a memory of how far the player got. All four read the same **Levels table**.
 
 ## The Levels table

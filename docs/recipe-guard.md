@@ -1,6 +1,6 @@
 # Recipe: a guard
 
-*New in 1.64.* A guard who walks a round, and calls **"Spotted!"** when a player steps into its sight.
+A guard who walks a round, and calls **"Spotted!"** when a player steps into its sight.
 
 ## Make it
 

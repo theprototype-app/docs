@@ -2,7 +2,6 @@
 
 Moves the connected object to a point and back: a lift, a sliding door, a drawer, a drawbridge.
 
-*Since 1.64.*
 
 **Output:** effect (wire into an [Object Selector](objectselector.md), or leave it in an object's own flow)
 

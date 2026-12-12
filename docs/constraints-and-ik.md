@@ -1,6 +1,6 @@
 # Constraints and IK
 
-*New in 1.75.* A **constraint** makes an object, or one bone or part inside it, follow another object while the scene
+A **constraint** makes an object, or one bone or part inside it, follow another object while the scene
 runs: it looks at it, copies it, or reaches for it. Constraints are part of the scene: they save with it, and every
 person in the session sees the same result. Each computer works the pose out itself from the objects' positions, so a
 constraint sends nothing while it runs.
@@ -17,9 +17,9 @@ Select one object and open **Inspector ▸ Constraints**. Pick a kind from **Add
 | **Limit rotation** | Keeps the local rotation inside a range per axis (degrees): tick **Limit X**, **Y** or **Z**, then set its min and max. Put it after an IK to stop an elbow bending backwards. |
 | **Two-bone IK (arm, leg)** | Bends the two parents of the **Tip** (a hand, a foot) so the tip reaches the target. The **Pole** is an object the elbow or knee points at; without one the joint keeps bending the way it bends now. **Tip turns with the target** also copies the target's rotation onto the hand. |
 | **Chain IK (tail, tentacle)** | Bends a chain of **Joints** (2-16) above the tip towards the target. More **Iterations** = closer, slower. |
-| **Walk on legs (finds the legs)** | *Since 1.89.* Makes a body with legs walk on them. See [Walk on legs](#walk-on-legs). |
-| **Servo (turn or slide to a target)** | *Since 1.89.* Turns or slides a joint to a target angle or length. See [Servos and stroke stops](#servos-and-stroke-stops). |
-| **Stroke stop (a piston between two parts)** | *Since 1.89.* Keeps a piston between its shortest and longest length. |
+| **Walk on legs (finds the legs)** | Makes a body with legs walk on them. See [Walk on legs](#walk-on-legs). |
+| **Servo (turn or slide to a target)** | Turns or slides a joint to a target angle or length. See [Servos and stroke stops](#servos-and-stroke-stops). |
+| **Stroke stop (a piston between two parts)** | Keeps a piston between its shortest and longest length. |
 | **Damped follow (ears after a head)** | *Since 1.91.* Follows the target like Copy transform, but trails it by a set lag, like ears catching up after a turning head. |
 | **Spring chain (a tail that swings)** | *Since 1.91.* The tip and the joints above it swing from how the object moves: a tail, an antenna. |
 
@@ -65,7 +65,7 @@ the same weight and target. When the node stops, the constraint goes back to its
 ## Walk on legs
 
 <!-- 65-walk mac-biped-steps -->
-*New in 1.89.* **Inspector ▸ Constraints ▸ Add ▸ Walk on legs** finds the legs of the selected body (two-legged
+**Inspector ▸ Constraints ▸ Add ▸ Walk on legs** finds the legs of the selected body (two-legged
 characters, and bodies with four, six or eight legs: a rigged model's bones, or parts you built) and gives each foot an
 IK. Then move the body as you like: along a path, as a player, or with physics. Its feet step onto the ground, up
 slopes and steps and onto moving platforms, and the body rides its feet. A person-sized walker climbs stairs up to
@@ -82,7 +82,7 @@ Older versions keep the constraint as it is and show the legs at rest.
 ## Servos and stroke stops
 
 <!-- 65-servo -->
-*New in 1.89.* A joint can move to an angle. Give it a **Servo** and it turns (or slides) to the target at its speed and
+A joint can move to an angle. Give it a **Servo** and it turns (or slides) to the target at its speed and
 with an ease, and every computer plays the same move. 0° is the pose the joint was built in. A **Stroke stop** keeps a
 piston between its shortest and longest length, so the rod never leaves the barrel: put it on the joint that drives the
 piston, after its servo.

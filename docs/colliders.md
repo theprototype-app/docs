@@ -182,7 +182,7 @@ A **Dynamic** body can be pinned per axis:
 ## Gravity and damping
 
 Gravity is a **scene** setting: **Configure Scene ▸ Physics ▸ World ▸ Gravity**, from −20 to 5 (positive falls *up*).
-Since 1.74 each **Dynamic** body can change how much of it it feels: **Properties ▸ Physics ▸ Gravity scale**
+Each **Dynamic** body can change how much of it it feels: **Properties ▸ Physics ▸ Gravity scale**
 (−5 to 5). 1 is normal, 0 makes the object hang in the air where it is when the simulation starts, 0.2 makes it drift
 down like a feather, and a value below 0 makes it rise like a balloon. A jump pad that feels floaty, a moon section in
 one corner of a level, a lantern that rises: each is one number on one object, no water and no nodes.

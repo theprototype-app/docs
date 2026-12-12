@@ -1,6 +1,6 @@
 # Starter recipes
 
-*New in 1.64.* A **recipe** turns the selected object into something that works when you press Play, in one click, built
+A **recipe** turns the selected object into something that works when you press Play, in one click, built
 only from ordinary nodes you can open, read and change afterwards.
 
 ## Where they are

@@ -479,7 +479,7 @@ api.letterOf(event)  // the same for a bare letter, or null. Use it in your own 
 ```
 
 <!-- mac-play-notices mac-play-stop-walls -->
-**Notices in Play** (*since 1.89*): ordinary toasts are not shown to a player while they play. For anything a player
+**Notices in Play**: ordinary toasts are not shown to a player while they play. For anything a player
 must read, pass `play`:
 
 ```js
@@ -534,7 +534,7 @@ api.possessModes              // e.g. ['chase','orbit','none','first'].
 
 ### Vibration
 
-*New in 1.79.* `api.feel` vibrates **this device**: the VR controllers in a headset, a gamepad (both motors, and the
+`api.feel` vibrates **this device**: the VR controllers in a headset, a gamepad (both motors, and the
 trigger motors on an Xbox pad in Chrome or Edge), or an Android phone. `api.haptic` and `api.hapticPattern` go through
 the same layer, so they reach pads and phones too.
 
@@ -552,7 +552,7 @@ apply. Where there is no motor (an iPhone) nothing happens and nothing fails. In
 [Vibrate](nodes/vibrate.md) node does the same.
 
 WASD / arrows, a gamepad's left stick or the VR left stick drive the object (tank controls);
-<kbd>Space</kbd> or gamepad A hops it `jumpHeight` metres (default 1.2, `0` = no jump, since 1.54.3).
+<kbd>Space</kbd> or gamepad A hops it `jumpHeight` metres (default 1.2, `0` = no jump).
 With `camera: 'first'` the eye sits at the object plus `eyeHeight`;
 `mouseLook: true` requests pointer lock. Horizontal look turns the **object**
 (movement follows the view), vertical pitches the camera, and leaving pointer
@@ -596,7 +596,7 @@ own through `registerStateSync`.
 
 ## For module authors: joints and your own physics world
 
-New in 1.27: what the [Drivable Car](modules.md#drivable-car) uses to steer with its front wheels, and
+What the [Drivable Car](modules.md#drivable-car) uses to steer with its front wheels, and
 [Blocks](modules.md#blocks) to run a pile of its own. Feature-detect each (`api.physics.rapier?.()`) to stay compatible
 with older apps.
 
@@ -616,11 +616,11 @@ const RAPIER = await api.physics.rapier();
 
 | Call | What it does |
 |---|---|
-| `createJoint(kind, a, b, axis, motor, opts)` | `motor` may be `{vel, maxForce}` (a speed, as before) or, since 1.27, `{pos, stiffness, damping}`. It is an angle in radians the hinge is driven to (stiffness 400 and damping 40 by default). `opts`: `limits: [min, max]` in radians (hinges only), `contacts: false` so the two objects pass through each other, `sparks: false` so [a break during a run](physics.md#breaking-a-joint-during-a-simulation) throws no sparks |
+| `createJoint(kind, a, b, axis, motor, opts)` | `motor` may be `{vel, maxForce}` (a speed, as before) or `{pos, stiffness, damping}`. It is an angle in radians the hinge is driven to (stiffness 400 and damping 40 by default). `opts`: `limits: [min, max]` in radians (hinges only), `contacts: false` so the two objects pass through each other, `sparks: false` so [a break during a run](physics.md#breaking-a-joint-during-a-simulation) throws no sparks |
 | `setJointMotorPosition(jointId, angle, stiffness?, damping?)` | drives a hinge to `angle` (radians) mid-run. Like `setJointMotor`, it works only on the peer running the simulation and returns `false` elsewhere. Forward your input to that peer |
 | `rapier()` | a promise of the Rapier module (`rapier3d-compat`, already initialised) the app runs. A world you build with it is **yours and local**: never synced, never stepped by the app. Free it in `api.onUnload` |
 
-Since 1.27 duplicating both objects of a joint copies the joint, and detaching one during a run breaks it. See
+Duplicating both objects of a joint copies the joint, and detaching one during a run breaks it. See
 [Joints](physics.md#joints).
 
 ### For cloud plugin authors: a What's New section
@@ -638,7 +638,7 @@ text.
 
 ### For cloud plugin authors: scene changes and whole projects
 
-New in 1.29: what a plugin needs to keep a scene or a project somewhere else (theprototype.app's cloud saves and
+What a plugin needs to keep a scene or a project somewhere else (theprototype.app's cloud saves and
 kept rooms use them). All are additive: feature-detect each one (`typeof api.onSceneChange === 'function'`), and
 nothing listens until a plugin calls them, so an app without a plugin behaves exactly as before.
 
@@ -662,7 +662,7 @@ await cloudApi.openRemoteProject({ url, title: 'My project' });               //
 
 ## For module authors: pointer, camera, play mode and VR seat
 
-New in 1.26: the hooks [Race](race.md) uses to drive on a phone and in a headset, open to every module. Each is torn
+The hooks [Race](race.md) uses to drive on a phone and in a headset, open to every module. Each is torn
 down with the module; feature-detect each one (`api.vrSeat?.(…)`) to stay compatible with older apps.
 
 ```js
@@ -699,7 +699,7 @@ api.vrUnseat();
 
 ## For module authors (1.24)
 
-Since 1.24 the app draws a game's playing HUD in a headset itself: a curved band in front of the player, or the wrist
+The app draws a game's playing HUD in a headset itself: a curved band in front of the player, or the wrist
 card, whichever the player chose ([The game HUD in a headset](vr.md#the-game-hud-in-a-headset)). A module that feeds the
 core HUD no longer needs a VR readout of its own.
 
@@ -915,7 +915,7 @@ levels.select('1'); round.start();
 ### Behaviours
 
 Game logic can also live in the scene as a [behaviour](behaviours.md): one small file in a
-Behaviour node, run on the authority with replicated state, calling the same `kit`. Since 1.23 a
+Behaviour node, run on the authority with replicated state, calling the same `kit`. A
 behaviour can have sockets and call a module's engine (see
 [For module and game authors](#for-module-and-game-authors-123)). Each
 behaviour is tracked like a module of its own, so deleting its node takes its listeners and
@@ -975,7 +975,7 @@ and `simOnPlay`:
 - Core modules load at boot unless disabled in the manager; user modules load
   after them. Enabling registers live. **Modules disable, update and dev-reload
   live**. Everything `register(api)` added is genuinely torn down and
-  re-registered (see the manager page's *Dev mode*). Since 1.20 that includes
+  re-registered (see the manager page's *Dev mode*). That includes
   core modules, which no longer need a reload to disable; see
   [Unloading](#unloading-everything-you-registered-goes-with-you).
 - Peers exchange `{id, version}` lists on connect and toast on mismatch. The

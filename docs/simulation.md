@@ -53,7 +53,7 @@ The Drops look.
 
 ### Spilling
 
-Since 1.25 a tank **spills when tipped**: rotate it (the Water or Honey tank in *Fluid tank toy*) and the fluid pours out
+A tank **spills when tipped**: rotate it (the Water or Honey tank in *Fluid tank toy*) and the fluid pours out
 over the rim, falls, splashes into any water below and settles. The tank holds less afterwards. **Refill** fills it
 again. The simulation transport's **Pause** holds the tank and its spilled drops still, and **Reset** refills it (see
 [The simulation controls HUD](physics.md#the-simulation-controls-hud)).
@@ -70,7 +70,7 @@ Fluid tank toy.
 
 ### Pouring into a pool
 
-*New in 1.40.* A tank's water reaches the pool it pours into. When a tank stands in a pool, or a pool's surface runs
+A tank's water reaches the pool it pours into. When a tank stands in a pool, or a pool's surface runs
 through the tank, a pour inside the tank that falls onto that surface **joins the pool**: it leaves the tank, the pool
 ripples where it lands and a couple of droplets kick back up as a splash. Nothing to switch on: it works for any fluid
 tank and any [water object](water.md) (tank, pool, round pool, ocean) whose surface crosses the tank.
@@ -93,7 +93,7 @@ A pour inside a tank landing on the pool's surface and rippling it.
 
 ### GPU fluid
 
-*New in 1.40.* Fluid tanks can run their particle solver on the **graphics card** (WebGPU compute) instead of the
+Fluid tanks can run their particle solver on the **graphics card** (WebGPU compute) instead of the
 processor. The fluid behaves the same either way: same particle count, same tank, same pour, the same push on toys
 floating in it, the same pour into a pool.
 
@@ -148,6 +148,6 @@ unaffected. The settings are shared, and each player sees their own jiggle from 
 ## Examples
 
 **Menu ▸ Templates ▸ Examples** has **Jelly room** (Jiggle on a room of jelly blocks) and **Fluid tank toy** (a tank to
-pour into and drop toys in). **Pool party** shows floating toys in a pool. Since 1.25 Jelly room renders its jellies again
+pour into and drop toys in). **Pool party** shows floating toys in a pool. Jelly room renders its jellies again
 (they were black), and all three start moving as soon as they open
 ([Start simulation on load](physics.md#start-simulation-on-load)).

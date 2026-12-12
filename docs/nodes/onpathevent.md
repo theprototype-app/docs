@@ -4,7 +4,6 @@ Fires a pulse when a walker on a [Path](../paths.md) arrives at a point that car
 in the Path's properties). A guard that stops to look round, a lift that rings at each floor, a boat that hoots at the
 pier.
 
-*Since 1.64.*
 
 **Output:** event
 

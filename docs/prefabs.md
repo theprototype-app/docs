@@ -34,7 +34,7 @@ ordinary file, which you can then [share with the session](explorer.md#sharing-w
 - Or right-click it ▸ **Add to scene**.
 
 Every placed copy gets fresh identities, replicates to all connected peers like any created object, and is undoable.
-Since 1.26 a copy placed from your prefab library (dragged from the Explorer's Prefabs tab, **Add to scene**, or the VR
+A copy placed from your prefab library (dragged from the Explorer's Prefabs tab, **Add to scene**, or the VR
 prefab panel) also **remembers which prefab it came from**, so a later edit of the prefab can reach it (see
 [Updating every copy](#updating-every-copy)). A copy is still yours to change: what you change on it is kept.
 

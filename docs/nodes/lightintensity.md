@@ -2,7 +2,6 @@
 
 Fades the lights in the connected object to a level: a dimmer, a sunrise, lights that dim when the film starts. Level 1 is the light's own brightness.
 
-*Since 1.64.*
 
 **Output:** effect (wire into an [Object Selector](objectselector.md), or leave it in an object's own flow)
 

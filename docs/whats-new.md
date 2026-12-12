@@ -644,12 +644,12 @@ makes an object look at, copy or follow another, and bends an arm, a leg or a ta
   ([Saving](saving.md#scene-tpscene-recommended)), [fog kinds](camera.md#fog-kinds), [cube-map skies](camera.md#cube-map-skies)
   and [Script events](nodes/script.md#firing-an-event).
 
-**1.71 — [the Code tab](node-editor.md#the-code-tab-since-171) and [convert to code](node-editor.md#convert-a-node-to-code).** The Nodes editor shows the graph as code, read-only (press a line to select its node). Right-click a Math, Compare, Gate, Select, Map
+**1.71 — [the Code tab](node-editor.md#the-code-tab) and [convert to code](node-editor.md#convert-a-node-to-code).** The Nodes editor shows the graph as code, read-only (press a line to select its node). Right-click a Math, Compare, Gate, Select, Map
 Range, Random or HUD Text node ▸ **Convert to code**: it becomes a Script node that does the same thing, every wire
 kept, and **Convert back** returns it while the code is unchanged. Custom nodes keep their definitions in saved scenes,
 the animation and grab trigger nodes fire again, and games built with nodes and [behaviours](behaviours.md) work more
 often (a held key fires once, [Collect pickup](game-kit.md#pickups) can hide what was taken). AI agents get six
-[worked builds](ai/build-with-an-agent.md#rules-as-a-behaviour-since-171). The [Cinematic view](cinematic-view.md)
+[worked builds](ai/build-with-an-agent.md#rules-as-a-behaviour). The [Cinematic view](cinematic-view.md)
 shows 3D text and labels, and the editor downloads about 145 KB less before it starts.
 
 **1.69 — the [Cinematic view](cinematic-view.md).** **Preview** at the top right of the 3D view (or

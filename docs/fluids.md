@@ -1,6 +1,6 @@
 # Fluids: emitters, flow paths and motors
 
-Since 1.25 you can pour **real particle water** into the open scene: it pools, splashes, lands on meshes and joins any
+You can pour **real particle water** into the open scene: it pools, splashes, lands on meshes and joins any
 water it is poured into. **Flow paths** carry it along rivers, chutes and pipes, and two new nodes turn wheels and float
 leaves and boats along the current. For water volumes (pools, tanks, oceans) see [Water](water.md); for a glass box of
 particle fluid see [Fluid tank](simulation.md#fluid-tank).

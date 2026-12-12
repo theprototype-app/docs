@@ -35,7 +35,7 @@ Walk (or fly) around and the sound pans and fades with the object's position.
 
 ## Trim, fade and normalise
 
-*New in 1.82.* Open a sound from the [Explorer](explorer.md#the-preview-window) (double-click it) and press
+Open a sound from the [Explorer](explorer.md#the-preview-window) (double-click it) and press
 <kbd>E</kbd>, or the scissors button, in its player window for **Trim and fade**:
 
 - a waveform with **start** and **end** handles to drag, or type **Start** and **End**; <kbd>I</kbd> and <kbd>O</kbd>

@@ -1,6 +1,6 @@
 # Test with players
 
-*New in 1.72.* Try a multiplayer game with no second person and no second device. **Test with players** starts
+Try a multiplayer game with no second person and no second device. **Test with players** starts
 1 to 3 simulated players in this tab. Each one is a complete copy of the app: it joins your session the way a
 friend would and gets your scene, your logic and your HUD. Watch it in a small view, or take it over and play as it.
 

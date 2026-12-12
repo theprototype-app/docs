@@ -9,14 +9,14 @@ data or delete your account, see [Your account and data](account-and-data.md).
 
 ## Hide my IP
 
-*New in 1.76.* **Settings ▸ Privacy ▸ Hide my IP** keeps your IP address from the people in your session: new
+**Settings ▸ Privacy ▸ Hide my IP** keeps your IP address from the people in your session: new
 connections go only through a relay server, so they see the relay's address instead of yours. The relay and the
 signaling server still see it. It is off by default and kept on this device. More in
 [Connection](connection.md#hide-my-ip).
 
 ## Anonymous error reports
 
-*New in 1.39.* When something in the app breaks (an error, a crash, the 3D view losing its graphics context, running
+When something in the app breaks (an error, a crash, the 3D view losing its graphics context, running
 out of memory), the app sends a short **anonymous report** so the team can find and fix it. It is **on by default**, and
 one switch turns it off.
 
@@ -28,7 +28,7 @@ search finds it under *privacy*, *crash*, *telemetry* or *error reports*.
 - The **kind** of failure: error, rejected promise, WebGL context lost, out of memory, or crash.
 - The **error message**, with anything that could name you or your work removed **on your device first**: web
   addresses, server names, IP addresses, file paths, emails, ids and quoted names become placeholders (server names
-  and IP addresses since 1.40).
+  and IP addresses).
 - The lines of the **app's own code** where it happened.
 - The **app version**, the **device type** (desktop / phone / tablet / headset), the **browser and OS** family and major
   version, **WebGL / WebGPU**, the **app area** (editing / playing / VR) and whether it was the live site or a preview (a preview reports under its own label, such as `1.40.0-preview`).

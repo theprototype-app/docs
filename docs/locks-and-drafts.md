@@ -1,6 +1,6 @@
 # Locks and drafts
 
-*New in 1.73.* When several people edit one scene, an object you are working on is yours until you let go:
+When several people edit one scene, an object you are working on is yours until you let go:
 nobody else can change it in the meantime, and everyone can see who has it. Objects you keep in
 **Local objects** are drafts: they stay on your device until you share them.
 

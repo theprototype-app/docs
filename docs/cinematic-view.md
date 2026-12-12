@@ -1,6 +1,6 @@
 # Cinematic View
 
-*New in 1.69.* **Preview**, at the top right of the 3D view, switches the viewport to the **Cinematic view**: the
+**Preview**, at the top right of the 3D view, switches the viewport to the **Cinematic view**: the
 same live scene, drawn with light that bounces between surfaces, reflections on shiny surfaces, softer shadows and
 a gentle glow. You keep working while it is on: select, move things with the gizmo, undo, run flows and physics,
 press Play, and the people in your session keep editing with you.
@@ -23,7 +23,7 @@ the scene file does not change. If you leave it on, it comes back on by itself a
 
 ## The Preview pill
 
-*New in 1.79.* **Preview** sits in one pill at the top right of the 3D view, which replaced the Cinematic switch and
+**Preview** sits in one pill at the top right of the 3D view, which replaced the Cinematic switch and
 the budget chip of earlier versions. It never covers a side panel: it sits beside it.
 
 - **Preview** turns the Cinematic view on and off where it is offered (and is lit while it is on); elsewhere it opens
@@ -32,7 +32,7 @@ the budget chip of earlier versions. It never covers a side panel: it sits besid
   verdict colour. Click one to open [Statistics ▸ Budget](performance.md#statistics-budget) for that device. When the pill
   would meet other controls, the parts fold to the worst one and *+N*.
 - **The chevron** opens the **Preview menu**: **Cinematic view** (Off and the quality levels, then the
-  [Reflections and Global light](#reflections-and-global-light) switches), **Look** (*since 1.82*: the
+  [Reflections and Global light](#reflections-and-global-light) switches), **Look**: the
   [Contact shadows](camera.md#contact-shadows-this-device) switch for this device), **Draw as** (the
   [render modes and the checking modes](camera.md#draw-as-modes-for-checking-a-model)), **Quality** (the
   [device quality preset](performance.md#the-quality-preset)), **Judge for** (This device, Phone, Quest, PC: each one
@@ -73,7 +73,7 @@ the step in the menu again to try it; changing a switch starts over.
 
 ## Reflections and Global light
 
-*New in 1.79.* Two switches under the quality levels, for how **this computer** draws the Cinematic view:
+Two switches under the quality levels, for how **this computer** draws the Cinematic view:
 
 - **Reflections**: screen-space reflections on shiny and smooth surfaces.
 - **Global light**: light bouncing between surfaces.
@@ -96,7 +96,7 @@ without baked light look the same as before.
 
 ## Water
 
-*New in 1.82.* [Water](water.md) surfaces and tank bodies draw in the Cinematic view with the same look as the editor
+[Water](water.md) surfaces and tank bodies draw in the Cinematic view with the same look as the editor
 view: the waves and ripples, refraction, depth colour, foam, caustics, the sky or HDRI reflection and **Reflection:
 Planar**. Every water setting in the Inspector drives the Cinematic view as it drives the editor view. With the camera
 under the surface, the view shows the water's fog, tint and caustics.
@@ -128,7 +128,7 @@ Preview pill names the ones in your scene:
 
 The grid also fades less with distance than in the standard view.
 
-Text shows as in the standard view (since 1.71): 3D text, names over people, ping names and path numbers keep their
+Text shows as in the standard view: 3D text, names over people, ping names and path numbers keep their
 font, colour and outline. Raised (extruded) 3D text is real geometry and is lit by the scene; flat text is not.
 
 Switch the view off to see them as usual. Nothing in the scene is changed.

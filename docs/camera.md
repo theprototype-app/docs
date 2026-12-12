@@ -5,14 +5,14 @@ Everything about how the scene *looks on your screen* (the camera lens, render m
 ## Opening Configure Scene
 
 Click **Configure Scene** in the sidebar menu. It opens as a tab of the [sidebar](interface.md#sidebars) on the right
-(drag its tab to the left to keep it there). *Since 1.64* its sections are in two groups: **The scene** (shared,
+(drag its tab to the left to keep it there). Its sections are in two groups: **The scene** (shared,
 everyone sees them) and **This device** (only you), and only Environment and Scene look start open:
 
 - **Quality**: the quality preset and the automatic-quality, shadow and model switches (your device only; see
   [The Quality preset](performance.md#the-quality-preset)).
 - **Environment**: lighting preset, exposure, [sky image](#sky-images-hdri), saved presets (shared).
 - **Music**: the shared background track and your local volume (see [Music & Sound](audio.md)).
-- **Lights**: the scene's [shadow quality](#shadow-quality) (shared; *since 1.79*).
+- **Lights**: the scene's [shadow quality](#shadow-quality) (shared).
 - **View**: the render mode (on a computer, a row that opens the Preview menu), the scene-look overrides and light
   helpers (your device only).
 - **Camera**: lens presets, field of view and clip planes (your device only).
@@ -20,7 +20,7 @@ everyone sees them) and **This device** (only you), and only Environment and Sce
 
 A dot appears next to the menu item while the panel is open; click it again to close.
 
-**Who changed it** (*since 1.64*): under each shared section a small line says who changed it last and when: a person
+**Who changed it**: under each shared section a small line says who changed it last and when: a person
 by name, an AI agent, or *Claude (AI)* through the connector. Loading a scene or joining does not count as a change.
 
 !!! note "Shared vs. this device"
@@ -28,7 +28,7 @@ by name, an AI agent, or *Claude (AI)* through the connector. Loading a scene or
 
 ## Render mode (View)
 
-*Since 1.79*, on a computer and a tablet, how this device draws the scene lives in the **Preview** menu at the top right
+, on a computer and a tablet, how this device draws the scene lives in the **Preview** menu at the top right
 of the 3D view (the chevron beside **Preview**), under **Draw as**: Configure Scene ▸ View then has one row, *How this
 device draws the scene: open Preview*, which opens that menu. Phones keep the three chips in View. <kbd>Z</kbd> works
 everywhere. See [Cinematic view](cinematic-view.md#the-preview-pill) for the rest of the menu.
@@ -56,7 +56,7 @@ On a desktop with Chrome or Edge, **Preview** at the top right (<kbd>Shift</kbd>
 
 ### Draw as: modes for checking a model
 
-*New in 1.79.* Under the three render modes the Preview menu's **Draw as** has five more, for checking a model rather
+Under the three render modes the Preview menu's **Draw as** has five more, for checking a model rather
 than looking at the scene:
 
 | Mode | Shows |
@@ -82,7 +82,7 @@ instead of yours.
 
 ![Configure Scene ▸ View. 1: the render mode switch: Shaded, Shaded + AO, Wireframe. 2: Show light helpers.](img/camera/view-section.webp){ .shot width="311" height="615" loading=lazy }
 /// caption
-Configure Scene ▸ View: how the scene is drawn on your screen. Since 1.79 the render mode chips show here on a phone;
+Configure Scene ▸ View: how the scene is drawn on your screen. The render mode chips show here on a phone;
 on a computer a row opens the Preview menu instead.
 ///
 
@@ -130,7 +130,7 @@ screen, **✕** hides the window (the *Preview window while selected* row brings
 grip for the default size. The size is remembered.
 
 A game uses cameras through the [Set Active Camera](nodes/setcamera.md) node, the [Start camera](nodes/gamestart.md) node's
-camera, [Set Look](nodes/setlook.md) for each camera's own [look](post-processing.md), and since 1.27 the
+camera, [Set Look](nodes/setlook.md) for each camera's own [look](post-processing.md), and the
 [Camera Rig](nodes/camerarig.md) node, which makes a camera follow or watch an object.
 
 ## Camera lens
@@ -185,7 +185,7 @@ In the **Camera** section, the near/far clip planes control the depth range the 
 
 ## Shadow quality
 
-*New in 1.79.* **Configure Scene ▸ Lights ▸ Shadow quality** sets how the scene's shadows are drawn, for **everyone**
+**Configure Scene ▸ Lights ▸ Shadow quality** sets how the scene's shadows are drawn, for **everyone**
 in the scene, and is saved with it:
 
 | Level | What it draws |
@@ -215,7 +215,7 @@ and *Scene shadow quality* (it opens Configure Scene ▸ Lights).
 
 ### Contact shadows (this device)
 
-*New in 1.82.* **Contact shadows** add a small, sharp shadow where an object meets what it stands on, which a shadow
+**Contact shadows** add a small, sharp shadow where an object meets what it stands on, which a shadow
 map can blur away. The switch is in the [Preview menu](cinematic-view.md#the-preview-pill) ▸ **Look** ▸ **Contact
 shadows**. It is a setting for this device: never saved in the scene and never shared with other people.
 
@@ -247,7 +247,7 @@ The **Environment** section sets the scene's lighting and sky. Pick a preset chi
 | **Sunset** | Warm, low sun. |
 | **Night** | Dim and cool. |
 | **Classic** | The pre-lighting look with the rig **off**. Bring your own lights. |
-| **Product shot**, **Cinematic**, **Stylised** | *New in 1.63.* Pro presets: they also set the tone mapping and a stack of post effects. See [Pro Look](pro-look.md). |
+| **Product shot**, **Cinematic**, **Stylised** | Pro presets: they also set the tone mapping and a stack of post effects. See [Pro Look](pro-look.md). |
 
 ![The same scene under four environment presets: Studio (neutral grey), Daylight (bright sky), Sunset (warm, low sun) and Night (dim and cool).](img/camera/env-presets.webp){ .shot width="1292" height="812" loading=lazy }
 /// caption
@@ -256,13 +256,13 @@ Studio, Daylight, Sunset and Night on the same three objects.
 
 [Try it](https://theprototype.app/){ .tryit data-tryit="camera-environment" }
 
-*Since 1.64* the section shows **six preset pills plus More** (a preset picked from More takes the sixth pill while it is
+The section shows **six preset pills plus More** (a preset picked from More takes the sixth pill while it is
 applied), and a line that says what the preset is for and what it sets. After you edit a value it reads, for example,
 *Studio · Modified: sun*, with a **Reset** button that puts the whole preset back in one undo step, for everyone. A
 **dot** beside a row (Exposure, Sky light, Sky / ground, Sun, Sun color, Background, Fog) marks a value that differs from
 the preset; press the dot to put just that value back.
 
-Since 1.27 five more chips (**Clear sky**, **Meadow**, **Sunrise**, **Starlight** and **Photo studio**) use a real sky
+Five more chips (**Clear sky**, **Meadow**, **Sunrise**, **Starlight** and **Photo studio**) use a real sky
 photo; see [Sky images](#sky-images-hdri).
 
 An **Exposure** slider tunes overall brightness. The lit presets add a sun that casts shadows, with a shadow-catcher disc under the scene so shadows land even on the infinite grid.
@@ -273,7 +273,7 @@ Below Environment, **Background** sets the clear color and **Fog** adds fog, bot
 
 ### Fog kinds
 
-*New in 1.74.* The Fog rows start with **Kind**:
+The Fog rows start with **Kind**:
 
 | Kind | Rows | What it looks like |
 |---|---|---|
@@ -288,7 +288,7 @@ Below Environment, **Background** sets the clear color and **Fog** adds fog, bot
 
 ## Sky images (HDRI)
 
-Since 1.27 a sky image (an HDRI, a 360° photo that keeps the real brightness of the sun and the sky) can be the
+A sky image (an HDRI, a 360° photo that keeps the real brightness of the sun and the sky) can be the
 scene's sky **and** its light. Every object picks up the image's colours and brightness, shiny objects reflect it, and
 [water](water.md) mirrors the real clouds. The scene's sun is placed where the photo's sun is, so shadows agree with the
 sky.
@@ -306,7 +306,7 @@ It lives in **Configure Scene ▸ Environment**. The skies are presets: pick one
 like every Environment setting, everyone in the session sees it. (*Since 1.64* the sky picture cards and their tour are
 gone; the small **None** and **Upload HDRI…** chips stay.)
 
-Since 1.53 a sky downloads the first time you pick it and stays [on this device](settings.md#downloads-kept-on-this-device). Offline or
+A sky downloads the first time you pick it and stays [on this device](settings.md#downloads-kept-on-this-device). Offline or
 with the download blocked, the preset's flat colours show until the sky can load. Exported games still carry their sky.
 
 | Sky | What it looks like |
@@ -344,7 +344,7 @@ again).
 
 ### Cube-map skies
 
-*New in 1.74.* **Upload HDRI…** also takes a sky made of six square faces, and turns it into an equirectangular
+**Upload HDRI…** also takes a sky made of six square faces, and turns it into an equirectangular
 `.hdr` (at most 2048 × 1024) that is stored and shared like any uploaded sky:
 
 - **one image** laid out as a **cross** (4:3 or 3:4) or a **strip** of six faces (6:1 or 1:6, in the order +X −X +Y −Y
@@ -358,7 +358,7 @@ file; the original faces are not kept. Agents can upload a cube-map cross or str
 
 ### How sharp the sky is
 
-*New in 1.59.* The five skies come as **UltraHDR** images in several sizes: 1K, 2K and 4K, and 8K for **Meadow**. The
+The five skies come as **UltraHDR** images in several sizes: 1K, 2K and 4K, and 8K for **Meadow**. The
 small one shows first, so the scene is lit and has its sky after one small download; then, if your device should show
 more, the sharper one downloads and swaps in. **The lighting always comes from the 1K file**. The larger files only
 draw the sky you see, so objects look the same at every quality and nothing shifts at the swap.

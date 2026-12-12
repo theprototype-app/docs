@@ -15,7 +15,7 @@ That is the difference between this and the rest of the physics nodes. [Impulse]
 
 | Parameter | Default | Meaning |
 |---|---|---|
-| kind | revolute | `revolute` = a hinge that turns about one axis; `weld` = rigidly fixed together; `ball` = swings and twists every way; `slider` = moves along one axis; `spring` = pulls back to the distance it was made at; `rope` = can get no further apart than it was made at (the last four *since 1.74*) |
+| kind | revolute | `revolute` = a hinge that turns about one axis; `weld` = rigidly fixed together; `ball` = swings and twists every way; `slider` = moves along one axis; `spring` = pulls back to the distance it was made at; `rope` = can get no further apart than it was made at |
 | axis | y | which axis the hinge turns about or the slider moves along |
 | vel | 0 | motor speed (rad/s). Leave at 0 for a free-swinging hinge |
 | maxForce | 100 | how hard the motor may push to reach that speed |

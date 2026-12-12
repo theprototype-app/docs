@@ -1,6 +1,6 @@
 # Share a Game
 
-*New in 1.57.* Every way of sharing a game made here (a link, an embed on your own site, a pasted link that turns into
+Every way of sharing a game made here (a link, an embed on your own site, a pasted link that turns into
 a game, an invite to play together) opens the **play view**: a small player made only for playing. It loads the scene,
 the game's rules, HUD and touch controls, and none of the editor, so a shared game starts noticeably faster, most of all
 on a phone.

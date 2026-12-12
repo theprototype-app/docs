@@ -2,7 +2,7 @@
 
 When you open a level built from kit pieces (Castle Courtyard, the Tavern, …), or a peer sends you one, each piece
 first appears as a **placeholder box** where it will stand, and the real model replaces it as its file arrives. Since
-1.21 those boxes tell you what is happening, and you can work with them while you wait. Since 1.22 the camera starts on
+1.21 those boxes tell you what is happening, and you can work with them while you wait. The camera starts on
 the scene's [start view](#start-view) the moment the load begins, and you can look around while it builds.
 
 <!-- 36-docs: these two images are crops of the lane's dev-server captures; re-shoot from the 1.21 preview before release -->
@@ -122,7 +122,7 @@ After the hold ends, the camera is yours: the end of the load does not move it a
 **Who it affects.** Only the person loading the scene; other people in the session keep their own camera. Games are not
 affected: when you press Play, the player still starts at the game's spawn point.
 
-The same Start view group has **Start simulation on load** (since 1.25), which starts physics by itself once the scene
+The same Start view group has **Start simulation on load**, which starts physics by itself once the scene
 has loaded. See [Physics & Simulation](physics.md#start-simulation-on-load).
 
 ## Settings

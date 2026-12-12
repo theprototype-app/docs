@@ -130,7 +130,7 @@ to ask you to open that scene first.
 
 ### Importing files
 
-Since 1.61 Claude can bring in a **3D model** with `create_shape` `import`: a glTF, GLB or OBJ it sends in parts, or
+Claude can bring in a **3D model** with `create_shape` `import`: a glTF, GLB or OBJ it sends in parts, or
 one at a public **https** address. It goes into your library first, and its named parts can be animated
 ([details](agent-geometry.md#import_shape-a-gltf-glb-or-obj-file)). Other files, and files on your computer, you drop
 into the tab yourself; then ask Claude to place or change them.
@@ -190,7 +190,7 @@ can undo them from their own screen.
 Or just say **"undo that"**: Claude takes back its own last step. If someone has changed the same things since,
 it changes nothing and tells you who changed what.
 
-*Since 1.87* Claude can also tell you what your undo steps were, who made them and when (`undo_last` with `history`), say
+Claude can also tell you what your undo steps were, who made them and when (`undo_last` with `history`), say
 what its own undo would take back before doing it (`preview`), and press **your** Undo and Redo for you ("undo what I
 did", `press`, back to a step with `to`). The first time, you are asked: **Always / This time / No**; **Settings ▸
 Privacy ▸ Press my Undo and Redo** takes it back. It goes in order only and never undoes over someone else's newer change.
@@ -199,12 +199,12 @@ While it waits for you (`wait_for_edit`, also with `since`), every answer says w
 **Screenshots** have a 4:3 shape whatever your window's shape, except the *current* view, which keeps your canvas. Claude
 can pick the angle (front, back, left, right, top, below, iso, or a yaw and pitch), a camera position and target, the objects to
 frame, a zoom (0.1-10) and a margin (0.5-4). It is told which camera it used, and your own view never moves.
-Since 1.81, while you look through a scene camera (Preview, a game camera, a sequence shot, Film on your phone, a
+While you look through a scene camera (Preview, a game camera, a sequence shot, Film on your phone, a
 recording), the *current* view is that camera, with its framing ([details](agent-spatial.md#the-camera-you-look-through)).
 
 ### Tool families
 
-*Since 1.86* Claude receives a short description of every tool (the list it reads at the start of every chat is about
+Claude receives a short description of every tool (the list it reads at the start of every chat is about
 40 % smaller). When it needs the full fields, limits or an example of one, it asks the app itself (`what_can_you_do`
 with a tool name): you may see that call before a less common request. If a call has a wrong value, the app's answer
 names the field, what it expects and that same call, so Claude can put it right on the next try.
@@ -214,23 +214,23 @@ exactly what the agent tools of the same job do, with the same limits:
 
 | family | actions | the agent tools behind them |
 |---|---|---|
-| `create_shape` | `lathe`, `tube`, `extrude`, `mesh`, `import`, `text`, `path`, `loft`, `from_image` | `create_lathe`, `create_tube`, `extrude_shape`, `create_mesh`, `import_shape`, `create_text` ([Shapes and modelling](agent-geometry.md)), `create_path` ([Paths](../paths.md#for-agents)), `create_loft` (*since 1.89*), `create_vector` with `kind: "trace"` (`from_image`, *since 1.92*: [Trace](../reference-images.md#trace)) |
-| `edit_shape` | `params`, `mesh`, `update`, `duplicate`, `pivot`, `pivot_group`, `simplify`, `align`, `boolean`, `convert`, `check`, `bones` | `set_geometry`, `edit_mesh`, `update_mesh`, `duplicate`, `set_pivot`, `create_pivot`, `simplify_mesh`, `align_objects`, `boolean_objects`, `convert_to_mesh`, `check_shapes` (*since 1.89*), `create_bones` (*since 1.91*) |
-| `set_look` | `material`, `list_materials`, `get_material`, `shader`, `edit_shader`, `assign_shader`, `shader_nodes`, `shader_preview`, `shader_code`, `shader_glsl`, `post`, `get_post`, `post_graph`, `unwrap`, `uv`, `uv_islands`, `uv_transform`, `quality`, `sky`, `light`, `environment` | `set_material` … `set_uv`, `set_quality` ([Materials and looks](agent-look.md)); `set_sky`, `set_light`, `get_environment` ([HUD, sky and play](agent-scene.md)); `preview_shader`, `shader_code`, `shader_glsl`, `uv_islands`, `transform_uv` (*since 1.89*) |
-| `hud` | `create`, `list`, `update`, `panel`, `select` | `create_hud`, `list_hud`, `edit_hud`, `hud_panel` ([HUD, sky and play](agent-scene.md)), `select_hud` (*since 1.88*) |
+| `create_shape` | `lathe`, `tube`, `extrude`, `mesh`, `import`, `text`, `path`, `loft`, `from_image` | `create_lathe`, `create_tube`, `extrude_shape`, `create_mesh`, `import_shape`, `create_text` ([Shapes and modelling](agent-geometry.md)), `create_path` ([Paths](../paths.md#for-agents)), `create_loft`, `create_vector` with `kind: "trace"` (`from_image`, *since 1.92*: [Trace](../reference-images.md#trace)) |
+| `edit_shape` | `params`, `mesh`, `update`, `duplicate`, `pivot`, `pivot_group`, `simplify`, `align`, `boolean`, `convert`, `check`, `bones` | `set_geometry`, `edit_mesh`, `update_mesh`, `duplicate`, `set_pivot`, `create_pivot`, `simplify_mesh`, `align_objects`, `boolean_objects`, `convert_to_mesh`, `check_shapes`, `create_bones` (*since 1.91*) |
+| `set_look` | `material`, `list_materials`, `get_material`, `shader`, `edit_shader`, `assign_shader`, `shader_nodes`, `shader_preview`, `shader_code`, `shader_glsl`, `post`, `get_post`, `post_graph`, `unwrap`, `uv`, `uv_islands`, `uv_transform`, `quality`, `sky`, `light`, `environment` | `set_material` … `set_uv`, `set_quality` ([Materials and looks](agent-look.md)); `set_sky`, `set_light`, `get_environment` ([HUD, sky and play](agent-scene.md)); `preview_shader`, `shader_code`, `shader_glsl`, `uv_islands`, `transform_uv` |
+| `hud` | `create`, `list`, `update`, `panel`, `select` | `create_hud`, `list_hud`, `edit_hud`, `hud_panel` ([HUD, sky and play](agent-scene.md)), `select_hud` |
 | `game_setup` | `spawn`, `play_camera`, `levels`, `portal`, `checkpoint`, `loading` | `place_spawn`, `set_play_camera`, `set_levels`, `set_portal`, `set_checkpoint`, `set_loading` ([HUD, sky and play](agent-scene.md)) |
 | `assets` | `search`, `place`, `prefab`, `image` | `search_assets`, `place_asset`, `prefab` ([Worlds](agent-world.md)), `add_image` ([Undo, pivots and images](agent-assist.md)) |
 | `effects` | `terrain`, `scatter`, `water`, `particles`, `sound`, `music` | `terrain`, `scatter`, `water`, `create_particles`, `place_sound`, `set_music` ([Worlds with an agent](agent-world.md)) |
-| `run` | `inspect`, `validate`, `logs`, `photo`, `ui`, `stats`, `debug`, `play`, `press`, `record`, `tree`, `point`, `assistant` | `inspect_runtime`, `validate_scene`, `logs` ([Test and fix a game](agent-runtime.md)), `take_photo`, `ui_state`, `scene_stats` ([Your screen](your-files-and-screen.md#what-claude-can-read-from-your-screen)), `flow_debug`, `play_mode`, `press_game` (*since 1.88*), `perf_recording`, `ui_tree`, `point_at`, `assistant_task` (*since 1.89*) |
-| `timeline` | `list`, `create`, `edit`, `keys`, `clips`, `play`, `clip_file`, `open` | `list_sequences`, `create_sequence`, `edit_sequence`, `key_object`, `list_clips`, `play_clip`, `edit_clip`, `show_timeline` (*since 1.87*) |
+| `run` | `inspect`, `validate`, `logs`, `photo`, `ui`, `stats`, `debug`, `play`, `press`, `record`, `tree`, `point`, `assistant` | `inspect_runtime`, `validate_scene`, `logs` ([Test and fix a game](agent-runtime.md)), `take_photo`, `ui_state`, `scene_stats` ([Your screen](your-files-and-screen.md#what-claude-can-read-from-your-screen)), `flow_debug`, `play_mode`, `press_game`, `perf_recording`, `ui_tree`, `point_at`, `assistant_task` |
+| `timeline` | `list`, `create`, `edit`, `keys`, `clips`, `play`, `clip_file`, `open` | `list_sequences`, `create_sequence`, `edit_sequence`, `key_object`, `list_clips`, `play_clip`, `edit_clip`, `show_timeline` |
 
 `undo_last` is a tool of its own. A look-only connection can still use the actions that only read (`list_materials`,
 `get_material`, `shader_nodes`, `get_post`, `environment`, `hud` `list`, `assets` `search`, and `run` `inspect`,
-`validate`, `logs` and `ui`; *since 1.89* also `shader_glsl` and `uv_islands`). `run` `stats` needs a connection that may make changes, because it can also switch which
+`validate`, `logs` and `ui`; also `shader_glsl` and `uv_islands`). `run` `stats` needs a connection that may make changes, because it can also switch which
 device your Statistics judges for.
 `playtest` (a test player) runs only on an agent's own page, so it is not on claude.ai.
 
-**New in 1.85**: two new actions in `run`, more in `show`, `files` and the look tools; still **35** tools:
+Two new actions in `run`, more in `show`, `files` and the look tools; still **35** tools:
 
 - `run` `ui` reads what your tab shows, without changing anything: your selection, the Inspector's object, the Flow
   editor's graph, the Shader editor's target, the open Timeline sequence, the camera, the device (phone, desktop or
@@ -259,7 +259,7 @@ device your Statistics judges for.
   name or id: someone else's lock reads *locked by another person*.
 - *Since 1.96* A call that does not finish answers `timedOut: true` and says to read the scene before calling again; a call with a wrongly shaped argument is refused with `expected` and `example` (see [Build with an AI agent](build-with-an-agent.md)).
 
-**New in 1.81**: four new tools, so the connector lists **35**:
+Four new tools, so the connector lists **35**:
 
 - `probe` reads what is under a point without changing anything: the ground height, which way it slopes, what the
   surface is, and any water's surface and depth. Up to 64 points at once, or a ray. A look-only connection and a
@@ -272,7 +272,7 @@ device your Statistics judges for.
   ([Your files, your screen and your scenes](your-files-and-screen.md)). Their lines name the app at work:
   *ChatGPT opened Explorer · Back*.
 
-**New in 1.59**: the same tools, with more in them:
+The same tools, with more in them:
 
 - `create_shape` takes `{"shapes": [{"action": "lathe", "lathe": {…}}, …]}` with no `action`: up to 50 shapes in one
   call and one undo step, checked first, so nothing is made if one entry is wrong (the error names it, `shapes[3]`).
@@ -285,7 +285,7 @@ device your Statistics judges for.
 - `edit_shape` `pivot_group` takes `local`; `list_scene` gives each mesh's vertex and triangle count and its bounds;
   `status` says how heavy the scene is (`sceneBudget`); `set_look` names the material presets.
 
-**New in 1.60**: four families, so Claude can build a small game and check it:
+Four families, so Claude can build a small game and check it:
 
 - `hud` makes the game's screen overlay: timers, scores, bars, buttons, images and panels ([HUD, sky and play](agent-scene.md)).
 - `game_setup` says where Play starts, turns on first-person walking or flying, and sets the view a scene opens with.
@@ -305,14 +305,14 @@ Worlds ([Worlds with an agent](agent-world.md)):
 - `set_look` `material` takes `pattern` (wood, brick, marble …). `create_shape` `mesh` takes `subdivide: 1-2`, and
   `edit_shape` `update` sends a mesh new vertices.
 
-**New in 1.75**: no new tool names, more in the families:
+No new tool names, more in the families:
 
 - `create_objects` takes `kind: "decal"`: an image on the surface of the object `on`, aimed by `normal` (or at a
   `point`), with `image`, `size`, `depth`, `opacity` and `tint` ([Decals](../decals.md#for-agents)).
 - `edit_shape` `simplify` lowers a heavy model's triangle count (`percent` to keep, or `triangles`; `bake: true` for a
   primitive), in one undo step ([simplify_mesh](agent-geometry.md#simplify_mesh-fewer-triangles)).
 
-**New in 1.64**: no new tool names, more in the families and the nodes:
+No new tool names, more in the families and the nodes:
 
 - `game_setup` `levels`, `portal`, `checkpoint` and `loading` build a game of several levels: the one Levels table,
   doorways, respawn pads and the loading screen ([Levels and progress](../levels-and-progress.md),
@@ -327,13 +327,13 @@ Worlds ([Worlds with an agent](agent-world.md)):
 - `run` `inspect` shows the game kit's round, score and pickups; a kit action that cannot run is refused with its
   reason, and a behaviour handler that throws is rolled back (`rolledBack: true`).
 
-**New in 1.63**: no new tool names, more in the families:
+No new tool names, more in the families:
 
 - `set_look` `preset` applies a [pro look](../pro-look.md) (`product`, `cinematic`, `stylised`) in one Undo step.
 - `set_look` `bake` bakes [corner shadows and bounced light](../baked-light.md) (`bake: {do, quality, wait, light, ao}`).
 - `run` `photo` renders a path-traced [photo](../photo-mode.md) of your view; a PC in the session renders it for a headset.
 
-**New in 1.61**: no new tool names, more in the families:
+No new tool names, more in the families:
 
 - `create_shape` `text` writes [3D text](../3d-text.md), flat or solid with a bevel; `edit_shape` `params` changes its
   words and style, and `assets` `fonts` lists the fonts Claude may use (the bundled ones and those in your Library).
@@ -359,7 +359,7 @@ Worlds ([Worlds with an agent](agent-world.md)):
   a frame on the screen's refresh slow.
 - Claude keeps your names and ids as they are: object names, prefab ids and undo lines are not rewritten.
 
-**New in 1.87**: every Inspector setting by name, rigs, the Timeline and your undo; **37** tools (`rig` and the
+Every Inspector setting by name, rigs, the Timeline and your undo; **37** tools (`rig` and the
 `timeline` family are new):
 
 - **Any setting by its name**: `list_scene` with `describe` (an object's uuid or exact name, `"scene"` or
@@ -401,7 +401,7 @@ Worlds ([Worlds with an agent](agent-world.md)):
   scene's default shader, a checkpoint restore and the Quality question still ask every time. `status` says whether
   this connection may only look or may edit, and finds a question Claude lost track of (`openQuestions`).
 
-**New in 1.88**: Claude works the editors the way you do; still **37** tools:
+Claude works the editors the way you do; still **37** tools:
 
 - **The Node editor**: `update_flow_nodes` takes `disconnect` (a wire in the graph text's own words,
   `"a.out -> b.in"`, or an edge id), `move` (to a place, by an offset or next to a node), `tidy` (the editor's Tidy on
@@ -438,7 +438,7 @@ Worlds ([Worlds with an agent](agent-world.md)):
   filter. Not in a headset, not while you drag a window, not while **Windows ▸ Lock layout** is on; on a phone only
   open, close and layouts.
 
-**New in 1.89**: Claude models, poses, records and points at things for you; still **37** tools (agent contract
+Claude models, poses, records and points at things for you; still **37** tools (agent contract
 1.18.0: everything is added, nothing renamed):
 <!-- 107b-small 107b-files 107b-perf 108-marks 108-tree 108-grants-read 108-people 108-uv 108-characters 108-loft 108-shaders 108-assistant 65-walk 65-servo -->
 

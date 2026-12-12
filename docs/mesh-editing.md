@@ -162,7 +162,7 @@ The cut is a line *on screen*, so it slices straight through the model from your
 
 #### Polyline cuts
 
-Since 1.28 the knife cuts along a **polyline**, not only a straight line:
+The knife cuts along a **polyline**, not only a straight line:
 
 - Click where the cut starts.
 - **Shift+click** places each corner (so does <kbd>Ctrl</kbd>+click, or a tap with the touch
@@ -386,7 +386,7 @@ clean polygon; any other outline is fanned from its centre. Fill closes one rim 
 
 ### Mitered corners
 
-Since 1.24 an end where **four or more** faces meet is bevelled with a **mitered corner** (a small cap joining the
+An end where **four or more** faces meet is bevelled with a **mitered corner** (a small cap joining the
 chamfer to every face there) instead of being refused. (Before, each end needed exactly three faces.)
 
 ![An octahedron with one edge bevelled in 4 segments: a rounded strip along the edge, closed at each end by a mitered corner where four faces meet. 1: a mitered corner.](img/mesh-editing/mitered-bevel.webp){ .shot .vignette width="760" height="520" loading=lazy }
@@ -406,7 +406,7 @@ An octahedron edge bevelled in 4 segments.
 | **Create face** | | Build a face from 3 or 4 selected vertices. |
 | **Connect** | <kbd>J</kbd> | Select two corners of the same face (<kbd>Ctrl</kbd>+click adds the second): the face is cut in two along the line between them. The two must not already share an edge. |
 | **Dissolve** | | Remove each selected vertex and merge the faces around it into one. A vertex in the middle of an edge just leaves that edge. Unlike Delete, the surface stays closed. |
-| **Bevel** | | Cut the corner off every selected vertex and cap it. Works on any number of vertices. Since 1.24 it has **segments** (1 – 8): more segments round the corner off, and **profile** sets how far it bulges (0 is a flat, subdivided cap). |
+| **Bevel** | | Cut the corner off every selected vertex and cap it. Works on any number of vertices. It has **segments** (1 – 8): more segments round the corner off, and **profile** sets how far it bulges (0 is a flat, subdivided cap). |
 | **Smooth** | | Relax the selected vertices toward their neighbours: *factor* sets how far each pass moves them, *iterations* how many passes. |
 | **Slide** | | Constrain the drag to one of this vertex's own edges. Adjusts a profile without pulling the vertex off the surface. A marker shows where it will land, and the clamp toggle decides whether it may run past the edge's end. |
 | **Shear** | | Lean the selected vertices in the gizmo's frame. See [Shear](#shear). |
@@ -525,7 +525,7 @@ The *Cleanup* and *Symmetry* sections act on the whole object, not on your selec
 
 ### Live symmetry
 
-Since 1.28 the **Symmetry** section has a **live symmetry** switch. While it is on, every edit you make is mirrored
+The **Symmetry** section has a **live symmetry** switch. While it is on, every edit you make is mirrored
 across the chosen axis (the same **X / Y / Z** buttons as Symmetrize) from the side you edited:
 
 - Extrude a face on the left and the right gets the same extrusion.
@@ -567,7 +567,7 @@ twin moves alone.
 | **Shortcuts** | Turn the single-key shortcuts off, if they get in the way. |
 | **?** | Open the key cheat sheet as its own little window you can park beside the viewport. |
 
-The overlay **colours** (wireframe, selection outline and the edit overlay) are yours to set in *Settings ▸ Scene ▸ Wireframe & outline* (**Wireframe color**, **Selection outline color**, **Edit Mesh wireframe** (*Auto* by default) and **Reset line colors**); the edit overlay defaults to picking a colour that contrasts with the material you are editing. Since 1.26 it
+The overlay **colours** (wireframe, selection outline and the edit overlay) are yours to set in *Settings ▸ Scene ▸ Wireframe & outline* (**Wireframe color**, **Selection outline color**, **Edit Mesh wireframe** (*Auto* by default) and **Reset line colors**); the edit overlay defaults to picking a colour that contrasts with the material you are editing. It
 re-tints the moment the object's colour changes, so faces and vertices never disappear into a new material colour.
 
 ## Snapping while you edit
@@ -619,7 +619,7 @@ The same list lives behind the **?** button in the toolbox.
 | <kbd>W</kbd> | Vertices: weld the selected vertices |
 | <kbd>J</kbd> | Vertices: connect two corners of a face |
 
-*Since 1.79* the *Mesh edit* group also has **Move now**, **Rotate now** and **Resize now** (no key by default): the
+The *Mesh edit* group also has **Move now**, **Rotate now** and **Resize now** (no key by default): the
 picked vertices, edges or faces follow the pointer at once, as in the
 [3D view](controls.md#move-now-rotate-now-resize-now). The axis locks use the object's own axes (Local) or the world's
 (Global), the gesture is one undo step, and <kbd>Esc</kbd> leaves the geometry and the undo history as they were with

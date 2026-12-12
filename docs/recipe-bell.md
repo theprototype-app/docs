@@ -1,6 +1,6 @@
 # Recipe: a bell
 
-*New in 1.64.* A bell (or a sign, a lantern, a wind chime) that swings and rings when someone clicks it, points at it
+A bell (or a sign, a lantern, a wind chime) that swings and rings when someone clicks it, points at it
 or knocks it. Everyone sees the same swing and hears the ring.
 
 ## Make it

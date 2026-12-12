@@ -1,6 +1,6 @@
 # New menus and panels
 
-*New in 1.65.* Several windows and menus were rebuilt so that related things sit together: Chat and the AI assistant
+Several windows and menus were rebuilt so that related things sit together: Chat and the AI assistant
 share one window, everyone in the session has a card, the file preview docks and edits images, the Timeline has panes,
 Generate 3D is a window, and your account has one page in Settings.
 

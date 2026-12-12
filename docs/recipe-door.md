@@ -1,6 +1,6 @@
 # Recipe: a door you click
 
-*New in 1.64.* A door that opens with a click and closes with the next one, the same for everyone in the session, and
+A door that opens with a click and closes with the next one, the same for everyone in the session, and
 still open for someone who joins later.
 
 ## Make it

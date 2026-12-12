@@ -168,7 +168,7 @@ GLB. (Other hosted providers with the same task-based REST shape can be added as
 
 ### The Generate window
 
-*Since 1.65* the generator is a window, not a dialog. It stays open while you work, and you can dock it as a
+The generator is a window, not a dialog. It stays open while you work, and you can dock it as a
 bottom-dock tab or a sidebar tab. On a phone it is a sheet. The form has not changed: provider, an optional picture
 (device, camera, viewport, Explorer), prompt, name. The credits line and the picture consent work as before.
 

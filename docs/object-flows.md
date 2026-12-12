@@ -19,7 +19,7 @@ Inside an object flow, effect nodes (Spin, Bounce, Script, module nodes, Sound, 
 
 ## One flow, many objects
 
-*New in 1.82.* One flow can drive a whole set of objects: every coin, every enemy, every lamp in a group.
+One flow can drive a whole set of objects: every coin, every enemy, every lamp in a group.
 
 **Tag objects.** Select one or more objects and add tags in **Inspector ▸ Tags**. With several objects selected, a tag
 shows how many of them carry it (*2/5*). Tags are saved with the scene, shared with everyone, and each change is one

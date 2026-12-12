@@ -1,6 +1,6 @@
 # Reference Images
 
-*New in 1.44.* Trace over a floor plan, a sketch or a photo: a **reference image** is a see-through picture laid on
+Trace over a floor plan, a sketch or a photo: a **reference image** is a see-through picture laid on
 the ground or standing in front of you, which you build over. It cannot be clicked or selected, so it never gets in
 the way of the objects you are placing.
 

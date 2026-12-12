@@ -1,6 +1,6 @@
 # The Interface
 
-Since 1.30 every window, menu, dialog, the main HUD and the phone layout are built from one small kit of parts and
+Every window, menu, dialog, the main HUD and the phone layout are built from one small kit of parts and
 one set of colours. This page is the map: where things are and what the shapes mean. Nothing you can *do* changed:
 every shortcut, setting, scrub field and panel works as before; only the look and a few placements moved.
 
@@ -37,8 +37,8 @@ The light theme and every custom `.theme.json` restyle all of it; see [Themes & 
 - **Top right**: scene notes, the notification bell (with a count) and the [peers panel](connection.md#who-is-here-the-peers-panel)
   sit in one group beside your picture, which opens your [profile menu](#the-profile-menu).
   Since 1.33 that group is arranged with [Edit positions](controls.md#edit-positions) too; emptied, it leaves no box
-  behind. Since 1.36 the profile menu opens under the profile button wherever it is, beside a pinned right sidebar too.
-- **The Preview pill** (top right of the 3D view, *since 1.79*) turns the Cinematic view on, shows the budget percent of
+  behind. The profile menu opens under the profile button wherever it is, beside a pinned right sidebar too.
+- **The Preview pill** (top right of the 3D view turns the Cinematic view on, shows the budget percent of
   each device you judge for, and its menu holds Draw as, Quality, Judge for and Statistics. It replaced the Cinematic
   switch and the budget chip, and it sits beside an open side panel, never over it. See
   [The Preview pill](cinematic-view.md#the-preview-pill).
@@ -49,7 +49,7 @@ The light theme and every custom `.theme.json` restyle all of it; see [Themes & 
 
 ### The HUD grid
 
-*New in 1.79.* Every control that stands on the 3D view sits on one grid:
+Every control that stands on the 3D view sits on one grid:
 
 - **One top row.** The logo, the Connect pill, the files / notifications / panels group and your profile button are
   one height and share one centre line: 44 px with a mouse, 48 px on a touch screen.
@@ -95,14 +95,14 @@ later in **Settings ▸ Account ▸ Email** ([Settings](settings.md#account)).
 (Explorer, Objects, the Profiler…), **menu items** and **every setting**. Type a few letters, move with
 <kbd>↑</kbd> <kbd>↓</kbd>, press <kbd>Enter</kbd> to run it; <kbd>Esc</kbd> or a click outside closes it. Picking a
 setting opens Settings already searching for that row. The palette is listed in the shortcut sheet (<kbd>?</kbd>) and
-can be rebound there like any shortcut. *New in 1.64.* The palette is always drawn as a panel, the field above the list,
+Can be rebound there like any shortcut. The palette is always drawn as a panel, the field above the list,
 on every screen size; **Search commands…** at the top of the [main menu](#the-main-menu) opens it too.
 
 ## Windows and tabs
 
 Every docked or floating window (Explorer, Objects, Chat, AI assistant, Notes, the Notification centre, the node
 editor, Animation, UV, Shader, HUD editor, Profiler, the Code workspace) has the same header: icon, title,
-the window's own actions, then pin and close in the same places. *Since 1.66* every **floating** window's header
+The window's own actions, then pin and close in the same places. every **floating** window's header
 also has a **Dock** button (the dock icon: puts it in the bottom dock) and, where the panel can live in a browser
 window of its own, a **Pop out** button; a window in the dock or a sidebar does not show them. Windows in one group, and the views in the bottom dock,
 share **one tab strip**: pill tabs with the view's icon and their own **✕** to close that view. More tabs than fit
@@ -146,7 +146,7 @@ and, at its far end, the **Full height** button (↕) and the **hide** button.
   (*Add as tab* lights up), or right-click its header ▸ **Move to the left / right sidebar**: it becomes a tab of that
   side. Hold <kbd>Ctrl</kbd> (<kbd>Cmd</kbd> on a Mac) while you drag to place it floating over the sidebar instead;
   see [Moving a floating window](controls.md#moving-a-floating-window).
-- *New in 1.64.* **The handle**: each column has one handle on its inner edge (the grip icon). Tap or click it to hide
+- **The handle**: each column has one handle on its inner edge (the grip icon). Tap or click it to hide
   or show the column; drag it up or down along the edge to move it; the place is remembered. On every layout a handle
   shows only while its column is hidden; to hide an open column, right-click (long-press) its header for **Hide**,
   **Switch sidebar side** and **Lock**, or press <kbd>Ctrl</kbd>+<kbd>B</kbd>. **Settings ▸ Interface ▸ Show
@@ -165,7 +165,7 @@ and, at its far end, the **Full height** button (↕) and the **hide** button.
   The main menu always opens above sidebars. With one or both sides at full height the Connect bar stays a pill,
   centred between the logo and the corner buttons. The toolbar never slides under a full-height sidebar; see
   [The toolbar and sidebars](controls.md#the-toolbar-and-sidebars).
-- *New in 1.63.* **Floating windows, menus and the toolbar use the space between the open sidebars**, pinned to full
+- **Floating windows, menus and the toolbar use the space between the open sidebars**, pinned to full
   height or not, and the toolbar centres there. When the bottom dock leaves a sidebar less than about 240 px it hides
   itself and comes back when there is room again; when two sidebars would leave too little room, the one opened first
   hides. On an unfolded phone or a tablet the **Panels** button brings them back.
@@ -174,9 +174,9 @@ and, at its far end, the **Full height** button (↕) and the **hide** button.
   it forward. **Deselecting keeps the last object** in Properties on a computer, so you can still read and change it;
   the panel closes when that object leaves the scene. The lock and pin buttons are gone; see
   [Panel headers](#panel-headers).
-- *New in 1.66.* **Configure Scene and Properties move on their own.** Drag Configure Scene to the other sidebar (or
+- **Configure Scene and Properties move on their own.** Drag Configure Scene to the other sidebar (or
   pick **Move to the left / right side** in its tab menu) and Properties stays where it was; each side then shows its own.
-- *New in 1.66.* **Tabs keep their whole name**, at the size of the dock's tabs. When they no longer fit, the mouse
+- **Tabs keep their whole name**, at the size of the dock's tabs. When they no longer fit, the mouse
   wheel scrolls the tab row and a **…** button at its end lists every tab. In a **+** menu, a window that is open
   somewhere else reads **Move here** when you point at it.
 
@@ -204,7 +204,7 @@ Drag a sidebar tab and a highlight shows what will happen before you let go. The
 Dragging a floating window onto a sidebar (or a screen edge), or a bottom-dock tab onto a sidebar, shows the same
 highlights, painted above every panel; the window you drag turns see-through so the highlight stays readable.
 
-**On a touch screen** (*since 1.64*) swipe a tab row sideways to scroll it; a vertical drag on the tabs does nothing. To
+**On a touch screen** swipe a tab row sideways to scroll it; a vertical drag on the tabs does nothing. To
 move a tab, hold it still for a moment (the phone buzzes), then drag. Drag it well out of the row and let go away from
 the dock or a sidebar to make it a floating window. A mouse works as before.
 
@@ -248,7 +248,7 @@ A sidebar on each side, in the Light theme. The two are shown together, cut from
 
 The Properties and Configure Scene headers (the filter box) **always stay on top** while you scroll the properties,
 and the scroll bar runs below them. In Properties the filter box shows the selected object's **name**; type in it to
-filter. *Since 1.66* there is no header lock or pin (and no *Sticky panel headers* setting): the header is always
+Filter. there is no header lock or pin (and no *Sticky panel headers* setting): the header is always
 sticky, and Properties follows your selection as described in [Sidebars](#sidebars).
 
 Every value in these two panels can be copied, pasted and reset from a right-click; see
@@ -256,10 +256,10 @@ Every value in these two panels can be copied, pasted and reset from a right-cli
 
 ### Docked windows
 
-Since 1.32 a window in the bottom dock has no **✕** or undock button of its own:
+A window in the bottom dock has no **✕** or undock button of its own:
 
 - **Close it from its tab.** Every tab carries its **✕**. From the keyboard, focus the tab and press <kbd>Delete</kbd>
-  (since 1.46); a split pair closes together. The tab's right-click menu (<kbd>Shift</kbd>+<kbd>F10</kbd>) has **Close** too.
+ ; a split pair closes together. The tab's right-click menu (<kbd>Shift</kbd>+<kbd>F10</kbd>) has **Close** too.
 - **Undock** sits at the right end of the dock's tab strip, just left of **Minimize the dock**. It takes the window you
   are looking at out of the dock as a floating window. To have it take **every** docked window out as one floating
   window with tabs instead, set **Settings ▸ Interface ▸ Windows & chrome ▸ Undock button** to *All as one tabbed
@@ -268,7 +268,7 @@ Since 1.32 a window in the bottom dock has no **✕** or undock button of its ow
   window. A docked window moves by its tab, not by its header. The same menu has **Move to the left / right sidebar**
   (see [Any window in a sidebar](#any-window-in-a-sidebar)).
 - **The dock's +** lists every window that can live in the dock: the [Node editor](node-editor.md) included, since
-  1.33 also **Objects**, **Statistics** and **Chat**, and since 1.65 the **[Preview](explorer.md#the-preview-window)**
+  1.33 also **Objects**, **Statistics** and **Chat**, and the **[Preview](explorer.md#the-preview-window)**
   (which holds the [Image editor](image-editor.md#in-the-dock)) and **[Generate 3D](ai/generation.md#the-generate-window)**
   It is the same list as the phone's **Windows** sheet. See
   [The "+" menus](#the-menus) for what a pick does.
@@ -278,7 +278,7 @@ Since 1.32 a window in the bottom dock has no **✕** or undock button of its ow
 
 #### The "+" menus
 
-Every **+** (the dock's, a sidebar's, the floating Node editor's) lists every window, and since 1.35 it never makes a
+Every **+** (the dock's, a sidebar's, the floating Node editor's) lists every window, and it never makes a
 second copy:
 
 - A window that is **already open** (in the dock, in a sidebar or floating) is **ticked** and says where it is (*In
@@ -304,7 +304,7 @@ and it docks exactly there. This works for every editor and for Objects, Statist
 file preview docks as the **Preview** tab with its pin ([Pin to dock](explorer.md#the-preview-window)), while the text
 viewer, What's new and the tool palettes stay floating. The bottom edge of
 the screen still docks a window at the end of the tabs (and is the only target while the dock is minimized; an
-[empty dock](#docked-windows) opened with <kbd>T</kbd> takes a drop anywhere on it). Since 1.35 this works by touch too,
+[empty dock](#docked-windows) opened with <kbd>T</kbd> takes a drop anywhere on it). This works by touch too,
 on an unfolded phone or a tablet.
 Everywhere else a floating window simply moves (over the open dock, over the sidebars, partly off screen) and stays
 under the cursor the whole way; a header that ends up under the Controls bar is nudged above it when you let go.
@@ -332,7 +332,7 @@ Explorer**.
 - **Click inside a pane** to work in it. Its name is bold in the pair's tab, and *Undock*, the tab menu and the
   shortcuts act on it.
 - **Drag a tab onto a pane** to show it there instead; the window it replaces stays a tab.
-- **Drop a floating window onto a pane** (since 1.39): drag it over one of the two panes. The pane lights up with
+- **Drop a floating window onto a pane**: drag it over one of the two panes. The pane lights up with
   *Show in this pane*; release. The window docks and shows in that pane; the view it replaced stays a tab.
 - **The tab menu** (right-click or long-press a dock tab) has **Split right** and **Split with ▸** (pick the partner),
   and on a pair **Swap sides** and **Unsplit**. Closing the pair's tab (**×**) closes both windows.
@@ -354,14 +354,14 @@ A floating window dragged over a pane of a split dock.
 
 ### Floating windows with tabs
 
-- **Statistics groups too** (since 1.39): its header menu ▸ **Group with…**, another window's **Group with…** ▸
+- **Statistics groups too**: its header menu ▸ **Group with…**, another window's **Group with…** ▸
   Statistics, or drag its header onto another window's header.
 - **Join a window as a tab:** drag a tab out of the dock and drop it onto a floating window. It joins that window as a
   tab instead of opening a second window.
 - **Dock all tabs:** a floating window with tabs has a dock button just left of **Close all tabs**. It puts every tab
   back in the dock. For a window with one tab, drag its tab to the dock, or use the window's **Dock** button.
 - **Move it by touch:** drag its tab bar (or any of its tab names) and the whole window follows your finger, on a phone
-  or an unfolded foldable alike. A tap on a tab still switches to it. *Since 1.64* the whole group also moves by its
+  Or an unfolded foldable alike. A tap on a tab still switches to it. the whole group also moves by its
   **grip** at the start of the tab row.
 - **Hold a tab** (press and hold; right-click with a mouse) for that window's [window menu](controls.md#the-window-menu):
   **Float (undock)** takes it out of the group, just beside it; **Dock to bottom** and **Move to the left / right
@@ -370,7 +370,7 @@ A floating window dragged over a pane of a split dock.
 
 ### Windows with side panes
 
-*New in 1.64.* The Node editor, Shader, Animation, UV and HUD editors, the Explorer, the Profiler and Code have side
+The Node editor, Shader, Animation, UV and HUD editors, the Explorer, the Profiler and Code have side
 panes. A side pane hides and shows with the **arrow handle** on its edge. The handles take no room: with the panes
 hidden, the window's content is full width.
 
@@ -382,7 +382,7 @@ hidden, the window's content is full width.
 
 ### Hiding buttons you do not use
 
-*Since 1.64* most chrome buttons can be hidden: the buttons on a sidebar, the bottom dock and floating tab groups, and the
+Most chrome buttons can be hidden: the buttons on a sidebar, the bottom dock and floating tab groups, and the
 **Panels** button. Right-click one (or press and hold it on a touch screen) ▸ **Hide this button**. Bring it back from
 that strip's menu ▸ **Show buttons**, or **Settings ▸ Interface ▸ Customize buttons**, which lists them all as switches.
 The **+** button can never be hidden. Hidden buttons are saved with your
@@ -399,7 +399,7 @@ scrollbars anywhere.
 
 ## Windows on several monitors
 
-Since 1.46 any panel (or a whole dock) can live in its **own browser window**. Drag it to a second monitor and keep
+Any panel (or a whole dock) can live in its **own browser window**. Drag it to a second monitor and keep
 the 3D view full-size in the app. Everything stays live: it is the same app in a second window, not a copy.
 
 ![A popped-out dock in its own browser window: the Node editor and the Timeline as its tabs, the Node editor open with its flows list, node palette and graph. 1: the window's tabs.](img/interface/pop-out-dock.webp){ .shot .fade-b width="688" height="600" loading=lazy }
@@ -482,7 +482,7 @@ moving it never moves your main view.
   default size (the size is remembered); it starts in the bottom-right corner each time. **⌖** puts its camera back on
   your main view.
 - **Show or hide it** with the **Viewport** button beside **Exit focus**: filled while the picture-in-picture shows,
-  outlined while it is hidden. Its **×** hides it the same way. Since 1.35 the choice is **remembered** for the next
+  outlined while it is hidden. Its **×** hides it the same way. The choice is **remembered** for the next
   time you enter focus mode, and after a reload; it starts shown. The button is there only while the picture-in-picture
   can show; not once you have dragged the window down, and not on a folded phone.
 - It shows only while the docked window covers the whole window: drag the window down and the real 3D view is back.
@@ -510,21 +510,21 @@ effects), **Prefab ▸** on a placed prefab copy, and **Save as… ▸**. Every 
 
 *Regrouped in 1.64.* The logo opens the main menu, grouped **File · Scene · Versions · Window · Help**. **Search
 commands…** (<kbd>Ctrl</kbd>+<kbd>K</kbd>, the [command palette](#the-command-palette-ctrlk)) sits on top, and
-**Settings** with the app's version at the bottom. The version opens the release notes (*since 1.66* the menu has no
+**Settings** with the app's version at the bottom. The version opens the release notes (the menu has no
 *What's new* row; a **dot** on the version means this version's notes are still unread).
 
 - **File**: **Load** is now **Open…**. On the Save row, **Save** is greyed until something changed; **Save as…** opens
   the formats.
 - **Scene**: **Clear scene…** is the last row, on its own.
 - **Versions**: the checkpoints, and **Sessions** with them.
-- **Window**: **Layouts** on top (*since 1.66*), then **Windows ▸**, which lists every panel with its shortcut and a mark when it is open; a click brings it forward.
+- **Window**: **Layouts** on top, then **Windows ▸**, which lists every panel with its shortcut and a mark when it is open; a click brings it forward.
   It also has **Focus mode**, **Full screen**, **Reset positions and sizes**, **Close all floating windows** and three
   switches:
     - **Snap to edges**: a dragged window snaps flush to the screen edges within 16 px.
     - **Lock layout**: windows cannot be dragged, resized or torn off.
     - **Remember layout per scene**: each saved scene reopens with the window layout it was left in.
 - **Help** has **Docs**, **Keyboard shortcuts** (<kbd>?</kbd>), the **Tour** and **Report a bug**, two to a row on a
-  computer and an unfolded phone (*since 1.66*), one per row on a folded phone. See
+  Computer and an unfolded phone, one per row on a folded phone. See
   [Report a bug](profiler.md#report-a-bug).
 
 ![The main menu open from the logo, dark theme: Search commands… with Ctrl+K on top; File with New from template…, Open…, Save as…, Import and Export…; Scene with Configure Scene, Free assets (CC0), Modules, Layouts and Clear scene… on its own; Versions with Save checkpoint…, Checkpoints and Sessions; Window with Windows ▸ and Statistics; Help with Docs; Settings and the version at the bottom.](img/interface/main-menu.jpg){ .shot .fade-r width="688" height="430" loading=lazy }
@@ -552,7 +552,7 @@ answers bottom-right. Each view has **one** emphasised action; a destructive ans
 the close button behave as before. **Customize character** is a drawer you can resize by its edge; see
 [Your Character](avatars.md#customize-character).
 
-Since 1.32 every dialog (Modules, Sessions, Templates, confirmations) **covers the whole screen**, the logo and its
+Every dialog (Modules, Sessions, Templates, confirmations) **covers the whole screen**, the logo and its
 menu button included; close it with its own ✕, **Done**, <kbd>Esc</kbd> or a click outside. **Settings** is a window
 beside your work: since 1.35 opening it no longer closes an open sidebar, the docked windows or the Node editor (on a
 folded phone it is a full-screen sheet, and the dock comes back when you close it). **What's new**
@@ -580,7 +580,7 @@ A confirmation is a dialog over the dimmed screen.
 Below 640 px wide (a folded phone), the app switches to a phone layout with less on screen and nothing missing. An
 unfolded phone and a computer share the desktop layout.
 
-**Easier to hit, same look** (*since 1.64*): on any touch screen, small buttons, tabs and menu rows answer a tap up to
+**Easier to hit, same look**: on any touch screen, small buttons, tabs and menu rows answer a tap up to
 about 44 px around them without growing on screen, and never take a tap meant for something next to them, such as another
 button, a label, a row, a window you drag by its body, or a toast or window peeking out under a panel. On a tablet a
 floating window's body stays its drag handle, so controls there keep their exact size. A mouse is unchanged. To make
@@ -621,7 +621,7 @@ controls bigger on screen too, raise the [UI scale](accessibility.md#ui-scale).
 - **Docked windows open with their sidebars hidden**: the Explorer, Node editor, UV editor, HUD editor, Profiler, Image
   editor and Code workspace give the screen to their work area (folded or unfolded). Open a side panel with its edge
   button or tab; it stays open next time, for that window.
-- *New in 1.64.* **A narrow docked window shows a header instead of side panes**: on a folded phone, or in one half of
+- **A narrow docked window shows a header instead of side panes**: on a folded phone, or in one half of
   a split dock. One row names every view (in the Explorer: **Folder tree**, **Files**, **Properties**, **File
   history**, **Settings**) and one shows at a time. Tap the view in front again to go back. The Animation tab works the
   same way (**Channels**, **Timeline**, **Key**, **Clip**). In a split dock, a header that does not fit scrolls sideways
@@ -665,7 +665,7 @@ More open on a folded phone, with Move being dragged onto the bottom bar.
 **What can go on the bar**: everything in More:
 
 - **Windows**: Add, More, Objects, Statistics, Chat, Explorer, Node editor, Animation, Scene, AI assistant, Notes,
-  Shader editor, UV editor, HUD editor, Profiler, Code, and *since 1.79* **Preview** (an eye: a drawer with Draw as and
+  Shader editor, UV editor, HUD editor, Profiler, Code, and **Preview** (an eye: a drawer with Draw as and
   Quality, the phone's version of the [Preview pill](cinematic-view.md#the-preview-pill); on an unfolded phone it is in
   **Customize toolbar**);
 - **Edit**: Inspect, Move, Rotate, Scale, Undo, Redo, Select multiple, Interact mode. Move, Rotate, Scale and Inspect work
@@ -715,7 +715,7 @@ editor and the other editors:
 - **More ▸ Statistics** (or Statistics on your bar) toggles like any bar button: tapped while its tab is in front, it
   minimizes the dock. With **Settings ▸ Interface ▸ Windows & chrome ▸ Allow undocking on touch screens** on, Statistics
   floats as before.
-- **Chat, the AI assistant and Free assets** (*since 1.64*) dock the same way. Docked somewhere else on the unfolded
+- **Chat, the AI assistant and Free assets** dock the same way. Docked somewhere else on the unfolded
   phone (a sidebar or the bottom dock), they become tabs here when you fold it and go back where they were when you
   unfold. **Back** closes the one in front. With **Allow undocking on touch screens** on, they open as before.
 - **Several can be open at once**: the properties no longer close when you open the notes.
@@ -736,7 +736,7 @@ reload starts with a clean slate.
 
 ### Sheets on a phone
 
-Since 1.32 every sheet works the same way:
+Every sheet works the same way:
 
 - **One grab bar** sits at the top of each sheet. It never scrolls away with the sheet's contents. (The **Grab handle**
   switch at the bottom of [More](#the-phone-bar-and-more) hides it; the sheet's top edge still resizes it.)
@@ -772,7 +772,7 @@ with its top edge in the same frame while you resize it:
 
 | Button | What it does |
 |---|---|
-| **Move / Rotate / Scale** | the gizmo mode (keys <kbd>1</kbd> / <kbd>2</kbd> / <kbd>3</kbd>); tap it again to step its handles, or press and drag to transform at once (*since 1.79*, see [Gizmo styles](controls.md#gizmo-styles)) |
+| **Move / Rotate / Scale** | the gizmo mode (keys <kbd>1</kbd> / <kbd>2</kbd> / <kbd>3</kbd>); tap it again to step its handles, or press and drag to transform at once (see [Gizmo styles](controls.md#gizmo-styles)) |
 | **Select multiple** | a toggle: while it is on, every tap adds or removes an object (there is no <kbd>Shift</kbd> on a phone) |
 | **Interact** | a toggle: tap the scene to play with it instead of editing (<kbd>I</kbd>); see [Edit and Interact](controls.md#edit-and-interact) |
 | **Inspect** (the sliders icon) | opens the object's properties as the dock's **Properties** tab, or brings that tab to the front when another tab is in front; tap it again to close it. It looks pressed only while Properties is the tab on screen |

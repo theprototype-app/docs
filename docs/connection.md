@@ -6,9 +6,9 @@ ThePrototype is peer-to-peer: once two browsers connect they talk **directly** o
 
 ## The Connect panel
 
-The Connect panel is the bar at the top of the screen. Since 1.35 it is either **pinned** (a full-width bar along the top edge, the default on a touch screen) or **floating** (the centred pill, the default with a mouse); switch with the **Pinned / Float** button in its drawer's header (see [The Connect bar](controls.md#the-connect-bar)). A floating bar with no room on the top row shrinks to a compact dot and chevron, and grows back when room returns. You can move it anywhere and hide it in [Edit positions](controls.md#the-connect-bar) or by unticking **Connect bar** in *Customize toolbar…*; on a folded phone the Connect chip stays.
+The Connect panel is the bar at the top of the screen. It is either **pinned** (a full-width bar along the top edge, the default on a touch screen) or **floating** (the centred pill, the default with a mouse); switch with the **Pinned / Float** button in its drawer's header (see [The Connect bar](controls.md#the-connect-bar)). A floating bar with no room on the top row shrinks to a compact dot and chevron, and grows back when room returns. You can move it anywhere and hide it in [Edit positions](controls.md#the-connect-bar) or by unticking **Connect bar** in *Customize toolbar…*; on a folded phone the Connect chip stays.
 
-Since 1.65 it shows your ID, then two verbs, **Invite** and **Join…**:
+It shows your ID, then two verbs, **Invite** and **Join…**:
 
 - **Your ID**: the button on the left shows your own peer ID. Click it to **copy your invite link** (your app URL with your ID attached, e.g. `https://theprototype.app/#AB12CD`) to the clipboard. Until the connection to the signaling server is ready it reads *Generating…*.
 - **Invite**: opens the invite sheet on **Person**, with **AI agent** as its second tab (it replaces the robot
@@ -18,18 +18,18 @@ Since 1.65 it shows your ID, then two verbs, **Invite** and **Join…**:
 
 Before you connect, the bar says **Ready** beside the status dot while the peer server answers (not *Offline*).
 
-Since 1.30, once you are connected the bar **collapses to a compact chip**: the status dot, the avatars of who is here
+Once you are connected the bar **collapses to a compact chip**: the status dot, the avatars of who is here
 and your mic; click it to open the full bar again (its collapse button folds it back). On a phone the bar is always the
 chip. Tap it for your ID, the join field, Info and Toasts. The signaling link's attempt count is in the drawer's
 **Info** tab.
 
-*New in 1.64:* the drawer says the state once, in words: **Ready · not in a session**, **Hosting · 2 people** or **In a
+the drawer says the state once, in words: **Ready · not in a session**, **Hosting · 2 people** or **In a
 session · 3 people** (it no longer says *Offline* while the connection works). The signaling server and relay details
 are folded under one **Network** row, which opens by itself when the connection has trouble.
 
 ### The status dot
 
-Since 1.32 the connection status is a **coloured dot**. On a computer the full bar keeps your invite ID, **Invite** and
+The connection status is a **coloured dot**. On a computer the full bar keeps your invite ID, **Invite** and
 **Join…**, with the dot at its left end. On a phone the chip at the top of the screen says the state beside the dot:
 **Connect** (not connected yet), **Connecting…**, **Connected** or **Offline** (the peer
 server cannot be reached), whenever the top bar has room. When the bar is crowded (people are
@@ -74,14 +74,14 @@ The Connected panel on a computer.
 2. A person's **role** (Editor or Viewer): the host changes it here.
 </div>
 
-*New in 1.64:* every row shows its **⋯** menu and **Go to** without hovering, and the number of people is counted once,
+every row shows its **⋯** menu and **Go to** without hovering, and the number of people is counted once,
 on the peers button. Each person has **one avatar everywhere** (the chip, this panel, chat): their photo, or their
 colour with their initial, ringed in the same colour as their cursor and their selection locks.
 
 **Your name.** When you join a session you are asked what others should call you; the name is remembered on this
 device (**Not now** skips it for this join). Anyone without a name shows as **Guest 1**, **Guest 2**… instead of
 "Peer". A person who joins no longer appears inside your view: an avatar close to your camera fades out, and a joiner
-whose view would open on top of someone arrives a step to the side. *New in 1.76:* people who open a play link and
+whose view would open on top of someone arrives a step to the side. People who open a play link and
 start playing at the same time arrive apart too: at the spawn or a free spot around it, at least a metre from anyone
 else and never inside a wall. This works on a computer and in VR.
 
@@ -89,7 +89,7 @@ Right-click a person (long-press on touch, <kbd>Shift</kbd>+<kbd>F10</kbd> from 
 their profile, Go to, Watch, Mute, Hide, and, for the host or an admin, **Remove from session** and **Remove and
 block**. See [Users and moderation](people.md). An AI agent shows a robot and "AI" instead of a character.
 
-**Public rooms in the panel** (*since 1.57*). On theprototype.app the panel also lists the live [public rooms](#public-rooms-theprototypeapp)
+**Public rooms in the panel**. On theprototype.app the panel also lists the live [public rooms](#public-rooms-theprototypeapp)
 and who is in them, under their own **Public rooms** heading below your session: *live rooms anyone can join, not part
 of your session*. The people listed there are not connected to you; **Watch** beside them is greyed with the reason.
 
@@ -111,7 +111,7 @@ tab): the other side opens it, or pastes it into **Join…**, and it joins in on
 
 ### Invite link limits
 
-*New in 1.76.* Each device can have at most **20 invite links that still work**, and can make at most **10 in 10
+Each device can have at most **20 invite links that still work**, and can make at most **10 in 10
 minutes**. Past either, no link is made and the Invite sheet says why and when you can make another:
 
 - *You already have 20 invite links that still work. Revoke one in Users ▸ Invites before making another.*
@@ -123,7 +123,7 @@ try again.*
 
 ### Failed invite joins
 
-*New in 1.76.* An invite link that does not work (expired, revoked, used up, or one this device cannot confirm) never
+An invite link that does not work (expired, revoked, used up, or one this device cannot confirm) never
 lets anyone in by itself, and it no longer turns into an approval card. Every such join is counted in **one row**,
 *3 failed invite joins*, in your notices, the Connect drawer and the approval panel in a headset. So real requests
 always keep their place: a pile of failed invite joins never pushes a real request out of view.
@@ -184,7 +184,7 @@ library; **Copy to my library** brings a file to yours. A view-only guest can co
 
 ### Reloading while joined
 
-*Since 1.48.1.* A guest who reloads the page (or whose phone reloads it) goes straight back into the session it was
+A guest who reloads the page (or whose phone reloads it) goes straight back into the session it was
 in, on the same seat and with no new approval card, instead of being asked *Restore previous session?*. The restore
 offer still appears when there is no live session to go back to. A phone whose screen turns off, or that switches to
 another app, keeps its link for up to a minute.
@@ -204,7 +204,7 @@ A few cases ask first, or refuse with a message:
 
 A connection request waits for the host. Three things can end it, and each one says so on both sides:
 
-- **Approve**: you are connected. The card offers **View only** and **Editor access** where roles are in use, and a plain **Approve** where they are not. Since 1.40 a **View only** joiner gets the room's HUD, HUD values, shader graphs, animation, look and room anchor straight away, and an **Editor access** joiner is an editor on their own screen as soon as the connection opens.
+- **Approve**: you are connected. The card offers **View only** and **Editor access** where roles are in use, and a plain **Approve** where they are not. A **View only** joiner gets the room's HUD, HUD values, shader graphs, animation, look and room anchor straight away, and an **Editor access** joiner is an editor on their own screen as soon as the connection opens.
 - **Reject**: the request ends and the person is told: *AB12CD declined your connection request.* At the session's ceiling the card also offers **Tell them it's full**, which answers with *AB12CD's session is full (16 people). Try again when someone leaves.* and a **Try again** button.
 - **Nobody answers**: after **90 seconds** the request cancels itself on both sides and offers **Try again**, instead of sitting on *Requesting* for ever.
 
@@ -218,7 +218,7 @@ short menu opens with **Join requests**, where **Admit** and **Decline** work by
 lets the person in as a viewer. In a game the pause menu has the same page: see
 [Joining while you play](make-it-feel-like-a-real-game.md#joining-while-you-play).
 
-**When a guest approves someone** (*since 1.54.1*). A guest's **Approve** lets that person in at the guest only. The
+**When a guest approves someone**. A guest's **Approve** lets that person in at the guest only. The
 host decides for itself, with its own settings: an approval card of its own, or no card where the room lets people in
 automatically (an open room, or *Allow guests to join automatically*). A guest's **Copy your invite link**
 names the session's host, so a friend a guest invites asks the host directly. An [invite link](invites.md) a guest
@@ -279,12 +279,12 @@ Your room's panel has a **Room name**, a **Short description** and these switche
 | **Enable room screenshot** | the list card shows a picture of your scene instead of a coloured initial |
 | **Room code** | list the room first, then type a code and **Set** it: someone who knows it gets in as a viewer **without** waiting for approval. A listed room with a code shows a lock |
 
-**When someone joins automatically** (*new in 1.44*): a guest through *Allow guests to join automatically*, or
+**When someone joins automatically**: a guest through *Allow guests to join automatically*, or
 anyone with the room code. You get a notice saying who came in, with **Turn off** (stops automatic joining) and
 **Remove**, and the same notice stays in the notification centre. While a listed room lets guests in, the Connect bar
 reads **Public · guests join**. **Remove** takes them out and keeps them out while your tab stays open.
 
-**AI agents ask first** (*new in 1.48*). A dial that says it is an AI agent never rides *Allow guests to join
+**AI agents ask first**. A dial that says it is an AI agent never rides *Allow guests to join
 automatically*: it gets the approval card, with a robot on it, unless you also turn on **Settings ▸ Connection ▸ Let
 AI agents join as guests** (off by default). An [invite link](invites.md) always lets an agent in with the role it
 carries. "AI agent" is what the joining app says about itself, so this is about seeing who knocks, not security: an
@@ -328,7 +328,7 @@ Each person's app also accepts a generous, bounded amount of messages and data p
 
 ### Limit floods from peers
 
-*New in 1.76.* **Settings ▸ Connection ▸ Limit floods from peers** sets how much your device takes from one person:
+**Settings ▸ Connection ▸ Limit floods from peers** sets how much your device takes from one person:
 **Off**, **Normal** (the default) or **Strict**. It ignores edits and chat from someone sending far more than a person
 would. It applies on this device.
 
@@ -339,7 +339,7 @@ would. It applies on this device.
 
 ### Joining a big scene
 
-*New in 1.76.* Someone who joins a session with a big scene already in it gets the whole scene much faster than before:
+Someone who joins a session with a big scene already in it gets the whole scene much faster than before:
 the first objects show almost at once, and the rest follows quickly.
 
 - Hidden objects, such as the template a spawner copies, arrive hidden.
@@ -348,7 +348,7 @@ the first objects show almost at once, and the rest follows quickly.
 
 ## Smoother movement on a bad connection
 
-*New in 1.44.* Avatars, VR hands, objects being dragged or held, possessed rides and physics bodies travel on a
+Avatars, VR hands, objects being dragged or held, possessed rides and physics bodies travel on a
 second, **fast** connection between each pair of players. It never waits for a lost packet to be sent again: the
 next position, a twentieth of a second later, simply replaces it. Scene edits (adding, deleting, renaming, finishing
 a move; every change you make) stay on the **reliable** connection, so they still arrive complete and in order.
@@ -372,7 +372,7 @@ Users list on their own within about half a minute (it used to keep a "ghost"), 
 
 ## When the signaling link drops
 
-The link to the signaling server is not the link to your peers: losing it does not end a session you are already in, it only stops new people finding you. When it drops the app reconnects on its own, backing off a little further between tries and **never giving up**, and the [status dot](#the-status-dot) pulses yellow while it is retrying so a dead link does not read as a dead app. Coming back online, or returning to the tab, retries immediately instead of waiting out the backoff, and since 1.32 it does so **silently**: switching apps on a phone and coming back no longer toasts. If the server stays unreachable for about a minute, the dot turns red and **one** entry appears in the notification centre; the retries carry on. A peer connection that closed is rebuilt rather than abandoned.
+The link to the signaling server is not the link to your peers: losing it does not end a session you are already in, it only stops new people finding you. When it drops the app reconnects on its own, backing off a little further between tries and **never giving up**, and the [status dot](#the-status-dot) pulses yellow while it is retrying so a dead link does not read as a dead app. Coming back online, or returning to the tab, retries immediately instead of waiting out the backoff, and it does so **silently**: switching apps on a phone and coming back no longer toasts. If the server stays unreachable for about a minute, the dot turns red and **one** entry appears in the notification centre; the retries carry on. A peer connection that closed is rebuilt rather than abandoned.
 
 ### When the connection drops
 
@@ -388,13 +388,13 @@ that person; they rejoin with the invite link.
 
 **Settings ▸ About ▸ Copy diagnostics** puts a bundle on your clipboard: the version, this session's peer and scene counts, the scene's [budget numbers](performance.md), the last uncaught error and the last 300 log lines. A toast confirms *Diagnostics copied to the clipboard*.
 
-Since 1.35 a line that repeats back-to-back is written **once with a count**: `WARN [console] … (×180, last 10:42:07.311)`, so a burst of one warning can no longer push the useful lines out of the log.
+A line that repeats back-to-back is written **once with a count**: `WARN [console] … (×180, last 10:42:07.311)`, so a burst of one warning can no longer push the useful lines out of the log.
 
 It goes to your clipboard and nowhere else. Paste it into a bug report, so a problem arrives with something in it.
 
 ## Hide my IP
 
-*New in 1.76.* A direct connection lets the people in your session see your IP address. To keep it from them, turn on
+A direct connection lets the people in your session see your IP address. To keep it from them, turn on
 **Settings ▸ Privacy ▸ Hide my IP**. New connections then go only through a relay server, so people see the relay's
 address instead of yours.
 
@@ -466,7 +466,7 @@ every five minutes:
 | **Accounts, saves and community** | sign-in, cloud saves, community scenes |
 | **Signaling** | connecting people to each other |
 | **TURN relay** | the relay used on networks that block direct connections |
-| **Community pages and error reports** | the community pages and the [error reports](privacy.md#anonymous-error-reports) (since 1.39) |
+| **Community pages and error reports** | the community pages and the [error reports](privacy.md#anonymous-error-reports) |
 
 Most of the app is peer-to-peer and keeps working while a service is down: a session you are in carries on. Sign-in,
 cloud saves and the community need the service. An outage opens an issue in

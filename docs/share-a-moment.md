@@ -1,6 +1,6 @@
 # Share a Moment
 
-*New in 1.68.* While you play, the app keeps the **last 10 seconds** of the game view. When something worth
+While you play, the app keeps the **last 10 seconds** of the game view. When something worth
 showing happens (the jump you finally made, the tower falling over), press **F8** and turn those seconds into a
 **GIF** or an **MP4** you can download, share or keep.
 
@@ -98,7 +98,7 @@ The preview after a take: Quality and Logo, with what the file will be.
 
 - **Only the game view**: the 3D picture. Not the editor, the chat, the HUD, other people's voices or your
   microphone.
-- **The scene's own sound** (*since 1.82*): an MP4 moment carries the game's music, sound effects and instrument
+- **The scene's own sound**: an MP4 moment carries the game's music, sound effects and instrument
   sounds, never voices or a microphone. **Scene sound** in the preview is on by default; untick it for a silent file.
   A GIF has no sound.
 - **Only while you play.** Leaving Play forgets everything. Opening the preview pauses the recording, so the moment

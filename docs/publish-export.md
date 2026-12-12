@@ -38,7 +38,7 @@ A play link, an embed and an exported game all open the same **player**:
   for visitors (*1.74*).
 - While the game plays, the screen does not dim or lock ([the screen stays awake](physics.md#the-screen-stays-awake), *1.74*).
 - A play link or embed also has *Open in theprototype.app ↗*, which opens the same scene in the full editor, and
-  *Remix*, which opens it as your copy (*1.57*). Since 1.57 play links and embeds open the slim **play view**. See
+  *Remix*, which opens it as your copy (*1.57*). Play links and embeds open the slim **play view**. See
   [Share a Game](share-a-game.md).
 - The **Made with ThePrototype** badge (a small, semi-transparent TP logo with solid dark-grey accents, so a game's colours never tint it) sits in the bottom-right corner; hovering
   shows *Made with ThePrototype*, clicking opens theprototype.app in a new tab. It moves up out of the way of a game's
@@ -189,11 +189,11 @@ characters and a description of at most 300.
 
 **Materials in a glTF.** A glTF carries plain materials: an object with several
 [material slots](materials.md#material-slots) exports one material per slot, a node shader (on the object or on one slot)
-is left out, and the export's note counts the slots that lost one (*since 1.79*).
+Is left out, and the export's note counts the slots that lost one.
 
 ## Optimize for Quest / web
 
-*New in 1.37.* [Save options](saving.md#save-options) (the cog next to Save) and **Settings ▸ Export** have **Optimize
+[Save options](saving.md#save-options) (the cog next to Save) and **Settings ▸ Export** have **Optimize
 for: Full quality / For Quest / web**. Your last choice is remembered on this device, and every export uses it.
 
 - **Full quality** is the export you know: everything as it is.

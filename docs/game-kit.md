@@ -30,7 +30,7 @@ pulse is asked by every peer with the *same* request, so one press is one change
   best* on each device whose best was beaten.
 - A player who **joins late** gets the current state and does not hear old events.
 - When the **authority leaves**, the next peer takes over, including the enemies of a wave in
-  progress. Someone **joining** does not take a running round over (since 1.48.1).
+  progress. Someone **joining** does not take a running round over.
 - **Clearing the scene** resets the kit.
 
 ## The pieces
@@ -92,7 +92,7 @@ A level table with unlocks and stars.
 Progress is saved **per device**: every player keeps the stars they saw earned. The table feeds
 the pause menu's level picker automatically.
 
-*Since 1.64* the levels come from the scene's one **Levels table** (Configure Scene ▸ Levels), the
+The levels come from the scene's one **Levels table** (Configure Scene ▸ Levels), the
 same list portals and Claude use; see [Levels and progress](levels-and-progress.md). New nodes:
 
 - **Back to checkpoint**: puts *this* player back at their last checkpoint (or the level start).
@@ -126,11 +126,11 @@ Any player key counts for **Set score** and **Leader**: a peer id, or a name of 
 - **Collect pickup**: takes a pickup once for everybody: its points go to the shared score and
   to the player who took it, and it comes back after *respawn* seconds (0 = never). A second take
   before it is back is refused. The pickup is the object wired into **pickup**, else the object
-  whose flow holds the node. *Since 1.64* **Collect on touch** (on by default) takes it when a
+  Whose flow holds the node. **Collect on touch** (on by default) takes it when a
   player walks over it, with no On Enter and no code; or switch it off and wire an On Click or On Enter
   into it. Its card says why it did not fire (*won't fire: touch off, nothing wired*,
   *blocked: refused…*; see [Why did this not fire?](debugger.md#why-did-this-not-fire)).
-  *Since 1.71* **Hide when collected** (on for new pickups) hides a taken pickup for everyone until it comes
+  **Hide when collected** (on for new pickups) hides a taken pickup for everyone until it comes
   back; switch it off to show it yourself. A pickup taken with a node-only Collect counts for the player who took
   it, not the session host.
 - **Reset pickups** puts every pickup back (a new round does this by itself).
@@ -192,7 +192,7 @@ the game's play bounds.
 
 Every node above has a code twin under `api.kit`; the full table of actions, reads and events is
 on the [Module SDK](module-sdk.md#the-game-kit-apikit) page. Logic written as a
-[behaviour](behaviours.md) calls the same `kit`. Since 1.23 a module can add a piece of its own with
+[behaviour](behaviours.md) calls the same `kit`. A module can add a piece of its own with
 `api.kit.provide`, the engine a game's [rules](game-rules.md) call as `kit.golf.*`, `kit.football.*`…; see
 [For module and game authors](module-sdk.md#for-module-and-game-authors-123).
 

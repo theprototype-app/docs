@@ -21,7 +21,7 @@ Drifts the connected object around a smooth, never-repeating target inside an **
 | rx, ry, rz | 1, 0.3, 1 | half-extents of the box when no area is wired |
 | ground | on | keep the object at the height it was placed at, wandering across the floor only. See below |
 
-**Ground** (*since 1.54.3*) is for walkers: deer, a herd, a wandering NPC. The object wanders in `x` and `z` and keeps
+**Ground** is for walkers: deer, a herd, a wandering NPC. The object wanders in `x` and `z` and keeps
 the height you placed it at: no bobbing within `ry`, and a floor slab wired as the `area` no longer pulls it down into
 the slab's middle. A new Wander node starts with ground **on**; switch it **off** for a fish, a bird or a firefly that
 should drift up and down too. Wander nodes saved before 1.54.3 keep drifting in 3-D.
