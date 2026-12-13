@@ -55,4 +55,4 @@ Score only your own touches: **On Hit** with *who* set to **me** → [Counter](c
 
 - [On Impact](onimpact.md): the object hitting *something else*, rather than being hit by a person
 - [Physics & Simulation](../physics.md#the-knock): the scene block that arms all of this
-- [Module SDK](../module-sdk.md#the-knock): `api.onHit` and `api.hitLog`, the same feed for a module
+- [Module SDK](../module-sdk.md#the-knock): `api.onHit`, the same feed for a module

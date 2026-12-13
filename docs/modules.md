@@ -145,9 +145,7 @@ The `register(api)` surface, in brief:
 
 | Call | Purpose |
 |---|---|
-| `registerNodeGroup(group, components?)` | Add a palette group of flow nodes (`defaults` seed node data; `params` auto-generate controls) |
-| `registerEffect(type, fn)` | Per-frame effect `(object, base, data, time)`, active when the node is wired into an Object Selector |
-| `registerNodeDefs(defs)` | Ship **code-editable** nodes: each `{key, name, params, code}` becomes a custom node users can open in the Node Designer and tweak (your edits win over module reloads). Pairs with [object flows](object-flows.md): dropped into an object's flow, the node drives that object with no Object Selector |
+| `provides.nodes` (on the export, not an api call) | The module's flow nodes: effect nodes (`def.run`), value nodes (`def.eval`) and **code-editable** nodes (`def.run` as text) people can open in the Node Designer. See [Nodes and effects](module-sdk.md#nodes-and-effects) |
 | `pointerRay()` | Where the user is **pointing**, as a world-space `THREE.Raycaster`: desktop mouse over the viewport or the VR pointer hand. Fresh instance per call; null before the first pointer event. The drag recipe: click to pick, follow `pointerRay()` in a frame task, click to drop |
 | `registerPrimitive(name, builder, opts)` | A replicated `/create` primitive + manager spawn button |
 | `registerClickHandler(fn)` | Intercept desktop clicks / VR triggers on scene meshes |
@@ -164,7 +162,7 @@ The `register(api)` surface, in brief:
 | `flyTo(pos, lookAt)` / `playSound()` / `followCam(uuid)` | **Local** camera moves, spatial chimes and a chase camera (never replicated) |
 | `send(msg)` / `onMessage(fn)` | Namespaced peer messages |
 | `registerStateSync({getState, applyState})` | Late-joiner catch-up |
-| `scene()`, `objectsGroup()`, `peerId()`, `toast()`, `now()`, `THREE`, `assetUrl(path)`, `sceneAssets()` | Utilities |
+| `scene()`, `objectsGroup()`, `peerId()`, `toast()`, `now()`, `THREE`, `assetUrl(path)` | Utilities |
 
 Content added to `objectsGroup()` joins the shared scene (synced, listed, editable by anyone). Derived content (a generated level) belongs in your own scene-root group, rebuilt from module state.
 
