@@ -319,7 +319,6 @@ nav:
     - Local & Small Models: ai/local-models.md
     - 3D Generation: ai/generation.md
     - Give the AI pictures and shaders: ai/pictures-and-shaders.md
-    - Console Agent: ai/console-agent.md
   - Extending:
     - Modules: modules.md
     - Module SDK: module-sdk.md

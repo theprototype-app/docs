@@ -62,17 +62,13 @@ npx -y @theprototype/agent mcp --link-file ~/.theprototype-link    # the file mu
 Files the agent imports stay on its own device by default. Start the bridge with `--share-imports` to share
 them with the session (Explorer ▸ Generated, for everyone). Use version 1.92.2 or newer of the agent package.
 
-*Since 1.94* `--tools full | compact | basic` sets how many tools the bridge lists. **full** is every tool;
-**compact** is the connector's short family list from 1.93 (about 49.6k tokens instead of 106.5k); **basic** lists 16 tools for
-small local models without hiding what they can do, and a wrong tool name answers with the right one.
-
-*Since 1.95* In **basic** and **compact**, the agent only reads names of tools that are in its list. The tool
-descriptions, the instructions and the hints inside answers (a refusal that used to say "call `where_are_users`" or
-"look at a screenshot") name the listed tool that does the same job, such as `status` for the people in the session. A
-tool with no listed stand-in is written as "a tool that is not in this profile", and the answer adds
-*not in this profile: ask the person to connect with `--tools full`* once. This also holds for answers built on the host
-(`control_simulation`): a refused start names only tools the caller can use. `--tools full` and the connector are
-unchanged. In basic, the "More tools, not listed" line of `what_can_you_do` is still the one place that lists the rest.
+*Changed in 2.0* The bridge lists **one short tool list by default**, the same one the Claude connector shows: related
+tools are one tool with an `action` (`set_look {"action": "sky", "sky": {…}}`), with short descriptions, and each tool's
+full text is one `what_can_you_do` call away. That is under half the size of the long list at the start of every chat.
+Every tool still runs, by its family or by its own name, and a failed call to a tool the list does not show answers with
+its fields. `--tools full` lists every tool on its own with its whole text. The 16-tool list for small local models is
+removed: a start that asks for it stops with one line that names the two lists. See
+[Upgrade to 2.0](../upgrade-to-2-0.md#the-agent-package).
 
 *Since 1.94* **Agent tool panels.** An agent connected through the bridge (or a declared local tool) can open a small
 tool window for you, with sliders, choices, buttons and an image preview. Every change and press goes to the agent as
@@ -98,7 +94,7 @@ before a join, scene tools answer *not connected — join first*. Then call `con
 | the app's tools | `create_objects`, `update_objects`, `delete_objects`, `group_objects`, `create_flow_nodes`, `update_flow_nodes`, `set_physics`, `create_joints`, `control_simulation`, behaviours where available, `generate_mesh` when the host has a provider, with their full JSON schemas |
 | shapes and modelling | `set_geometry`, `create_lathe`, `create_tube`, `extrude_shape`, `edit_mesh`, `create_mesh`, `create_shapes` (see [Shapes and modelling with an agent](agent-geometry.md)) |
 | materials and looks | `set_material`, `list_materials`, `get_material`, `create_shader`, `edit_shader`, `assign_shader`, `describe_shader_nodes`, `set_post`, `get_post`, `create_post_graph`, `uv_unwrap`, `set_uv` (see [Materials and looks with an agent](agent-look.md)) |
-| undo, pivots and images | `undo_last`, `set_pivot`, `create_pivot`, `add_image` (see [Undo, pivots and images with an agent](agent-assist.md)) |
+| undo, pivots and images | `history`, `set_pivot`, `add_image` (see [Undo, pivots and images with an agent](agent-assist.md)) |
 | `status` | joined or waiting, its role and whether it can edit, who is connected, which scene it and the host are in (`withHost`), whether a scene is still arriving (`loading`), any code behaviour that is failing (`behaviourErrors`), whether it is paused because the host left (`hostAway`), which tools or modules are missing and why, and since 1.59 `sceneBudget`: how heavy the scene is (objects, meshes, triangles, draw calls, textures, lights, frame time) against the desktop or VR budget, with a green / amber / red tier and `over` naming each budget past green; since 1.61 `top` (the objects drawing the most triangles and draw calls) and `vsync` (whether the frame time is just the display's refresh, a steady 16.7 ms on a 60 Hz screen, or frames miss it; a frame on the refresh never turns the tier amber or red), and `callsBySource` (the draw calls of your objects, of the rest of the view such as people and the grid, of shadows, of post effects, and of other views such as camera previews) |
 | `screenshot` | a clean picture (no gizmo, grid or helpers) from a temporary camera: `iso`, `top`, `front`, `current`, or `focus` on one object, without moving anyone's view; since 1.61 `postEffects: true` draws the scene's post effects too, or says why this screen does not; `view: "camera"` with a camera's `uuid` looks through one of the scene's cameras (its lens and framing); `hud: true` draws the game HUD on top; the people (avatars) are left out unless `avatars: true` (view `current` keeps them) |
 | `wait_for_edit` | waits until someone else changes the scene, or *since 1.61* pings a spot (the answer carries the `ping`) |
@@ -346,5 +342,6 @@ after a reload) or 0. 1.68 scored 10 / 15; 1.71's fixes 13.4 / 15. It costs mode
 release tests: `npm run eval:smoke` runs five hand-built answers with no model, `npm run eval:recipes` replays the six
 recipes above, and `--replay <run dir>` re-scores a past run's builds.
 
-For a light peer without a browser (objects only), see the [Console Agent](console-agent.md)
-(`--engine=wire`).
+Since 2.0 the package has one engine: every call goes through the real app in a headless browser, so the tools are
+always the ones the app you join offers. The light peer without a browser is gone (see
+[Upgrade to 2.0](../upgrade-to-2-0.md#the-agent-package)).
