@@ -237,7 +237,7 @@ Where each family is explained:
   [Your screen](your-files-and-screen.md#what-claude-can-read-from-your-screen).
 - `assets` and `effects`: [Worlds](agent-world.md). `hud` and `game_setup`: [HUD, sky and play](agent-scene.md).
 
-**Changed in 2.0.** The old `run` family is now two: `inspect` and `play`. Chat lines, the ring on a control and the
+**Changed in 2.0.** The old run family is now two: `inspect` and `play`. Chat lines, the ring on a control and the
 hand-over to your Assistant are actions of `show`, and every `show` action takes its fields in one object named after
 it (`show {action: "camera", camera: {frame: [...]}}`). A photo is a mode of `screenshot`. Undo is `history`, saving is
 `scene` with `action: "save"`, and where people stand is `status` with `users: true`. No old name still answers. The
