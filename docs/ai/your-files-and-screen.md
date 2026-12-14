@@ -80,7 +80,9 @@ Reveal, select, flow and layouts count as panels. The question says what it neve
 settings, consent, publishing, connected apps or payment):
 
 - **Always**: allowed from now on, on this device.
-- **This time**: allowed until you reload the page.
+- **This time**: allowed until you reload the page. *Since 2.0* three questions are narrower: for "press your Undo and
+  Redo", "start and stop Play" and "press game buttons", **This time** covers that one call, and the next call asks
+  again. An app that started Play can still stop it without a second question.
 - **Only this**: allows just the one thing it asked for (shown when the question covers more than one).
 - **No**: not until you reload. The AI app then tells you where to look instead.
 
