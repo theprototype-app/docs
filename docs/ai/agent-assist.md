@@ -14,6 +14,8 @@ things.
     ball, then say *"undo that"*. While Claude is connected, the **Connect Claude** row says so until it has used one of
     these tools.
 
+<a id="undo-that-undo_last"></a>
+
 ## Undo that (`history`)
 
 *Renamed in 2.0, see [Upgrade to 2.0](../upgrade-to-2-0.md#ai-tool-names).* `history {action: "undo"}` takes back the agent's **own** last call, or its last few with `count` (up to 20, newest first). It never
