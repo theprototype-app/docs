@@ -19,7 +19,8 @@ most four a second per person; a viewer may ping too.
 
 ## How an agent uses it
 
-- `where_are_users` gives each person's **latest ping**, and with `pings: true` the recent ones: who, how long ago, the
+- `status {users: true}` (changed in 2.0, see [Upgrade to 2.0](../upgrade-to-2-0.md#ai-tool-names)) gives each person's **latest ping**, and
+  with `pings: true` the recent ones: who, how long ago, the
   point, the surface direction and the object it is on.
 - `create_objects` and `update_objects` take **`at: {ping: "latest"}`** (or a ping's id). On a floor or a table top
   the thing stands on it.
@@ -32,14 +33,14 @@ most four a second per person; a viewer may ping too.
 
 ## Your size and your hands
 
-`where_are_users` also gives each person's **body**: eye height and, from it, height, shoulder, hip, knee and arm reach.
+`status {users: true}` also gives each person's **body**: eye height and, from it, height, shoulder, hip, knee and arm reach.
 In VR it also gives the **room** (the play area your headset knows) and both **hands** with the distance between them. Sizes and
 positions take these as units: `"hip"`, `"0.5 reach"`, `"2 eye"`, `"room"`. *"As wide as my hands"* uses the hands'
 distance.
 
 ## The camera you look through
 
-Since 1.81, when you look through a scene camera full-screen, *"where am I"* knows it. Your row in `where_are_users`
+Since 1.81, when you look through a scene camera full-screen, *"where am I"* knows it. Your row in `status {users: true}`
 then names the camera (`through`) and how you came to look through it:
 
 | kind | you are looking through |

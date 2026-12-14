@@ -132,7 +132,7 @@ to ask you to open that scene first.
 
 Since 1.61 Claude can bring in a **3D model** with `create_shape` `import`: a glTF, GLB or OBJ it sends in parts, or
 one at a public **https** address. It goes into your library first, and its named parts can be animated
-([details](agent-geometry.md#import_shape-a-gltf-glb-or-obj-file)). Other files, and files on your computer, you drop
+([details](agent-geometry.md#import_asset-a-gltf-glb-or-obj-file)). Other files, and files on your computer, you drop
 into the tab yourself; then ask Claude to place or change them.
 
 ### Scripts, spin and particles

@@ -88,11 +88,15 @@ picture, drop files on the window, or drag a picture from the Explorer onto it. 
 
 ## Models and files from the agent's machine
 
-- **`import_model`** brings a GLB the agent made or found (img2threejs, Blender, a download): a self-contained binary
-  glTF up to 25 MB, through the app's own import (optimizing, LOD, the device-budget check). Named nodes stay a
+*Changed in 2.0: there is one import tool, `import_asset` (see [Upgrade to 2.0](../upgrade-to-2-0.md#ai-tool-names)). It reads what the file is from
+its bytes, and `rotation` is in radians for every kind.*
+
+- **A model**: `import_asset` brings a GLB the agent made or found (img2threejs, Blender, a download): a self-contained
+  binary glTF up to 25 MB (`.gltf` and `.obj` too), through the app's own import (optimizing, LOD, the device-budget check). Named nodes stay a
   hierarchy you can select and animate, it is **one undo step**, everyone sees it, and the model records where it came
   from (tool, source, licence, who, when, file hash) in its Properties.
-- **`import_file`** brings a PNG / WebP image (up to 16 MB), a JSON file (up to 2 MB) or a `.tpanim` clip. The file
+- **Another file**: from a local agent, `import_asset` also brings a PNG / WebP image (up to 16 MB), a JSON file (up
+  to 2 MB), a `.tpanim` clip or a font. The file
   lands in **Explorer ▸ Generated** for everyone, its type read from the bytes and its metadata stripped; a generator's
   input can ride beside it (`knight_walk.png` + `knight_walk.pixling.json`). An image is also placed as a card, crisp
   for pixel art, one frame of a sprite sheet, optionally turning to face each viewer. See

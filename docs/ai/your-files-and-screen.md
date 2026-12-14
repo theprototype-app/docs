@@ -122,10 +122,10 @@ each with **Revoke**; **Revoke all** also takes back the answers about reference
 
 ## What Claude can read from your screen
 
-`run` `ui` reads what your tab shows and changes nothing (no question, no line): your selection, the object in the
+`show` `panels` answers with a `screen` part that reads what your tab shows and changes nothing (no question, no line): your selection, the object in the
 Inspector, the graph in the Flow editor, what the Shader editor shows, the open Timeline sequence, your camera, which
 device you are on, Quality and what it lowered by itself, which panels are open and where, and what you allowed it to
-do on your screen. `run` `stats` reads the Statistics and Profiler numbers. Its `target` switches which device your
+do on your screen. `inspect` `stats` reads the Statistics and Profiler numbers. Its `target` switches which device your
 Statistics judges for (Quest, phone or desktop) on this device only, and you get a line with **Back**.
 
 ### Reading your panels and pointing
@@ -177,7 +177,7 @@ cannot change it either. After a switch the AI app cannot undo its steps from be
 - **Nothing written by `files` runs by itself.** A new `.js` file is attached to nothing. The code a Script node runs
   cannot be changed with `files`: that is the behaviour tools' job, and `show` can open it for you to read.
 - **A look-only connection** (an AI app approved without **Allow changes**) cannot use `files`, `show`, `scene` or
-  `run` `stats`. It can use `run` `ui`, which only reads.
+  `inspect` `stats`.
 - `files` works only with what is in your own Explorer: not the files on your computer, and not a web address.
 
 See also: [Use any AI](use-any-ai.md) · [Use theprototype from claude.ai and voice](claude-connector.md) ·

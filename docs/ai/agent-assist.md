@@ -9,17 +9,19 @@ step (Ctrl+Z, or **Undo** on the call's line in **Agent activity**), and a viewe
 things.
 
 !!! tip "Try it"
-    **Templates ▸ Agent workshop** opens a plain room (a floor, a table with a lamp, a crate, a ball and a door). Ask for
+    **Templates ▸ AI starter** opens a green plot with a workbench corner (a table with a lamp, a crate, a ball and a door). Ask for
     a curvy vase on the table, a handrail along the edge, a star-shaped sign above the door, a wood floor or a glass
     ball, then say *"undo that"*. While Claude is connected, the **Connect Claude** row says so until it has used one of
     these tools.
 
-## Undo that (`undo_last`)
+## Undo that (`history`)
 
-`undo_last` takes back the agent's **own** last call, or its last few with `count` (up to 20, newest first). It never
+*Renamed in 2.0, see [Upgrade to 2.0](../upgrade-to-2-0.md#ai-tool-names).* `history {action: "undo"}` takes back the agent's **own** last call, or its last few with `count` (up to 20, newest first). It never
 touches anybody else's work. If someone has changed the same objects since, it changes nothing and says who changed
 what, so the agent can tell you instead of undoing over your edit. Selecting an object is not editing it: an object you
 only have selected does not stop the undo.
+
+`history {action: "redo"}` puts a step back. Every call needs an `action`.
 
 On claude.ai and in voice mode, *"undo that"* or *"take that back"* calls it. In the in-app Assistant one prompt is one
 step.
@@ -35,9 +37,9 @@ that tilts at its joint, a door on its hinge. It is the same setting as the Insp
   point. The scene list shows it as `pivot`.
 - Up to 100 objects in one call. A position given in the same change is taken as written.
 
-## Several parts on one joint (`create_pivot`)
+## Several parts on one joint (`set_pivot` with `group: true`)
 
-`create_pivot` makes a group at a point and puts objects in it, so turning the group swings them all about that point:
+*Changed in 2.0, see [Upgrade to 2.0](../upgrade-to-2-0.md#ai-tool-names).* `set_pivot {group: true, objects, at}` makes a group at a point and puts objects in it, so turning the group swings them all about that point:
 the parts of an arm about a shoulder, a shade and a bulb about the lamp's joint. `at` is a point or `center`, `bottom` or
 `top` of the objects together; the objects stay where they are. Objects that share a parent group keep it (the pivot
 goes inside). Up to 500 objects.
@@ -65,10 +67,10 @@ to an https texture given to `set_material`.
 ## Cookbook
 
 - **A nodding head:** set the head's pivot at the neck (`at: [0, 1.5, 0]`), then rotate it or give it a clip.
-- **A tilting lamp:** `create_pivot` with the shade and the bulb at `bottom`, named *Lamp joint*; rotate that group.
+- **A tilting lamp:** `set_pivot {group: true}` with the shade and the bulb at `bottom`, named *Lamp joint*; rotate that group.
 - **A wood-ish floor from nothing:** `add_image` with a 512 × 512 canvas of brown noise and faint stripes, then put the
   hash on the floor's material.
-- **"Undo that":** the agent calls `undo_last`; if it refuses, it tells you who changed what instead of trying again.
+- **"Undo that":** the agent calls `history {action: "undo"}`; if it refuses, it tells you who changed what instead of trying again.
 
 On claude.ai these tools are reached through the connector's [tool families](claude-connector.md#tool-families):
-`edit_shape` (pivot, pivot_group), `assets` (image), and `undo_last` as itself.
+`edit_shape` (pivot, and pivot with `group: true`), `assets` (image), and `history` as itself.

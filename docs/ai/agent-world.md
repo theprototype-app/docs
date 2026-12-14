@@ -72,7 +72,7 @@ It places the model the same way dragging it from the Asset Browser does.
 | `count`, `spacing` | a row of copies, `spacing` metres apart (default 2) |
 | `name` | a name for the new objects |
 
-It returns the new uuids. To bring in a model from a URL, the agent uses `import_model` instead.
+It returns the new uuids. To bring in a model from a URL, the agent uses `import_asset` instead.
 
 ### prefab: keep a group of objects and stamp it again
 

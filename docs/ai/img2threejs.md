@@ -5,7 +5,7 @@ does not bundle or run it; your agent does, on your own machine and your own mod
 
 img2threejs rebuilds an object from **one picture** as procedural three.js code: a `THREE.Group` made of primitives and
 generated geometry, with a hierarchy of **pivots and sockets** (a lid that opens, a flame that flickers, a spot to hang a
-pot). With the Chat window's **Assistant** tab and the `import_model` tool, the result lands in your scene as an ordinary model that
+pot). With the Chat window's **Assistant** tab and the `import_asset` tool, the result lands in your scene as an ordinary model that
 every peer sees, saves with the scene and undoes in one step.
 
 ## 1. Install the skill beside the agent bridge
@@ -30,7 +30,7 @@ Write what you want, for example: *"Rebuild this lantern with img2threejs, then 
 1. Runs `/img2threejs Rebuild the object in <the temp path> as a procedural Three.js model.`
 2. **Exports a GLB** from the generated group (three.js `GLTFExporter`, binary, everything embedded). Keep the node
    names: `Lid_Pivot`, `Flame`, `Socket_Handle` become named objects you can select, animate and wire in Flow.
-3. Calls `import_model` with the file's `path` (the bridge reads it locally), a position and a `source` note
+3. Calls `import_asset` with the file's `path` (the bridge reads it locally), a position and a `source` note
    (for example *"img2threejs from lantern.jpg"*). The app runs its own import pipeline (optimizing big textures, LOD,
    the device-budget check) and records where the model came from.
 
