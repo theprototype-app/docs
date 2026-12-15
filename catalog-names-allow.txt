@@ -1,0 +1,13 @@
+# Words the name scan lets through: right, but not a name of the tool catalog (scan: npx theprototype-agent catalog scan, see tools/check-catalog.sh).
+# One per line. The two pages that tell the history of the names (docs/upgrade-to-2-0.md, docs/whats-new.md) are not scanned.
+u_power_value       # a shader uniform in the look guide
+u_rgh_value
+invalid_args        # an error code the agent package answers
+prompt_id           # a field of the generation service
+tool_calls          # the OpenAI chat format
+qwen3_xml           # a local model's tool-call parser
+qwen3_coder
+wait_for_message    # the bridge's chat tools (tools/agent/src/chat.js)
+play.cursor         # the module API of a game module, not the play family
+play.bounds
+play.theprototype   # a share link

@@ -12,7 +12,7 @@ that change things; it can still search for assets.
     Most of this page is new in 1.60. Floating things and `probe` are new in 1.81.
 
 !!! tip "Try it"
-    **Templates ▸ Game plot** opens an empty plot (the ground, a start pad, a finish arch, a fire pit and four gems).
+    **Templates ▸ AI starter** opens a green plot (a workbench corner, a fire pit, a finish arch and four gems to find).
     Ask for hills with a forest and a lake, a campfire with its crackle, a race HUD with a timer and a start on the pad,
     then *"check my game"*. While Claude is connected, the **Connect Claude** row says so until it has used one of
     these tools.
@@ -72,7 +72,7 @@ It places the model the same way dragging it from the Asset Browser does.
 | `count`, `spacing` | a row of copies, `spacing` metres apart (default 2) |
 | `name` | a name for the new objects |
 
-It returns the new uuids. To bring in a model from a URL, the agent uses `import_model` instead.
+It returns the new uuids. To bring in a model from a URL, the agent uses `import_asset` instead.
 
 ### prefab: keep a group of objects and stamp it again
 

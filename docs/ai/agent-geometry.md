@@ -34,7 +34,7 @@ Every call works like the agent's other tools:
   restored group included; a light or a camera cannot.
 - **Tiny parts** (*since 1.61*): every primitive goes down to 1 mm (`0.001`).
 - **Copies and mirror images** with `duplicate` ([below](#duplicate-copies-and-mirror-images)), and **model files**
-  with `import_shape` ([below](#import_shape-a-gltf-glb-or-obj-file)).
+  with `import_asset` ([below](#import_asset-a-gltf-glb-or-obj-file)).
 
 ## Reference
 
@@ -189,9 +189,10 @@ slots are kept. One undo step. Over the connector it is `edit_shape {action: "si
 Scatter, VRM avatars and meshes with morph targets are refused, as are objects someone else is editing, a running
 simulation and an open mesh edit. The refusal says why.
 
-### import_shape: a glTF, GLB or OBJ file
+### import_asset: a glTF, GLB or OBJ file
 
-*New in 1.61.* Brings in a model made elsewhere: **glTF 2.0** (a `.glb`, or a `.gltf` with everything embedded) or a
+*Changed in 2.0: there is one import now, see [Upgrade to 2.0](../upgrade-to-2-0.md#ai-tool-names). Through the connector it is
+`assets {action: "import"}`.* Brings in a model made elsewhere: **glTF 2.0** (a `.glb`, or a `.gltf` with everything embedded) or a
 **Wavefront `.obj`**. One undo step; everyone sees it.
 
 | field | what it does |
@@ -199,12 +200,13 @@ simulation and an open mesh edit. The refusal says why.
 | `data` | the file as base64 |
 | `chunk` | `{id, index, total}` for a big file sent in parts, each a multiple of 4 base64 characters. The model is placed when the last part arrives. |
 | `url` | an **https** address instead (25 MB at most). Local and private addresses are refused, and the server must allow cross-origin reads. |
-| `name`, `position`, `rotation`, `scale`, `parentUuid` | as in `create_objects` |
+| `name`, `position`, `rotation`, `scale`, `parentUuid` | as in `create_objects`: `rotation` in radians, `scale` a number or `[x, y, z]` |
 | `folder` | the Explorer folder (default `Imported models`) |
 | `castShadow`, `receiveShadow` | for every mesh in it |
 
 The file goes **into your library first** (shared with the session), so the scene never needs the address again. Its
-**named parts** (glTF nodes, OBJ `o` / `g` groups) become named children, and the reply lists them with their uuids,
+**named parts** (glTF nodes, OBJ `o` / `g` groups) become named children, and the reply lists them with their uuids
+(`created`, `parts` and `file`),
 so `animate_parts` or `update_objects` can move a lid or a wheel.
 
 The app reads what the file **is** from its bytes, not its name. A model is data: nothing in it runs. A file that points
@@ -509,5 +511,5 @@ create_shapes {
 }
 ```
 
-One undo step takes the whole lamp back. To swing the shade, `create_pivot` with the stem and the shade at a point
-`local` to the group (see [Undo, pivots and images](agent-assist.md#several-parts-on-one-joint-create_pivot)).
+One undo step takes the whole lamp back. To swing the shade, `set_pivot {group: true}` with the stem and the shade at a
+point `local` to the group (see [Undo, pivots and images](agent-assist.md#several-parts-on-one-joint-set_pivot-with-group-true)).
