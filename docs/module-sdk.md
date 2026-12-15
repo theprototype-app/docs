@@ -60,44 +60,93 @@ export default {
 	id: 'mymodule',        // stable + unique; routes your messages
 	name: 'My Module',
 	version: '1.0.0',      // peers toast when versions differ
+	sdk: 2,                // the module format of app version 2: a module without it is not loaded
 	description: 'One line shown on the manager card.',
+	provides: { nodes: [] }, // the flow nodes it adds (see Nodes and effects)
 	register(api) { /* wire everything here */ }
 };
 ```
 
+### Removed in 2.0
+
+App version 2 loads a module only when its export says `sdk: 2`. A module made for 1.x is not loaded: the person
+sees that it needs updating, and the scene still opens. These 1.x members are gone:
+
+- **The four node calls** `registerNodeGroup`, `registerEffect`, `registerValueNode`, `registerNodeDefs`: list
+  the nodes under `provides.nodes` ([Nodes and effects](#nodes-and-effects)).
+- `closeToolbox`, `toggleToolbox`: the person closes the window; `openToolbox` stays.
+- `hitLog`: keep your own list from `onHit`.
+- `registerPointerHandler`, `onClickMiss`, `onPlayMode`, `inGame`: use `registerClickHandler` and the pointer ray.
+- `inScene`, `isAuthority`: for physics, use `api.physics.isInitiator()`.
+- `keyOf`, `letterOf`: read `event.key` / `event.code`.
+- `lod`: automatic LOD covers module meshes; `mesh.userData.lod = false` keeps one out.
+- `sceneAssets`, `registerShaderBackend`, `registerPostEffect`, `registerPostBackend`.
+
+To move a 1.x module: add `sdk: 2`, turn each node call into a `provides.nodes` row, and drop calls to the members
+above. A module that says `sdk: 2` and still calls one of them fails to load with a notice.
+
 ### Which api you have: `api.version`
 
 `api.version` is the module api's contract number: **2** since 1.67 (absent before: read it as 1). Feature-probe
-with `(api.version ?? 1) >= 2`. Version 2 adds nothing else; it comes with one notice: the raw renderer a module can
-still reach today (the `renderer` handed to a shader backend or a post effect hook) is leaving the contract, because a
-future view will switch renderers while the app runs. Use the look and post calls instead (`api.registerPostEffect`,
-the scene look, `api.quality`); if your module needs a renderer feature, ask for an SDK call.
+with `(api.version ?? 1) >= 2`. It is separate from `sdk: 2` on the export, which names the module format. The raw
+renderer is not part of the contract: use the scene look and `api.quality`; if your module needs a renderer feature,
+ask for an SDK call.
 
 ### Nodes and effects
 
+A module's flow nodes are data on its export, under `provides.nodes`. The app reads the list before
+`register(api)` runs and takes the nodes away again when the module unloads. The api object has no node calls.
+
 ```js
-api.registerNodeGroup(
-	{
-		group: 'Modules',
-		items: [{
+export default {
+	id: 'mymodule',
+	name: 'My Module',
+	version: '1.0.0',
+	sdk: 2,
+	provides: {
+		nodes: [{
 			type: 'wave',                  // globally unique node type
+			group: 'Modules',              // the palette group (default: the module's name)
 			label: 'Wave',
-			defaults: { amplitude: 0.4 },  // seeds node.data, replicated
-			params: [                      // auto-generated controls
-				{ key: 'amplitude', kind: 'range', min: 0, max: 1.5, step: 0.05 }
-				// or { key: 'axis', kind: 'select', options: ['x','y','z'] }
-			]
+			component: MyWaveNode,         // optional custom Svelte card (core modules only)
+			def: {
+				doc: 'Rocks the object it is wired to.',
+				inputs: { target: { id: 'target', type: 'object' } },  // typed, named input sockets
+				params: { amplitude: 0.4 },    // the node's own values and their defaults, replicated
+				controls: [                    // auto-generated controls
+					{ key: 'amplitude', kind: 'range', min: 0, max: 1.5, step: 0.05 }
+					// or { key: 'axis', kind: 'select', options: ['x','y','z'] }
+				],
+				// an EFFECT node: base = {pos, rot, scale, visible}, restored before every frame.
+				// Runs when an edge connects your node to an Object Selector.
+				run(inputs, params, { object, base, time }) {
+					object.rotation.z = base.rot[2] + Math.sin(time * 2) * (params.amplitude ?? 0.4);
+				}
+			}
 		}]
 	},
-	{ wave: MyWaveNode } // optional custom Svelte components (core modules only)
-);
-
-api.registerEffect('wave', (object, base, data, time) => {
-	// base = {pos, rot, scale, visible}, restored before every frame.
-	// Runs when an edge connects your node to an Object Selector.
-	object.rotation.z = base.rot[2] + Math.sin(time * (data.speed ?? 2)) * (data.amplitude ?? 0.4);
-});
+	register(api) { /* run-time wiring */ }
+};
 ```
+
+| In `def` | |
+|---|---|
+| `run(inputs, params, ctx)` | an effect node. `ctx` is `{object, base, data, time, id, graphId, trigger}` |
+| `eval(inputs, params, ctx)` | a value node: return `{ out: value }` and declare `outputs: { out: { id: 'out', type: 'number' } }` (one output). It must be a pure function of its arguments and replicated state: values are never sent, every peer works them out |
+| `run` as **text** | a code-editable node: people can open it in the Node Designer and their edit wins over a module reload. It runs like a Script node (`object`, `base`, `data`, `time`). Pairs with [object flows](object-flows.md) |
+| an event node | a value node whose output type is `'event'` and that returns `{ out: 0 }`; fire it with `api.fireNodeTrigger(type, match)` |
+
+A row is read before `register()` runs, so it cannot close over `api`. Keep an object at file level, set its
+functions in `register()`, and call them from the row:
+
+```js
+const live = {};
+// in a row:      eval: (inputs, params) => ({ out: live.score?.(params) ?? 0 })
+// in register(): live.score = (params) => myReplicatedState.score;
+```
+
+A row may carry `v` and `upgrade: { 1: (node) => node }` to bring nodes saved by an older version forward.
+
 
 ### Scene content and interaction
 
@@ -125,43 +174,6 @@ api.registerListedGroup('mymodule-stage', { label: 'My stage' });
 api.registerFrameTask((time) => { /* every frame, synced seconds */ });
 api.registerMenu('Open my panel', () => { /* button on your manager card */ });
 ```
-
-#### registerPostEffect
-
-The [scene look](post-processing.md) stack is a registry too, so a module can add an
-effect a user can then add to the scene like any built-in one:
-
-```js
-api.registerPostEffect('bloomier', {
-	label: 'Bloomier',
-	group: 'camera',
-	params: [{ name: 'amount', type: 'number', default: 0.5, min: 0, max: 2 }],
-	make: (params, ctx) => new SomeEffect({ intensity: params.amount })
-});
-```
-
-Your kind is **namespaced** to your module, so two modules cannot collide. If your
-module is later disabled (or the scene is opened by someone who never installed it),
-the authored effect is **kept in the stack and skipped**, not deleted, and it starts
-working again the moment the module is back. That is deliberately the same behaviour in
-both cases: a peer without your module is in exactly the position of a user who turned
-it off.
-
-#### registerPostBackend
-
-For a whole *compiler* rather than a single effect (something that turns a shader
-description into an effect):
-
-```js
-api.registerPostBackend('fancy', 'Fancy compiler', (spec, ctx) => {
-	// spec: { fragment, uniforms, readsDepth, blend }  ->  return an Effect
-	return buildEffect(spec);
-});
-```
-
-This is separate from `registerShaderBackend` on purpose: a **shader** backend returns a
-*material* and a **post** backend returns an *effect*. An unknown key falls back to the
-built-in compiler rather than failing, and the document keeps the key it asked for.
 
 #### registerUnwrapBackend
 
@@ -472,10 +484,6 @@ api.now()            // the runtime clock in SECONDS. Stamp replicated
                      // timestamps with this, never Date.now() directly
 api.THREE            // the app's three.js (user modules can't import it)
 api.assetUrl('assets/pling.mp3') // blob URL of a packaged file (user modules)
-api.keyOf(event)     // 'G', 'Ctrl'-less key name, layout-independent, the app's own rule:
-                     // the printed ASCII letter when there is one, else the physical key
-api.letterOf(event)  // the same for a bare letter, or null. Use it in your own keydown
-                     // handlers so a Cyrillic or Greek layout reaches your shortcuts too
 ```
 
 <!-- mac-play-notices mac-play-stop-walls -->
@@ -562,14 +570,12 @@ lock (Esc) releases the possession.
 
 When [the knock](physics.md#the-knock) is on for the scene, every hit a hand or a
 player lands on a physics body is reported to every peer. A module can listen to
-that feed, or read the recent ones, which is what the football module's
+that feed, which is what the football module's
 last-touch rule stands on.
 
 ```js
 const off = api.onHit((hit) => { /* … */ });   // returns the unsubscribe
 off();                                          // …or let the teardown do it
-
-api.hitLog()   // { last: {uuid: hit, …}, recent: [hit, …] }
 ```
 
 One hit looks like this:
@@ -589,10 +595,8 @@ One hit looks like this:
 applied, so a rule derived from it agrees everywhere without a message of your own.
 It returns an unsubscribe, and is torn down with the module either way.
 
-`hitLog()` hands back a **copy**: `last` is the most recent hit per object still in
-the scene, keyed by uuid, and `recent` is the last 32 hits in order. It is runtime
-state. A late joiner's log starts empty, so a module that needs history keeps its
-own through `registerStateSync`.
+There is no stored log: a module that needs the recent hits keeps its own list from `onHit`, and one whose late
+joiners need the history sends it through `registerStateSync`.
 
 ## For module authors: joints and your own physics world
 
@@ -660,39 +664,24 @@ await cloudApi.openRemoteProject({ url, title: 'My project' });               //
 | `buildProjectBundle({versions?})` | the Explorer's own **Export project** bytes as `{blob, meta: {name, scenes, assets, items, bytes, appVersion}}`; downloads and changes nothing |
 | `openRemoteProject({url, title?})` | fetches a `.tp` and opens it through the app's own path (format check, "This replaces your current project" confirm). View-only users are refused. Resolves the counts, or `null` when refused, declined or failed (the user saw why) |
 
-## For module authors: pointer, camera, play mode and VR seat
+## For module authors: camera and VR seat
 
-New in 1.26: the hooks [Race](race.md) uses to drive on a phone and in a headset, open to every module. Each is torn
-down with the module; feature-detect each one (`api.vrSeat?.(…)`) to stay compatible with older apps.
+The hooks [Race](race.md) uses to drive on a phone and in a headset, open to every module. Each is torn down with the
+module.
 
 ```js
-// hear a press, its drag and its release, on desktop and touch (VR keeps its trigger hooks)
-const off = api.registerPointerHandler(
-	{
-		down(hit, ctx) { return true; },   // true OWNS the gesture
-		move(hit, ctx) {},
-		up(hit, ctx) {}
-	},
-	{ modes: ['interact', 'play'] }        // the default
-);
-
-api.onClickMiss(() => { /* a viewport click that hit nothing: drop a carried piece, disarm a tool */ });
-
 const cam = api.camera();                  // the camera the player looks through (the XR camera in a headset), read-only
-
-api.onPlayMode((playing) => { /* … */ });
-api.inGame();                              // true in Play, or in a headset's game
 
 api.vrSeat(carUuid, { seat: [0, 0.8, 0.3] });   // seat the VR player in an object
 api.vrUnseat();
 ```
 
+For presses use `registerClickHandler` (desktop click and VR trigger) and `pointerRay()`; `api.isPlaying()` tells Play
+from Edit. The 1.x pointer handler, click-miss and play-mode hooks are gone in 2.0 ([Removed in 2.0](#removed-in-20)).
+
 | Hook | What it does |
 |---|---|
-| `registerPointerHandler({down, move, up}, {modes})` | `hit` is `{object, point, uuid, distance}` or `null`; `ctx` is `{mode, ray, clientX, clientY, pointerType}`. When `down` returns `true` the module owns the gesture: the camera stops orbiting, nothing is selected, and Play does not carry or tap |
-| `onClickMiss(fn)` | a viewport click that hit nothing. It never consumes the click |
 | `camera()` | the camera the player is looking through, read-only |
-| `onPlayMode(fn)` / `inGame()` | true in Play, or in a headset's game (VR play is Interact with no pointer lock). `api.isPlaying()` alone reads `false` in a headset |
 | `vrSeat(uuid, {seat})` / `vrUnseat()` | seats the VR player in an object; `seat` is the object-local eye point (default `[0, 0.8, 0.3]`). The tracking space is carried with the object, and the sticks stay readable through `api.input()` |
 | `input().touch` | the on-screen move stick, `{x, y}` from -1 to 1 (up is -y) |
 | `input.actions(list, {preset: 'drive'})` | the vehicle layout for [touch controls](touch-controls.md#for-module-authors-declaring-actions): the stick steers, no look drag, pedals under the right thumb. A stick the module declared stays live under its own `claimInput('keys')` |
@@ -940,10 +929,6 @@ entities with it.
   module is disabled). Feature-detect: `api.vrPanel?.(group)`.
 - **`api.locomotion`**: `{boundedTeleport: true, worldGrab: true}` on a core that understands the two scene-data fields
   below; an older core has no object.
-- **`api.lod(object, opts)`**: automatic levels of detail for meshes you build yourself: `opts` =
-  `{ratios, distances, minTriangles}` (ratios default `[0.5, 0.25, 0.1]` of the triangles; distances in world radii of
-  the mesh, default `[8, 20, 50]`). Returns `{meshes, ready, remove}`; local, never replicated, released with the module.
-  Skinned and morphing meshes are skipped; `mesh.userData.lod = false` keeps one out.
 
 **Scene data a game can publish on its scene group (`userData.play`)**, alongside the existing `interaction`, `grounded`
 and `simOnPlay`:
@@ -956,17 +941,11 @@ and `simOnPlay`:
 
 ## New in 1.19
 
-- **`api.inScene()`**: false once a scene switch LEFT your module behind (the person chose *Keep*
-  when opening a scene that does not use you). Core already keeps your levels, help, settings rows,
-  Restart, music and spawn out of the new game; stand your own drawing and listening down while it
-  reads false (a gun in the hand, a HUD of your own).
 - **`api.behavior`**: `list()` (the functional pack items in the scene: doors, lids, levers, with
   their type and whether they are open), `state(uuid)` and `trigger(uuid, open?)` (open, close or
   toggle one, replicated like a click).
 - **`api.claimInput('sticks')`**: claim BOTH VR thumbsticks (move, turn, teleport stand down) to
   read `input().axes` yourself; returns true on a core that knows the scope, so feature-detect it.
-- **`api.lod(object)`** handles gain `force(n)` (pin a level; `null` back to automatic) and
-  `levels()`.
 - `api.music` is owned by your module: `stop()` stops only your track, and unloading your module
   stops it.
 

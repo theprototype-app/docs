@@ -1399,7 +1399,7 @@ notes](notifications.md#adding-a-note), [Report a problem](profiler.md#report-a-
 an [Undo toast](notifications.md#undo-after-clear-delete-remove) after Clear scene, Delete, removing a module and
 resetting settings, and <kbd>Z</kbd> to [cycle the render mode](camera.md#render-mode-view). [Race](race.md) plays [on a
 phone](race.md#on-a-phone) with pedals and [in VR](race.md#in-vr) from the driver's seat, and modules get
-[pointer, camera, play-mode and VR-seat hooks](module-sdk.md#for-module-authors-pointer-camera-play-mode-and-vr-seat).
+[pointer, camera, play-mode and VR-seat hooks](module-sdk.md#for-module-authors-camera-and-vr-seat).
 Characters [stand on the floor](avatars.md#feet-on-the-ground) with planted feet, an idle one gets [knocked
 off](avatars.md#knocked-off-idle) (stars, a woozy sway, star eyes), and [flying in Play is opt-in](physics.md#flying)
 per game — a scene can also remove it.
