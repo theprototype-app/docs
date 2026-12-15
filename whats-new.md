@@ -1394,7 +1394,7 @@ notes](https://docs.theprototype.app/notifications.md#adding-a-note), [Report a 
 an [Undo toast](https://docs.theprototype.app/notifications.md#undo-after-clear-delete-remove) after Clear scene, Delete, removing a module and
 resetting settings, and <kbd>Z</kbd> to [cycle the render mode](https://docs.theprototype.app/camera.md#render-mode-view). [Race](https://docs.theprototype.app/race.md) plays [on a
 phone](https://docs.theprototype.app/race.md#on-a-phone) with pedals and [in VR](https://docs.theprototype.app/race.md#in-vr) from the driver's seat, and modules get
-[pointer, camera, play-mode and VR-seat hooks](https://docs.theprototype.app/module-sdk.md#for-module-authors-pointer-camera-play-mode-and-vr-seat).
+[pointer, camera, play-mode and VR-seat hooks](https://docs.theprototype.app/module-sdk.md#for-module-authors-camera-and-vr-seat).
 Characters [stand on the floor](https://docs.theprototype.app/avatars.md#feet-on-the-ground) with planted feet, an idle one gets [knocked
 off](https://docs.theprototype.app/avatars.md#knocked-off-idle) (stars, a woozy sway, star eyes), and [flying in Play is opt-in](https://docs.theprototype.app/physics.md#flying)
 per game — a scene can also remove it.
