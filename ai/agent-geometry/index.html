@@ -66,7 +66,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Shapes and modelling with an agent", "url": "https://docs.theprototype.app/ai/agent-geometry/", "description": "An agent joined to your session (Build with an AI agent) can do more than place boxes and spheres. Nine tools let it change an object's shape in place, turn a profile into a vase, sweep a rail…", "dateModified": "2026-12-09"}</script>
+        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Shapes and modelling with an agent", "url": "https://docs.theprototype.app/ai/agent-geometry/", "description": "An agent joined to your session (Build with an AI agent) can do more than place boxes and spheres. Nine tools let it change an object's shape in place, turn a profile into a vase, sweep a rail…", "dateModified": "2026-12-14"}</script>
 </head>
   
   
@@ -334,6 +334,48 @@
   
   <span class="md-ellipsis">
     What's new
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../whats-new-2-0/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    What is new in 2.0
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../upgrade-to-2-0/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Upgrade to 2.0
   </span>
   
 
@@ -7378,9 +7420,9 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#import_shape-a-gltf-glb-or-obj-file" class="md-nav__link">
+  <a href="#import_asset-a-gltf-glb-or-obj-file" class="md-nav__link">
     <span class="md-ellipsis">
-      import_shape: a glTF, GLB or OBJ file
+      import_asset: a glTF, GLB or OBJ file
     </span>
   </a>
   
@@ -7724,27 +7766,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../console-agent/" class="md-nav__link">
-        
-  
-  <span class="md-ellipsis">
-    Console Agent
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -8005,9 +8026,9 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#import_shape-a-gltf-glb-or-obj-file" class="md-nav__link">
+  <a href="#import_asset-a-gltf-glb-or-obj-file" class="md-nav__link">
     <span class="md-ellipsis">
-      import_shape: a glTF, GLB or OBJ file
+      import_asset: a glTF, GLB or OBJ file
     </span>
   </a>
   
@@ -8230,7 +8251,7 @@ glTF / GLB / OBJ file, write <a href="../../3d-text/">3D text</a> and model a me
   restored group included; a light or a camera cannot.</li>
 <li><strong>Tiny parts</strong> (<em>since 1.61</em>): every primitive goes down to 1 mm (<code>0.001</code>).</li>
 <li><strong>Copies and mirror images</strong> with <code>duplicate</code> (<a href="#duplicate-copies-and-mirror-images">below</a>), and <strong>model files</strong>
-  with <code>import_shape</code> (<a href="#import_shape-a-gltf-glb-or-obj-file">below</a>).</li>
+  with <code>import_asset</code> (<a href="#import_asset-a-gltf-glb-or-obj-file">below</a>).</li>
 </ul>
 <h2 id="reference">Reference</h2>
 <h3 id="set_geometry-reshape-in-place">set_geometry: reshape in place</h3>
@@ -8599,8 +8620,9 @@ slots are kept. One undo step. Over the connector it is <code>edit_shape {action
 </table>
 <p>Scatter, VRM avatars and meshes with morph targets are refused, as are objects someone else is editing, a running
 simulation and an open mesh edit. The refusal says why.</p>
-<h3 id="import_shape-a-gltf-glb-or-obj-file">import_shape: a glTF, GLB or OBJ file</h3>
-<p><em>New in 1.61.</em> Brings in a model made elsewhere: <strong>glTF 2.0</strong> (a <code>.glb</code>, or a <code>.gltf</code> with everything embedded) or a
+<h3 id="import_asset-a-gltf-glb-or-obj-file">import_asset: a glTF, GLB or OBJ file</h3>
+<p><em>Changed in 2.0: there is one import now, see <a href="../../upgrade-to-2-0/#ai-tool-names">Upgrade to 2.0</a>. Through the connector it is
+<code>assets {action: "import"}</code>.</em> Brings in a model made elsewhere: <strong>glTF 2.0</strong> (a <code>.glb</code>, or a <code>.gltf</code> with everything embedded) or a
 <strong>Wavefront <code>.obj</code></strong>. One undo step; everyone sees it.</p>
 <table>
 <thead>
@@ -8624,7 +8646,7 @@ simulation and an open mesh edit. The refusal says why.</p>
 </tr>
 <tr>
 <td><code>name</code>, <code>position</code>, <code>rotation</code>, <code>scale</code>, <code>parentUuid</code></td>
-<td>as in <code>create_objects</code></td>
+<td>as in <code>create_objects</code>: <code>rotation</code> in radians, <code>scale</code> a number or <code>[x, y, z]</code></td>
 </tr>
 <tr>
 <td><code>folder</code></td>
@@ -8637,7 +8659,8 @@ simulation and an open mesh edit. The refusal says why.</p>
 </tbody>
 </table>
 <p>The file goes <strong>into your library first</strong> (shared with the session), so the scene never needs the address again. Its
-<strong>named parts</strong> (glTF nodes, OBJ <code>o</code> / <code>g</code> groups) become named children, and the reply lists them with their uuids,
+<strong>named parts</strong> (glTF nodes, OBJ <code>o</code> / <code>g</code> groups) become named children, and the reply lists them with their uuids
+(<code>created</code>, <code>parts</code> and <code>file</code>),
 so <code>animate_parts</code> or <code>update_objects</code> can move a lid or a wheel.</p>
 <p>The app reads what the file <strong>is</strong> from its bytes, not its name. A model is data: nothing in it runs. A file that points
 at other files (an external buffer or texture), or at anything but an embedded PNG / JPEG / WebP image, is refused. An
@@ -9041,8 +9064,8 @@ is in the group's own space, so the lamp is right however the group is placed or
 <span class="w">  </span><span class="p">]</span>
 <span class="p">}</span>
 </code></pre></div>
-<p>One undo step takes the whole lamp back. To swing the shade, <code>create_pivot</code> with the stem and the shade at a point
-<code>local</code> to the group (see <a href="../agent-assist/#several-parts-on-one-joint-create_pivot">Undo, pivots and images</a>).</p>
+<p>One undo step takes the whole lamp back. To swing the shade, <code>set_pivot {group: true}</code> with the stem and the shade at a
+point <code>local</code> to the group (see <a href="../agent-assist/#several-parts-on-one-joint-set_pivot-with-group-true">Undo, pivots and images</a>).</p>
 
 
 
@@ -9063,7 +9086,7 @@ is in the group's own space, so the lamp is right however the group is placed or
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    2026-12-09
+    2026-12-14
   </span>
 
     

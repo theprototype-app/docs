@@ -1464,6 +1464,372 @@ for your machine [reduces quality or pauses instead of freezing](https://docs.th
 
 ---
 
+Source: https://docs.theprototype.app/whats-new-2-0/ (Markdown: https://docs.theprototype.app/whats-new-2-0.md)
+
+# What is new in 2.0
+
+2.0 is a cleanup release. The app does the same things as before, with one way to do each of them: one tool list for
+a connected AI, one form for value and logic nodes, one way two tabs talk to each other. Some old names and old paths
+are gone for good. This page says what changed for you. If you run an agent, a script or a module of your own, read
+[Upgrade to 2.0](https://docs.theprototype.app/upgrade-to-2-0.md) next.
+
+## In one minute
+
+- **Everyone in a session needs 2.0.** A tab still on 1.x and a tab on 2.0 cannot share a session. The older tab is told
+  to reload.
+- **Your scenes open as before.** Old scenes are brought up to date when they open. You do not convert anything
+  yourself.
+- **Math, Compare, Gate, Select, Map Range and Random are library nodes now.** They look and work the same, and a scene
+  carries its own copy of their code.
+- **A connected AI gets one short tool list**, and some tool names changed. No old name still works.
+- **The starter templates are rebuilt**, most of them as small games made of library nodes.
+- **The editor starts faster**: about 90 KB less to download before you can work.
+
+## Working together
+
+Sessions use a new way of talking between tabs (protocol 2). It is the one break of this kind in 2.0.
+
+- A 1.x tab cannot join a 2.0 session, and a 2.0 tab cannot join a 1.x one. The older side reads "This session uses a
+  newer version. Reload to update." and the People list shows who needs to reload. Nothing is exchanged until both are
+  on 2.0.
+- A new object, group or light reaches the others as the thing itself (its name, settings, material and place), so
+  everyone holds exactly what was made.
+- A tab that joins a room, or comes back to one, asks for the current scene in one request where it used to send
+  fourteen. You will not notice a difference, and later releases can build on it without another break.
+
+## The node library
+
+The Node editor now has a **library**: nodes that are short, readable code, kept in the scene that uses them.
+
+- **Six familiar nodes moved into it**: Math, Compare, Gate, Select, Map Range and Random. Opening a scene turns the old
+  ones into the library nodes of the same name. Each node keeps its place, its name, its settings and every wire, and
+  gives the same values as before. The change is one way: there is no "Convert back".
+- **Three new game nodes**: **Timer** (on for some seconds after a pulse), **Pickup** (taken until reset) and **Tally**
+  (counts what is taken, with a score and a pulse when it has them all). The rebuilt templates use them.
+- **The palette lists library nodes** beside the built-in ones, each under its family, with its version. Search takes a
+  few words and puts the best matches first.
+- **A scene carries a copy of the library code it uses.** It keeps working offline, for everyone in the session, and
+  on a later version of the app.
+- **Nothing updates on its own.** When the app has a newer version of a library node than your scene uses, the palette
+  says so with an **Update** button. One Undo brings the old version back.
+- **A custom node is a code node now.** It holds its own code and its controls, so a copy can be changed without
+  changing the others. "Edit controls" opens the Node designer on that node.
+- **Scene code gives the same result on every device.** Code in a scene can no longer call `Math.random` or `Date`.
+  Use `random()` and `time`. A Script that still calls the old ones shows a message that says what to use.
+
+Effects, triggers, physics and the other engine nodes are unchanged.
+
+## Templates and games
+
+- **Level blockout** is now a course you can walk: a ramp and two steps up to a platform, three markers to find and a
+  goal at the top.
+- **AI starter** is new: the one place to start building with a connected AI. A green plot with a workbench corner, a
+  fire pit, a finish arch and four gems to find. It replaces "Agent workshop" and "Game plot".
+- **Doors, a bell and a guard** is now a small game: ring the bell, find three keys before the time runs out, and the
+  vault opens.
+- **Starter game** is rebuilt with kit pieces as a game of two levels: a village, a portal past the gate, and a hill
+  where you gather three logs and light the beacon. It keeps the title screen, the pause menu and the save slots, and
+  adds checkpoints and a loading screen.
+- **Starter Dash** counts its coins with library nodes. It looks and plays the same and still exports to run with no
+  internet.
+- **Stars Room** is rebuilt from library nodes. A star now lights in free play too, and the stars stay lit on the Round
+  over screen.
+- **The Alchemist's Escape** is furnished: a fireplace, bookcases, a cauldron, a telescope and more fill its three
+  rooms. The puzzle is the same.
+- **Two templates are gone**: "Physics playground" and "Lighthouse island". Scenes you made from them are your own
+  scenes and still open.
+- **The eleven games** (Towers, Football, Jam Room, Dungeon Realms, Untangle, Waves, Marble Maze, Mini Golf, Sky Run,
+  Target Toss, Race) were each opened in 2.0, saved again and played through a recorded session. They play as before.
+
+<!-- CONFIRM-AT-RELEASE: the two dropped templates (TEMP-11) and the merged Two levels / Guard patrol cards (TEMP-13) had no merged PR when this draft was written. -->
+
+## The connected AI
+
+- **One short tool list.** Claude on claude.ai, an agent you run yourself and the Assistant in the app now meet the same
+  short list: related tools are one tool with an action. It is under half the size of the old long list, so a chat
+  starts faster and costs less.
+- **Some tool names changed, and no old name still works.** If you only talk to the AI, you will not notice. If you
+  keep prompts, notes or skills that name a tool, see [Upgrade to 2.0](https://docs.theprototype.app/upgrade-to-2-0.md#ai-tool-names).
+- **It looks in the library first.** Asked for a number worked out of other values, the AI places a library node. It
+  writes a node of its own only when nothing fits.
+- **It can start you from a template.** Ask "what templates are there?" or "start me from the level blockout". The
+  template is filed in your Library as a new scene of your own. The scene you were in is not overwritten.
+- **It can open eleven more windows.** Notes, Layouts, Film mode, Photo and Layers open freely, under the same one-time
+  question as other panels. Checkpoints, Templates, Modules, Sessions, Storage and Publish / Export are **prepare
+  only**: the AI opens the window and says what it checked, and every button inside is yours to press.
+- **A window the AI opens never takes the keyboard.** The cursor stays where you were typing, so a Space or Enter cannot
+  press a button in it.
+- **"This time" means one call** for three questions: "press your Undo and Redo", "start and stop Play" and "press game
+  buttons". The next call asks again. Choose **Always** to stop being asked.
+- **A photo or a film follows your role.** A viewer still gets the plain picture. A photo, a saved photo and a film need
+  edit rights, and you are asked before an AI app films a sequence in your tab.
+- **A list written as text is read as meant.** Some models send a list as the text that spells it. Every tool now reads
+  it as the list, and says so in its answer.
+
+## A faster start
+
+- Nine panels that most sessions never open now load the first time you open them.
+- The seven built-in game modules load together with the scene that uses them.
+- The What's new window carries only the newest releases and links to the full history.
+
+## Scenes and files
+
+- A scene keeps its graph in one place in the file. Files from older versions still open.
+- Crash recovery keeps the same data as a saved scene. A sound you trimmed is still trimmed after a reload and Restore.
+- Every node type has its own version. A scene made before a node changed is brought up to date once, as it opens.
+- An app older than 2.0 can open a 2.0 scene and keeps its library nodes and wires, but it cannot run them. Open 2.0
+  scenes in 2.0.
+
+## If you build with agents, scripts or modules
+
+Tool names, the agent package's flags and the module SDK each changed once, in this release, with no old names kept.
+[Upgrade to 2.0](https://docs.theprototype.app/upgrade-to-2-0.md) lists every change and what to do about it.
+
+The full list of changes, release by release, is in [What's new](https://docs.theprototype.app/whats-new.md).
+
+
+---
+
+Source: https://docs.theprototype.app/upgrade-to-2-0/ (Markdown: https://docs.theprototype.app/upgrade-to-2-0.md)
+
+# Upgrade to 2.0
+
+2.0 breaks a few things once, on purpose, so that there is one way to do each thing afterwards. Nothing old is kept
+as a second name. This page lists every break and what to do about it. For the short tour, see
+[What is new in 2.0](https://docs.theprototype.app/whats-new-2-0.md).
+
+## Who needs to do something
+
+| You | What to do |
+|---|---|
+| Build in the app, alone or with others | Reload once. Everyone in a session must be on 2.0. |
+| Talk to a connected AI (claude.ai, voice) | Nothing. The AI reads the new tool list by itself. |
+| Keep prompts, notes or skills that name a tool | Change the names in the table [below](#ai-tool-names). |
+| Run `@theprototype/agent` | Update the package and check your start line: see [The agent package](#the-agent-package). |
+| Wrote a module | Add `sdk: 2` and the `provides` list: see [Modules](#modules). |
+| Wrote Script nodes that use `Math.random` or `Date` | Use `random()` and `time`: see [Scene code](#scene-code). |
+
+## Sessions: everyone on 2.0
+
+A 1.x tab and a 2.0 tab cannot share a session. The older tab reads "This session uses a newer version. Reload to
+update." and the People list shows who needs to reload. Nothing is exchanged until both are on 2.0. An installed app
+or a tab that has been open for days may need one reload.
+
+## Your scenes
+
+You do not convert anything yourself. A scene from 1.x opens in 2.0 and is brought up to date as it opens. The next
+save keeps the new form.
+
+- **Math, Compare, Gate, Select, Map Range and Random** become the library nodes of the same name (`std/math`,
+  `std/compare`, `std/gate`, `std/select`, `std/maprange`, `std/random`). Place, name, settings and wires stay. The
+  values are the same, with two edge cases: a number output is never -0, not-a-number or infinite (it reads 0), and a
+  not-a-number value wired into a Gate or into an extra Math input counts as empty.
+- **Custom nodes** become code nodes that each hold their own code and controls. There is no shared list of custom node
+  definitions any more.
+- **The change is one way.** A converted node has no "Convert back".
+- **Going back to 1.x is not supported.** An older app opens a 2.0 scene and keeps the library nodes and their wires,
+  but it cannot run them, and a scene saved again by the older app loses its copy of the library code.
+
+### Scene code
+
+Code in a scene (Script and code nodes, behaviours, HUD code) gives the same result on every device. It can no longer
+call `Math.random`, `Date` or `performance`. A call stops that node with a message that names what to use:
+
+| 1.x | 2.0 |
+|---|---|
+| `Math.random()` | `random()`: a number from 0 to 1 |
+| a value that should stay the same for one thing | `random("name")` |
+| `Date.now()`, `performance.now()` | `time`: the shared clock |
+
+## AI tool names
+
+A tool that was renamed answers only to its new name. No old name is kept as an alias. A connected AI reads the list
+at the start of every chat, so it needs nothing from you. Change the names where **you** wrote them down: saved
+prompts, notes, skills, scripts, tests.
+
+### Renamed
+
+<!-- catalog:renamed -->
+| 1.x name | 2.0 name |
+|---|---|
+| `assistant_task` | `show` |
+| `chat_say` | `show` |
+| `close_panel` | `panels` |
+| `create_pivot` | `set_pivot` |
+| `create_shape.import` | `assets.import` |
+| `edit_shape.pivot_group` | `edit_shape.pivot` |
+| `import_file` | `import_asset` |
+| `import_model` | `import_asset` |
+| `import_shape` | `import_asset` |
+| `list_panels` | `panels` |
+| `open_panel` | `panels` |
+| `point_at` | `show` |
+| `run.assistant` | `show.assistant` |
+| `run.debug` | `inspect.debug` |
+| `run.inspect` | `inspect.inspect` |
+| `run.logs` | `inspect.logs` |
+| `run.play` | `play.play` |
+| `run.point` | `show.point` |
+| `run.press` | `play.press` |
+| `run.record` | `inspect.record` |
+| `run.say` | `show.say` |
+| `run.stats` | `inspect.stats` |
+| `run.tree` | `inspect.tree` |
+| `run.validate` | `inspect.validate` |
+| `save_scene` | `scene` |
+| `set_look.unwrap` | `edit_shape.unwrap` |
+| `set_look.uv` | `edit_shape.uv` |
+| `set_look.uv_islands` | `edit_shape.uv_islands` |
+| `set_look.uv_transform` | `edit_shape.uv_transform` |
+| `take_photo` | `screenshot` |
+| `undo_last` | `history` |
+| `update_panel` | `panels` |
+| `where_are_users` | `status` |
+<!-- /catalog -->
+
+A name with a dot is a family and its action: `run.play` is `run {action: "play"}`.
+
+### Calls that changed shape
+
+The old form of each call is refused. None is kept as an alias.
+
+| 1.x call | 2.0 call |
+|---|---|
+| `save_scene {name, folder}` | `scene {action: "save", name, folder}` |
+| `where_are_users {pings}` | `status {users: true, pings}` |
+| `undo_last {}`, `{count}`, `{preview: true}` | `history {action: "undo"}`, with `count` or `preview: true` |
+| `undo_last {redo: true}` | `history {action: "redo"}` |
+| `undo_last {history: true}`, `{checkpoints: true}` | `history {action: "list"}`, `{action: "list", checkpoints: true}` |
+| `undo_last {checkpoint: "name"}`, `{restore: "name"}` | `history {action: "checkpoint", name}`, `{action: "restore", name}` |
+| `undo_last {press: "undo"}`, `{press: "redo"}` | `history {action: "undo", person: true}`, `{action: "redo", person: true}` |
+| `undo_last {plan}` | `history {action: "plan", plan}` |
+| `create_pivot {objects, at}` | `set_pivot {group: true, objects, at}` |
+| `create_shape {action: "shapes", shapes}` | `create_shape {shapes}`: a list, with no action |
+| `set_look` with `unwrap`, `uv`, `uv_islands`, `uv_transform` | the same four actions on `edit_shape` |
+| `take_photo {…}`, `run {action: "photo"}` | `screenshot {mode: "photo", …}` |
+| `run {action: "ui"}` | `show {action: "panels"}`: the answer has a `screen` part |
+| `chat_say {text}` | `show {action: "say", say: {text}}` |
+| `point_at {id}` | `show {action: "point", point: {id}}` |
+| `assistant_task {task}` | `show {action: "assistant", assistant: {task}}` |
+| `open_panel`, `update_panel`, `close_panel`, `list_panels` | `panels {action: "open"}`, `"update"`, `"close"`, `"list"` |
+
+### `run` is now `inspect` and `play`
+
+Looking and checking (`inspect`, `validate`, `logs`, `stats`, `debug`, `record`, `tree`) are actions of `inspect`.
+Acting as a player (`play`, `press`) are actions of `play`. The fields of each action are unchanged.
+
+### `show` takes one object per action
+
+The fields of an action sit in an object named after it:
+
+```json
+{ "action": "camera", "camera": { "frame": ["<uuid>"] } }
+```
+
+`steps` takes the list itself and `pace` the word. `confirmId` and `wait` stay beside `action`. A field written beside
+the action is refused, and the answer says where it goes.
+
+### One import
+
+`import_asset` (through the connector: `assets {action: "import"}`) replaces the three old import tools and the
+`import` action of `create_shape`. What the file is is read from its bytes.
+
+- `rotation` is in **radians** for every kind. The old model and file imports took degrees.
+- The parent is `parentUuid`. `scale` is a number or `[x, y, z]`.
+- A model answers `created`, `parts` and `file`.
+- Through the claude.ai connector the import takes model files, as before. Pictures go through
+  `assets {action: "image"}`, sounds and skies through `assets {action: "upload"}`.
+- A file that is not a model (an image, JSON, a clip, a font) is taken only from a local agent.
+
+### Photos
+
+`screenshot {mode: "photo"}` takes the path-traced photo (`samples`, `seconds`, `denoise`, `save`). With
+`video: {sequence}` it films a sequence into the Library. A look-only connection cannot use the photo mode. A photo, a
+saved photo and a film need edit rights, and the person is asked before an AI app films in their tab.
+
+### Permission questions
+
+"This time" on the questions "press your Undo and Redo", "start and stop Play" and "press game buttons" now covers that
+one call. The next call asks again. An app that started Play can still stop it without a second question.
+
+### Flow nodes
+
+- Ask `describe_node_types {search}` first. For "math", "compare", "gate", "select", "map range" or "random" it answers
+  with the library node (`std/math` and so on), and no longer with the old type beside it.
+- `create_flow_nodes` places a library node by its id as the type: `{type: "std/math", data: {params: {op: "mul"},
+  values: {b: 2}}}`.
+- `update_flow_nodes {convert}` is gone. Nodes are converted when the scene opens.
+- New library nodes for games: Timer, Pickup and Tally.
+
+## The agent package
+
+Update to the 2.0 package: `npx -y @theprototype/agent@latest mcp`.
+
+| 1.x start line | 2.0 |
+|---|---|
+| no `--tools` flag | Lists the **short family list** now, the one the Claude connector shows. Every tool still runs, by its family or by its own name. |
+| `--tools full` | Unchanged: every tool on its own, with its whole text. |
+| `--tools compact` | Still works. It is the same as leaving the flag out. |
+| `--tools basic` | **Removed.** The start stops with one line that names the two lists. Use the default list. |
+| `--engine wire` | **Removed.** Drop the flag. Every call goes through the real app in a headless browser. |
+| `--compat` | **Removed.** It was for apps older than 1.48. Drop the flag. |
+| `--peer-server`, `--turn-url`, `--no-turn`, `--id` | **Removed** with the wire engine. |
+
+The optional native dependency and the `peerjs` and `ws` packages are gone from the package, so installing it is
+smaller. The [Console Agent](https://docs.theprototype.app/ai/console-agent.md), the light peer without a browser, is gone with the wire engine.
+
+If a model of yours was tuned on the 16-tool list, give it the default list. A failed call to a tool the list does not
+show answers with that tool's fields, and `what_can_you_do` has each tool's full text.
+
+## Preference names an AI uses
+
+Five of the device settings a connected AI may change have new names. Your own choices are kept. Only the name an AI
+(or your prompt) uses changes.
+
+| 1.x name | 2.0 name | What it is |
+|---|---|---|
+| `quality` | `quality_preset` | The graphics quality preset |
+| `swap_sticks` | `gamepad_swap_sticks` | Swap the left and right gamepad sticks |
+| `invert_look_y` | `gamepad_invert_look_y` | Invert the vertical look axis on a gamepad |
+| `stick_deadzone` | `gamepad_deadzone` | How far a stick must move before it counts |
+| `look_sensitivity` | `gamepad_look_sensitivity` | How fast the gamepad turns the view |
+
+The gizmo style no longer accepts `auto` from an AI. The four styles are `all_in_one`, `touch_puck`, `separate` and
+`box`.
+
+## Modules
+
+A module made for 1.x is not loaded in 2.0. You get the notice "needs updating for this version". The scene still
+opens, and that module's nodes show as unknown nodes until an updated module is installed.
+
+To update a module:
+
+1. Say `sdk: 2` on the default export.
+2. List the flow nodes in a manifest on the default export, `provides: { nodes: [...] }`, in the same node shape the
+   built-in nodes use (`inputs`, `outputs`, `params`, `controls`, and `eval` or `run`). The app reads the manifest
+   before `register(api)` runs.
+3. Remove the four old calls: `registerNodeGroup`, `registerEffect`, `registerValueNode` and `registerNodeDefs`.
+4. Check for the sixteen api members that are removed (none was used by a published module).
+
+The steps in full are on the [Module SDK](https://docs.theprototype.app/module-sdk.md) page. The eight built-in modules are already updated.
+
+## Skills and saved prompts
+
+The public agent skills are updated for 2.0 on the day of the release. If you copied a skill earlier, take the new
+copy. In your own prompts, the names in [AI tool names](#ai-tool-names) are the ones to change. The quickest check: ask
+your AI "what can you do?" and compare the names it lists with the ones in your notes.
+
+## If something does not work
+
+- **"This session uses a newer version"**: reload the tab.
+- **A tool call is refused or the tool is not found**: look the name up in [AI tool names](#ai-tool-names) and change
+  the saved prompt or script.
+- **A module shows "needs updating for this version"**: install the updated module, or update your own.
+- **A Script node shows a message about `Math.random` or `Date`**: use `random()` or `time`.
+
+
+---
+
 Source: https://docs.theprototype.app/controls/ (Markdown: https://docs.theprototype.app/controls.md)
 
 # Controls
@@ -8586,7 +8952,7 @@ A scene saves the text's settings, never its mesh. If a scene was made with a ne
 
 ## With an agent
 
-Agents make text with **create_shape** `{action: "text"}`. For example: "a big solid HELLO with a bevel over the door". They change it with **edit_shape** `{action: "params"}`: words, font, size, depth, bevel, align, wrap width, anchor and colours. **assets** `{action: "fonts"}` lists the bundled fonts, your Library fonts and the fonts the scene uses. The `font` field takes a bundled font, any Google Fonts family name, or `{asset: "<hash>"}` for a Library font. An agent can add a font file with `import_file`. See [Shapes and modelling with an agent](https://docs.theprototype.app/ai/agent-geometry.md).
+Agents make text with **create_shape** `{action: "text"}`. For example: "a big solid HELLO with a bevel over the door". They change it with **edit_shape** `{action: "params"}`: words, font, size, depth, bevel, align, wrap width, anchor and colours. **assets** `{action: "fonts"}` lists the bundled fonts, your Library fonts and the fonts the scene uses. The `font` field takes a bundled font, any Google Fonts family name, or `{asset: "<hash>"}` for a Library font. A local agent can add a font file with `import_asset`. See [Shapes and modelling with an agent](https://docs.theprototype.app/ai/agent-geometry.md).
 
 
 ---
@@ -10036,7 +10402,7 @@ An AI app uses the same features with actions on tools it already has:
 |---|---|
 | "Give it a cinematic look" | `set_look {action: "preset", preset: "cinematic"}` (or `product`, `stylised`) |
 | "Bake the lighting" | `set_look {action: "bake"}` |
-| "Take a nice photo of this" | `run {action: "photo"}` |
+| "Take a nice photo of this" | `screenshot {mode: "photo"}` |
 
 The preset and the bake ask the host first, like any scene-wide change.
 
@@ -10476,7 +10842,7 @@ this too, under **What photos cannot show**.
 
 ## For AI apps
 
-An AI app takes a photo with `run {action: "photo"}` (samples, seconds, denoise, and
+An AI app takes a photo with `screenshot {mode: "photo"}` (samples, seconds, denoise, and
 `save: true` to file it under Scene shots). It sees the result like a screenshot.
 
 
@@ -27259,7 +27625,7 @@ The **Export** tab shows the same scene rows, plus the rows of the preset you pi
 | *… will not show for players* | the object sits on an editor-only layer, or is drawn in one eye only in a headset | select it and add it again, or delete it |
 
 Each fix is one step you can undo with <kbd>Ctrl</kbd>+<kbd>Z</kbd>. An AI app connected to your scene sees the same list
-(in `save_scene`'s answer) and can tell you about it, but publishing and every fix stay your press.
+(in the answer to `scene {action: "save"}`) and can tell you about it, but publishing and every fix stay your press.
 
 ### Let the AI fill it in
 
@@ -28738,17 +29104,13 @@ npx -y @theprototype/agent mcp --link-file ~/.theprototype-link    # the file mu
 Files the agent imports stay on its own device by default. Start the bridge with `--share-imports` to share
 them with the session (Explorer ▸ Generated, for everyone). Use version 1.92.2 or newer of the agent package.
 
-*Since 1.94* `--tools full | compact | basic` sets how many tools the bridge lists. **full** is every tool;
-**compact** is the connector's short family list from 1.93 (about 49.6k tokens instead of 106.5k); **basic** lists 16 tools for
-small local models without hiding what they can do, and a wrong tool name answers with the right one.
-
-*Since 1.95* In **basic** and **compact**, the agent only reads names of tools that are in its list. The tool
-descriptions, the instructions and the hints inside answers (a refusal that used to say "call `where_are_users`" or
-"look at a screenshot") name the listed tool that does the same job, such as `status` for the people in the session. A
-tool with no listed stand-in is written as "a tool that is not in this profile", and the answer adds
-*not in this profile: ask the person to connect with `--tools full`* once. This also holds for answers built on the host
-(`control_simulation`): a refused start names only tools the caller can use. `--tools full` and the connector are
-unchanged. In basic, the "More tools, not listed" line of `what_can_you_do` is still the one place that lists the rest.
+*Changed in 2.0* The bridge lists **one short tool list by default**, the same one the Claude connector shows: related
+tools are one tool with an `action` (`set_look {"action": "sky", "sky": {…}}`), with short descriptions, and each tool's
+full text is one `what_can_you_do` call away. That is under half the size of the long list at the start of every chat.
+Every tool still runs, by its family or by its own name, and a failed call to a tool the list does not show answers with
+its fields. `--tools full` lists every tool on its own with its whole text. The 16-tool list for small local models is
+removed: a start that asks for it stops with one line that names the two lists. See
+[Upgrade to 2.0](https://docs.theprototype.app/upgrade-to-2-0.md#the-agent-package).
 
 *Since 1.94* **Agent tool panels.** An agent connected through the bridge (or a declared local tool) can open a small
 tool window for you, with sliders, choices, buttons and an image preview. Every change and press goes to the agent as
@@ -28774,7 +29136,7 @@ before a join, scene tools answer *not connected — join first*. Then call `con
 | the app's tools | `create_objects`, `update_objects`, `delete_objects`, `group_objects`, `create_flow_nodes`, `update_flow_nodes`, `set_physics`, `create_joints`, `control_simulation`, behaviours where available, `generate_mesh` when the host has a provider, with their full JSON schemas |
 | shapes and modelling | `set_geometry`, `create_lathe`, `create_tube`, `extrude_shape`, `edit_mesh`, `create_mesh`, `create_shapes` (see [Shapes and modelling with an agent](https://docs.theprototype.app/ai/agent-geometry.md)) |
 | materials and looks | `set_material`, `list_materials`, `get_material`, `create_shader`, `edit_shader`, `assign_shader`, `describe_shader_nodes`, `set_post`, `get_post`, `create_post_graph`, `uv_unwrap`, `set_uv` (see [Materials and looks with an agent](https://docs.theprototype.app/ai/agent-look.md)) |
-| undo, pivots and images | `undo_last`, `set_pivot`, `create_pivot`, `add_image` (see [Undo, pivots and images with an agent](https://docs.theprototype.app/ai/agent-assist.md)) |
+| undo, pivots and images | `history`, `set_pivot`, `add_image` (see [Undo, pivots and images with an agent](https://docs.theprototype.app/ai/agent-assist.md)) |
 | `status` | joined or waiting, its role and whether it can edit, who is connected, which scene it and the host are in (`withHost`), whether a scene is still arriving (`loading`), any code behaviour that is failing (`behaviourErrors`), whether it is paused because the host left (`hostAway`), which tools or modules are missing and why, and since 1.59 `sceneBudget`: how heavy the scene is (objects, meshes, triangles, draw calls, textures, lights, frame time) against the desktop or VR budget, with a green / amber / red tier and `over` naming each budget past green; since 1.61 `top` (the objects drawing the most triangles and draw calls) and `vsync` (whether the frame time is just the display's refresh, a steady 16.7 ms on a 60 Hz screen, or frames miss it; a frame on the refresh never turns the tier amber or red), and `callsBySource` (the draw calls of your objects, of the rest of the view such as people and the grid, of shadows, of post effects, and of other views such as camera previews) |
 | `screenshot` | a clean picture (no gizmo, grid or helpers) from a temporary camera: `iso`, `top`, `front`, `current`, or `focus` on one object, without moving anyone's view; since 1.61 `postEffects: true` draws the scene's post effects too, or says why this screen does not; `view: "camera"` with a camera's `uuid` looks through one of the scene's cameras (its lens and framing); `hud: true` draws the game HUD on top; the people (avatars) are left out unless `avatars: true` (view `current` keeps them) |
 | `wait_for_edit` | waits until someone else changes the scene, or *since 1.61* pings a spot (the answer carries the `ping`) |
@@ -29016,8 +29378,9 @@ after a reload) or 0. 1.68 scored 10 / 15; 1.71's fixes 13.4 / 15. It costs mode
 release tests: `npm run eval:smoke` runs five hand-built answers with no model, `npm run eval:recipes` replays the six
 recipes above, and `--replay <run dir>` re-scores a past run's builds.
 
-For a light peer without a browser (objects only), see the [Console Agent](https://docs.theprototype.app/ai/console-agent.md)
-(`--engine=wire`).
+Since 2.0 the package has one engine: every call goes through the real app in a headless browser, so the tools are
+always the ones the app you join offers. The light peer without a browser is gone (see
+[Upgrade to 2.0](https://docs.theprototype.app/upgrade-to-2-0.md#the-agent-package)).
 
 
 ---
@@ -29180,11 +29543,13 @@ the sky, light, exposure, tone mapping and post effects together, as one Undo st
 asks the host first like `set_post`. Through the [Claude connector](https://docs.theprototype.app/ai/claude-connector.md) it is `set_look` with
 `action: "preset"`.
 
-### take_photo: a path-traced still
+### screenshot with mode "photo": a path-traced still
 
-*New in 1.63.* `take_photo` renders a [photo](https://docs.theprototype.app/photo-mode.md) of the person's view (`samples`, `seconds`, `denoise`;
-`save: true` files it under Scene shots) and answers with the image like a screenshot. On a headset or a phone a PC in
-the session renders it. Through the connector it is `run` with `action: "photo"`.
+*Changed in 2.0: a photo is a mode of `screenshot`, see [Upgrade to 2.0](https://docs.theprototype.app/upgrade-to-2-0.md#ai-tool-names).* `screenshot {mode: "photo"}` renders a
+[photo](https://docs.theprototype.app/photo-mode.md) of the person's view (`samples`, `seconds`, `denoise`; `save: true` files it under Scene shots)
+and answers with the image like a screenshot. With `video: {sequence}` it films a sequence into the Library. On a
+headset or a phone a PC in the session renders it. A photo, a saved photo and a film need edit rights; a look-only
+connection still gets the plain screenshot.
 
 ### set_quality: ask for higher quality on the person's own device
 
@@ -29514,17 +29879,21 @@ step (Ctrl+Z, or **Undo** on the call's line in **Agent activity**), and a viewe
 things.
 
 !!! tip "Try it"
-    **Templates ▸ Agent workshop** opens a plain room (a floor, a table with a lamp, a crate, a ball and a door). Ask for
+    **Templates ▸ AI starter** opens a green plot with a workbench corner (a table with a lamp, a crate, a ball and a door). Ask for
     a curvy vase on the table, a handrail along the edge, a star-shaped sign above the door, a wood floor or a glass
     ball, then say *"undo that"*. While Claude is connected, the **Connect Claude** row says so until it has used one of
     these tools.
 
-## Undo that (`undo_last`)
+<a id="undo-that-undo_last"></a>
 
-`undo_last` takes back the agent's **own** last call, or its last few with `count` (up to 20, newest first). It never
+## Undo that (`history`)
+
+*Renamed in 2.0, see [Upgrade to 2.0](https://docs.theprototype.app/upgrade-to-2-0.md#ai-tool-names).* `history {action: "undo"}` takes back the agent's **own** last call, or its last few with `count` (up to 20, newest first). It never
 touches anybody else's work. If someone has changed the same objects since, it changes nothing and says who changed
 what, so the agent can tell you instead of undoing over your edit. Selecting an object is not editing it: an object you
 only have selected does not stop the undo.
+
+`history {action: "redo"}` puts a step back. Every call needs an `action`.
 
 On claude.ai and in voice mode, *"undo that"* or *"take that back"* calls it. In the in-app Assistant one prompt is one
 step.
@@ -29540,9 +29909,9 @@ that tilts at its joint, a door on its hinge. It is the same setting as the Insp
   point. The scene list shows it as `pivot`.
 - Up to 100 objects in one call. A position given in the same change is taken as written.
 
-## Several parts on one joint (`create_pivot`)
+## Several parts on one joint (`set_pivot` with `group: true`)
 
-`create_pivot` makes a group at a point and puts objects in it, so turning the group swings them all about that point:
+*Changed in 2.0, see [Upgrade to 2.0](https://docs.theprototype.app/upgrade-to-2-0.md#ai-tool-names).* `set_pivot {group: true, objects, at}` makes a group at a point and puts objects in it, so turning the group swings them all about that point:
 the parts of an arm about a shoulder, a shade and a bulb about the lamp's joint. `at` is a point or `center`, `bottom` or
 `top` of the objects together; the objects stay where they are. Objects that share a parent group keep it (the pivot
 goes inside). Up to 500 objects.
@@ -29570,13 +29939,13 @@ to an https texture given to `set_material`.
 ## Cookbook
 
 - **A nodding head:** set the head's pivot at the neck (`at: [0, 1.5, 0]`), then rotate it or give it a clip.
-- **A tilting lamp:** `create_pivot` with the shade and the bulb at `bottom`, named *Lamp joint*; rotate that group.
+- **A tilting lamp:** `set_pivot {group: true}` with the shade and the bulb at `bottom`, named *Lamp joint*; rotate that group.
 - **A wood-ish floor from nothing:** `add_image` with a 512 × 512 canvas of brown noise and faint stripes, then put the
   hash on the floor's material.
-- **"Undo that":** the agent calls `undo_last`; if it refuses, it tells you who changed what instead of trying again.
+- **"Undo that":** the agent calls `history {action: "undo"}`; if it refuses, it tells you who changed what instead of trying again.
 
 On claude.ai these tools are reached through the connector's [tool families](https://docs.theprototype.app/ai/claude-connector.md#tool-families):
-`edit_shape` (pivot, pivot_group), `assets` (image), and `undo_last` as itself.
+`edit_shape` (pivot, and pivot with `group: true`), `assets` (image), and `history` as itself.
 
 
 ---
@@ -29638,12 +30007,13 @@ It answers with the nodes that fired (and on what), the game state before and af
 fires the same **source** events a player would (On Click, On Grab, On Enter, key presses), so an action node
 downstream runs exactly as in a real game. Firing an action node by itself does nothing, in a playtest as in Play.
 
-## Checkpoints (`undo_last`)
+## Checkpoints (`history`)
 
-Besides taking back its last call, `undo_last` can keep **named checkpoints** of the agent's own work:
+Besides taking back its last call, `history` (renamed in 2.0, see [Upgrade to 2.0](https://docs.theprototype.app/upgrade-to-2-0.md#ai-tool-names)) can keep **named checkpoints** of the agent's own work:
 
-- `checkpoint: "before the doors"` remembers this point (up to 10; the oldest goes) · `checkpoints: true` lists them.
-- `restore: "before the doors"` takes back everything the agent did since, as **one** step on the agent's line in
+- `{action: "checkpoint", name: "before the doors"}` remembers this point (up to 10; the oldest goes) ·
+  `{action: "list", checkpoints: true}` lists them.
+- `{action: "restore", name: "before the doors"}` takes back everything the agent did since, as **one** step on the agent's line in
   **Agent activity**. When other people are in the session the host is asked first (**Allow** / **Deny**), the way a
   whole-scene change is; if someone has changed the same objects since, it refuses and says who.
 
@@ -29654,7 +30024,7 @@ edit can be large. When that runs out, the oldest steps go first, and the budget
 connected AI app have your own steps, and whoever holds the most loses its oldest one, so one busy agent cannot push
 your own undo history out. The newest step is always kept.
 
-If an agent's own steps were dropped, the answer to its `undo_last` says so, so it does not wait for a step that is gone.
+If an agent's own steps were dropped, the answer to its `history` call says so, so it does not wait for a step that is gone.
 
 ## Also new for agents
 
@@ -29669,7 +30039,8 @@ If an agent's own steps were dropped, the answer to its `undo_last` says so, so 
   `playtest` the walk to the gate and the click.
 - **A collect-the-gems check:** `playtest` with a `walk` to each gem and a `click` on it, then compare the score in the
   HUD values with the number of gems.
-- **Try something risky:** `undo_last {checkpoint: "safe"}`, build, and if it is wrong `undo_last {restore: "safe"}`.
+- **Try something risky:** `history {action: "checkpoint", name: "safe"}`, build, and if it is wrong
+  `history {action: "restore", name: "safe"}`.
 
 
 ---
@@ -29697,7 +30068,8 @@ most four a second per person; a viewer may ping too.
 
 ## How an agent uses it
 
-- `where_are_users` gives each person's **latest ping**, and with `pings: true` the recent ones: who, how long ago, the
+- `status {users: true}` (changed in 2.0, see [Upgrade to 2.0](https://docs.theprototype.app/upgrade-to-2-0.md#ai-tool-names)) gives each person's **latest ping**, and
+  with `pings: true` the recent ones: who, how long ago, the
   point, the surface direction and the object it is on.
 - `create_objects` and `update_objects` take **`at: {ping: "latest"}`** (or a ping's id). On a floor or a table top
   the thing stands on it.
@@ -29710,14 +30082,14 @@ most four a second per person; a viewer may ping too.
 
 ## Your size and your hands
 
-`where_are_users` also gives each person's **body**: eye height and, from it, height, shoulder, hip, knee and arm reach.
+`status {users: true}` also gives each person's **body**: eye height and, from it, height, shoulder, hip, knee and arm reach.
 In VR it also gives the **room** (the play area your headset knows) and both **hands** with the distance between them. Sizes and
 positions take these as units: `"hip"`, `"0.5 reach"`, `"2 eye"`, `"room"`. *"As wide as my hands"* uses the hands'
 distance.
 
 ## The camera you look through
 
-Since 1.81, when you look through a scene camera full-screen, *"where am I"* knows it. Your row in `where_are_users`
+Since 1.81, when you look through a scene camera full-screen, *"where am I"* knows it. Your row in `status {users: true}`
 then names the camera (`through`) and how you came to look through it:
 
 | kind | you are looking through |
@@ -29842,11 +30214,15 @@ picture, drop files on the window, or drag a picture from the Explorer onto it. 
 
 ## Models and files from the agent's machine
 
-- **`import_model`** brings a GLB the agent made or found (img2threejs, Blender, a download): a self-contained binary
-  glTF up to 25 MB, through the app's own import (optimizing, LOD, the device-budget check). Named nodes stay a
+*Changed in 2.0: there is one import tool, `import_asset` (see [Upgrade to 2.0](https://docs.theprototype.app/upgrade-to-2-0.md#ai-tool-names)). It reads what the file is from
+its bytes, and `rotation` is in radians for every kind.*
+
+- **A model**: `import_asset` brings a GLB the agent made or found (img2threejs, Blender, a download): a self-contained
+  binary glTF up to 25 MB (`.gltf` and `.obj` too), through the app's own import (optimizing, LOD, the device-budget check). Named nodes stay a
   hierarchy you can select and animate, it is **one undo step**, everyone sees it, and the model records where it came
   from (tool, source, licence, who, when, file hash) in its Properties.
-- **`import_file`** brings a PNG / WebP image (up to 16 MB), a JSON file (up to 2 MB) or a `.tpanim` clip. The file
+- **Another file**: from a local agent, `import_asset` also brings a PNG / WebP image (up to 16 MB), a JSON file (up
+  to 2 MB), a `.tpanim` clip or a font. The file
   lands in **Explorer ▸ Generated** for everyone, its type read from the bytes and its metadata stripped; a generator's
   input can ride beside it (`knight_walk.png` + `knight_walk.pixling.json`). An image is also placed as a card, crisp
   for pixel art, one frame of a sprite sheet, optionally turning to face each viewer. See
@@ -29887,7 +30263,7 @@ does not bundle or run it; your agent does, on your own machine and your own mod
 
 img2threejs rebuilds an object from **one picture** as procedural three.js code: a `THREE.Group` made of primitives and
 generated geometry, with a hierarchy of **pivots and sockets** (a lid that opens, a flame that flickers, a spot to hang a
-pot). With the Chat window's **Assistant** tab and the `import_model` tool, the result lands in your scene as an ordinary model that
+pot). With the Chat window's **Assistant** tab and the `import_asset` tool, the result lands in your scene as an ordinary model that
 every peer sees, saves with the scene and undoes in one step.
 
 ## 1. Install the skill beside the agent bridge
@@ -29912,7 +30288,7 @@ Write what you want, for example: *"Rebuild this lantern with img2threejs, then 
 1. Runs `/img2threejs Rebuild the object in <the temp path> as a procedural Three.js model.`
 2. **Exports a GLB** from the generated group (three.js `GLTFExporter`, binary, everything embedded). Keep the node
    names: `Lid_Pivot`, `Flame`, `Socket_Handle` become named objects you can select, animate and wire in Flow.
-3. Calls `import_model` with the file's `path` (the bridge reads it locally), a position and a `source` note
+3. Calls `import_asset` with the file's `path` (the bridge reads it locally), a position and a `source` note
    (for example *"img2threejs from lantern.jpg"*). The app runs its own import pipeline (optimizing big textures, LOD,
    the device-budget check) and records where the model came from.
 
@@ -29953,7 +30329,7 @@ pixling review out/knight        # a zoomed review grid — look at it before im
 Then one tool call brings the sheet AND its spec into the session:
 
 ```json
-{ "name": "import_file", "arguments": {
+{ "name": "import_asset", "arguments": {
     "path": "out/knight/knight_walk.png", "spec_path": "specs/knight.json",
     "frame": { "w": 64, "h": 48, "col": 0, "row": 0 }, "facing": "camera-y",
     "source": "pixling 0.3.1 build specs/knight.json --clips walk --dirs S,E,N,W", "licence": "own work" } }
@@ -30054,7 +30430,7 @@ Every call works like the agent's other tools:
   restored group included; a light or a camera cannot.
 - **Tiny parts** (*since 1.61*): every primitive goes down to 1 mm (`0.001`).
 - **Copies and mirror images** with `duplicate` ([below](#duplicate-copies-and-mirror-images)), and **model files**
-  with `import_shape` ([below](#import_shape-a-gltf-glb-or-obj-file)).
+  with `import_asset` ([below](#import_asset-a-gltf-glb-or-obj-file)).
 
 ## Reference
 
@@ -30209,9 +30585,10 @@ slots are kept. One undo step. Over the connector it is `edit_shape {action: "si
 Scatter, VRM avatars and meshes with morph targets are refused, as are objects someone else is editing, a running
 simulation and an open mesh edit. The refusal says why.
 
-### import_shape: a glTF, GLB or OBJ file
+### import_asset: a glTF, GLB or OBJ file
 
-*New in 1.61.* Brings in a model made elsewhere: **glTF 2.0** (a `.glb`, or a `.gltf` with everything embedded) or a
+*Changed in 2.0: there is one import now, see [Upgrade to 2.0](https://docs.theprototype.app/upgrade-to-2-0.md#ai-tool-names). Through the connector it is
+`assets {action: "import"}`.* Brings in a model made elsewhere: **glTF 2.0** (a `.glb`, or a `.gltf` with everything embedded) or a
 **Wavefront `.obj`**. One undo step; everyone sees it.
 
 | field | what it does |
@@ -30219,12 +30596,13 @@ simulation and an open mesh edit. The refusal says why.
 | `data` | the file as base64 |
 | `chunk` | `{id, index, total}` for a big file sent in parts, each a multiple of 4 base64 characters. The model is placed when the last part arrives. |
 | `url` | an **https** address instead (25 MB at most). Local and private addresses are refused, and the server must allow cross-origin reads. |
-| `name`, `position`, `rotation`, `scale`, `parentUuid` | as in `create_objects` |
+| `name`, `position`, `rotation`, `scale`, `parentUuid` | as in `create_objects`: `rotation` in radians, `scale` a number or `[x, y, z]` |
 | `folder` | the Explorer folder (default `Imported models`) |
 | `castShadow`, `receiveShadow` | for every mesh in it |
 
 The file goes **into your library first** (shared with the session), so the scene never needs the address again. Its
-**named parts** (glTF nodes, OBJ `o` / `g` groups) become named children, and the reply lists them with their uuids,
+**named parts** (glTF nodes, OBJ `o` / `g` groups) become named children, and the reply lists them with their uuids
+(`created`, `parts` and `file`),
 so `animate_parts` or `update_objects` can move a lid or a wheel.
 
 The app reads what the file **is** from its bytes, not its name. A model is data: nothing in it runs. A file that points
@@ -30529,8 +30907,8 @@ create_shapes {
 }
 ```
 
-One undo step takes the whole lamp back. To swing the shade, `create_pivot` with the stem and the shade at a point
-`local` to the group (see [Undo, pivots and images](https://docs.theprototype.app/ai/agent-assist.md#several-parts-on-one-joint-create_pivot)).
+One undo step takes the whole lamp back. To swing the shade, `set_pivot {group: true}` with the stem and the shade at a
+point `local` to the group (see [Undo, pivots and images](https://docs.theprototype.app/ai/agent-assist.md#several-parts-on-one-joint-set_pivot-with-group-true)).
 
 
 ---
@@ -30551,7 +30929,7 @@ that change things; it can still search for assets.
     Most of this page is new in 1.60. Floating things and `probe` are new in 1.81.
 
 !!! tip "Try it"
-    **Templates ▸ Game plot** opens an empty plot (the ground, a start pad, a finish arch, a fire pit and four gems).
+    **Templates ▸ AI starter** opens a green plot (a workbench corner, a fire pit, a finish arch and four gems to find).
     Ask for hills with a forest and a lake, a campfire with its crackle, a race HUD with a timer and a start on the pad,
     then *"check my game"*. While Claude is connected, the **Connect Claude** row says so until it has used one of
     these tools.
@@ -30611,7 +30989,7 @@ It places the model the same way dragging it from the Asset Browser does.
 | `count`, `spacing` | a row of copies, `spacing` metres apart (default 2) |
 | `name` | a name for the new objects |
 
-It returns the new uuids. To bring in a model from a URL, the agent uses `import_model` instead.
+It returns the new uuids. To bring in a model from a URL, the agent uses `import_asset` instead.
 
 ### prefab: keep a group of objects and stamp it again
 
@@ -31137,9 +31515,9 @@ to ask you to open that scene first.
 
 ### Importing files
 
-Since 1.61 Claude can bring in a **3D model** with `create_shape` `import`: a glTF, GLB or OBJ it sends in parts, or
+Claude can bring in a **3D model** with `assets` `import`: a glTF, GLB or OBJ it sends in parts, or
 one at a public **https** address. It goes into your library first, and its named parts can be animated
-([details](https://docs.theprototype.app/ai/agent-geometry.md#import_shape-a-gltf-glb-or-obj-file)). Other files, and files on your computer, you drop
+([details](https://docs.theprototype.app/ai/agent-geometry.md#import_asset-a-gltf-glb-or-obj-file)). Other files, and files on your computer, you drop
 into the tab yourself; then ask Claude to place or change them.
 
 ### Scripts, spin and particles
@@ -31197,10 +31575,11 @@ can undo them from their own screen.
 Or just say **"undo that"**: Claude takes back its own last step. If someone has changed the same things since,
 it changes nothing and tells you who changed what.
 
-*Since 1.87* Claude can also tell you what your undo steps were, who made them and when (`undo_last` with `history`), say
+*Since 1.87* Claude can also tell you what your undo steps were, who made them and when (`history` with `action: "list"`), say
 what its own undo would take back before doing it (`preview`), and press **your** Undo and Redo for you ("undo what I
-did", `press`, back to a step with `to`). The first time, you are asked: **Always / This time / No**; **Settings ▸
-Privacy ▸ Press my Undo and Redo** takes it back. It goes in order only and never undoes over someone else's newer change.
+did", `person: true`, back to a step with `to`). The first time, you are asked: **Always / This time / No**; **Settings ▸
+Privacy ▸ Press my Undo and Redo** takes it back. *Since 2.0* **This time** covers that one call: the next call asks again,
+and **Always** stops the questions. It goes in order only and never undoes over someone else's newer change.
 While it waits for you (`wait_for_edit`, also with `since`), every answer says who changed what.
 
 **Screenshots** have a 4:3 shape whatever your window's shape, except the *current* view, which keeps your canvas. Claude
@@ -31219,30 +31598,48 @@ names the field, what it expects and that same call, so Claude can put it right 
 To keep its list short, Claude on claude.ai reaches the newer tools in **families**: one tool with an `action`. They do
 exactly what the agent tools of the same job do, with the same limits:
 
-| family | actions | the agent tools behind them |
-|---|---|---|
-| `create_shape` | `lathe`, `tube`, `extrude`, `mesh`, `import`, `text`, `path`, `loft`, `from_image` | `create_lathe`, `create_tube`, `extrude_shape`, `create_mesh`, `import_shape`, `create_text` ([Shapes and modelling](https://docs.theprototype.app/ai/agent-geometry.md)), `create_path` ([Paths](https://docs.theprototype.app/paths.md#for-agents)), `create_loft` (*since 1.89*), `create_vector` with `kind: "trace"` (`from_image`, *since 1.92*: [Trace](https://docs.theprototype.app/reference-images.md#trace)) |
-| `edit_shape` | `params`, `mesh`, `update`, `duplicate`, `pivot`, `pivot_group`, `simplify`, `align`, `boolean`, `convert`, `check`, `bones` | `set_geometry`, `edit_mesh`, `update_mesh`, `duplicate`, `set_pivot`, `create_pivot`, `simplify_mesh`, `align_objects`, `boolean_objects`, `convert_to_mesh`, `check_shapes` (*since 1.89*), `create_bones` (*since 1.91*) |
-| `set_look` | `material`, `list_materials`, `get_material`, `shader`, `edit_shader`, `assign_shader`, `shader_nodes`, `shader_preview`, `shader_code`, `shader_glsl`, `post`, `get_post`, `post_graph`, `unwrap`, `uv`, `uv_islands`, `uv_transform`, `quality`, `sky`, `light`, `environment` | `set_material` … `set_uv`, `set_quality` ([Materials and looks](https://docs.theprototype.app/ai/agent-look.md)); `set_sky`, `set_light`, `get_environment` ([HUD, sky and play](https://docs.theprototype.app/ai/agent-scene.md)); `preview_shader`, `shader_code`, `shader_glsl`, `uv_islands`, `transform_uv` (*since 1.89*) |
-| `hud` | `create`, `list`, `update`, `panel`, `select` | `create_hud`, `list_hud`, `edit_hud`, `hud_panel` ([HUD, sky and play](https://docs.theprototype.app/ai/agent-scene.md)), `select_hud` (*since 1.88*) |
-| `game_setup` | `spawn`, `play_camera`, `levels`, `portal`, `checkpoint`, `loading` | `place_spawn`, `set_play_camera`, `set_levels`, `set_portal`, `set_checkpoint`, `set_loading` ([HUD, sky and play](https://docs.theprototype.app/ai/agent-scene.md)) |
-| `assets` | `search`, `place`, `prefab`, `image` | `search_assets`, `place_asset`, `prefab` ([Worlds](https://docs.theprototype.app/ai/agent-world.md)), `add_image` ([Undo, pivots and images](https://docs.theprototype.app/ai/agent-assist.md)) |
-| `effects` | `terrain`, `scatter`, `water`, `particles`, `sound`, `music` | `terrain`, `scatter`, `water`, `create_particles`, `place_sound`, `set_music` ([Worlds with an agent](https://docs.theprototype.app/ai/agent-world.md)) |
-| `run` | `inspect`, `validate`, `logs`, `photo`, `ui`, `stats`, `debug`, `play`, `press`, `record`, `tree`, `point`, `assistant` | `inspect_runtime`, `validate_scene`, `logs` ([Test and fix a game](https://docs.theprototype.app/ai/agent-runtime.md)), `take_photo`, `ui_state`, `scene_stats` ([Your screen](https://docs.theprototype.app/ai/your-files-and-screen.md#what-claude-can-read-from-your-screen)), `flow_debug`, `play_mode`, `press_game` (*since 1.88*), `perf_recording`, `ui_tree`, `point_at`, `assistant_task` (*since 1.89*) |
-| `timeline` | `list`, `create`, `edit`, `keys`, `clips`, `play`, `clip_file`, `open` | `list_sequences`, `create_sequence`, `edit_sequence`, `key_object`, `list_clips`, `play_clip`, `edit_clip`, `show_timeline` (*since 1.87*) |
+<!-- catalog:families -->
+| family | actions |
+|---|---|
+| `create_shape` | `lathe`, `tube`, `extrude`, `mesh`, `text`, `path`, `vector`, `loft`, `from_image` |
+| `edit_shape` | `params`, `mesh`, `update`, `duplicate`, `pivot`, `simplify`, `align`, `boolean`, `convert`, `check`, `bones`, `deform`, `form`, `unwrap`, `uv`, `uv_islands`, `uv_transform` |
+| `set_look` | `material`, `list_materials`, `get_material`, `shader`, `edit_shader`, `assign_shader`, `shader_nodes`, `shader_preview`, `shader_code`, `shader_glsl`, `post`, `get_post`, `post_graph`, `sky`, `light`, `environment`, `quality`, `preset`, `bake` |
+| `inspect` | `inspect`, `validate`, `logs`, `stats`, `debug`, `record`, `tree` |
+| `play` | `play`, `press` |
+| `assets` | `search`, `place`, `import`, `prefab`, `image`, `upload`, `fonts`, `reference` |
+| `effects` | `terrain`, `scatter`, `water`, `particles`, `sound`, `music` |
+| `hud` | `create`, `list`, `update`, `panel`, `select` |
+| `game_setup` | `spawn`, `play_camera`, `levels`, `portal`, `checkpoint`, `loading`, `npc`, `title`, `pause`, `saves`, `dialogue` |
+| `timeline` | `list`, `create`, `edit`, `keys`, `clips`, `play`, `clip_file`, `open` |
+<!-- /catalog -->
 
-`undo_last` is a tool of its own. A look-only connection can still use the actions that only read (`list_materials`,
-`get_material`, `shader_nodes`, `get_post`, `environment`, `hud` `list`, `assets` `search`, and `run` `inspect`,
-`validate`, `logs` and `ui`; *since 1.89* also `shader_glsl` and `uv_islands`). `run` `stats` needs a connection that may make changes, because it can also switch which
+Where each family is explained:
+
+- `create_shape` and `edit_shape`: [Shapes and modelling](https://docs.theprototype.app/ai/agent-geometry.md), [Paths](https://docs.theprototype.app/paths.md#for-agents),
+  [Undo, pivots and images](https://docs.theprototype.app/ai/agent-assist.md); the UV actions: [Materials and looks](https://docs.theprototype.app/ai/agent-look.md).
+- `set_look`: [Materials and looks](https://docs.theprototype.app/ai/agent-look.md), [HUD, sky and play](https://docs.theprototype.app/ai/agent-scene.md).
+- `inspect` (look and check) and `play` (act as a player): [Test and fix a game](https://docs.theprototype.app/ai/agent-runtime.md),
+  [Your screen](https://docs.theprototype.app/ai/your-files-and-screen.md#what-claude-can-read-from-your-screen).
+- `assets` and `effects`: [Worlds](https://docs.theprototype.app/ai/agent-world.md). `hud` and `game_setup`: [HUD, sky and play](https://docs.theprototype.app/ai/agent-scene.md).
+
+**Changed in 2.0.** The old run family is now two: `inspect` and `play`. Chat lines, the ring on a control and the
+hand-over to your Assistant are actions of `show`, and every `show` action takes its fields in one object named after
+it (`show {action: "camera", camera: {frame: [...]}}`). A photo is a mode of `screenshot`. Undo is `history`, saving is
+`scene` with `action: "save"`, and where people stand is `status` with `users: true`. No old name still answers. The
+full list of old and new names is in [Upgrade to 2.0](https://docs.theprototype.app/upgrade-to-2-0.md#ai-tool-names).
+
+`history` (undo, redo, checkpoints) is a tool of its own. A look-only connection can still use the actions that only read (`list_materials`,
+`get_material`, `shader_nodes`, `get_post`, `environment`, `hud` `list`, `assets` `search`, and `inspect` `inspect`,
+`validate` and `logs`; *since 1.89* also `shader_glsl` and `uv_islands`). `inspect` `stats` needs a connection that may make changes, because it can also switch which
 device your Statistics judges for.
 `playtest` (a test player) runs only on an agent's own page, so it is not on claude.ai.
 
-**New in 1.85**: two new actions in `run`, more in `show`, `files` and the look tools; still **35** tools:
+**New in 1.85**: two new reading actions, more in `show`, `files` and the look tools; still **35** tools:
 
-- `run` `ui` reads what your tab shows, without changing anything: your selection, the Inspector's object, the Flow
+- `show` `panels` (its `screen` part) reads what your tab shows, without changing anything: your selection, the Inspector's object, the Flow
   editor's graph, the Shader editor's target, the open Timeline sequence, the camera, the device (phone, desktop or
   Quest), Quality and what it lowered by itself, your open panels, and what you allowed it to do on your screen.
-- `run` `stats` reads the Statistics and Profiler numbers by the panels' own names (triangles, draw calls, textures,
+- `inspect` `stats` reads the Statistics and Profiler numbers by the panels' own names (triangles, draw calls, textures,
   lights, frame time and its p95, memory, the heaviest objects). `compare` judges the scene for Quest, phone and
   desktop in one table; `snapshot` and `diff` compare two named readings; `target` switches which device your
   Statistics judges for, and you get a line with **Back**.
@@ -31271,7 +31668,7 @@ device your Statistics judges for.
 - `probe` reads what is under a point without changing anything: the ground height, which way it slopes, what the
   surface is, and any water's surface and depth. Up to 64 points at once, or a ray. A look-only connection and a
   viewer may use it ([Worlds with an agent](https://docs.theprototype.app/ai/agent-world.md#read-what-is-under-a-point)).
-- `where_are_users` knows the camera you look through (`through`), and a screenshot of what you see uses that camera's
+- `status` with `users: true` knows the camera you look through (`through`), and a screenshot of what you see uses that camera's
   framing ([Here, this and you](https://docs.theprototype.app/ai/agent-spatial.md#the-camera-you-look-through)).
 - `set_physics` takes `float`, `density`, `buoyancy` and `waterDrag`, and answers where the waterline will sit
   ([Make things float or sink](https://docs.theprototype.app/ai/agent-world.md#make-things-float-or-sink)).
@@ -31289,7 +31686,7 @@ device your Statistics judges for.
 - `create_objects` makes copies of an object (`from`, `count`, `offset`, `randomRot`, `randomScale`, `seed`), and
   `create_objects` / `update_objects` take `lookAt` and `castShadow` / `receiveShadow`
   ([details](https://docs.theprototype.app/ai/build-with-an-agent.md#rules-a-good-agent-follows)).
-- `edit_shape` `pivot_group` takes `local`; `list_scene` gives each mesh's vertex and triangle count and its bounds;
+- `edit_shape` `pivot` with `group: true` takes `local`; `list_scene` gives each mesh's vertex and triangle count and its bounds;
   `status` says how heavy the scene is (`sceneBudget`); `set_look` names the material presets.
 
 **New in 1.60**: four families, so Claude can build a small game and check it:
@@ -31298,10 +31695,10 @@ device your Statistics judges for.
 - `game_setup` says where Play starts, turns on first-person walking or flying, and sets the view a scene opens with.
 - `set_look` `sky`, `light` and `environment` change the sky, fog, exposure, the sun and the ambient light. They change
   everyone's view, so your tab asks the host first.
-- `run` tells Claude what the game does: `validate` lists what would not work when someone presses Play, each with its
+- `inspect` tells Claude what the game does: `validate` lists what would not work when someone presses Play, each with its
   fix; `inspect` says why something did not fire; `logs` reads the tab's recent errors
   ([Test and fix a game](https://docs.theprototype.app/ai/agent-runtime.md)).
-- `where_are_users` takes `pings`, and `create_objects` / `update_objects` take `at: {ping}`, `snap: "floor"`, `align`
+- `status` with `users: true` takes `pings`, and `create_objects` / `update_objects` take `at: {ping}`, `snap: "floor"`, `align`
   and `face_user`: point at a spot and say "put a lamp here" ([Here, this and you](https://docs.theprototype.app/ai/agent-spatial.md)).
 
 Worlds ([Worlds with an agent](https://docs.theprototype.app/ai/agent-world.md)):
@@ -31331,14 +31728,14 @@ Worlds ([Worlds with an agent](https://docs.theprototype.app/ai/agent-world.md))
   Switch, Wind Sway, Flowing Water, Ambient Animal, Grabbable, Highlight, Press Button, Sit Spot). Everyday words find
   them (door, lamp, cat, fish, seat, button, hover, wind, river, pickup), and `describe_node_types` documents every
   input and setting.
-- `run` `inspect` shows the game kit's round, score and pickups; a kit action that cannot run is refused with its
+- `inspect` `inspect` shows the game kit's round, score and pickups; a kit action that cannot run is refused with its
   reason, and a behaviour handler that throws is rolled back (`rolledBack: true`).
 
 **New in 1.63**: no new tool names, more in the families:
 
 - `set_look` `preset` applies a [pro look](https://docs.theprototype.app/pro-look.md) (`product`, `cinematic`, `stylised`) in one Undo step.
 - `set_look` `bake` bakes [corner shadows and bounced light](https://docs.theprototype.app/baked-light.md) (`bake: {do, quality, wait, light, ao}`).
-- `run` `photo` renders a path-traced [photo](https://docs.theprototype.app/photo-mode.md) of your view; a PC in the session renders it for a headset.
+- `screenshot` with `mode: "photo"` renders a path-traced [photo](https://docs.theprototype.app/photo-mode.md) of your view; a PC in the session renders it for a headset.
 
 **New in 1.61**: no new tool names, more in the families:
 
@@ -31393,7 +31790,7 @@ Worlds ([Worlds with an agent](https://docs.theprototype.app/ai/agent-world.md))
   rotation, two-bone IK, chain IK; up to 16 per object) on a whole object, a child part or a bone. `set` adds (`kind`)
   or changes (`id`) them, all or none, as one undo step; `list` says each one's status this frame ("on target", "out of
   reach by 0.12 m"); `remove` takes them off. Joints turn about each part's own origin, so build them as pivot groups
-  (`edit_shape` `pivot_group`). Two worked recipes (a hydraulic arm, a leg reaching a point) are in
+  (`edit_shape` `pivot` with `group: true`). Two worked recipes (a hydraulic arm, a leg reaching a point) are in
   `what_can_you_do {tool: "rig"}`.
 - **`timeline`**: `create` builds a whole cutscene in one call (camera shots, clips of objects, sound with a caption,
   events for an On Sequence Event node, property keys; autoplay and loop); `edit` changes one in one undo step (when
@@ -31417,7 +31814,7 @@ Worlds ([Worlds with an agent](https://docs.theprototype.app/ai/agent-world.md))
   Structural changes wait while someone else holds the flow. Each call is one undo step for everyone.
 - **The Shader editor**: `set_look` `edit_shader` takes `disconnect`, `move` and `tidy` too; `get_material` with
   `positions` gives each shader card's place.
-- **Your Debugger**: `run` `debug` puts breakpoints on nodes, steps, resumes and pauses, and watches a variable, a
+- **Your Debugger**: `inspect` `debug` puts breakpoints on nodes, steps, resumes and pauses, and watches a variable, a
   player value or a node. It is your tab's own: never in the scene, never sent, and step / resume / pause act only while
   you play. It never starts Play.
 - **The HUD**: `hud` `list` gives each element's style; `hud` `update` duplicates elements (a panel brings its rows) and
@@ -31430,8 +31827,8 @@ Worlds ([Worlds with an agent](https://docs.theprototype.app/ai/agent-world.md))
   widens the pick). `faces` with `slot` moves faces onto a slot that exists; `get_material` lists each slot's faces.
   `uv` with `tileSize` sets one repeat's size in metres (`0.3`, or `[u, v]`), and every material answer gives
   `tileMetres`.
-- **Testing your game**: `run` `play` starts and stops Play on your own screen (`here: true` = where your view is),
-  never in VR, and Stop puts your editor view back. `run` `press` presses a HUD button, sets a slider, toggle, dropdown
+- **Testing your game**: `play` `play` starts and stops Play on your own screen (`here: true` = where your view is),
+  never in VR, and Stop puts your editor view back. `play` `press` presses a HUD button, sets a slider, toggle, dropdown
   or tabs, or clicks an object as a player while you play, and answers the nodes that fired and the game state before
   and after. A press counts for everyone in the session, like your own; it never types into a text field. If you
   pressed Play yourself, the answer says so (`startedBy: "person"`) and Claude stops it only when you ask. Each asks
@@ -31481,20 +31878,20 @@ Worlds ([Worlds with an agent](https://docs.theprototype.app/ai/agent-world.md))
   rigged character keeps its rig, clips, pose and animation states.
 - **Guide marks**: `show` `guide_marks` points at things on your screen instead of sending a picture: up to 12 marks
   in one call (arrows, rings, numbered steps and short labels) on an object, a point in the scene, a point on the
-  screen, or a control from `run` `tree`. `current` draws one step stronger; steps never move on by themselves. Marks
+  screen, or a control from `inspect` `tree`. `current` draws one step stronger; steps never move on by themselves. Marks
   follow your view (one off screen gets an arrow at the edge) and last `clear_after_s` (20 s, at most 120), until you
   press **Clear** on the marks chip or <kbd>Esc</kbd>, or Claude calls `clear_guide_marks`. Only you see them: they are
   never sent, and never in a recording, a photo, a video or an export. They take no clicks, hide while a question,
   an approval card or a dialog is open, hold plain words only (at most 80 characters) and are not shown in a headset.
   They need a connection that may make changes, ask nothing, and each app can be switched off in
   **Settings ▸ Privacy** ([Guide marks](https://docs.theprototype.app/ai/your-files-and-screen.md#reading-your-panels-and-pointing)).
-- **Your open panels**: `run` `tree` reads the controls in your open panels (their names, states and values) so Claude
-  can tell you what to press and where, and `run` `point` rings one control for two seconds. Neither presses anything.
+- **Your open panels**: `inspect` `tree` reads the controls in your open panels (their names, states and values) so Claude
+  can tell you what to press and where, and `show` `point` rings one control for two seconds. Neither presses anything.
   It asks you first with a permission of its own ([Reading your panels](https://docs.theprototype.app/ai/your-files-and-screen.md#reading-your-panels-and-pointing)).
-- **Who is here**: `where_are_users` says, for each person, whether they are a person or an AI, their role (host,
+- **Who is here**: `status` with `users: true` says, for each person, whether they are a person or an AI, their role (host,
   editor, viewer or guest), their device (desktop, phone or headset), their scene, whether they are playing or
   editing, and what they are holding. It only reads: roles, invites and approvals stay yours. In a look-only
-  connection, `status` and `where_are_users` give the same people list.
+  connection, plain `status` and `status` with `users: true` give the same people list.
 - **UV maps**: `screenshot` with `view: "uv"` and an object shows that object's UV map over its texture, or over a
   labelled test grid (`uv: {show: "grid"}`: columns A-H left to right, rows 1-8 bottom to top); each piece is numbered
   in its own colour, darker where two pieces overlap, and `uv: {slot}` picks another material slot. It is never a
@@ -31525,14 +31922,14 @@ Worlds ([Worlds with an agent](https://docs.theprototype.app/ai/agent-world.md))
   compiled by your graphics driver first, on a test sphere in your own tab, and kept only if it compiles**, so one the
   driver refuses changes nothing for anyone in the session. The test gives up after 8 seconds, Claude can compile at
   most 10 shaders a minute, and a whole-scene shader or a post effect still asks the host first.
-- **Performance recordings**: `run` `record` records this device's performance: `start`, `stop`, `status`, `list`,
+- **Performance recordings**: `inspect` `record` records this device's performance: `start`, `stop`, `status`, `list`,
   `read` (what was slow, in words, judged for the device it was recorded on), `compare` two, `rename` and `keep` (a
   `.tpprof` file in your Library, not shared until you share it; it opens in the [Profiler](https://docs.theprototype.app/profiler.md)). Each
   recording is **at most 30 s**, there are **at most 6 in 10 minutes**, and it **never runs while the tab is in the
   background**. While it records, a line names the app, with **Stop**; it never starts over your own recording, and
   the recording stays on this device. `set_look` `quality` takes `high`, `medium`, `low`, `auto`, `hold`, `full` and
   `restore`, with **Undo** (*since 1.92* asked once per app, see below). `status` `sceneBudget` also gives fps, memory and stalls.
-- **Your Assistant**: `run` `assistant` hands a task to the [Assistant](https://docs.theprototype.app/ai/assistant.md) built into theprototype ("give
+- **Your Assistant**: `show` `assistant` hands a task to the [Assistant](https://docs.theprototype.app/ai/assistant.md) built into theprototype ("give
   this to my Assistant: build a hut by the lake"). The Assistant does it in your tab on your own AI provider, so it may
   cost you credits. The first time, each app asks: **Always**, **This time** or **No**; an earlier "Allow everything"
   never covers it. While it works, a line at the top names the app and the task, with **Stop**: Stop keeps what was
@@ -31695,7 +32092,9 @@ Reveal, select, flow and layouts count as panels. The question says what it neve
 settings, consent, publishing, connected apps or payment):
 
 - **Always**: allowed from now on, on this device.
-- **This time**: allowed until you reload the page.
+- **This time**: allowed until you reload the page. *Since 2.0* three questions are narrower: for "press your Undo and
+  Redo", "start and stop Play" and "press game buttons", **This time** covers that one call, and the next call asks
+  again. An app that started Play can still stop it without a second question.
 - **Only this**: allows just the one thing it asked for (shown when the question covers more than one).
 - **No**: not until you reload. The AI app then tells you where to look instead.
 
@@ -31737,10 +32136,10 @@ each with **Revoke**; **Revoke all** also takes back the answers about reference
 
 ## What Claude can read from your screen
 
-`run` `ui` reads what your tab shows and changes nothing (no question, no line): your selection, the object in the
+`show` `panels` answers with a `screen` part that reads what your tab shows and changes nothing (no question, no line): your selection, the object in the
 Inspector, the graph in the Flow editor, what the Shader editor shows, the open Timeline sequence, your camera, which
 device you are on, Quality and what it lowered by itself, which panels are open and where, and what you allowed it to
-do on your screen. `run` `stats` reads the Statistics and Profiler numbers. Its `target` switches which device your
+do on your screen. `inspect` `stats` reads the Statistics and Profiler numbers. Its `target` switches which device your
 Statistics judges for (Quest, phone or desktop) on this device only, and you get a line with **Back**.
 
 ### Reading your panels and pointing
@@ -31792,7 +32191,7 @@ cannot change it either. After a switch the AI app cannot undo its steps from be
 - **Nothing written by `files` runs by itself.** A new `.js` file is attached to nothing. The code a Script node runs
   cannot be changed with `files`: that is the behaviour tools' job, and `show` can open it for you to read.
 - **A look-only connection** (an AI app approved without **Allow changes**) cannot use `files`, `show`, `scene` or
-  `run` `stats`. It can use `run` `ui`, which only reads.
+  `inspect` `stats`.
 - `files` works only with what is in your own Explorer: not the files on your computer, and not a web address.
 
 See also: [Use any AI](https://docs.theprototype.app/ai/use-any-ai.md) · [Use theprototype from claude.ai and voice](https://docs.theprototype.app/ai/claude-connector.md) ·
@@ -32187,7 +32586,7 @@ GLB. (Other hosted providers with the same task-based REST shape can be added as
   ready. It won't block the conversation.
 - **Console agent**: pass `--mesh-kind comfyui --mesh-url … --mesh-workflow path/to.json`
   (or `AGENT_MESH_*` env vars) and the agent's `generate_mesh` tool works the same way,
-  pushing the GLB into the session. See [Console Agent](https://docs.theprototype.app/ai/console-agent.md).
+  pushing the GLB into the session. See [Build with an AI agent](https://docs.theprototype.app/ai/build-with-an-agent.md).
 
 ### The Generate window
 
@@ -32360,127 +32759,6 @@ scene keeps the shader: it is that device's verdict, not everyone's, and the dev
 The `</>` tabs, the stage switch, **Apply** and **Use the graph** are buttons that take <kbd>Enter</kbd>;
 <kbd>Tab</kbd> moves from the stage switch into the code. Each code box has its own name ("Your GLSL,
 fragment shader", "Graph JSON", "Generated GLSL, read-only") and errors are announced.
-
-
----
-
-Source: https://docs.theprototype.app/ai/console-agent/ (Markdown: https://docs.theprototype.app/ai/console-agent.md)
-
-# Console Agent
-
-The console agent is a small Node.js tool that **joins a session as a peer** from a terminal
-and builds or edits the scene, with no browser needed. Use it to drive the scene from your own
-LLM (REPL mode), or to expose the scene as tools an MCP host like Claude Code can call (MCP
-mode).
-
-It lives in the app repo under `tools/agent/`.
-
-## Install
-
-```
-cd tools/agent
-npm install
-```
-
-It ships a prebuilt WebRTC binary (`@roamhq/wrtc`) so peerjs can run in Node; no build step
-on supported platforms (tested on Node 20, Windows x64).
-
-## Joining a session
-
-The agent connects by **peer id** (the id shown in the app's Connect box), and a person in
-the session must **Approve** the join, exactly like any other peer:
-
-1. In the app, copy your session peer id (Connect box).
-2. Start the agent with `--peer <that id>`.
-3. In the app, click **Approve** on the join request.
-
-A stable `--id` that has already been approved rejoins **without** another prompt.
-
-!!! tip "Public cloud rate limits"
-    By default the agent uses the same public PeerJS cloud the app does, which can rate-limit
-    rapid reconnects (HTTP 429). Reuse a stable `--id` to avoid re-approval churn, or run a
-    local PeerServer and pass `--peer-server host:port` for development.
-
-## REPL mode: drive with your own LLM
-
-Point the agent at any OpenAI-compatible endpoint (Grok, Gemini, vLLM, Ollama, …):
-
-```
-node src/cli.js --repl --peer <hostId> \
-  --api-url http://localhost:8000/v1 --api-key none --model my-model
-```
-
-or via environment variables:
-
-```
-AGENT_API_URL=https://api.x.ai/v1 AGENT_API_KEY=xai-... AGENT_MODEL=grok-3-mini \
-  node src/cli.js --repl --peer <hostId>
-```
-
-Then type requests at the `scene>` prompt:
-
-```
-scene> build a 3x3 grid of boxes on the ground
-scene> now make the middle one red and twice as tall
-```
-
-Slash commands: `/status`, `/list`, `/raw <json>`, `/quit`.
-
-## MCP mode: drive from Claude Code or another MCP host
-
-```
-node src/cli.js --mcp --peer <hostId>
-```
-
-The server registers immediately over stdio and connects in the background; its tools report
-"awaiting approval" until the join is approved, so nothing blocks on the human step. Register
-it with Claude Code:
-
-```
-claude mcp add theprototype -- node /abs/path/to/tools/agent/src/cli.js --mcp --peer <hostId>
-```
-
-Tools exposed: `connect` (supply a peer id at runtime), `list_scene`, `create_objects`,
-`update_objects`, `delete_objects`, `group_objects`, `get_status`.
-
-## Smoke test
-
-Prove the connection without an LLM. It scripts create → move → color → delete of one box:
-
-```
-node src/cli.js --smoke --peer <hostId>
-```
-
-## Flags
-
-| Flag | Meaning |
-|---|---|
-| `--peer <hostId>` | session peer id to join (required for `--repl` / `--smoke`) |
-| `--name <display>` | display name in the session (default `agent`) |
-| `--id <id>` | stable peer id; a whitelisted id rejoins without re-approval |
-| `--peer-server h:p[:insecure]` | use a local PeerServer instead of the public cloud |
-| `--approval-timeout <s>` | seconds to wait for approval (default 120) |
-| `--api-url / --api-key / --model` | OpenAI-compatible endpoint for `--repl` (or `AGENT_API_URL/KEY/MODEL`) |
-| `--verbose` | log the connection state machine |
-
-## What it can and can't see
-
-The agent creates and edits objects and tracks what it has done, plus mutations it observes
-from other peers. It does **not** parse full scene syncs (large GLTF transfers), so objects
-that existed before it joined show up as *stubs* in `list_scene`, enough to reference by
-uuid, but without full detail. For scene-building and editing from a prompt this is rarely a
-limitation.
-
-*Since 1.92* `status` also says, for each person in the session, what they have selected and where they last pinged:
-
-- `selection`: up to 20 of the objects they have selected (`selectionMore` says how many more).
-- `lastPing`: their newest ping of the last two minutes, with where it is, how long ago it was, and the object it is
-  on.
-
-So *"make these five red"* or *"put a tree where I pinged"* needs no guessing. It only reads: nothing new is sent.
-
-One limit: when the scene uses **Lock while selected**, a person's selection is also their lock, so the agent cannot
-edit the objects they have selected until they let go.
 
 
 ---

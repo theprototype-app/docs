@@ -154,11 +154,13 @@ the sky, light, exposure, tone mapping and post effects together, as one Undo st
 asks the host first like `set_post`. Through the [Claude connector](https://docs.theprototype.app/ai/claude-connector.md) it is `set_look` with
 `action: "preset"`.
 
-### take_photo: a path-traced still
+### screenshot with mode "photo": a path-traced still
 
-*New in 1.63.* `take_photo` renders a [photo](https://docs.theprototype.app/photo-mode.md) of the person's view (`samples`, `seconds`, `denoise`;
-`save: true` files it under Scene shots) and answers with the image like a screenshot. On a headset or a phone a PC in
-the session renders it. Through the connector it is `run` with `action: "photo"`.
+*Changed in 2.0: a photo is a mode of `screenshot`, see [Upgrade to 2.0](https://docs.theprototype.app/upgrade-to-2-0.md#ai-tool-names).* `screenshot {mode: "photo"}` renders a
+[photo](https://docs.theprototype.app/photo-mode.md) of the person's view (`samples`, `seconds`, `denoise`; `save: true` files it under Scene shots)
+and answers with the image like a screenshot. With `video: {sequence}` it films a sequence into the Library. On a
+headset or a phone a PC in the session renders it. A photo, a saved photo and a film need edit rights; a look-only
+connection still gets the plain screenshot.
 
 ### set_quality: ask for higher quality on the person's own device
 

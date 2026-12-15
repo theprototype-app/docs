@@ -164,7 +164,7 @@ GLB. (Other hosted providers with the same task-based REST shape can be added as
   ready. It won't block the conversation.
 - **Console agent**: pass `--mesh-kind comfyui --mesh-url … --mesh-workflow path/to.json`
   (or `AGENT_MESH_*` env vars) and the agent's `generate_mesh` tool works the same way,
-  pushing the GLB into the session. See [Console Agent](https://docs.theprototype.app/ai/console-agent.md).
+  pushing the GLB into the session. See [Build with an AI agent](https://docs.theprototype.app/ai/build-with-an-agent.md).
 
 ### The Generate window
 

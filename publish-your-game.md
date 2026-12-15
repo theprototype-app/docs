@@ -39,7 +39,7 @@ The **Export** tab shows the same scene rows, plus the rows of the preset you pi
 | *… will not show for players* | the object sits on an editor-only layer, or is drawn in one eye only in a headset | select it and add it again, or delete it |
 
 Each fix is one step you can undo with <kbd>Ctrl</kbd>+<kbd>Z</kbd>. An AI app connected to your scene sees the same list
-(in `save_scene`'s answer) and can tell you about it, but publishing and every fix stay your press.
+(in the answer to `scene {action: "save"}`) and can tell you about it, but publishing and every fix stay your press.
 
 ### Let the AI fill it in
 

@@ -93,6 +93,6 @@ An AI app uses the same features with actions on tools it already has:
 |---|---|
 | "Give it a cinematic look" | `set_look {action: "preset", preset: "cinematic"}` (or `product`, `stylised`) |
 | "Bake the lighting" | `set_look {action: "bake"}` |
-| "Take a nice photo of this" | `run {action: "photo"}` |
+| "Take a nice photo of this" | `screenshot {mode: "photo"}` |
 
 The preset and the bake ask the host first, like any scene-wide change.

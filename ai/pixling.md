@@ -18,7 +18,7 @@ pixling review out/knight        # a zoomed review grid — look at it before im
 Then one tool call brings the sheet AND its spec into the session:
 
 ```json
-{ "name": "import_file", "arguments": {
+{ "name": "import_asset", "arguments": {
     "path": "out/knight/knight_walk.png", "spec_path": "specs/knight.json",
     "frame": { "w": 64, "h": 48, "col": 0, "row": 0 }, "facing": "camera-y",
     "source": "pixling 0.3.1 build specs/knight.json --clips walk --dirs S,E,N,W", "licence": "own work" } }

@@ -8,6 +8,8 @@ Every page in one file: https://docs.theprototype.app/llms-full.txt
 
 - [Welcome](https://docs.theprototype.app/index.md): ThePrototype is a collaborative 3D prototyping app that runs in your browser. Sessions are peer-to-peer, and you need no account.
 - [What's new](https://docs.theprototype.app/whats-new.md): Every ThePrototype release, newest first, with what changed in each one.
+- [What is new in 2.0](https://docs.theprototype.app/whats-new-2-0.md): What is new in ThePrototype 2.0, in plain words. One short tool list for AI, a node library, rebuilt starter templates, and one clean break with 1.x.
+- [Upgrade to 2.0](https://docs.theprototype.app/upgrade-to-2-0.md): How to move from ThePrototype 1.x to 2.0. What breaks, the old and new AI tool names, the agent package flags, module changes, and what to do about each.
 - [Controls](https://docs.theprototype.app/controls.md): How to move the camera, select and transform objects, and find every keyboard shortcut, on desktop and in VR.
 - [The Interface](https://docs.theprototype.app/interface.md): Since 1.30 every window, menu, dialog, the main HUD and the phone layout are built from one small kit of parts and one set of colours. This page is the map: where things are and what the shapes…
 - [New menus and panels](https://docs.theprototype.app/menus-and-panels.md): Layouts and window positions saved by an earlier version open the new windows: a docked or placed AI assistant opens Chat on its Assistant tab, and an Image editor tab opens the Preview.
@@ -326,7 +328,6 @@ Every page in one file: https://docs.theprototype.app/llms-full.txt
 - [Local & Small Models](https://docs.theprototype.app/ai/local-models.md): The assistant runs fine against a self-hosted endpoint, which is the point of the Custom provider preset. But local setups have two recurring failure modes worth knowing about: a mismatched…
 - [3D Generation](https://docs.theprototype.app/ai/generation.md): Generate custom 3D meshes from a text prompt and drop them straight into the scene, replicated to everyone, undoable like any other object. You bring the generator: a self-hosted ComfyUI running a…
 - [Give the AI pictures and shaders](https://docs.theprototype.app/ai/pictures-and-shaders.md): Three ways to give the app more than words:
-- [Console Agent](https://docs.theprototype.app/ai/console-agent.md): The console agent is a small Node.js tool that joins a session as a peer from a terminal and builds or edits the scene, with no browser needed. Use it to drive the scene from your own LLM (REPL…
 
 ## Extending
 

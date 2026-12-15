@@ -66,7 +66,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Build with an AI agent", "url": "https://docs.theprototype.app/ai/build-with-an-agent/", "description": "You can invite an AI agent (Claude Code, Claude Desktop, or any tool that speaks MCP) into your session and build with it. Hand it a link, it joins like any other peer, and you watch the scene…", "dateModified": "2026-12-09", "about": {"@type": "SoftwareApplication", "name": "ThePrototype", "softwareVersion": "1.65.0"}, "image": [{"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/ai-build-with-an-agent/agent-activity.webp", "caption": "Agent activity in the AI assistant window."}]}</script>
+        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Build with an AI agent", "url": "https://docs.theprototype.app/ai/build-with-an-agent/", "description": "You can invite an AI agent (Claude Code, Claude Desktop, or any tool that speaks MCP) into your session and build with it. Hand it a link, it joins like any other peer, and you watch the scene…", "dateModified": "2026-12-14", "about": {"@type": "SoftwareApplication", "name": "ThePrototype", "softwareVersion": "1.65.0"}, "image": [{"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/ai-build-with-an-agent/agent-activity.webp", "caption": "Agent activity in the AI assistant window."}]}</script>
 </head>
   
   
@@ -334,6 +334,48 @@
   
   <span class="md-ellipsis">
     What's new
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../whats-new-2-0/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    What is new in 2.0
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../upgrade-to-2-0/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Upgrade to 2.0
   </span>
   
 
@@ -7556,27 +7598,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../console-agent/" class="md-nav__link">
-        
-  
-  <span class="md-ellipsis">
-    Console Agent
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -7918,16 +7939,13 @@ npx<span class="w"> </span>-y<span class="w"> </span>@theprototype/agent<span cl
 </code></pre></div>
 <p>Files the agent imports stay on its own device by default. Start the bridge with <code>--share-imports</code> to share
 them with the session (Explorer ▸ Generated, for everyone). Use version 1.92.2 or newer of the agent package.</p>
-<p><em>Since 1.94</em> <code>--tools full | compact | basic</code> sets how many tools the bridge lists. <strong>full</strong> is every tool;
-<strong>compact</strong> is the connector's short family list from 1.93 (about 49.6k tokens instead of 106.5k); <strong>basic</strong> lists 16 tools for
-small local models without hiding what they can do, and a wrong tool name answers with the right one.</p>
-<p><em>Since 1.95</em> In <strong>basic</strong> and <strong>compact</strong>, the agent only reads names of tools that are in its list. The tool
-descriptions, the instructions and the hints inside answers (a refusal that used to say "call <code>where_are_users</code>" or
-"look at a screenshot") name the listed tool that does the same job, such as <code>status</code> for the people in the session. A
-tool with no listed stand-in is written as "a tool that is not in this profile", and the answer adds
-<em>not in this profile: ask the person to connect with <code>--tools full</code></em> once. This also holds for answers built on the host
-(<code>control_simulation</code>): a refused start names only tools the caller can use. <code>--tools full</code> and the connector are
-unchanged. In basic, the "More tools, not listed" line of <code>what_can_you_do</code> is still the one place that lists the rest.</p>
+<p><em>Changed in 2.0</em> The bridge lists <strong>one short tool list by default</strong>, the same one the Claude connector shows: related
+tools are one tool with an <code>action</code> (<code>set_look {"action": "sky", "sky": {…}}</code>), with short descriptions, and each tool's
+full text is one <code>what_can_you_do</code> call away. That is under half the size of the long list at the start of every chat.
+Every tool still runs, by its family or by its own name, and a failed call to a tool the list does not show answers with
+its fields. <code>--tools full</code> lists every tool on its own with its whole text. The 16-tool list for small local models is
+removed: a start that asks for it stops with one line that names the two lists. See
+<a href="../../upgrade-to-2-0/#the-agent-package">Upgrade to 2.0</a>.</p>
 <p><em>Since 1.94</em> <strong>Agent tool panels.</strong> An agent connected through the bridge (or a declared local tool) can open a small
 tool window for you, with sliders, choices, buttons and an image preview. Every change and press goes to the agent as
 a message; every effect is the agent's own tool call. Panels save as <code>.tppanel</code>, are shared with editors when the
@@ -7962,7 +7980,7 @@ before a join, scene tools answer <em>not connected — join first</em>. Then ca
 </tr>
 <tr>
 <td>undo, pivots and images</td>
-<td><code>undo_last</code>, <code>set_pivot</code>, <code>create_pivot</code>, <code>add_image</code> (see <a href="../agent-assist/">Undo, pivots and images with an agent</a>)</td>
+<td><code>history</code>, <code>set_pivot</code>, <code>add_image</code> (see <a href="../agent-assist/">Undo, pivots and images with an agent</a>)</td>
 </tr>
 <tr>
 <td><code>status</code></td>
@@ -8248,8 +8266,9 @@ reload, and a second person for the sync tasks). A task scores 1 (works), 0.5 (w
 after a reload) or 0. 1.68 scored 10 / 15; 1.71's fixes 13.4 / 15. It costs model tokens, so it is not part of the
 release tests: <code>npm run eval:smoke</code> runs five hand-built answers with no model, <code>npm run eval:recipes</code> replays the six
 recipes above, and <code>--replay &lt;run dir&gt;</code> re-scores a past run's builds.</p>
-<p>For a light peer without a browser (objects only), see the <a href="../console-agent/">Console Agent</a>
-(<code>--engine=wire</code>).</p>
+<p>Since 2.0 the package has one engine: every call goes through the real app in a headless browser, so the tools are
+always the ones the app you join offers. The light peer without a browser is gone (see
+<a href="../../upgrade-to-2-0/#the-agent-package">Upgrade to 2.0</a>).</p>
 
 
 
@@ -8270,7 +8289,7 @@ recipes above, and <code>--replay &lt;run dir&gt;</code> re-scores a past run's 
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    2026-12-09
+    2026-12-14
   </span>
 
     

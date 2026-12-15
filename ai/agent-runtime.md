@@ -53,12 +53,13 @@ It answers with the nodes that fired (and on what), the game state before and af
 fires the same **source** events a player would (On Click, On Grab, On Enter, key presses), so an action node
 downstream runs exactly as in a real game. Firing an action node by itself does nothing, in a playtest as in Play.
 
-## Checkpoints (`undo_last`)
+## Checkpoints (`history`)
 
-Besides taking back its last call, `undo_last` can keep **named checkpoints** of the agent's own work:
+Besides taking back its last call, `history` (renamed in 2.0, see [Upgrade to 2.0](https://docs.theprototype.app/upgrade-to-2-0.md#ai-tool-names)) can keep **named checkpoints** of the agent's own work:
 
-- `checkpoint: "before the doors"` remembers this point (up to 10; the oldest goes) · `checkpoints: true` lists them.
-- `restore: "before the doors"` takes back everything the agent did since, as **one** step on the agent's line in
+- `{action: "checkpoint", name: "before the doors"}` remembers this point (up to 10; the oldest goes) ·
+  `{action: "list", checkpoints: true}` lists them.
+- `{action: "restore", name: "before the doors"}` takes back everything the agent did since, as **one** step on the agent's line in
   **Agent activity**. When other people are in the session the host is asked first (**Allow** / **Deny**), the way a
   whole-scene change is; if someone has changed the same objects since, it refuses and says who.
 
@@ -69,7 +70,7 @@ edit can be large. When that runs out, the oldest steps go first, and the budget
 connected AI app have your own steps, and whoever holds the most loses its oldest one, so one busy agent cannot push
 your own undo history out. The newest step is always kept.
 
-If an agent's own steps were dropped, the answer to its `undo_last` says so, so it does not wait for a step that is gone.
+If an agent's own steps were dropped, the answer to its `history` call says so, so it does not wait for a step that is gone.
 
 ## Also new for agents
 
@@ -84,4 +85,5 @@ If an agent's own steps were dropped, the answer to its `undo_last` says so, so 
   `playtest` the walk to the gate and the click.
 - **A collect-the-gems check:** `playtest` with a `walk` to each gem and a `click` on it, then compare the score in the
   HUD values with the number of gems.
-- **Try something risky:** `undo_last {checkpoint: "safe"}`, build, and if it is wrong `undo_last {restore: "safe"}`.
+- **Try something risky:** `history {action: "checkpoint", name: "safe"}`, build, and if it is wrong
+  `history {action: "restore", name: "safe"}`.

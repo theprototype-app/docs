@@ -66,7 +66,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Undo, pivots and images with an agent", "url": "https://docs.theprototype.app/ai/agent-assist/", "description": "An agent joined to your session (Build with an AI agent), Claude on claude.ai (Use theprototype from claude.ai and voice) and the in-app Assistant can take back their own steps, set the point a…", "dateModified": "2026-12-09"}</script>
+        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Undo, pivots and images with an agent", "url": "https://docs.theprototype.app/ai/agent-assist/", "description": "An agent joined to your session (Build with an AI agent), Claude on claude.ai (Use theprototype from claude.ai and voice) and the in-app Assistant can take back their own steps, set the point a…", "dateModified": "2026-12-14"}</script>
 </head>
   
   
@@ -334,6 +334,48 @@
   
   <span class="md-ellipsis">
     What's new
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../whats-new-2-0/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    What is new in 2.0
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../upgrade-to-2-0/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Upgrade to 2.0
   </span>
   
 
@@ -7131,9 +7173,9 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
       
         <li class="md-nav__item">
-  <a href="#undo-that-undo_last" class="md-nav__link">
+  <a href="#undo-that-history" class="md-nav__link">
     <span class="md-ellipsis">
-      Undo that (undo_last)
+      Undo that (history)
     </span>
   </a>
   
@@ -7149,9 +7191,9 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#several-parts-on-one-joint-create_pivot" class="md-nav__link">
+  <a href="#several-parts-on-one-joint-set_pivot-with-group-true" class="md-nav__link">
     <span class="md-ellipsis">
-      Several parts on one joint (create_pivot)
+      Several parts on one joint (set_pivot with group: true)
     </span>
   </a>
   
@@ -7499,27 +7541,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../console-agent/" class="md-nav__link">
-        
-  
-  <span class="md-ellipsis">
-    Console Agent
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -7680,9 +7701,9 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
       
         <li class="md-nav__item">
-  <a href="#undo-that-undo_last" class="md-nav__link">
+  <a href="#undo-that-history" class="md-nav__link">
     <span class="md-ellipsis">
-      Undo that (undo_last)
+      Undo that (history)
     </span>
   </a>
   
@@ -7698,9 +7719,9 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#several-parts-on-one-joint-create_pivot" class="md-nav__link">
+  <a href="#several-parts-on-one-joint-set_pivot-with-group-true" class="md-nav__link">
     <span class="md-ellipsis">
-      Several parts on one joint (create_pivot)
+      Several parts on one joint (set_pivot with group: true)
     </span>
   </a>
   
@@ -7756,16 +7777,18 @@ step (Ctrl+Z, or <strong>Undo</strong> on the call's line in <strong>Agent activ
 things.</p>
 <div class="admonition tip">
 <p class="admonition-title">Try it</p>
-<p><strong>Templates ▸ Agent workshop</strong> opens a plain room (a floor, a table with a lamp, a crate, a ball and a door). Ask for
+<p><strong>Templates ▸ AI starter</strong> opens a green plot with a workbench corner (a table with a lamp, a crate, a ball and a door). Ask for
 a curvy vase on the table, a handrail along the edge, a star-shaped sign above the door, a wood floor or a glass
 ball, then say <em>"undo that"</em>. While Claude is connected, the <strong>Connect Claude</strong> row says so until it has used one of
 these tools.</p>
 </div>
-<h2 id="undo-that-undo_last">Undo that (<code>undo_last</code>)</h2>
-<p><code>undo_last</code> takes back the agent's <strong>own</strong> last call, or its last few with <code>count</code> (up to 20, newest first). It never
+<p><a id="undo-that-undo_last"></a></p>
+<h2 id="undo-that-history">Undo that (<code>history</code>)</h2>
+<p><em>Renamed in 2.0, see <a href="../../upgrade-to-2-0/#ai-tool-names">Upgrade to 2.0</a>.</em> <code>history {action: "undo"}</code> takes back the agent's <strong>own</strong> last call, or its last few with <code>count</code> (up to 20, newest first). It never
 touches anybody else's work. If someone has changed the same objects since, it changes nothing and says who changed
 what, so the agent can tell you instead of undoing over your edit. Selecting an object is not editing it: an object you
 only have selected does not stop the undo.</p>
+<p><code>history {action: "redo"}</code> puts a step back. Every call needs an <code>action</code>.</p>
 <p>On claude.ai and in voice mode, <em>"undo that"</em> or <em>"take that back"</em> calls it. In the in-app Assistant one prompt is one
 step.</p>
 <h2 id="the-point-a-thing-turns-about-set_pivot">The point a thing turns about (<code>set_pivot</code>)</h2>
@@ -7778,8 +7801,8 @@ that tilts at its joint, a door on its hinge. It is the same setting as the Insp
   point. The scene list shows it as <code>pivot</code>.</li>
 <li>Up to 100 objects in one call. A position given in the same change is taken as written.</li>
 </ul>
-<h2 id="several-parts-on-one-joint-create_pivot">Several parts on one joint (<code>create_pivot</code>)</h2>
-<p><code>create_pivot</code> makes a group at a point and puts objects in it, so turning the group swings them all about that point:
+<h2 id="several-parts-on-one-joint-set_pivot-with-group-true">Several parts on one joint (<code>set_pivot</code> with <code>group: true</code>)</h2>
+<p><em>Changed in 2.0, see <a href="../../upgrade-to-2-0/#ai-tool-names">Upgrade to 2.0</a>.</em> <code>set_pivot {group: true, objects, at}</code> makes a group at a point and puts objects in it, so turning the group swings them all about that point:
 the parts of an arm about a shoulder, a shade and a bulb about the lamp's joint. <code>at</code> is a point or <code>center</code>, <code>bottom</code> or
 <code>top</code> of the objects together; the objects stay where they are. Objects that share a parent group keep it (the pivot
 goes inside). Up to 500 objects.</p>
@@ -7803,13 +7826,13 @@ to an https texture given to <code>set_material</code>.</p>
 <h2 id="cookbook">Cookbook</h2>
 <ul>
 <li><strong>A nodding head:</strong> set the head's pivot at the neck (<code>at: [0, 1.5, 0]</code>), then rotate it or give it a clip.</li>
-<li><strong>A tilting lamp:</strong> <code>create_pivot</code> with the shade and the bulb at <code>bottom</code>, named <em>Lamp joint</em>; rotate that group.</li>
+<li><strong>A tilting lamp:</strong> <code>set_pivot {group: true}</code> with the shade and the bulb at <code>bottom</code>, named <em>Lamp joint</em>; rotate that group.</li>
 <li><strong>A wood-ish floor from nothing:</strong> <code>add_image</code> with a 512 × 512 canvas of brown noise and faint stripes, then put the
   hash on the floor's material.</li>
-<li><strong>"Undo that":</strong> the agent calls <code>undo_last</code>; if it refuses, it tells you who changed what instead of trying again.</li>
+<li><strong>"Undo that":</strong> the agent calls <code>history {action: "undo"}</code>; if it refuses, it tells you who changed what instead of trying again.</li>
 </ul>
 <p>On claude.ai these tools are reached through the connector's <a href="../claude-connector/#tool-families">tool families</a>:
-<code>edit_shape</code> (pivot, pivot_group), <code>assets</code> (image), and <code>undo_last</code> as itself.</p>
+<code>edit_shape</code> (pivot, and pivot with <code>group: true</code>), <code>assets</code> (image), and <code>history</code> as itself.</p>
 
 
 
@@ -7830,7 +7853,7 @@ to an https texture given to <code>set_material</code>.</p>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    2026-12-09
+    2026-12-14
   </span>
 
     

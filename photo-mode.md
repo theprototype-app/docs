@@ -57,5 +57,5 @@ this too, under **What photos cannot show**.
 
 ## For AI apps
 
-An AI app takes a photo with `run {action: "photo"}` (samples, seconds, denoise, and
+An AI app takes a photo with `screenshot {mode: "photo"}` (samples, seconds, denoise, and
 `save: true` to file it under Scene shots). It sees the result like a screenshot.
