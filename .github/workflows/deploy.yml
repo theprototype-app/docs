@@ -73,6 +73,18 @@ jobs:
             echo "::warning::What's new is behind: run python tools/whats_new.py <core>/CHANGELOG.md and commit"
           fi
 
+      # DOCS-23: every docs.theprototype.app link the app opens must name a page (and anchor) that exists here.
+      # The check lives in core (scripts/check-docs-links.cjs) and reads core's src, so core is cloned beside
+      # this checkout. Until a core release carries the script, a missing script is a warning, not a stop.
+      - name: Do the app's docs links resolve?
+        run: |
+          git clone --depth 1 https://github.com/theprototype-app/core.git "$RUNNER_TEMP/core"
+          if [ -f "$RUNNER_TEMP/core/scripts/check-docs-links.cjs" ]; then
+            (cd "$RUNNER_TEMP/core" && node scripts/check-docs-links.cjs "$GITHUB_WORKSPACE")
+          else
+            echo "::warning::core has no scripts/check-docs-links.cjs yet; app docs links were not checked"
+          fi
+
       - name: Configure git identity
         run: |
           git config user.name "github-actions[bot]"
