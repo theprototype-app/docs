@@ -14,7 +14,7 @@ from pathlib import Path
 
 HISTORY_END = (1, 92, 2)
 ROOT = Path(__file__).resolve().parent.parent
-HEADING = re.compile(r"^## (\d+\.\d+(?:\.\d+)?)\s*(?:—\s*(.*))?$", re.M)
+HEADING = re.compile(r"^## (\d+\.\d+(?:\.\d+)?)\s*(?:[—:]\s*(.*))?$", re.M)  # 2.2: ": " titles (no em dashes); older ones keep "—"
 
 
 def releases(changelog):
@@ -32,13 +32,13 @@ def number(version):
 def section(version, title, body):
     # sub-headings become bold lines, so the page's table of contents lists releases only
     body = re.sub(r"^### (.+)$", r"**\1**\n", body, flags=re.M)
-    head = f"## {version} — {title}" if title else f"## {version}"
+    head = f"## {version}: {title}" if title else f"## {version}"
     return f"{head}\n\n{body}"
 
 
 def latest(version, title, body):
     areas = re.findall(r"^### (.+)$", body, flags=re.M)
-    lines = [f"**{version} — {title}**" if title else f"**{version}**", ""]
+    lines = [f"**{version}: {title}**" if title else f"**{version}**", ""]
     if areas:
         lines += [f"In this release: {', '.join(areas)}.", ""]
     lines.append("[All releases and what changed in each](whats-new.md).")
