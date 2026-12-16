@@ -20,6 +20,10 @@ everyone sees them) and **This device** (only you), and only Environment and Sce
 
 A dot appears next to the menu item while the panel is open; click it again to close.
 
+**Help for each section** (*since 2.0.2*): Environment, Lights, Scene look, Layers, Levels, Physics, Music, Grid and
+Snapping (and the object Physics and LOD sections) show a small **(i)** at the end of the header. It opens the matching
+part of these docs in a new tab.
+
 **Who changed it** (*since 1.64*): under each shared section a small line says who changed it last and when: a person
 by name, an AI agent, or *Claude (AI)* through the connector. Loading a scene or joining does not count as a change.
 
@@ -248,6 +252,10 @@ The **Environment** section sets the scene's lighting and sky. Pick a preset chi
 | **Night** | Dim and cool. |
 | **Classic** | The pre-lighting look with the rig **off**. Bring your own lights. |
 | **Product shot**, **Cinematic**, **Stylised** | *New in 1.63.* Pro presets: they also set the tone mapping and a stack of post effects. See [Pro Look](pro-look.md). |
+
+**Preview before you pick** (*since 2.0.2*): rest the mouse on a preset chip (or hold a finger on it) to see that sky
+and light. Move away and your own comes back. The preview is only on your screen: it is never saved and never sent to
+the others in the session. Pressing the chip still applies the preset.
 
 ![The same scene under four environment presets: Studio (neutral grey), Daylight (bright sky), Sunset (warm, low sun) and Night (dim and cool).](img/camera/env-presets.webp){ .shot width="1292" height="812" loading=lazy }
 /// caption
