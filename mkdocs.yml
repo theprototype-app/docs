@@ -260,6 +260,11 @@ nav:
         - Device Level: nodes/devicelevel.md
         - Transport: nodes/transportbeat.md
         - Note Trigger: nodes/notetrigger.md
+        - On Beat: nodes/onbeat.md
+        - Euclidean Rhythm: nodes/euclid.md
+        - Scale Note: nodes/scalenote.md
+        - Arpeggio: nodes/arpeggio.md
+        - Random in Key: nodes/randomkey.md
   - Audio:
     - Music & Sound: audio.md
     - Music Playground: music.md
