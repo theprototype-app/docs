@@ -66,7 +66,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Camera & View", "url": "https://docs.theprototype.app/camera/", "description": "Everything about how the scene looks on your screen (the camera lens, render mode, shadows, the grid and the environment) lives in one place: Configure Scene.", "dateModified": "2026-12-09", "about": {"@type": "SoftwareApplication", "name": "ThePrototype", "softwareVersion": "1.94.1"}, "image": [{"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/camera/render-modes.webp", "caption": "Shaded, Shaded + AO and Wireframe. AO darkens creases and the ground where objects touch it."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/camera/view-section.webp", "caption": "Configure Scene ▸ View: how the scene is drawn on your screen. Since 1.79 the render mode chips show here on a phone; on a computer a row opens the Preview menu instead."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/camera/camera-object.webp", "caption": "A camera's properties, with its preview window at the lower left."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/camera/film-look.webp", "caption": "A camera's Film look: depth of field, what stays in focus, and the letterbox."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/camera/env-presets.webp", "caption": "Studio, Daylight, Sunset and Night on the same three objects."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/camera/sky-meadow.webp", "caption": "The Meadow sky image lighting a mirror sphere and a box."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/camera/sky-image-section.webp", "caption": "Configure Scene ▸ Environment, with its Sky image section."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/settings/sky-image-quality.webp", "caption": "Sky image quality, for this device only."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/camera/grid-and-lights.webp", "caption": "Light helpers show where each light is and where it shines; they are editor-only."}]}</script>
+        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Camera & View", "url": "https://docs.theprototype.app/camera/", "description": "Everything about how the scene looks on your screen (the camera lens, render mode, shadows, the grid and the environment) lives in one place: Configure Scene.", "dateModified": "2026-12-15", "about": {"@type": "SoftwareApplication", "name": "ThePrototype", "softwareVersion": "1.94.1"}, "image": [{"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/camera/render-modes.webp", "caption": "Shaded, Shaded + AO and Wireframe. AO darkens creases and the ground where objects touch it."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/camera/view-section.webp", "caption": "Configure Scene ▸ View: how the scene is drawn on your screen. Since 1.79 the render mode chips show here on a phone; on a computer a row opens the Preview menu instead."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/camera/camera-object.webp", "caption": "A camera's properties, with its preview window at the lower left."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/camera/film-look.webp", "caption": "A camera's Film look: depth of field, what stays in focus, and the letterbox."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/camera/env-presets.webp", "caption": "Studio, Daylight, Sunset and Night on the same three objects."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/camera/sky-meadow.webp", "caption": "The Meadow sky image lighting a mirror sphere and a box."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/camera/sky-image-section.webp", "caption": "Configure Scene ▸ Environment, with its Sky image section."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/settings/sky-image-quality.webp", "caption": "Sky image quality, for this device only."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/camera/grid-and-lights.webp", "caption": "Light helpers show where each light is and where it shines; they are editor-only."}]}</script>
 </head>
   
   
@@ -8146,6 +8146,9 @@ everyone sees them) and <strong>This device</strong> (only you), and only Enviro
 <li><strong>Background</strong> and <strong>Fog</strong> (shared).</li>
 </ul>
 <p>A dot appears next to the menu item while the panel is open; click it again to close.</p>
+<p><strong>Help for each section</strong> (<em>since 2.0.2</em>): Environment, Lights, Scene look, Layers, Levels, Physics, Music, Grid and
+Snapping (and the object Physics and LOD sections) show a small <strong>(i)</strong> at the end of the header. It opens the matching
+part of these docs in a new tab.</p>
 <p><strong>Who changed it</strong> (<em>since 1.64</em>): under each shared section a small line says who changed it last and when: a person
 by name, an AI agent, or <em>Claude (AI)</em> through the connector. Loading a scene or joining does not count as a change.</p>
 <div class="admonition note">
@@ -8490,6 +8493,9 @@ The <a href="../cinematic-view/">Cinematic view</a> does not draw contact shadow
 </tr>
 </tbody>
 </table>
+<p><strong>Preview before you pick</strong> (<em>since 2.0.2</em>): rest the mouse on a preset chip (or hold a finger on it) to see that sky
+and light. Move away and your own comes back. The preview is only on your screen: it is never saved and never sent to
+the others in the session. Pressing the chip still applies the preset.</p>
 <figure>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../img/camera/env-presets.webp" data-desc-position="bottom"><img alt="The same scene under four environment presets: Studio (neutral grey), Daylight (bright sky), Sunset (warm, low sun) and Night (dim and cool)." class="shot" height="812" loading="lazy" src="../img/camera/env-presets.webp" width="1292"></a></p>
 <figcaption>
@@ -8780,7 +8786,7 @@ unaffected:</p>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    2026-12-09
+    2026-12-15
   </span>
 
     
