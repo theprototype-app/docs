@@ -169,11 +169,28 @@ Only dynamic objects can be picked up, objects another peer has locked are refus
 | Start the simulation when play mode opens | for scenes that are games rather than models |
 | Players of the published game can share moments | off by default; when on, players of the published game (play link, embed, export) can [share a moment](share-a-moment.md): the last 10 s as a GIF or MP4. In the editor everyone can. Since 1.68 |
 | Playing banner | while you play, a small bar at the top says *Playing · Press Esc to stop* (with a Stop button). **Show** (default), **Hide** (also on a phone), or **Custom**: your own words, up to 80 characters. In a game it says *Press Esc for the menu* and the game's **Menu · Esc** button stays. Since 1.30 |
+| Start rule · Teams · "A player who falls out of the world goes back to their start" | how players are dealt onto the start points; see [Start points](#start-points). Since 2.1.0 |
 | Spawn point | where desktop play starts. **Set to the view's focus** stores the point the view orbits around, facing the way the camera looks at it; **Clear** removes it |
 
 For gravity, jumps and what blocks you, see [walking in Play](walking.md).
 
 A module can override these for its own world by publishing them on its scene group.
+
+### Start points
+
+*Since 2.1.0.* Any object can be a start point: right-click it, **Start point**, and give it a team from 1 to 8.
+**Configure Scene ▸ Play ▸ Start rule** then chooses how players start:
+
+| Start rule | Where each player starts |
+|---|---|
+| **Ring** (default) | around the scene's start, as before |
+| **Slots** | one start point each, in order |
+| **Random** | any start point; every screen in the session agrees on who goes where |
+| **Team** | the start points of the player's own team (2 to 8 teams, set in **Teams**) |
+
+A player who falls out of the world goes back to their start; switch that off in the same rows. Game logic can set
+starts too: `kit.starts` sets the start rule, a player's team and a player's own start, and respawns a player, as
+behaviour calls and flow nodes. The AI uses `game_setup {action: 'spawn'}` with `points`, `rule`, `teams` and `fall`.
 
 ### The screen stays awake
 
