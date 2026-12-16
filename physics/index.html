@@ -66,7 +66,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Physics & Simulation", "url": "https://docs.theprototype.app/physics/", "description": "Drop, stack, collide, weld and throw. ThePrototype has a real-time rigid-body simulation (Rapier) you can start at any moment: objects fall, pile up and knock each other over, and everyone in the…", "dateModified": "2026-12-09", "about": {"@type": "SoftwareApplication", "name": "ThePrototype", "softwareVersion": "1.71.0"}, "image": [{"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/physics/sim-on-load-setting.webp", "caption": "Configure Scene ▸ Camera ▸ Start view with Start simulation on load ticked."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/physics/flying-setting.webp", "caption": "Configure Scene ▸ Physics ▸ Play mode."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/physics/sunken-pool.webp", "caption": "Toys floating in a pool sunk into the ground."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/physics/floats.webp", "caption": "A wooden crate floating in a pool."}]}</script>
+        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Physics & Simulation", "url": "https://docs.theprototype.app/physics/", "description": "Drop, stack, collide, weld and throw. ThePrototype has a real-time rigid-body simulation (Rapier) you can start at any moment: objects fall, pile up and knock each other over, and everyone in the…", "dateModified": "2026-12-16", "about": {"@type": "SoftwareApplication", "name": "ThePrototype", "softwareVersion": "1.71.0"}, "image": [{"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/physics/sim-on-load-setting.webp", "caption": "Configure Scene ▸ Camera ▸ Start view with Start simulation on load ticked."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/physics/flying-setting.webp", "caption": "Configure Scene ▸ Physics ▸ Play mode."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/physics/sunken-pool.webp", "caption": "Toys floating in a pool sunk into the ground."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/physics/floats.webp", "caption": "A wooden crate floating in a pool."}]}</script>
 </head>
   
   
@@ -1870,6 +1870,15 @@
   
     <nav class="md-nav" aria-label="Play mode is interact mode">
       <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#start-points" class="md-nav__link">
+    <span class="md-ellipsis">
+      Start points
+    </span>
+  </a>
+  
+</li>
         
           <li class="md-nav__item">
   <a href="#the-screen-stays-awake" class="md-nav__link">
@@ -6355,6 +6364,111 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../nodes/onbeat/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    On Beat
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../nodes/euclid/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Euclidean Rhythm
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../nodes/scalenote/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Scale Note
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../nodes/arpeggio/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Arpeggio
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../nodes/randomkey/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Random in Key
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -8068,6 +8182,15 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#start-points" class="md-nav__link">
+    <span class="md-ellipsis">
+      Start points
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#the-screen-stays-awake" class="md-nav__link">
     <span class="md-ellipsis">
       The screen stays awake
@@ -8397,6 +8520,10 @@ away or pulls it closer. A second finger never drags the held object.</p>
 <td>while you play, a small bar at the top says <em>Playing · Press Esc to stop</em> (with a Stop button). <strong>Show</strong> (default), <strong>Hide</strong> (also on a phone), or <strong>Custom</strong>: your own words, up to 80 characters. In a game it says <em>Press Esc for the menu</em> and the game's <strong>Menu · Esc</strong> button stays. Since 1.30</td>
 </tr>
 <tr>
+<td>Start rule · Teams · "A player who falls out of the world goes back to their start"</td>
+<td>how players are dealt onto the start points; see <a href="#start-points">Start points</a>. Since 2.1.0</td>
+</tr>
+<tr>
 <td>Spawn point</td>
 <td>where desktop play starts. <strong>Set to the view's focus</strong> stores the point the view orbits around, facing the way the camera looks at it; <strong>Clear</strong> removes it</td>
 </tr>
@@ -8404,6 +8531,38 @@ away or pulls it closer. A second finger never drags the held object.</p>
 </table>
 <p>For gravity, jumps and what blocks you, see <a href="../walking/">walking in Play</a>.</p>
 <p>A module can override these for its own world by publishing them on its scene group.</p>
+<h3 id="start-points">Start points</h3>
+<p><em>Since 2.1.0.</em> Any object can be a start point: right-click it, <strong>Start point</strong>, and give it a team from 1 to 8.
+<strong>Configure Scene ▸ Play ▸ Start rule</strong> then chooses how players start:</p>
+<table>
+<thead>
+<tr>
+<th>Start rule</th>
+<th>Where each player starts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Ring</strong> (default)</td>
+<td>around the scene's start, as before</td>
+</tr>
+<tr>
+<td><strong>Slots</strong></td>
+<td>one start point each, in order</td>
+</tr>
+<tr>
+<td><strong>Random</strong></td>
+<td>any start point; every screen in the session agrees on who goes where</td>
+</tr>
+<tr>
+<td><strong>Team</strong></td>
+<td>the start points of the player's own team (2 to 8 teams, set in <strong>Teams</strong>)</td>
+</tr>
+</tbody>
+</table>
+<p>A player who falls out of the world goes back to their start; switch that off in the same rows. Game logic can set
+starts too: <code>kit.starts</code> sets the start rule, a player's team and a player's own start, and respawns a player, as
+behaviour calls and flow nodes. The AI uses <code>game_setup {action: 'spawn'}</code> with <code>points</code>, <code>rule</code>, <code>teams</code> and <code>fall</code>.</p>
 <h3 id="the-screen-stays-awake">The screen stays awake</h3>
 <p><em>Since 1.74.</em> While you play, film (<a href="../film/">Film mode</a>), <a href="../recording/">record a video</a>, or watch another player (for
 example while someone else wears the headset), the screen does not dim or lock. A paused game and leaving Play let it
@@ -8763,7 +8922,7 @@ player sees it. Detaching while no simulation runs is quiet.</p>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    2026-12-09
+    2026-12-16
   </span>
 
     

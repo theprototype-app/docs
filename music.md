@@ -78,6 +78,17 @@ or the transport schedules must be a **pure** function of its inputs, because ev
 computes it alone; an impure callback desyncs silently, with no error anywhere. See
 [Flow Nodes](https://docs.theprototype.app/nodes.md) for the full list.
 
+### Beats and patterns
+
+[On Beat](https://docs.theprototype.app/nodes/onbeat.md) pulses every N beats or bars of the transport, and
+[Euclidean Rhythm](https://docs.theprototype.app/nodes/euclid.md) spreads k hits over n steps. Wired into a Note Trigger, the
+next beat is handed to the audio clock just ahead of time, so the note starts on the beat to the
+sample. A Note Trigger fed by anything else (a click, a key, a hit) can **snap** its note to the
+next 1/16, 1/8, beat or bar. [Scale Note](https://docs.theprototype.app/nodes/scalenote.md), [Arpeggio](https://docs.theprototype.app/nodes/arpeggio.md) and
+[Random in Key](https://docs.theprototype.app/nodes/randomkey.md) pick the notes: Random in Key draws from a seed stored on the
+node, never a local random, so every player hears the same melody. A tempo change carries on
+from the current beat and never plays a beat twice.
+
 ## Recording and samples
 
 **Record.** The Mic device (Music Voice) captures the raw microphone (a separate capture

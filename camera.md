@@ -92,6 +92,12 @@ on a computer a row opens the Preview menu instead.*
 
 The **Show light helpers** toggle here draws icons for lights so you can see where they are, in the editor only; see [Helpers hide in Play](#helpers-hide-in-play).
 
+## Fly mode (Shift+F)
+
+*Since 2.1.0.* Press **Shift+F** in the viewport to fly the editor camera. The mouse looks (the pointer is locked),
+**W A S D** move, **Q** and **E** go down and up, and the wheel sets the speed; a small chip shows it.
+**Shift+F**, **Enter** or **Esc** leave and keep the view.
+
 ## Camera objects
 
 Besides your own view, a scene can hold **cameras** of its own: the shot a game starts from, a cutscene angle, a
@@ -325,6 +331,12 @@ preset** keeps it.
 
 A short tour points at the cards the first time you see them (**Settings ▸ Interface ▸ Tours ▸ Reset all** shows it
 again).
+
+### Drop a sky on the scene
+
+*Since 2.1.0.* Drag an HDRI from the [Explorer](https://docs.theprototype.app/explorer.md) onto the viewport and it becomes the sky and lights the
+scene at once. A 2:1 PNG or WebP picture dropped on empty space asks whether it is a 360 photo: **Use as sky**, or
+**Place as picture**. Other images still become a picture.
 
 ### Cube-map skies
 

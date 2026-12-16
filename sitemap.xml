@@ -629,6 +629,10 @@
          <lastmod>2026-12-16</lastmod>
     </url>
     <url>
+         <loc>https://docs.theprototype.app/nodes/arpeggio/</loc>
+         <lastmod>2026-12-16</lastmod>
+    </url>
+    <url>
          <loc>https://docs.theprototype.app/nodes/behaviour/</loc>
          <lastmod>2026-12-16</lastmod>
     </url>
@@ -722,6 +726,10 @@
     </url>
     <url>
          <loc>https://docs.theprototype.app/nodes/effectburst/</loc>
+         <lastmod>2026-12-16</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.theprototype.app/nodes/euclid/</loc>
          <lastmod>2026-12-16</lastmod>
     </url>
     <url>
@@ -937,6 +945,10 @@
          <lastmod>2026-12-16</lastmod>
     </url>
     <url>
+         <loc>https://docs.theprototype.app/nodes/onbeat/</loc>
+         <lastmod>2026-12-16</lastmod>
+    </url>
+    <url>
          <loc>https://docs.theprototype.app/nodes/once/</loc>
          <lastmod>2026-12-16</lastmod>
     </url>
@@ -1057,11 +1069,19 @@
          <lastmod>2026-12-16</lastmod>
     </url>
     <url>
+         <loc>https://docs.theprototype.app/nodes/randomkey/</loc>
+         <lastmod>2026-12-16</lastmod>
+    </url>
+    <url>
          <loc>https://docs.theprototype.app/nodes/rotateto/</loc>
          <lastmod>2026-12-16</lastmod>
     </url>
     <url>
          <loc>https://docs.theprototype.app/nodes/rotor/</loc>
+         <lastmod>2026-12-16</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.theprototype.app/nodes/scalenote/</loc>
          <lastmod>2026-12-16</lastmod>
     </url>
     <url>

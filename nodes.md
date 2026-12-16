@@ -226,7 +226,12 @@ object) and an **other** output (the body it touched). See [Contact filters](htt
 | [**Device Param**](https://docs.theprototype.app/nodes/deviceparam.md) | Writes a number into one parameter of the connected audio device every frame - an LFO on a cutoff, a fader on a level. |
 | [**Device Level**](https://docs.theprototype.app/nodes/devicelevel.md) | The live output level of the connected audio device (or a wired one) as a number - a meter you can drive anything with. |
 | [**Transport**](https://docs.theprototype.app/nodes/transportbeat.md) | The shared music transport as a number - beat, bar, phase, bpm or playing - identical on every peer. |
-| [**Note Trigger**](https://docs.theprototype.app/nodes/notetrigger.md) | Plays a note on the connected audio device when a pulse arrives - a drum pad, a sampler pad, a synth key. |
+| [**Note Trigger**](https://docs.theprototype.app/nodes/notetrigger.md) | Plays a note on the connected audio device when a pulse arrives - a drum pad, a sampler pad, a synth key. Snap moves the note to the next beat or step of the shared transport. |
+| [**On Beat**](https://docs.theprototype.app/nodes/onbeat.md) | Pulses on the shared music transport: every N beats or bars, shifted by an offset in beats. Every peer gets the same beats, and a wired Note Trigger plays exactly on the beat. |
+| [**Euclidean Rhythm**](https://docs.theprototype.app/nodes/euclid.md) | A Euclidean rhythm on the shared transport: k hits spread as evenly as possible over n steps, turned by a rotation (3 of 8 is x..x..x.). |
+| [**Scale Note**](https://docs.theprototype.app/nodes/scalenote.md) | A MIDI note from a scale degree (0 is the root), or the third, fifth or seventh of the chord built on that degree. |
+| [**Arpeggio**](https://docs.theprototype.app/nodes/arpeggio.md) | Plays a chord's notes in turn, one per step of the shared transport (or a wired step): up, down, up and down, or a seeded shuffle. |
+| [**Random in Key**](https://docs.theprototype.app/nodes/randomkey.md) | A random note of a scale, one per step of the shared transport. The seed is part of the node, so every player hears the same notes. |
 
 ## Kit
 

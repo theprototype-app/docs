@@ -597,6 +597,25 @@ It returns an unsubscribe, and is torn down with the module either way.
 There is no stored log: a module that needs the recent hits keeps its own list from `onHit`, and one whose late
 joiners need the history sends it through `registerStateSync`.
 
+## New in 2.1
+
+- **`api.placeModel(glbBytes, {name, at})`** places a `.glb` your module built (a `Uint8Array` or `ArrayBuffer`) in
+  the shared scene the way a dropped `.glb` lands: peers receive the mesh itself (a peer without your module sees it
+  too), it saves with the scene, it is one undo step, and the device budget check asks first when the model is big.
+  It resolves to the new object's uuid and rejects when the bytes are not a glTF binary, when the person cancels the
+  budget ask, or after your module unloaded. The object stays when the module unloads. Feature-detect it
+  (`typeof api.placeModel === 'function'`).
+- **`controlsFor(data)`** on a node definition gives rows made from the node's own data in the node Properties
+  panel (for example one slider per number in a recipe). Each row has `key`, `kind`, `label`, `value` and
+  `write(value)`, which returns the node-data patch to apply (or null). With `live: true` a range previews on this
+  device while it is dragged and is one change, one undo step, when it is let go. At most 64 rows; a row without
+  `write` is skipped.
+- **`api.flow.setNodeData(id, patch, {history: false})`** writes your own bookkeeping (a build status) on one of
+  your module's nodes without an undo step; on any other node it is an ordinary undo step.
+- **The assistant can add your nodes**: node types of loaded modules (not `hidden` ones) are listed for the
+  assistant under "From loaded modules", with the row's `doc` as one line of module text (up to 300 characters).
+  A node `type` is 1 to 48 letters, digits, `_`, `.` or `-`, and never a core type name; other rows are skipped.
+
 ## For module authors: joints and your own physics world
 
 New in 1.27: what the [Drivable Car](https://docs.theprototype.app/modules.md#drivable-car) uses to steer with its front wheels, and

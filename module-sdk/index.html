@@ -66,7 +66,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Module SDK", "url": "https://docs.theprototype.app/module-sdk/", "description": "Modules plug playable content into theprototype.app: instruments, game prototypes, generators, custom nodes and tools. A module registers itself through one register(api) call and everything it…", "dateModified": "2026-12-13"}</script>
+        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Module SDK", "url": "https://docs.theprototype.app/module-sdk/", "description": "Modules plug playable content into theprototype.app: instruments, game prototypes, generators, custom nodes and tools. A module registers itself through one register(api) call and everything it…", "dateModified": "2026-12-16"}</script>
 </head>
   
   
@@ -6052,6 +6052,111 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../nodes/onbeat/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    On Beat
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../nodes/euclid/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Euclidean Rhythm
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../nodes/scalenote/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Scale Note
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../nodes/arpeggio/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Arpeggio
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../nodes/randomkey/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Random in Key
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -7770,6 +7875,15 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#new-in-21" class="md-nav__link">
+    <span class="md-ellipsis">
+      New in 2.1
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#for-module-authors-joints-and-your-own-physics-world" class="md-nav__link">
     <span class="md-ellipsis">
       For module authors: joints and your own physics world
@@ -8204,6 +8318,15 @@
         
       </ul>
     </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#new-in-21" class="md-nav__link">
+    <span class="md-ellipsis">
+      New in 2.1
+    </span>
+  </a>
   
 </li>
       
@@ -8940,6 +9063,25 @@ applied, so a rule derived from it agrees everywhere without a message of your o
 It returns an unsubscribe, and is torn down with the module either way.</p>
 <p>There is no stored log: a module that needs the recent hits keeps its own list from <code>onHit</code>, and one whose late
 joiners need the history sends it through <code>registerStateSync</code>.</p>
+<h2 id="new-in-21">New in 2.1</h2>
+<ul>
+<li><strong><code>api.placeModel(glbBytes, {name, at})</code></strong> places a <code>.glb</code> your module built (a <code>Uint8Array</code> or <code>ArrayBuffer</code>) in
+  the shared scene the way a dropped <code>.glb</code> lands: peers receive the mesh itself (a peer without your module sees it
+  too), it saves with the scene, it is one undo step, and the device budget check asks first when the model is big.
+  It resolves to the new object's uuid and rejects when the bytes are not a glTF binary, when the person cancels the
+  budget ask, or after your module unloaded. The object stays when the module unloads. Feature-detect it
+  (<code>typeof api.placeModel === 'function'</code>).</li>
+<li><strong><code>controlsFor(data)</code></strong> on a node definition gives rows made from the node's own data in the node Properties
+  panel (for example one slider per number in a recipe). Each row has <code>key</code>, <code>kind</code>, <code>label</code>, <code>value</code> and
+  <code>write(value)</code>, which returns the node-data patch to apply (or null). With <code>live: true</code> a range previews on this
+  device while it is dragged and is one change, one undo step, when it is let go. At most 64 rows; a row without
+  <code>write</code> is skipped.</li>
+<li><strong><code>api.flow.setNodeData(id, patch, {history: false})</code></strong> writes your own bookkeeping (a build status) on one of
+  your module's nodes without an undo step; on any other node it is an ordinary undo step.</li>
+<li><strong>The assistant can add your nodes</strong>: node types of loaded modules (not <code>hidden</code> ones) are listed for the
+  assistant under "From loaded modules", with the row's <code>doc</code> as one line of module text (up to 300 characters).
+  A node <code>type</code> is 1 to 48 letters, digits, <code>_</code>, <code>.</code> or <code>-</code>, and never a core type name; other rows are skipped.</li>
+</ul>
 <h2 id="for-module-authors-joints-and-your-own-physics-world">For module authors: joints and your own physics world</h2>
 <p>New in 1.27: what the <a href="../modules/#drivable-car">Drivable Car</a> uses to steer with its front wheels, and
 <a href="../modules/#blocks">Blocks</a> to run a pile of its own. Feature-detect each (<code>api.physics.rapier?.()</code>) to stay compatible
@@ -9424,7 +9566,7 @@ examples.</p>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    2026-12-13
+    2026-12-16
   </span>
 
     
