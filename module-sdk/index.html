@@ -66,7 +66,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Module SDK", "url": "https://docs.theprototype.app/module-sdk/", "description": "Modules plug playable content into theprototype.app: instruments, game prototypes, generators, custom nodes and tools. A module registers itself through one register(api) call and everything it…", "dateModified": "2026-12-16"}</script>
+        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Module SDK", "url": "https://docs.theprototype.app/module-sdk/", "description": "Modules plug playable content into theprototype.app: instruments, game prototypes, generators, custom nodes and tools. A module registers itself through one register(api) call and everything it…", "dateModified": "2026-12-17"}</script>
 </head>
   
   
@@ -1636,6 +1636,27 @@
   
   <span class="md-ellipsis">
     Timeline (Cutscenes)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../captions/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Captions and subtitles
   </span>
   
 
@@ -7875,6 +7896,15 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#new-in-22" class="md-nav__link">
+    <span class="md-ellipsis">
+      New in 2.2
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#new-in-21" class="md-nav__link">
     <span class="md-ellipsis">
       New in 2.1
@@ -8318,6 +8348,15 @@
         
       </ul>
     </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#new-in-22" class="md-nav__link">
+    <span class="md-ellipsis">
+      New in 2.2
+    </span>
+  </a>
   
 </li>
       
@@ -9063,6 +9102,31 @@ applied, so a rule derived from it agrees everywhere without a message of your o
 It returns an unsubscribe, and is torn down with the module either way.</p>
 <p>There is no stored log: a module that needs the recent hits keeps its own list from <code>onHit</code>, and one whose late
 joiners need the history sends it through <code>registerStateSync</code>.</p>
+<h2 id="new-in-22">New in 2.2</h2>
+<ul>
+<li><strong>Models your module owns.</strong> <code>api.placeModel(glb, {name, at, data})</code> stamps the object with your module's
+  <code>data</code> (<code>userData.moduleModel</code>, JSON, at most 16 KB, saved and synced). <code>api.replaceModel(uuid, glb, {data,
+  label, history})</code> rebuilds an object you stamped in place (same uuid and transform, one undo step, or none with
+  <code>history: false</code>); it refuses an object another module stamped, one a peer is holding, and any object while a
+  simulation runs. <code>api.modelData(uuid)</code> reads your own data back (a copy), or null. A model file never brings a
+  stamp: a Replace from a file and a dropped or imported model file drop it. The stamp is not a proof of
+  ownership (a saved scene or a peer can carry any <code>data</code>): cap and validate it before you build from it.</li>
+<li><strong>Inspector buttons.</strong> <code>api.registerObjectAction({..., where: 'inspector'})</code> shows the action as a button in the
+  Inspector's Model section of an object <code>when</code> accepts; <code>'both'</code> puts it in the object menu too.</li>
+<li><strong>Code documents.</strong> <code>api.openDocument({key, title, text, apply})</code> opens your text in a Code tab on this device
+  only; Save calls <code>apply(text)</code>, and <code>{error: {message, line}}</code> shows inline. The tab closes when your module
+  unloads.</li>
+<li><strong>Add menu rows.</strong> <code>api.registerAddItem({id, group, label, place})</code> adds a row to the viewport Add menu and the
+  Add search, under your module's name unless <code>group</code> is given.</li>
+<li><strong>Recipe makers for the assistant.</strong> <code>api.registerRecipeMaker({create, edit})</code> is what the assistant's
+  <code>create_part</code> calls, and <code>set_geometry {uuid, recipe | parametric}</code> on an object you stamped; answer
+  <code>{uuid, status}</code> or <code>{error}</code>.</li>
+<li><strong>Live slider previews stay on this device.</strong> A <code>live: true</code> control previews only in this tab; a peer who joins
+  mid-drag gets the last committed value. <code>api.flow.previewing(id)</code> says whether a preview is open, so your module
+  can wait for the commit before writing shared results.</li>
+<li>A button, menu row or Add row of yours that throws only logs a warning naming your module. Feature-detect each
+  call.</li>
+</ul>
 <h2 id="new-in-21">New in 2.1</h2>
 <ul>
 <li><strong><code>api.placeModel(glbBytes, {name, at})</code></strong> places a <code>.glb</code> your module built (a <code>Uint8Array</code> or <code>ArrayBuffer</code>) in
@@ -9566,7 +9630,7 @@ examples.</p>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    2026-12-16
+    2026-12-17
   </span>
 
     

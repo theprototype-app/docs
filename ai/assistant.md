@@ -110,7 +110,15 @@ the assistant starts hearing its own voice.
 - Needs [voice typing](#voice-typing) and a speech server (OpenAI or your own).
 - It turns itself off after 5 minutes of silence, when the tab is hidden or the AI window closes, and never starts by
   itself. A connected AI app cannot switch hands-free or the headphones setting.
-- Not yet: hands-free in the VR AI panel, interrupting by voice on speakers.
+- Not yet: interrupting by voice on speakers.
+
+**In VR** (*2.2*). The VR AI panel has its own **Hands-free** button in its header: it listens, answers aloud and
+listens again, as in the AI window. In VR the talk button stops the voice while the assistant speaks; it never turns
+hands-free on or off. Closing the panel or leaving VR ends it.
+
+**Phones** (*2.2*). Hands-free is not on iPhone and iPad yet: Safari can make the reply quiet or move it to the
+earpiece while the microphone is open, so the button is hidden there. On Android, Bluetooth headphones switch to call
+quality while hands-free listens.
 
 **On your home network** (*1.97*). A voice or AI server on your local network works in the installed app on Android:
 the browser asks for permission to reach devices on your network, where before it failed with *Could not reach*. Allow

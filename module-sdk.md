@@ -597,6 +597,31 @@ It returns an unsubscribe, and is torn down with the module either way.
 There is no stored log: a module that needs the recent hits keeps its own list from `onHit`, and one whose late
 joiners need the history sends it through `registerStateSync`.
 
+## New in 2.2
+
+- **Models your module owns.** `api.placeModel(glb, {name, at, data})` stamps the object with your module's
+  `data` (`userData.moduleModel`, JSON, at most 16 KB, saved and synced). `api.replaceModel(uuid, glb, {data,
+  label, history})` rebuilds an object you stamped in place (same uuid and transform, one undo step, or none with
+  `history: false`); it refuses an object another module stamped, one a peer is holding, and any object while a
+  simulation runs. `api.modelData(uuid)` reads your own data back (a copy), or null. A model file never brings a
+  stamp: a Replace from a file and a dropped or imported model file drop it. The stamp is not a proof of
+  ownership (a saved scene or a peer can carry any `data`): cap and validate it before you build from it.
+- **Inspector buttons.** `api.registerObjectAction({..., where: 'inspector'})` shows the action as a button in the
+  Inspector's Model section of an object `when` accepts; `'both'` puts it in the object menu too.
+- **Code documents.** `api.openDocument({key, title, text, apply})` opens your text in a Code tab on this device
+  only; Save calls `apply(text)`, and `{error: {message, line}}` shows inline. The tab closes when your module
+  unloads.
+- **Add menu rows.** `api.registerAddItem({id, group, label, place})` adds a row to the viewport Add menu and the
+  Add search, under your module's name unless `group` is given.
+- **Recipe makers for the assistant.** `api.registerRecipeMaker({create, edit})` is what the assistant's
+  `create_part` calls, and `set_geometry {uuid, recipe | parametric}` on an object you stamped; answer
+  `{uuid, status}` or `{error}`.
+- **Live slider previews stay on this device.** A `live: true` control previews only in this tab; a peer who joins
+  mid-drag gets the last committed value. `api.flow.previewing(id)` says whether a preview is open, so your module
+  can wait for the commit before writing shared results.
+- A button, menu row or Add row of yours that throws only logs a warning naming your module. Feature-detect each
+  call.
+
 ## New in 2.1
 
 - **`api.placeModel(glbBytes, {name, at})`** places a `.glb` your module built (a `Uint8Array` or `ArrayBuffer`) in
