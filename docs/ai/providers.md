@@ -24,7 +24,7 @@ talks to the Anthropic API (*since 1.97*).
     | **vLLM** | `http://localhost:8000/v1` | A server on this computer; usually no key. |
     | **Custom** | *(you fill it in)* | Any other OpenAI-compatible server, on another computer or port. |
 
-    OpenAI, OpenRouter and the four local presets have no default model: pick one from the list the server gives.
+    *Since 2.3.0* the form has presets for OpenAI, OpenRouter, Ollama, LM Studio, llama.cpp and vLLM. OpenAI, OpenRouter and the four local presets have no default model: pick one from the list the server gives.
     Under the key field, **Get a key** opens the hosted provider's own page for making one.
 
 3. Paste your **API key / bearer token**, adjust the **model id** if needed, and **Save**.
@@ -41,7 +41,7 @@ and switch the active one from the assistant window or Settings.
 
 ## Find local servers
 
-In the provider form, press **Find local servers** to look for Ollama, LM Studio, llama.cpp and vLLM on this computer,
+*Since 2.3.0.* In the provider form, press **Find local servers** to look for Ollama, LM Studio, llama.cpp and vLLM on this computer,
 at their default ports (11434, 1234, 8080 and 8000). Nothing is checked until you press it, no key or cookie is sent,
 and **Use** fills in the form for a server it found; nothing is saved until you **Save**. Your browser may ask to allow
 local network access. A server that answers but blocks this site is listed too: change its

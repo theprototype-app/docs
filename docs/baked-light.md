@@ -50,7 +50,7 @@ ones match. A scene with no lights bakes the corner shadows only.
 
 ## Moving objects
 
-Bake light also bakes a grid of **light probes** in the same run. Objects that move (physics bodies, animated
+*Since 2.3.0.* Bake light also bakes a grid of **light probes** in the same run. Objects that move (physics bodies, animated
 characters, objects a flow graph or a clip moves) take the same soft bounced light as the baked room around them, and
 their tint follows them from sun into shade.
 

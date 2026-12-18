@@ -51,7 +51,7 @@ Notes are little pinned comments you can attach to any object (feedback, TODOs, 
 ### Adding a note
 
 Right-click an object ▸ **Add note**. The note is pinned **exactly where you clicked** on the object and follows it as it
-moves. To pin a note on no object, right-click empty space in the 3D view and pick **Add note here**: it stays at that
+moves. To pin a note on no object, right-click empty space in the 3D view and pick **Add note here** (*since 2.3.0*): it stays at that
 spot. The card that opens has:
 
 ![Editing the note Is this door too narrow? beside the notes drawer, which groups the scene's six notes by label: art, lighting and mechanics. 1: the note being edited. 2: a label group.](img/notifications/note-card.webp){ .shot width="445" height="820" loading=lazy }
@@ -100,7 +100,7 @@ round), with *n/N* showing where you are, on a computer and on a phone.
 
 ### Resolving notes
 
-A note card has **Resolve**, which marks the thread as dealt with, and **Reopen** to take it back. A resolved note says
+*Since 2.3.0.* A note card has **Resolve**, which marks the thread as dealt with, and **Reopen** to take it back. A resolved note says
 who resolved it. Resolving reaches everyone in the session (people who join later see it too), is one
 <kbd>Ctrl</kbd>+<kbd>Z</kbd>, and is saved with the scene. Every note starts as Open.
 

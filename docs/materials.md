@@ -172,7 +172,7 @@ device yet says so instead of applying.
 
 ## Bake detail from a detailed mesh
 
-Put the detail of a heavy model (a sculpt, a high-poly import) into a light one's maps, so the light mesh looks like the
+*Since 2.3.0.* Put the detail of a heavy model (a sculpt, a high-poly import) into a light one's maps, so the light mesh looks like the
 heavy one. It works on a desktop.
 
 1. Place the detailed mesh over the target, so they overlap.
@@ -199,7 +199,7 @@ you can tune it. **Save** there writes the row again. On an object with several 
 Fill with noise on an empty Roughness row asks for the size first.
 ///
 
-A material draws a texture at most 2048 px on a computer and 1024 px on phones and VR; a bigger image keeps its full
+*Since 2.3.0* a material draws a texture at most 2048 px on a computer and 1024 px on phones and VR; a bigger image keeps its full
 size in the Library (it still tiles).
 
 ## Fish scales and the look tier
