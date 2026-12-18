@@ -177,6 +177,17 @@ the person whose tab or agent sent it. If you say **No** when an invited agent a
 that session; a question you leave unanswered goes away after 10 minutes. The host or an admin can hide a person's AI
 lines (**Users ▸ person ▸ Moderation ▸ Mute AI lines**); this only hides them on screen, and **Unmute** shows them again.
 
+### Give a task to an agent in the session
+
+*Since 2.3.0* Claude can hand a task to a Claude Code agent in your session. Say *"Tell the agent to add a red
+cube"* or *"Ask all the agents to save the scene"*. The task goes from your tab to that agent (or to every agent),
+marked as coming from your AI app, so the agent treats it as an AI's request and not as your own words. The first
+time, you are asked: **Let Claude give tasks to the agents in this session?** (Always / This time / No; Revoke in
+**Settings ▸ Privacy**). The question shows the task, as Claude wrote it (up to 200 characters); later tasks are
+not asked again while your answer lasts. The agent's reply comes to your agent chat. Claude can send at most 6
+messages a minute, Chat lines and tasks together. Only agents in the session can be reached, and an agent the host
+has muted takes no tasks.
+
 ## See and undo what it did
 
 Every step Claude takes is a line labelled with the app's name, **Claude (connector)** (or **ChatGPT
