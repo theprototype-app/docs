@@ -66,7 +66,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Baked Light", "url": "https://docs.theprototype.app/baked-light/", "description": "A progress bar shows how far it has got, and Cancel stops it at once. Nothing in the scene changes until a bake has finished. You can keep working while it runs: the bake happens in the background…", "dateModified": "2026-12-09"}</script>
+        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Baked Light", "url": "https://docs.theprototype.app/baked-light/", "description": "A progress bar shows how far it has got, and Cancel stops it at once. Nothing in the scene changes until a bake has finished. You can keep working while it runs: the bake happens in the background…", "dateModified": "2026-12-18"}</script>
 </head>
   
   
@@ -1565,6 +1565,15 @@
   <a href="#what-gets-baked" class="md-nav__link">
     <span class="md-ellipsis">
       What gets baked
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#moving-objects" class="md-nav__link">
+    <span class="md-ellipsis">
+      Moving objects
     </span>
   </a>
   
@@ -3074,6 +3083,27 @@
   
   <span class="md-ellipsis">
     Set Look
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../nodes/setlookpreset/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Set Look Preset
   </span>
   
 
@@ -7863,6 +7893,15 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#moving-objects" class="md-nav__link">
+    <span class="md-ellipsis">
+      Moving objects
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#when-things-move-out-of-date" class="md-nav__link">
     <span class="md-ellipsis">
       When things move: "Out of date"
@@ -7972,6 +8011,13 @@ and <strong>Undo</strong> takes the whole bake off in one step.</p>
 <p>The light that bounces comes from the scene's own lights (the sun, point and spot lights).
 Those lights and the sky still light the scene live as before, so moving objects and baked
 ones match. A scene with no lights bakes the corner shadows only.</p>
+<h2 id="moving-objects">Moving objects</h2>
+<p>Bake light also bakes a grid of <strong>light probes</strong> in the same run. Objects that move (physics bodies, animated
+characters, objects a flow graph or a clip moves) take the same soft bounced light as the baked room around them, and
+their tint follows them from sun into shade.</p>
+<p>The <strong>Light moving objects</strong> switch turns it off or on for the whole scene, as one Undo step and with no new bake. The
+panel says how many probes there are. A very large bake can run past its time limit for probes; it then keeps none and
+says so. The <a href="../cinematic-view/">Cinematic view</a> does not draw probe light.</p>
 <h2 id="when-things-move-out-of-date">When things move: "Out of date"</h2>
 <p>If you move, delete or reshape a baked object, or change the lights, an <strong>Out of date</strong> chip
 appears next to the button. The old bake stays until you press <strong>Bake again</strong>. Move things
@@ -8021,11 +8067,12 @@ so; <strong>Bake again</strong> on a faster device for a cleaner result.</p>
 <p>The <a href="../ai/claude-connector/">Claude connector</a> and the in-app assistant can bake too: ask it to
 <em>"bake the light"</em> once the layout is done. It uses <strong>set_look</strong> with the <strong>bake</strong> action
 (<code>do</code>: bake, status, cancel, clear or strength), asks the host first like any scene-wide look
-change, and can tell you when the bake is out of date.</p>
+change, and can tell you when the bake is out of date. <code>probes: true</code> or <code>false</code> (on <code>bake</code> or <code>strength</code>) turns light
+for moving objects on or off, and <code>status</code> says how many probes light the scene.</p>
 <h2 id="limits-worth-knowing">Limits worth knowing</h2>
 <ul>
-<li><strong>Moving objects are not baked.</strong> They are still lit live and still receive the live
-  shadows, but they get no baked corner shadows.</li>
+<li><strong>Moving objects are not lightmapped.</strong> They are still lit live and still receive the live
+  shadows and the probes' bounced light, but they get no baked corner shadows.</li>
 <li><strong>A bake is one bounce.</strong> The light bounces once off the surfaces it hits; the sky is not
   baked (it stays live).</li>
 <li><strong>Objects drawn by a <a href="../shader-graph/">Shader Graph</a></strong> and materials that cannot take a
@@ -8054,7 +8101,7 @@ change, and can tell you when the bake is out of date.</p>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    2026-12-09
+    2026-12-18
   </span>
 
     

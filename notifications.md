@@ -47,7 +47,8 @@ Notes are little pinned comments you can attach to any object (feedback, TODOs, 
 ### Adding a note
 
 Right-click an object ▸ **Add note**. The note is pinned **exactly where you clicked** on the object and follows it as it
-moves. The card that opens has:
+moves. To pin a note on no object, right-click empty space in the 3D view and pick **Add note here**: it stays at that
+spot. The card that opens has:
 
 ![Editing the note Is this door too narrow? beside the notes drawer, which groups the scene's six notes by label: art, lighting and mechanics. 1: the note being edited. 2: a label group.](https://docs.theprototype.app/img/notifications/note-card.webp)
 *Figure: Editing a note beside the notes drawer.*
@@ -85,6 +86,14 @@ the pin and keep following it) and **Edit**, which brings back the card above.
 Since 1.32 an open note has **‹ ›** in its header that step through **all** the scene's notes in pin order (wrapping
 round), with *n/N* showing where you are, on a computer and on a phone.
 
+### Resolving notes
+
+A note card has **Resolve**, which marks the thread as dealt with, and **Reopen** to take it back. A resolved note says
+who resolved it. Resolving reaches everyone in the session (people who join later see it too), is one
+<kbd>Ctrl</kbd>+<kbd>Z</kbd>, and is saved with the scene. Every note starts as Open.
+
+A saved scene opened with nobody connected works the same way: read the notes, answer and resolve them, and save.
+
 **Markers.** On a desktop a note is a small badge beside its exact spot, joined to it by a thin leader line. A note that
 is behind something stays visible but faded, with a dashed leader. When several notes crowd together they merge into one
 badge with a count. Click it and they spread out. In VR, note pins stay on their objects while you grab and move the
@@ -97,6 +106,8 @@ The **Notes** button in the top-right chrome (just left of the bell) opens a rig
 - Each group can be collapsed, and has **‹ ›** arrows to step through its notes one at a time, a review tour.
 - Each row shows the note's name and text, which object it is on, and who wrote it. **Click a row** to fly to the note
   and open it; the pencil edits it and the bin deletes it.
+- The **Open** / **Resolved** / **All** switch (on this device only) filters the list, the pins in the scene and the
+  notes the card's **‹ ›** arrows step through.
 - The eye button in the header **shows or hides the note pins** in the viewport (on your screen only).
 **On a phone** the notes are the **Notes** tab of the bottom dock (**More ▸ Notes**; see
 [The dock on a phone](https://docs.theprototype.app/interface.md#the-dock-on-a-phone)), and the dock's grab bar resizes it. Opening a note shows it as a
@@ -134,7 +145,7 @@ the view; other notes are not shown in Play.
 - **Screen readers** hear a named button with the count, a labelled list and a labelled card.
 - It works with no live session: the notes travel inside the scene file.
 
-A note still needs an object to sit on; put it on the ground or on an empty object to place it freely. A note holds one
+A note holds one
 picture, made smaller to fit (longest side 960 px).
 
 ## Chat

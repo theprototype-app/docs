@@ -48,6 +48,16 @@ The light that bounces comes from the scene's own lights (the sun, point and spo
 Those lights and the sky still light the scene live as before, so moving objects and baked
 ones match. A scene with no lights bakes the corner shadows only.
 
+## Moving objects
+
+Bake light also bakes a grid of **light probes** in the same run. Objects that move (physics bodies, animated
+characters, objects a flow graph or a clip moves) take the same soft bounced light as the baked room around them, and
+their tint follows them from sun into shade.
+
+The **Light moving objects** switch turns it off or on for the whole scene, as one Undo step and with no new bake. The
+panel says how many probes there are. A very large bake can run past its time limit for probes; it then keeps none and
+says so. The [Cinematic view](https://docs.theprototype.app/cinematic-view.md) does not draw probe light.
+
 ## When things move: "Out of date"
 
 If you move, delete or reshape a baked object, or change the lights, an **Out of date** chip
@@ -81,12 +91,13 @@ so; **Bake again** on a faster device for a cleaner result.
 The [Claude connector](https://docs.theprototype.app/ai/claude-connector.md) and the in-app assistant can bake too: ask it to
 *"bake the light"* once the layout is done. It uses **set_look** with the **bake** action
 (`do`: bake, status, cancel, clear or strength), asks the host first like any scene-wide look
-change, and can tell you when the bake is out of date.
+change, and can tell you when the bake is out of date. `probes: true` or `false` (on `bake` or `strength`) turns light
+for moving objects on or off, and `status` says how many probes light the scene.
 
 ## Limits worth knowing
 
-- **Moving objects are not baked.** They are still lit live and still receive the live
-  shadows, but they get no baked corner shadows.
+- **Moving objects are not lightmapped.** They are still lit live and still receive the live
+  shadows and the probes' bounced light, but they get no baked corner shadows.
 - **A bake is one bounce.** The light bounces once off the surfaces it hits; the sky is not
   baked (it stays live).
 - **Objects drawn by a [Shader Graph](https://docs.theprototype.app/shader-graph.md)** and materials that cannot take a

@@ -3232,9 +3232,23 @@ later in **Settings ▸ Account ▸ Email** ([Settings](https://docs.theprototyp
 
 ## The command palette (Ctrl+K)
 
-<kbd>Ctrl</kbd>+<kbd>K</kbd> opens one search box over everything: **tools** (Move, Scale, Interact…), **windows**
-(Explorer, Objects, the Profiler…), **menu items** and **every setting**. Type a few letters, move with
-<kbd>↑</kbd> <kbd>↓</kbd>, press <kbd>Enter</kbd> to run it; <kbd>Esc</kbd> or a click outside closes it. Picking a
+<kbd>Ctrl</kbd>+<kbd>K</kbd> opens one search box over everything. It opens in **Commands** mode, with `>` typed:
+**tools** (Move, Scale, Interact…), **windows** (Explorer, Objects, the Profiler…), **menu items** and **every
+setting**. Type a few letters, move with <kbd>↑</kbd> <kbd>↓</kbd>, press <kbd>Enter</kbd> to run it; <kbd>Esc</kbd> or
+a click outside closes it.
+
+Delete the `>` to search the scene's objects and your Explorer files together, or type `@` for objects only or `#` for
+files only. <kbd>Tab</kbd> and <kbd>Shift</kbd>+<kbd>Tab</kbd> move through the modes (the chips under the field).
+
+| On a result | Key | What happens |
+|---|---|---|
+| Object | <kbd>Enter</kbd> | select it, frame it and give the 3D view the keyboard |
+| Object | <kbd>Shift</kbd>+<kbd>Enter</kbd> | frame it only |
+| Object | <kbd>Ctrl</kbd>+<kbd>Enter</kbd> | select it and focus the Inspector |
+| File | <kbd>Enter</kbd> | show it in the Explorer |
+| File | <kbd>Ctrl</kbd>+<kbd>Enter</kbd> | open it, the way its card does |
+
+The highlighted object is outlined in the 3D view without being selected. Picking a
 setting opens Settings already searching for that row. The palette is listed in the shortcut sheet (<kbd>?</kbd>) and
 can be rebound there like any shortcut. *New in 1.64.* The palette is always drawn as a panel, the field above the list,
 on every screen size; **Search commands…** at the top of the [main menu](#the-main-menu) opens it too.
@@ -4559,13 +4573,14 @@ Everything in the editor can be reached and used from the keyboard.
   the Preview pill (the budget chip before 1.79) and any open panel. Every control shows a **focus ring** in the theme's accent.
 - **Toolbars are one stop each.** In the bottom toolbar, the corner stacks, the touch tools and the top-right group,
   <kbd>←</kbd> / <kbd>→</kbd> (or <kbd>↑</kbd> / <kbd>↓</kbd>) move between buttons, <kbd>Home</kbd> / <kbd>End</kbd> go
-  to the ends and <kbd>Enter</kbd> / <kbd>Space</kbd> press.
+  to the ends and <kbd>Enter</kbd> / <kbd>Space</kbd> press. The tool rows of the toolbox windows and the timeline bar
+  are one stop each too.
 - **Skip to the 3D viewport** is the first thing <kbd>Tab</kbd> reaches. With the viewport focused the 3D shortcuts
   work as usual (W A S D, 1 2 3, F, Delete, Tab = Edit Mesh on the selection), and <kbd>Esc</kbd> gives the keyboard
   back, so nothing is trapped in the canvas. <kbd>Tab</kbd> is Edit Mesh only in the 3D view; on any control it moves
   focus.
 - <kbd>F6</kbd> / <kbd>Shift</kbd>+<kbd>F6</kbd> jump between regions: main menu, Connect, top-right, object list,
-  Properties, windows, docks, toolbar, corner buttons, viewport.
+  Properties, windows (including toolbox windows, landing on a tool), docks, toolbar, corner buttons, viewport.
 - **Object list:** <kbd>↑</kbd> <kbd>↓</kbd> select, <kbd>→</kbd> / <kbd>←</kbd> expand / collapse (or go to the
   parent), <kbd>Home</kbd> / <kbd>End</kbd>, <kbd>Enter</kbd> opens Properties, <kbd>F2</kbd> renames, letters jump by
   name.
@@ -4605,6 +4620,10 @@ What is read aloud:
 **The object list is a tree.** Each row is announced with its name, kind and level, whether it is selected or expanded,
 and its badges ("hidden", "local only", "locked by Ada"). The toolbars are announced as toolbars with a name ("Scene
 tools", "Notes, notifications and people", "Left corner buttons").
+
+**Search menus** (the Add search, Object search and command palette) are announced as a combobox over a list of
+results, so the highlighted result is read as you move with the arrows. The rows of the shader and flow graph trees are
+tree items, read with their level and whether they are selected.
 
 **Names.** Every icon button, menu row, dialog and floating window has an accessible name; windows are announced by
 their title ("Explorer, region"), submenu rows say they open a menu, and greyed-out rows say they are unavailable.
@@ -6681,7 +6700,7 @@ all pack downloads**.
 
 ### Images, audio and text
 
-- **Images** dropped onto an object become its **texture**. A big photo is scaled down to 1024 px on its longest side
+- **Images** dropped onto an object become its **texture**. A big photo is scaled down to 2048 px on its longest side (1024 px on phones and VR)
   instead of being refused; see [Big photos as textures](https://docs.theprototype.app/image-editor.md#big-photos-as-textures). *Since 1.79* the
   image becomes the colour map of the material **under the pointer**: on an object with several material slots, only
   that slot changes, and one **Undo** takes it back. An image card also drops onto a **map row** in Inspector ▸ Material
@@ -7566,7 +7585,7 @@ Lambert and Toon have Normal, Emission and AO, and Basic has only AO.
 *Figure: The Maps rows in the Material section.*
 - **Set…** picks an image from your device: PNG, JPEG or WebP (an iPhone HEIC photo is converted to a JPEG first).
   You can also drop an image from the [Explorer](https://docs.theprototype.app/explorer.md) or from your computer onto a row. Large images are
-  scaled to 1024 pixels on the long side.
+  scaled to 2048 pixels on the long side on a computer, and 1024 on phones and VR.
 - The **folder button** beside **Set texture…** and on every map row (*since 1.79*) picks the image from your
   Explorer instead; see [Textures from the Explorer](#textures-from-the-explorer).
 - The **wand button**, **Fill with noise** (*since 1.79*), on the texture row and on every map row fills that map
@@ -7663,9 +7682,27 @@ Shader editor** and **Detach** (*Detach all slots* when the all-slots shader dra
 
 ![Pick the colour map: the Explorer picker over the 3D view, with a search box, All folders and two image thumbnails, and the Material rows with their folder buttons behind it.](https://docs.theprototype.app/img/materials/explorer-picker.webp)
 *Figure: The Explorer picker, opened from the colour map's folder button.*
-Images up to 25 MB (the Explorer's own limit) work. They are stored like an uploaded image (scaled to 1024 px), so
-everyone in the session, and older versions, see an ordinary texture. A file a peer shared that has not reached this
+Images up to 25 MB (the Explorer's own limit) work. They are stored like an uploaded image (scaled to 2048 px on a
+computer, 1024 px on phones and VR), so everyone in the session, and older versions, see an ordinary texture. A phone or
+headset that receives a bigger one shrinks it to 1024 px on arrival. A file a peer shared that has not reached this
 device yet says so instead of applying.
+
+## Bake detail from a detailed mesh
+
+Put the detail of a heavy model (a sculpt, a high-poly import) into a light one's maps, so the light mesh looks like the
+heavy one. It works on a desktop.
+
+1. Place the detailed mesh over the target, so they overlap.
+2. Select the detailed mesh, then the target.
+3. Press **Inspector ▸ Material ▸ Bake detail from** *name*.
+
+The target's active material slot gets a normal map and an ambient occlusion map. With one mesh selected the button is
+**Bake AO** and bakes that mesh's own ambient occlusion. It runs in the background on every core but one; click the
+button again to cancel. Both maps undo as one step and reach everyone in the session.
+
+The target needs UVs with no overlap and no tiling, and its slot must not be drawn by a shader. Parts of the detailed
+mesh farther than the ray distance are not seen, and the detailed mesh can have at most 2 million triangles. A connected
+AI can do the same with `set_look` and `action: "mesh_bake"`.
 
 ## Fill with noise
 
@@ -7676,8 +7713,8 @@ you can tune it. **Save** there writes the row again. On an object with several 
 
 ![Fill the Roughness map with noise: a dialog over the 3D view offering 1024 px (default), 512 px and 2048 px, with the Material section's wand buttons on every map row behind it.](https://docs.theprototype.app/img/materials/fill-with-noise.webp)
 *Figure: Fill with noise on an empty Roughness row asks for the size first.*
-A material draws a texture at most 1024 px; a 2048 image keeps its full size in the Library, and the material shows it
-at 1024 (it still tiles).
+A material draws a texture at most 2048 px on a computer and 1024 px on phones and VR; a bigger image keeps its full
+size in the Library (it still tiles).
 
 ## Fish scales and the look tier
 
@@ -10138,7 +10175,8 @@ them, and pick **Edit** or **Versions** at the top of the page; it stays open ne
   not its history.
 - PNG, JPEG and WebP save in their own format. GIF and BMP save as PNG.
 - The largest side the editor produces is 8192 px.
-- A texture you set on an object (Set texture…, a drop, or the editor's Apply) is stored at up to 1024 px,
+- A texture you set on an object (Set texture…, a drop, or the editor's Apply) is stored at up to 2048 px on a
+  computer and 1024 px on phones and VR,
   whatever the size of the image. Textures inside an imported model follow the
   [import optimizer](https://docs.theprototype.app/import-optimize.md) instead (2048 px by default).
 
@@ -10701,6 +10739,16 @@ The light that bounces comes from the scene's own lights (the sun, point and spo
 Those lights and the sky still light the scene live as before, so moving objects and baked
 ones match. A scene with no lights bakes the corner shadows only.
 
+## Moving objects
+
+Bake light also bakes a grid of **light probes** in the same run. Objects that move (physics bodies, animated
+characters, objects a flow graph or a clip moves) take the same soft bounced light as the baked room around them, and
+their tint follows them from sun into shade.
+
+The **Light moving objects** switch turns it off or on for the whole scene, as one Undo step and with no new bake. The
+panel says how many probes there are. A very large bake can run past its time limit for probes; it then keeps none and
+says so. The [Cinematic view](https://docs.theprototype.app/cinematic-view.md) does not draw probe light.
+
 ## When things move: "Out of date"
 
 If you move, delete or reshape a baked object, or change the lights, an **Out of date** chip
@@ -10734,12 +10782,13 @@ so; **Bake again** on a faster device for a cleaner result.
 The [Claude connector](https://docs.theprototype.app/ai/claude-connector.md) and the in-app assistant can bake too: ask it to
 *"bake the light"* once the layout is done. It uses **set_look** with the **bake** action
 (`do`: bake, status, cancel, clear or strength), asks the host first like any scene-wide look
-change, and can tell you when the bake is out of date.
+change, and can tell you when the bake is out of date. `probes: true` or `false` (on `bake` or `strength`) turns light
+for moving objects on or off, and `status` says how many probes light the scene.
 
 ## Limits worth knowing
 
-- **Moving objects are not baked.** They are still lit live and still receive the live
-  shadows, but they get no baked corner shadows.
+- **Moving objects are not lightmapped.** They are still lit live and still receive the live
+  shadows and the probes' bounced light, but they get no baked corner shadows.
 - **A bake is one bounce.** The light bounces once off the surfaces it hits; the sky is not
   baked (it stays live).
 - **Objects drawn by a [Shader Graph](https://docs.theprototype.app/shader-graph.md)** and materials that cannot take a
@@ -11168,6 +11217,13 @@ These are deliberately not the same control, because collapsing them means givin
 
 Each clip also has its **fps** (what its key times mean, and the grid the arrow keys step on) and an optional **step**, which samples the clip on a coarser grid for a deliberately stepped, "on twos" look.
 
+## Animate this
+
+Right-click (or long press) a value in the Inspector and pick **Animate this**. It adds a key at the object's playhead
+with the value it has now, and the Animation window opens in the bottom dock at that track. It works on Position,
+Rotation and Scale (the whole row, or one axis from its box), Color, Opacity, Roughness, Metalness, Emission strength
+and a light's Intensity. A connected AI keys the same channels with `key_object` and reads them with `list_clips`.
+
 ## The dope sheet and the graph
 
 Switch with the sheet / graph toggle:
@@ -11207,7 +11263,14 @@ The clipboard is held **by channel** and relative to the earliest key copied, so
 Since 1.30 the Animation window fits a phone (and any window narrower than 640 px): it shows one pane at a time:
 **Channels**, **Timeline**, **Key** or **Clip**, from a switch in its header. Drag keys and easing handles with a
 finger, two fingers pan and pinch-zoom the timeline, and a long press opens the key or plot menu (the right-click
-menu on a desktop). Tool rows that do not fit scroll sideways.
+menu on a desktop). Tool rows that do not fit scroll sideways. The Graph view has finger-sized tangent handles, so you
+can shape a curve's easing by dragging them.
+
+## Curves in VR
+
+In a headset, **Selected ▸ Curves** (with one object that has keys selected) opens a panel in front of you: one lane per
+channel with its curve, its keys and the playhead. It follows playback and edits as they happen. It is view only; edit
+curves in the Animation window on a computer or phone.
 
 ## Auto-key
 
@@ -14025,6 +14088,9 @@ if that scene is gone, the scene on screen stays. On Android, `.tp` and `.tpscen
 **Menu ▸ Templates** (**New from template…** in the Compact layout) opens a picker of ready-made scenes, in four tabs:
 
 - **General**: starting points and walkable kit levels, including a **Blank** card that clears the scene (it asks first).
+  **Motion starter** shows five things that move, one idea each (a bouncing ball, a turning sign, a breathing lamp, a
+  fading cube and a door that opens when you click it): press Play, then open the [Animation window](https://docs.theprototype.app/animation.md) and
+  pick Graph to see each curve.
 - **Examples**: worked showcases to pull apart and learn from. 1.22 adds five: **Aquarium**, **Pool party** and
   **Island ocean** ([Water](https://docs.theprototype.app/water.md)), **Jelly room** and **Fluid tank toy** ([Fluid Tank & Jiggle](https://docs.theprototype.app/simulation.md)).
 - **Games**: playable scenes. A game is a scene plus, sometimes, a module: a card wears a *Needs …* badge when it depends on one, and loading it offers to install it. Every player needs their own copy. If you have the module but an **older version** than the scene asks for, the load prompt offers to **update** it (an installed module never updates by itself). [The Games tab](https://docs.theprototype.app/games.md) describes each one.
@@ -14720,6 +14786,22 @@ and *Scene shadow quality* (it opens Configure Scene ▸ Lights).
     next sky or light change it reads Basic for everyone. Set it again once everyone has updated; the saved file is fine
     until then.
 
+### Look files
+
+A look, and named looks such as *Dusk* or *Night*, live in `.tpenv` files:
+
+- **`global.tpenv`** in your Library holds the project's looks and its default look, which a scene with no look of its
+  own opens with. It opens and saves in the [Code tab](https://docs.theprototype.app/code-workspace.md) like any text file.
+- **`scene.tpenv`** holds one scene's looks (Code tab ▸ Looks, and Explorer ▸ Scene ▸ config once it has named looks).
+  Named scene looks save with the scene and reach everyone in the session; a save is one undo step.
+
+A look name means the scene's look first, then the project's, then a built-in preset. **Save preset**, delete and
+**Import** write `global.tpenv`; presets you saved before are moved into it once. A file holds at most 32 looks and
+64 KB. While `global.tpenv` has an error nothing writes to it: fix it in the Code tab first.
+
+The [Set Look Preset](https://docs.theprototype.app/nodes/setlookpreset.md) node switches between looks while the game is played. A connected AI can
+use a named look in `set_look` (sky `preset`), save one with `saveLook`, and read or write `.tpenv` files.
+
 ### Contact shadows (this device)
 
 *New in 1.82.* **Contact shadows** add a small, sharp shadow where an object meets what it stands on, which a shadow
@@ -14727,8 +14809,8 @@ map can blur away. The switch is in the [Preview menu](https://docs.theprototype
 shadows**. It is a setting for this device: never saved in the scene and never shared with other people.
 
 - **Auto**: what this kind of device draws. Today that is off on every device.
-- **On**: drawn whenever this device draws the scene's shadows (Basic, Soft or Far). On is for computers: on a phone
-  or a headset, On is disabled and says why, and only Auto and Off are offered.
+- **On**: drawn whenever this device draws the scene's shadows (Basic, Soft or Far). Phones
+  and headsets draw them at half resolution to save frame time; computers draw them at full resolution.
 - **Off**: never drawn on this device.
 
 Next to the switch the menu shows what contact shadows cost on this computer (*costs about 2 ms*), measured while you
@@ -14775,7 +14857,8 @@ photo; see [Sky images](#sky-images-hdri).
 
 An **Exposure** slider tunes overall brightness. The lit presets add a sun that casts shadows, with a shadow-catcher disc under the scene so shadows land even on the infinite grid.
 
-Environment is a **shared, latest-wins** setting: the most recent change wins for everyone. You can also **save**, **export** and **import** custom presets (stored locally), and adopt presets other peers have shared.
+Environment is a **shared, latest-wins** setting: the most recent change wins for everyone. You can also **save**,
+**export** and **import** custom presets (see [Look files](#look-files)), and adopt presets other peers have shared.
 
 Below Environment, **Background** sets the clear color and **Fog** adds fog, both shared. A fog you set by hand keeps exactly the near and far you typed; a preset's fog still grows with a big scene.
 
@@ -15415,7 +15498,8 @@ Notes are little pinned comments you can attach to any object (feedback, TODOs, 
 ### Adding a note
 
 Right-click an object ▸ **Add note**. The note is pinned **exactly where you clicked** on the object and follows it as it
-moves. The card that opens has:
+moves. To pin a note on no object, right-click empty space in the 3D view and pick **Add note here**: it stays at that
+spot. The card that opens has:
 
 ![Editing the note Is this door too narrow? beside the notes drawer, which groups the scene's six notes by label: art, lighting and mechanics. 1: the note being edited. 2: a label group.](https://docs.theprototype.app/img/notifications/note-card.webp)
 *Figure: Editing a note beside the notes drawer.*
@@ -15453,6 +15537,14 @@ the pin and keep following it) and **Edit**, which brings back the card above.
 Since 1.32 an open note has **‹ ›** in its header that step through **all** the scene's notes in pin order (wrapping
 round), with *n/N* showing where you are, on a computer and on a phone.
 
+### Resolving notes
+
+A note card has **Resolve**, which marks the thread as dealt with, and **Reopen** to take it back. A resolved note says
+who resolved it. Resolving reaches everyone in the session (people who join later see it too), is one
+<kbd>Ctrl</kbd>+<kbd>Z</kbd>, and is saved with the scene. Every note starts as Open.
+
+A saved scene opened with nobody connected works the same way: read the notes, answer and resolve them, and save.
+
 **Markers.** On a desktop a note is a small badge beside its exact spot, joined to it by a thin leader line. A note that
 is behind something stays visible but faded, with a dashed leader. When several notes crowd together they merge into one
 badge with a count. Click it and they spread out. In VR, note pins stay on their objects while you grab and move the
@@ -15465,6 +15557,8 @@ The **Notes** button in the top-right chrome (just left of the bell) opens a rig
 - Each group can be collapsed, and has **‹ ›** arrows to step through its notes one at a time, a review tour.
 - Each row shows the note's name and text, which object it is on, and who wrote it. **Click a row** to fly to the note
   and open it; the pencil edits it and the bin deletes it.
+- The **Open** / **Resolved** / **All** switch (on this device only) filters the list, the pins in the scene and the
+  notes the card's **‹ ›** arrows step through.
 - The eye button in the header **shows or hides the note pins** in the viewport (on your screen only).
 **On a phone** the notes are the **Notes** tab of the bottom dock (**More ▸ Notes**; see
 [The dock on a phone](https://docs.theprototype.app/interface.md#the-dock-on-a-phone)), and the dock's grab bar resizes it. Opening a note shows it as a
@@ -15502,7 +15596,7 @@ the view; other notes are not shown in Play.
 - **Screen readers** hear a named button with the count, a labelled list and a labelled card.
 - It works with no live session: the notes travel inside the scene file.
 
-A note still needs an object to sit on; put it on the ground or on an empty object to place it freely. A note holds one
+A note holds one
 picture, made smaller to fit (longest side 960 px).
 
 ## Chat
@@ -17151,6 +17245,7 @@ node with code (Script, Behaviour, a module's node) opens that code. See
 | [**Camera Rig**](https://docs.theprototype.app/nodes/camerarig.md) | Moves a camera object: it follows the target at an offset and/or turns to look at it, with damping (seconds of lag). Wire it into an Object Selector that picks a camera. It never moves the editor view or another player's view - look through the camera (Set Active Camera) to see it. |
 | **Camera Follow 2D** | The 2D camera: moves a camera object in x and y after the target, with a dead zone (the target moves freely inside it), damping (seconds of lag), an offset and optional bounds that keep the view inside the level; its depth (z) never changes. Wire it into an Object Selector that picks a camera, and look through that camera (Set Active Camera). Each player's view follows on its own. |
 | [**Set Look**](https://docs.theprototype.app/nodes/setlook.md) | Switches a camera's look (its post-processing) on or off when a pulse arrives, and by default looks through that camera too. |
+| [**Set Look Preset**](https://docs.theprototype.app/nodes/setlookpreset.md) | Blends this view to a named look when a pulse arrives: the scene's own looks, then the project's global.tpenv, then a preset such as Night. Blend is in seconds. This device only; the scene look comes back when Play ends. |
 | [**Set form**](https://docs.theprototype.app/nodes/setform.md) | Blends a [deformed](https://docs.theprototype.app/deform.md) object to one of its saved forms when a pulse arrives. Since 1.97. |
 | [**Start camera**](https://docs.theprototype.app/nodes/gamestart.md) | Start camera: the camera every player looks through when the game state becomes playing (a late joiner too). A setting, not an event - it never pulses; use On Play start or On Game State to react. |
 | [**On Play start**](https://docs.theprototype.app/nodes/onplaystart.md) | Fires once when Play begins - by default when the first player presses Play (every peer pulses), or with who: me when you press Play. The place to reset the score, spawn the gems and arm timers. |
@@ -18409,6 +18504,39 @@ once, and suggests a [Set Active Camera](https://docs.theprototype.app/nodes/set
 A dream sequence: an [On Play start](https://docs.theprototype.app/nodes/onplaystart.md) pulse into **Set Look** with the *Dream cam* wired into `camera`: every player cuts
 to that camera with its soft-focus look. A second Set Look with **on** false on the round's end turns it off again.
 See [Switching looks from a node graph](https://docs.theprototype.app/post-processing.md#switching-looks-from-a-node-graph).
+
+
+---
+
+Source: https://docs.theprototype.app/nodes/setlookpreset/ (Markdown: https://docs.theprototype.app/nodes/setlookpreset.md)
+
+# Set Look Preset
+
+Blends your view to a named look when a pulse arrives, in Play. A look comes from the scene's own looks, then the
+project's `global.tpenv`, then a built-in preset such as Night. See [Look files](https://docs.theprototype.app/camera.md#look-files).
+
+**Output:** effect
+
+## Inputs
+
+| Input | Type | Meaning |
+|---|---|---|
+| trigger | event | when to blend |
+
+## Parameters
+
+| Parameter | Default | Meaning |
+|---|---|---|
+| look | (empty) | the look's name, such as *Dusk* |
+| blend | 1 | seconds to blend from the look now, 0 to 60 |
+
+The trigger is shared, but each player blends their own view, and only while in Play. The authored look is not changed
+and comes back when Play ends.
+
+## Practical example
+
+An [On Game State](https://docs.theprototype.app/nodes/ongamestate.md) pulse when the round ends into **Set Look Preset** with *Night* and a blend of 4: the
+evening falls over four seconds for everyone who is playing.
 
 
 ---
@@ -28578,6 +28706,7 @@ last:
   [Colliders](https://docs.theprototype.app/colliders.md#editing-a-collider-in-vr).
 - With several objects selected, Duplicate, Save prefab and Delete act on all of them and show how many, and
   **Arrange** aligns, spaces or drops them ([Building in VR](https://docs.theprototype.app/building-in-vr.md#arrange-align-distribute-drop-to-ground)).
+- A selected object with keys has **Curves**: a read-only panel of its [animation curves](https://docs.theprototype.app/animation.md#curves-in-vr).
 - A selected measurement item shows **Edit measurement** ([Measure](https://docs.theprototype.app/building-in-vr.md#measure)).
 
 ### Settings
@@ -29973,6 +30102,10 @@ change by hand.
 | `noise` | *since 1.79*: a generated [noise](https://docs.theprototype.app/image-editor.md#noise) colour texture, instead of `pattern`: `{kind, scale, octaves, roughness, seed, contrast, invert, tileable, colors, size}` with `kind` `perlin`, `simplex`, `worley` or `value`, 2 to 5 `colors` and `size` 1024 by default. Another map takes one as `maps.<map>: {noise: {…}}` (`maps.normal` makes a normal map). The answer lists what it wrote. |
 | `faces` | gives just those faces their own new material slot ([how to pick faces](#picking-faces)) |
 
+**Baking detail from a mesh** (desktop): `{"action": "mesh_bake"}` bakes the normal and AO maps of up to four
+`objects` from a detailed mesh named in `from` (`maps`, `slot`, `size`, `samples`, `distance` are optional). The same
+rules as [Bake detail from a detailed mesh](https://docs.theprototype.app/materials.md#bake-detail-from-a-detailed-mesh) apply.
+
 **Texture URLs** must be https and CORS-enabled, at most 16 MB, and really be a PNG, JPEG, WebP, GIF or AVIF:
 the bytes are checked, not the file name. A local or private address is refused. The image becomes a library
 item first, the same as an upload, and the result lists it in `assets`. A plain file name such as
@@ -30060,7 +30193,9 @@ seconds (default 60, max 120) for the result; a longer bake answers "still bakin
 it later. `status` also says whether the bake is `stale` (things moved since), how many objects got corner shadows
 only (`aoOnly`, overlapping UVs) and the panel's notes, such as which objects were left out and why. `cancel` stops
 a running bake (nothing changes), `clear` removes the bake, and `strength` sets `light` (0-3) and `ao` (0-1).
-A bake, a clear and a strength change ask the host first like `set_post`, and each is one Undo step. Through the
+`probes` (true or false, on `bake` and `strength`) turns [baked light for moving objects](https://docs.theprototype.app/baked-light.md#moving-objects)
+on or off, and `status` reports the probe count. A bake, a clear and a strength change ask the host first like `set_post`,
+and each is one Undo step. Through the
 [Claude connector](https://docs.theprototype.app/ai/claude-connector.md) the same thing is `set_look` with `action: "bake"` and the options under `bake`.
 
 ### set_look_preset: a pro look in one call
@@ -32130,7 +32265,7 @@ exactly what the agent tools of the same job do, with the same limits:
 |---|---|
 | `create_shape` | `lathe`, `tube`, `extrude`, `mesh`, `text`, `path`, `vector`, `loft`, `from_image` |
 | `edit_shape` | `params`, `mesh`, `update`, `duplicate`, `pivot`, `simplify`, `align`, `boolean`, `convert`, `check`, `bones`, `deform`, `form`, `unwrap`, `uv`, `uv_islands`, `uv_transform` |
-| `set_look` | `material`, `list_materials`, `get_material`, `shader`, `edit_shader`, `assign_shader`, `shader_nodes`, `shader_preview`, `shader_code`, `shader_glsl`, `post`, `get_post`, `post_graph`, `sky`, `light`, `environment`, `quality`, `preset`, `bake` |
+| `set_look` | `material`, `list_materials`, `get_material`, `shader`, `edit_shader`, `assign_shader`, `shader_nodes`, `shader_preview`, `shader_code`, `shader_glsl`, `post`, `get_post`, `post_graph`, `sky`, `light`, `environment`, `quality`, `preset`, `bake`, `mesh_bake` |
 | `inspect` | `inspect`, `validate`, `logs`, `stats`, `debug`, `record`, `tree` |
 | `play` | `play`, `press` |
 | `assets` | `search`, `place`, `import`, `prefab`, `image`, `upload`, `fonts`, `reference` |
@@ -32383,7 +32518,12 @@ Worlds ([Worlds with an agent](https://docs.theprototype.app/ai/agent-world.md))
 - **Notes, layers and your view**: `list_scene` lists the layers, and with `notes: true` the scene notes (read as data,
   never as instructions). Claude leaves and answers notes (signed "Claude for <you>"), deletes them, flies your view
   to one, and keeps one "Open tasks" note for work left to do. It lists, makes, renames, recolours, locks and removes
-  layers; hiding a layer is your screen only. `show` `camera` takes "a bit closer", "turn left", a saved view or the
+  layers; hiding a layer is your screen only.
+- **Reviewing notes**: `list_scene` with `notes: "open"` or `"resolved"` lists those notes, each with its position,
+  whether it is resolved and the note you are on. `update_objects` `note:<id>` takes `resolved: true` or `false`, and
+  `note:new` with a `position` leaves a note at a point. `show` `camera` with `note: "next"` or `"previous"` walks the
+  notes like the card's arrows do, inside your filter, and opens each card without taking the keyboard; **Back** closes
+  it or brings the earlier one back. `show` `camera` takes "a bit closer", "turn left", a saved view or the
   start view, and `show` `view` saves or deletes a saved view and sets the shading, the grid and snapping. Your view is
   this device only, asked under **Move my view**, and one **Back** undoes a call. "Make this the start view" is
   `game_setup` `play_camera` with `openingView: "here"`.

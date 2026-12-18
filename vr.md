@@ -175,6 +175,7 @@ last:
   [Colliders](https://docs.theprototype.app/colliders.md#editing-a-collider-in-vr).
 - With several objects selected, Duplicate, Save prefab and Delete act on all of them and show how many, and
   **Arrange** aligns, spaces or drops them ([Building in VR](https://docs.theprototype.app/building-in-vr.md#arrange-align-distribute-drop-to-ground)).
+- A selected object with keys has **Curves**: a read-only panel of its [animation curves](https://docs.theprototype.app/animation.md#curves-in-vr).
 - A selected measurement item shows **Edit measurement** ([Measure](https://docs.theprototype.app/building-in-vr.md#measure)).
 
 ### Settings

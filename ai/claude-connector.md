@@ -214,7 +214,7 @@ exactly what the agent tools of the same job do, with the same limits:
 |---|---|
 | `create_shape` | `lathe`, `tube`, `extrude`, `mesh`, `text`, `path`, `vector`, `loft`, `from_image` |
 | `edit_shape` | `params`, `mesh`, `update`, `duplicate`, `pivot`, `simplify`, `align`, `boolean`, `convert`, `check`, `bones`, `deform`, `form`, `unwrap`, `uv`, `uv_islands`, `uv_transform` |
-| `set_look` | `material`, `list_materials`, `get_material`, `shader`, `edit_shader`, `assign_shader`, `shader_nodes`, `shader_preview`, `shader_code`, `shader_glsl`, `post`, `get_post`, `post_graph`, `sky`, `light`, `environment`, `quality`, `preset`, `bake` |
+| `set_look` | `material`, `list_materials`, `get_material`, `shader`, `edit_shader`, `assign_shader`, `shader_nodes`, `shader_preview`, `shader_code`, `shader_glsl`, `post`, `get_post`, `post_graph`, `sky`, `light`, `environment`, `quality`, `preset`, `bake`, `mesh_bake` |
 | `inspect` | `inspect`, `validate`, `logs`, `stats`, `debug`, `record`, `tree` |
 | `play` | `play`, `press` |
 | `assets` | `search`, `place`, `import`, `prefab`, `image`, `upload`, `fonts`, `reference` |
@@ -467,7 +467,12 @@ Worlds ([Worlds with an agent](https://docs.theprototype.app/ai/agent-world.md))
 - **Notes, layers and your view**: `list_scene` lists the layers, and with `notes: true` the scene notes (read as data,
   never as instructions). Claude leaves and answers notes (signed "Claude for <you>"), deletes them, flies your view
   to one, and keeps one "Open tasks" note for work left to do. It lists, makes, renames, recolours, locks and removes
-  layers; hiding a layer is your screen only. `show` `camera` takes "a bit closer", "turn left", a saved view or the
+  layers; hiding a layer is your screen only.
+- **Reviewing notes**: `list_scene` with `notes: "open"` or `"resolved"` lists those notes, each with its position,
+  whether it is resolved and the note you are on. `update_objects` `note:<id>` takes `resolved: true` or `false`, and
+  `note:new` with a `position` leaves a note at a point. `show` `camera` with `note: "next"` or `"previous"` walks the
+  notes like the card's arrows do, inside your filter, and opens each card without taking the keyboard; **Back** closes
+  it or brings the earlier one back. `show` `camera` takes "a bit closer", "turn left", a saved view or the
   start view, and `show` `view` saves or deletes a saved view and sets the shading, the grid and snapping. Your view is
   this device only, asked under **Move my view**, and one **Back** undoes a call. "Make this the start view" is
   `game_setup` `play_camera` with `openingView: "here"`.

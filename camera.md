@@ -209,6 +209,22 @@ and *Scene shadow quality* (it opens Configure Scene ▸ Lights).
     next sky or light change it reads Basic for everyone. Set it again once everyone has updated; the saved file is fine
     until then.
 
+### Look files
+
+A look, and named looks such as *Dusk* or *Night*, live in `.tpenv` files:
+
+- **`global.tpenv`** in your Library holds the project's looks and its default look, which a scene with no look of its
+  own opens with. It opens and saves in the [Code tab](https://docs.theprototype.app/code-workspace.md) like any text file.
+- **`scene.tpenv`** holds one scene's looks (Code tab ▸ Looks, and Explorer ▸ Scene ▸ config once it has named looks).
+  Named scene looks save with the scene and reach everyone in the session; a save is one undo step.
+
+A look name means the scene's look first, then the project's, then a built-in preset. **Save preset**, delete and
+**Import** write `global.tpenv`; presets you saved before are moved into it once. A file holds at most 32 looks and
+64 KB. While `global.tpenv` has an error nothing writes to it: fix it in the Code tab first.
+
+The [Set Look Preset](https://docs.theprototype.app/nodes/setlookpreset.md) node switches between looks while the game is played. A connected AI can
+use a named look in `set_look` (sky `preset`), save one with `saveLook`, and read or write `.tpenv` files.
+
 ### Contact shadows (this device)
 
 *New in 1.82.* **Contact shadows** add a small, sharp shadow where an object meets what it stands on, which a shadow
@@ -216,8 +232,8 @@ map can blur away. The switch is in the [Preview menu](https://docs.theprototype
 shadows**. It is a setting for this device: never saved in the scene and never shared with other people.
 
 - **Auto**: what this kind of device draws. Today that is off on every device.
-- **On**: drawn whenever this device draws the scene's shadows (Basic, Soft or Far). On is for computers: on a phone
-  or a headset, On is disabled and says why, and only Auto and Off are offered.
+- **On**: drawn whenever this device draws the scene's shadows (Basic, Soft or Far). Phones
+  and headsets draw them at half resolution to save frame time; computers draw them at full resolution.
 - **Off**: never drawn on this device.
 
 Next to the switch the menu shows what contact shadows cost on this computer (*costs about 2 ms*), measured while you
@@ -264,7 +280,8 @@ photo; see [Sky images](#sky-images-hdri).
 
 An **Exposure** slider tunes overall brightness. The lit presets add a sun that casts shadows, with a shadow-catcher disc under the scene so shadows land even on the infinite grid.
 
-Environment is a **shared, latest-wins** setting: the most recent change wins for everyone. You can also **save**, **export** and **import** custom presets (stored locally), and adopt presets other peers have shared.
+Environment is a **shared, latest-wins** setting: the most recent change wins for everyone. You can also **save**,
+**export** and **import** custom presets (see [Look files](#look-files)), and adopt presets other peers have shared.
 
 Below Environment, **Background** sets the clear color and **Fog** adds fog, both shared. A fog you set by hand keeps exactly the near and far you typed; a preset's fog still grows with a big scene.
 

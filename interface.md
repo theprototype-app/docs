@@ -88,9 +88,23 @@ later in **Settings ▸ Account ▸ Email** ([Settings](https://docs.theprototyp
 
 ## The command palette (Ctrl+K)
 
-<kbd>Ctrl</kbd>+<kbd>K</kbd> opens one search box over everything: **tools** (Move, Scale, Interact…), **windows**
-(Explorer, Objects, the Profiler…), **menu items** and **every setting**. Type a few letters, move with
-<kbd>↑</kbd> <kbd>↓</kbd>, press <kbd>Enter</kbd> to run it; <kbd>Esc</kbd> or a click outside closes it. Picking a
+<kbd>Ctrl</kbd>+<kbd>K</kbd> opens one search box over everything. It opens in **Commands** mode, with `>` typed:
+**tools** (Move, Scale, Interact…), **windows** (Explorer, Objects, the Profiler…), **menu items** and **every
+setting**. Type a few letters, move with <kbd>↑</kbd> <kbd>↓</kbd>, press <kbd>Enter</kbd> to run it; <kbd>Esc</kbd> or
+a click outside closes it.
+
+Delete the `>` to search the scene's objects and your Explorer files together, or type `@` for objects only or `#` for
+files only. <kbd>Tab</kbd> and <kbd>Shift</kbd>+<kbd>Tab</kbd> move through the modes (the chips under the field).
+
+| On a result | Key | What happens |
+|---|---|---|
+| Object | <kbd>Enter</kbd> | select it, frame it and give the 3D view the keyboard |
+| Object | <kbd>Shift</kbd>+<kbd>Enter</kbd> | frame it only |
+| Object | <kbd>Ctrl</kbd>+<kbd>Enter</kbd> | select it and focus the Inspector |
+| File | <kbd>Enter</kbd> | show it in the Explorer |
+| File | <kbd>Ctrl</kbd>+<kbd>Enter</kbd> | open it, the way its card does |
+
+The highlighted object is outlined in the 3D view without being selected. Picking a
 setting opens Settings already searching for that row. The palette is listed in the shortcut sheet (<kbd>?</kbd>) and
 can be rebound there like any shortcut. *New in 1.64.* The palette is always drawn as a panel, the field above the list,
 on every screen size; **Search commands…** at the top of the [main menu](#the-main-menu) opens it too.

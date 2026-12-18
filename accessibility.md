@@ -97,13 +97,14 @@ Everything in the editor can be reached and used from the keyboard.
   the Preview pill (the budget chip before 1.79) and any open panel. Every control shows a **focus ring** in the theme's accent.
 - **Toolbars are one stop each.** In the bottom toolbar, the corner stacks, the touch tools and the top-right group,
   <kbd>←</kbd> / <kbd>→</kbd> (or <kbd>↑</kbd> / <kbd>↓</kbd>) move between buttons, <kbd>Home</kbd> / <kbd>End</kbd> go
-  to the ends and <kbd>Enter</kbd> / <kbd>Space</kbd> press.
+  to the ends and <kbd>Enter</kbd> / <kbd>Space</kbd> press. The tool rows of the toolbox windows and the timeline bar
+  are one stop each too.
 - **Skip to the 3D viewport** is the first thing <kbd>Tab</kbd> reaches. With the viewport focused the 3D shortcuts
   work as usual (W A S D, 1 2 3, F, Delete, Tab = Edit Mesh on the selection), and <kbd>Esc</kbd> gives the keyboard
   back, so nothing is trapped in the canvas. <kbd>Tab</kbd> is Edit Mesh only in the 3D view; on any control it moves
   focus.
 - <kbd>F6</kbd> / <kbd>Shift</kbd>+<kbd>F6</kbd> jump between regions: main menu, Connect, top-right, object list,
-  Properties, windows, docks, toolbar, corner buttons, viewport.
+  Properties, windows (including toolbox windows, landing on a tool), docks, toolbar, corner buttons, viewport.
 - **Object list:** <kbd>↑</kbd> <kbd>↓</kbd> select, <kbd>→</kbd> / <kbd>←</kbd> expand / collapse (or go to the
   parent), <kbd>Home</kbd> / <kbd>End</kbd>, <kbd>Enter</kbd> opens Properties, <kbd>F2</kbd> renames, letters jump by
   name.
@@ -143,6 +144,10 @@ What is read aloud:
 **The object list is a tree.** Each row is announced with its name, kind and level, whether it is selected or expanded,
 and its badges ("hidden", "local only", "locked by Ada"). The toolbars are announced as toolbars with a name ("Scene
 tools", "Notes, notifications and people", "Left corner buttons").
+
+**Search menus** (the Add search, Object search and command palette) are announced as a combobox over a list of
+results, so the highlighted result is read as you move with the arrows. The rows of the shader and flow graph trees are
+tree items, read with their level and whether they are selected.
 
 **Names.** Every icon button, menu row, dialog and floating window has an accessible name; windows are announced by
 their title ("Explorer, region"), submenu rows say they open a menu, and greyed-out rows say they are unavailable.

@@ -66,7 +66,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Notifications & Notes", "url": "https://docs.theprototype.app/notifications/", "description": "The top-right cluster next to your avatar holds two history surfaces: the notification center and the scene-notes drawer, plus the tools for leaving notes on objects, chatting and pinging things…", "dateModified": "2026-12-09", "about": {"@type": "SoftwareApplication", "name": "ThePrototype", "softwareVersion": "1.65.0"}, "image": [{"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/notifications/undo-toast.webp", "caption": "A toast with Undo, after clearing the scene."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/notifications/note-card.webp", "caption": "Editing a note beside the notes drawer."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/notifications/note-thread.webp", "caption": "A note with a thread of replies."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/notifications/note-page-phone.webp", "caption": "A note as a page of the notes on a folded phone."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/notifications/chat-mentions.webp", "caption": "In the chat, a line that mentions you is ringed."}]}</script>
+        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Notifications & Notes", "url": "https://docs.theprototype.app/notifications/", "description": "The top-right cluster next to your avatar holds two history surfaces: the notification center and the scene-notes drawer, plus the tools for leaving notes on objects, chatting and pinging things…", "dateModified": "2026-12-18", "about": {"@type": "SoftwareApplication", "name": "ThePrototype", "softwareVersion": "1.65.0"}, "image": [{"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/notifications/undo-toast.webp", "caption": "A toast with Undo, after clearing the scene."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/notifications/note-card.webp", "caption": "Editing a note beside the notes drawer."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/notifications/note-thread.webp", "caption": "A note with a thread of replies."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/notifications/note-page-phone.webp", "caption": "A note as a page of the notes on a folded phone."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/notifications/chat-mentions.webp", "caption": "In the chat, a line that mentions you is ringed."}]}</script>
 </head>
   
   
@@ -2172,6 +2172,15 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#resolving-notes" class="md-nav__link">
+    <span class="md-ellipsis">
+      Resolving notes
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#the-scene-notes-drawer" class="md-nav__link">
     <span class="md-ellipsis">
       The scene-notes drawer
@@ -3104,6 +3113,27 @@
   
   <span class="md-ellipsis">
     Set Look
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../nodes/setlookpreset/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Set Look Preset
   </span>
   
 
@@ -7927,6 +7957,15 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#resolving-notes" class="md-nav__link">
+    <span class="md-ellipsis">
+      Resolving notes
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#the-scene-notes-drawer" class="md-nav__link">
     <span class="md-ellipsis">
       The scene-notes drawer
@@ -8030,7 +8069,8 @@ everyone in the session (the scene and its objects), or on this device (modules,
 <p>Notes are little pinned comments you can attach to any object (feedback, TODOs, labels) and they're visible to everyone in the session.</p>
 <h3 id="adding-a-note">Adding a note</h3>
 <p>Right-click an object ▸ <strong>Add note</strong>. The note is pinned <strong>exactly where you clicked</strong> on the object and follows it as it
-moves. The card that opens has:</p>
+moves. To pin a note on no object, right-click empty space in the 3D view and pick <strong>Add note here</strong>: it stays at that
+spot. The card that opens has:</p>
 <figure>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../img/notifications/note-card.webp" data-desc-position="bottom"><img alt="Editing the note Is this door too narrow? beside the notes drawer, which groups the scene's six notes by label: art, lighting and mechanics. 1: the note being edited. 2: a label group." class="shot" height="820" loading="lazy" src="../img/notifications/note-card.webp" width="445"></a></p>
 <figcaption>
@@ -8109,6 +8149,11 @@ you can delete your own reply (<strong>×</strong>). Adding, editing or deleting
 the pin and keep following it) and <strong>Edit</strong>, which brings back the card above.</p>
 <p>Since 1.32 an open note has <strong>‹ ›</strong> in its header that step through <strong>all</strong> the scene's notes in pin order (wrapping
 round), with <em>n/N</em> showing where you are, on a computer and on a phone.</p>
+<h3 id="resolving-notes">Resolving notes</h3>
+<p>A note card has <strong>Resolve</strong>, which marks the thread as dealt with, and <strong>Reopen</strong> to take it back. A resolved note says
+who resolved it. Resolving reaches everyone in the session (people who join later see it too), is one
+<kbd>Ctrl</kbd>+<kbd>Z</kbd>, and is saved with the scene. Every note starts as Open.</p>
+<p>A saved scene opened with nobody connected works the same way: read the notes, answer and resolve them, and save.</p>
 <p><strong>Markers.</strong> On a desktop a note is a small badge beside its exact spot, joined to it by a thin leader line. A note that
 is behind something stays visible but faded, with a dashed leader. When several notes crowd together they merge into one
 badge with a count. Click it and they spread out. In VR, note pins stay on their objects while you grab and move the
@@ -8119,6 +8164,8 @@ world.</p>
 <li>Each group can be collapsed, and has <strong>‹ ›</strong> arrows to step through its notes one at a time, a review tour.</li>
 <li>Each row shows the note's name and text, which object it is on, and who wrote it. <strong>Click a row</strong> to fly to the note
   and open it; the pencil edits it and the bin deletes it.</li>
+<li>The <strong>Open</strong> / <strong>Resolved</strong> / <strong>All</strong> switch (on this device only) filters the list, the pins in the scene and the
+  notes the card's <strong>‹ ›</strong> arrows step through.</li>
 <li>The eye button in the header <strong>shows or hides the note pins</strong> in the viewport (on your screen only).
 <strong>On a phone</strong> the notes are the <strong>Notes</strong> tab of the bottom dock (<strong>More ▸ Notes</strong>; see
 <a href="../interface/#the-dock-on-a-phone">The dock on a phone</a>), and the dock's grab bar resizes it. Opening a note shows it as a
@@ -8159,7 +8206,7 @@ the view; other notes are not shown in Play.</p>
 <li><strong>Screen readers</strong> hear a named button with the count, a labelled list and a labelled card.</li>
 <li>It works with no live session: the notes travel inside the scene file.</li>
 </ul>
-<p>A note still needs an object to sit on; put it on the ground or on an empty object to place it freely. A note holds one
+<p>A note holds one
 picture, made smaller to fit (longest side 960 px).</p>
 <h2 id="chat">Chat</h2>
 <p><kbd>C</kbd> (from the 3D view) or the chat button opens the session's text chat: the <strong>Session</strong> tab of the Chat
@@ -8222,7 +8269,7 @@ means something new arrived there while you were on the other tab.</p>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    2026-12-09
+    2026-12-18
   </span>
 
     
