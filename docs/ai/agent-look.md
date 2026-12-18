@@ -57,6 +57,10 @@ change by hand.
 | `noise` | *since 1.79*: a generated [noise](../image-editor.md#noise) colour texture, instead of `pattern`: `{kind, scale, octaves, roughness, seed, contrast, invert, tileable, colors, size}` with `kind` `perlin`, `simplex`, `worley` or `value`, 2 to 5 `colors` and `size` 1024 by default. Another map takes one as `maps.<map>: {noise: {…}}` (`maps.normal` makes a normal map). The answer lists what it wrote. |
 | `faces` | gives just those faces their own new material slot ([how to pick faces](#picking-faces)) |
 
+**Baking detail from a mesh** (desktop): `{"action": "mesh_bake"}` bakes the normal and AO maps of up to four
+`objects` from a detailed mesh named in `from` (`maps`, `slot`, `size`, `samples`, `distance` are optional). The same
+rules as [Bake detail from a detailed mesh](../materials.md#bake-detail-from-a-detailed-mesh) apply.
+
 **Texture URLs** must be https and CORS-enabled, at most 16 MB, and really be a PNG, JPEG, WebP, GIF or AVIF:
 the bytes are checked, not the file name. A local or private address is refused. The image becomes a library
 item first, the same as an upload, and the result lists it in `assets`. A plain file name such as
@@ -144,7 +148,9 @@ seconds (default 60, max 120) for the result; a longer bake answers "still bakin
 it later. `status` also says whether the bake is `stale` (things moved since), how many objects got corner shadows
 only (`aoOnly`, overlapping UVs) and the panel's notes, such as which objects were left out and why. `cancel` stops
 a running bake (nothing changes), `clear` removes the bake, and `strength` sets `light` (0-3) and `ao` (0-1).
-A bake, a clear and a strength change ask the host first like `set_post`, and each is one Undo step. Through the
+`probes` (true or false, on `bake` and `strength`) turns [baked light for moving objects](../baked-light.md#moving-objects)
+on or off, and `status` reports the probe count. A bake, a clear and a strength change ask the host first like `set_post`,
+and each is one Undo step. Through the
 [Claude connector](claude-connector.md) the same thing is `set_look` with `action: "bake"` and the options under `bake`.
 
 ### set_look_preset: a pro look in one call

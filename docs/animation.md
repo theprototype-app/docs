@@ -76,6 +76,13 @@ These are deliberately not the same control, because collapsing them means givin
 
 Each clip also has its **fps** (what its key times mean, and the grid the arrow keys step on) and an optional **step**, which samples the clip on a coarser grid for a deliberately stepped, "on twos" look.
 
+## Animate this
+
+Right-click (or long press) a value in the Inspector and pick **Animate this**. It adds a key at the object's playhead
+with the value it has now, and the Animation window opens in the bottom dock at that track. It works on Position,
+Rotation and Scale (the whole row, or one axis from its box), Color, Opacity, Roughness, Metalness, Emission strength
+and a light's Intensity. A connected AI keys the same channels with `key_object` and reads them with `list_clips`.
+
 ## The dope sheet and the graph
 
 Switch with the sheet / graph toggle:
@@ -115,7 +122,14 @@ The clipboard is held **by channel** and relative to the earliest key copied, so
 Since 1.30 the Animation window fits a phone (and any window narrower than 640 px): it shows one pane at a time:
 **Channels**, **Timeline**, **Key** or **Clip**, from a switch in its header. Drag keys and easing handles with a
 finger, two fingers pan and pinch-zoom the timeline, and a long press opens the key or plot menu (the right-click
-menu on a desktop). Tool rows that do not fit scroll sideways.
+menu on a desktop). Tool rows that do not fit scroll sideways. The Graph view has finger-sized tangent handles, so you
+can shape a curve's easing by dragging them.
+
+## Curves in VR
+
+In a headset, **Selected ▸ Curves** (with one object that has keys selected) opens a panel in front of you: one lane per
+channel with its curve, its keys and the playhead. It follows playback and edits as they happen. It is view only; edit
+curves in the Animation window on a computer or phone.
 
 ## Auto-key
 
