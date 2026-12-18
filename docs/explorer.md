@@ -439,7 +439,7 @@ A pack item's menu.
 
 ### Images, audio and text
 
-- **Images** dropped onto an object become its **texture**. A big photo is scaled down to 1024 px on its longest side
+- **Images** dropped onto an object become its **texture**. A big photo is scaled down to 2048 px on its longest side (1024 px on phones and VR)
   instead of being refused; see [Big photos as textures](image-editor.md#big-photos-as-textures). *Since 1.79* the
   image becomes the colour map of the material **under the pointer**: on an object with several material slots, only
   that slot changes, and one **Undo** takes it back. An image card also drops onto a **map row** in Inspector ▸ Material

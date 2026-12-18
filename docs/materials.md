@@ -65,7 +65,7 @@ The Maps rows in the Material section.
 
 - **Set…** picks an image from your device: PNG, JPEG or WebP (an iPhone HEIC photo is converted to a JPEG first).
   You can also drop an image from the [Explorer](explorer.md) or from your computer onto a row. Large images are
-  scaled to 1024 pixels on the long side.
+  scaled to 2048 pixels on the long side on a computer, and 1024 on phones and VR.
 - The **folder button** beside **Set texture…** and on every map row (*since 1.79*) picks the image from your
   Explorer instead; see [Textures from the Explorer](#textures-from-the-explorer).
 - The **wand button**, **Fill with noise** (*since 1.79*), on the texture row and on every map row fills that map
@@ -165,9 +165,27 @@ Shader editor** and **Detach** (*Detach all slots* when the all-slots shader dra
 The Explorer picker, opened from the colour map's folder button.
 ///
 
-Images up to 25 MB (the Explorer's own limit) work. They are stored like an uploaded image (scaled to 1024 px), so
-everyone in the session, and older versions, see an ordinary texture. A file a peer shared that has not reached this
+Images up to 25 MB (the Explorer's own limit) work. They are stored like an uploaded image (scaled to 2048 px on a
+computer, 1024 px on phones and VR), so everyone in the session, and older versions, see an ordinary texture. A phone or
+headset that receives a bigger one shrinks it to 1024 px on arrival. A file a peer shared that has not reached this
 device yet says so instead of applying.
+
+## Bake detail from a detailed mesh
+
+Put the detail of a heavy model (a sculpt, a high-poly import) into a light one's maps, so the light mesh looks like the
+heavy one. It works on a desktop.
+
+1. Place the detailed mesh over the target, so they overlap.
+2. Select the detailed mesh, then the target.
+3. Press **Inspector ▸ Material ▸ Bake detail from** *name*.
+
+The target's active material slot gets a normal map and an ambient occlusion map. With one mesh selected the button is
+**Bake AO** and bakes that mesh's own ambient occlusion. It runs in the background on every core but one; click the
+button again to cancel. Both maps undo as one step and reach everyone in the session.
+
+The target needs UVs with no overlap and no tiling, and its slot must not be drawn by a shader. Parts of the detailed
+mesh farther than the ray distance are not seen, and the detailed mesh can have at most 2 million triangles. A connected
+AI can do the same with `set_look` and `action: "mesh_bake"`.
 
 ## Fill with noise
 
@@ -181,8 +199,8 @@ you can tune it. **Save** there writes the row again. On an object with several 
 Fill with noise on an empty Roughness row asks for the size first.
 ///
 
-A material draws a texture at most 1024 px; a 2048 image keeps its full size in the Library, and the material shows it
-at 1024 (it still tiles).
+A material draws a texture at most 2048 px on a computer and 1024 px on phones and VR; a bigger image keeps its full
+size in the Library (it still tiles).
 
 ## Fish scales and the look tier
 

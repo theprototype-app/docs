@@ -122,6 +122,7 @@ nav:
         - Set Variant: nodes/setvariant.md
         - Camera Rig: nodes/camerarig.md
         - Set Look: nodes/setlook.md
+        - Set Look Preset: nodes/setlookpreset.md
         - Set form: nodes/setform.md
         - Start camera: nodes/gamestart.md
         - On Play start: nodes/onplaystart.md
