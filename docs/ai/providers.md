@@ -16,7 +16,16 @@ talks to the Anthropic API (*since 1.97*).
     | **Grok (x.ai)** | `https://api.x.ai/v1` | Needs an x.ai API key. |
     | **Gemini (Google)** | `https://generativelanguage.googleapis.com/v1beta/openai` | Google AI Studio key; OpenAI-compatibility layer. |
     | **Anthropic (Claude)** | `https://api.anthropic.com/v1` | A key from the Anthropic console. *Since 1.97*, [see below](#anthropic-claude). |
-    | **Custom** | *(you fill it in)* | Any OpenAI-compatible / self-hosted server (vLLM, Ollama, LM Studio, llama.cpp, …). |
+    | **OpenAI** | `https://api.openai.com/v1` | Needs an OpenAI API key. |
+    | **OpenRouter** | `https://openrouter.ai/api/v1` | Needs an OpenRouter key. |
+    | **Ollama** | `http://localhost:11434/v1` | A server on this computer; usually no key. |
+    | **LM Studio** | `http://localhost:1234/v1` | A server on this computer; usually no key. |
+    | **llama.cpp** | `http://localhost:8080/v1` | A server on this computer; usually no key. |
+    | **vLLM** | `http://localhost:8000/v1` | A server on this computer; usually no key. |
+    | **Custom** | *(you fill it in)* | Any other OpenAI-compatible server, on another computer or port. |
+
+    OpenAI, OpenRouter and the four local presets have no default model: pick one from the list the server gives.
+    Under the key field, **Get a key** opens the hosted provider's own page for making one.
 
 3. Paste your **API key / bearer token**, adjust the **model id** if needed, and **Save**.
 4. Use **Test connection** to confirm the endpoint and key work before you rely on them. It answers within about 10 s
@@ -29,6 +38,14 @@ always stays the selected one; the hosted row sits beside it for you to switch t
 
 You can keep several providers side by side (for example Grok plus two self-hosted boxes)
 and switch the active one from the assistant window or Settings.
+
+## Find local servers
+
+In the provider form, press **Find local servers** to look for Ollama, LM Studio, llama.cpp and vLLM on this computer,
+at their default ports (11434, 1234, 8080 and 8000). Nothing is checked until you press it, no key or cookie is sent,
+and **Use** fills in the form for a server it found; nothing is saved until you **Save**. Your browser may ask to allow
+local network access. A server that answers but blocks this site is listed too: change its
+[allowed-origins setting](#self-hosted-vllm-endpoints), then look again.
 
 ## Anthropic (Claude)
 
@@ -66,7 +83,7 @@ or **Full**.
 
 ## Self-hosted / vLLM endpoints
 
-Point the **Custom** preset at your server's OpenAI-compatible base (the URL that ends in
+Use a local preset, or point **Custom** at your server's OpenAI-compatible base (the URL that ends in
 `/v1`), set the model id to whatever your server serves, and add a bearer token if it
 requires one. An address typed without `https://`, or pasted with `/chat/completions` on the end, is fixed up for
 you. **Will call …** under the field shows the exact address the app will use.
