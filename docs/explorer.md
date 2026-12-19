@@ -224,6 +224,8 @@ Its sidebar starts hidden so the files get the screen; open it with its edge but
 
 ## The project and the scene you have open
 
+*Since 2.3.2.* A session you host can work in its own project, so only its files are shared. Files added during the session land in it, and guests see it by its name, greyed while the host is away. See [Session projects](connection.md#session-projects).
+
 The Explorer header shows where you are: **‹Project› ▸ ‹Scene› [file.tpscene]**, a save button and a **●** while the
 scene has changes that are not in its latest version.
 

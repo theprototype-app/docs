@@ -109,6 +109,14 @@ rich text: credits, a rulebook, a quest log).
 
 Modules can add element kinds of their own; they appear in the palette like the built-ins.
 
+### Since 2.3.2
+
+- A text element the AI adds with `create_hud`, with no width or height of its own, is sized to its text. A one-line
+  message is no longer cut mid-word. Changing the words or the font size with `edit_hud` grows the box to fit.
+- With no camera named and no scene HUD, `edit_hud` uses the only HUD in the scene. The answer names the HUDs there are
+  instead of saying there is none.
+- A HUD Text whose format is a single Game Value word such as `text` or `number` shows the value, not the word.
+
 ## Actions: a button in two clicks
 
 Select a button and open **Actions ▸ ＋ Add action** in the properties pane. Actions are grouped: *Game* (start the

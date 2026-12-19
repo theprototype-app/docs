@@ -171,11 +171,29 @@ The host decides how much of their library a guest sees: **Connect ▸ ▾ (Info
 | --- | --- |
 | **Current scene's files** (default) | the open scene's file and the files it uses |
 | **Every scene on this device, and shared files** | the above, plus every scene file on this device and every file already shared in the session |
+| **This project** (*since 2.3.2*) | only the files of the session's project, see [Session projects](#session-projects) |
 | **Whole library** | every file and folder in your Library |
 | **None** | nothing |
 
 Changing it updates every guest's view straight away. The host's device answers a download only for files it is
 currently showing that guest, so narrowing the setting also stops downloads of files no longer shown.
+
+### Session projects
+
+*Since 2.3.2.* When the first person joins a session you host, you are asked once per session whether to turn it into a
+project so only its files are shared: **Make project** or **Not now**.
+
+- **Make project** puts a copy of the open scene and every file it uses into a project folder named after the scene. You
+  can rename it any time.
+- **Connect ▸ ▾ (Info) ▸ Work in** picks where the session's files live: your project, **New project for this session**
+  or **Library**.
+- **Guests see ▸ This project** shows guests, and lets them fetch, only that project's files. They never see other
+  Library files or other projects.
+- Files added during the session land in the project: drops, pastes, AI imports, saved scenes and versions.
+- When the scene starts using a file that is not in the project, you are asked first whether to copy it in.
+- Guests see the project by its name. When the host is away it stays greyed until the same host is back.
+
+Making a project and **Work in** are sharing choices, so a connected AI cannot change them.
 
 ### Saving as a guest
 
