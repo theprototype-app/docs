@@ -20,7 +20,11 @@ The 3D view with one object selected.
 - **Orbit**: drag with the left mouse button (right-drag also orbits; a quick right-click *tap* opens the context menu instead, when you let go, so a right-drag never opens it).
 - **Zoom**: mouse wheel. A two-finger swipe on a trackpad pans instead; see [The mouse wheel](#the-mouse-wheel) if yours does the wrong thing.
 - **Fly**: hold <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> to pan on the camera's horizontal plane, <kbd>Q</kbd>/<kbd>E</kbd> to fly down/up, hold <kbd>Shift</kbd> for 3× speed. These keys fly only while the 3D view has the keyboard. If a panel has it, click the 3D view first (see [Keys follow the panel you are in](#keys-follow-the-panel-you-are-in)). *Since 1.79* two settings shape it, in **Settings ▸ Shortcuts ▸ Keymap** and in the viewport menu ▸ **View**: **Fly with WASD**: **Always** (the default) or **Only while holding the right mouse button**, and **Fly direction**: **Level** (the default: W / S stay on the horizontal plane) or **Where I look** (W / S follow the view; Q / E still go straight down and up). The fly direction toggle can be given a key in **Settings ▸ Shortcuts**.
-- **Focus**: <kbd>F</kbd> frames the selected object.
+- **Focus**: <kbd>F</kbd> frames the selected object. *Since 2.3.1* **Settings ▸ Interface ▸ Viewport ▸ Frame in the
+  visible area** (off by default) centres it in the part of the 3D view that open side panels and the bottom dock leave
+  free, for Focus and Frame from <kbd>F</kbd>, the menus, a double-click and the AI's camera frame. While you leave the
+  view alone, opening, closing or resizing a panel glides the object back to the middle; orbiting ends that. Phones and
+  VR keep the old framing.
 - **Camera bookmarks**: save the current view from the right-click menu (**Camera bookmarks ▸ Save current view**), recall with <kbd>Shift</kbd>+<kbd>1</kbd>…<kbd>5</kbd>.
 
 <figure class="shot-figure">
@@ -368,6 +372,23 @@ below, or on the ground, in one undo step.
 
 **Settings ▸ Controls ▸ Gizmo ▸ Hold on gizmo centre opens** (*new in 1.99.1*) chooses what the hold opens: the
 **Gizmo menu** (the default) or the **Object menu**. It is a setting of this device.
+
+#### Hold an arrow for its axis menu
+
+*Since 2.3.1.* Press and hold still for half a second on one arrow, ring or resize handle (finger or mouse) for that
+axis's menu:
+
+- **Type X value…**: a small field at the handle. <kbd>Enter</kbd> applies it as one undo step that everyone in the
+  session sees, <kbd>Esc</kbd> cancels. Degrees on a ring, a factor on a resize handle.
+- **Snap X to grid**: rounds to the snap step.
+- **Reset X to 0** (to 1 on a resize handle).
+- **Lock X**: gizmo drags leave X alone. It is the axis chips' lock, so the chips show it; hold the dimmed arrow again
+  to free it.
+- **Gizmo menu**: the whole gizmo menu.
+
+A press that moves before the half second is an ordinary drag. On an object another person holds, the value rows are
+greyed out and say who holds it. The connected AI makes the same edits with `update_objects` (position, rotation,
+scale).
 
 ### Gizmo orientation
 

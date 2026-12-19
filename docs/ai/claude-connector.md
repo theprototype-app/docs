@@ -208,6 +208,13 @@ Privacy ▸ Press my Undo and Redo** takes it back. *Since 2.0* **This time** co
 and **Always** stops the questions. It goes in order only and never undoes over someone else's newer change.
 While it waits for you (`wait_for_edit`, also with `since`), every answer says who changed what.
 
+**You notice the question** (*since 2.3.1*). When a connected AI asks you something on your screen (start Play, press a
+button, undo, open a scene, clear, say to agents), a soft sound plays (it follows your sound levels) and Chat shows a
+line *Claude asks: ...* with the same question, so you see it even when the card is off-screen. In
+[hands-free](assistant.md#hands-free) the question is read aloud, and saying "yes" or "no" (the whole phrase) answers
+it once, like pressing the button. **Always** and **Allow everything** are only ever a tap. While a question is open,
+the AI's call answers at once with "waiting for the person on screen" instead of blocking.
+
 **Screenshots** have a 4:3 shape whatever your window's shape, except the *current* view, which keeps your canvas. Claude
 can pick the angle (front, back, left, right, top, below, iso, or a yaw and pitch), a camera position and target, the objects to
 frame, a zoom (0.1-10) and a margin (0.5-4). It is told which camera it used, and your own view never moves.
