@@ -119,6 +119,8 @@ the assistant starts hearing its own voice.
 - It turns itself off after 5 minutes of silence, when the tab is hidden or the AI window closes, and never starts by
   itself. A connected AI app cannot switch hands-free or the headphones setting.
 - Not yet: interrupting by voice on speakers.
+- *Since 2.3.1* a question from a [connected AI app](claude-connector.md#see-and-undo-what-it-did) is read aloud, and
+  saying "yes" or "no" (the whole phrase) answers a one-time choice. **Always** and **Allow everything** stay a tap.
 
 **In VR** (*2.2*). The VR AI panel has its own **Hands-free** button in its header: it listens, answers aloud and
 listens again, as in the AI window. In VR the talk button stops the voice while the assistant speaks; it never turns
