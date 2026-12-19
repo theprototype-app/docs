@@ -154,7 +154,7 @@ What is read aloud:
 and its badges ("hidden", "local only", "locked by Ada"). The toolbars are announced as toolbars with a name ("Scene
 tools", "Notes, notifications and people", "Left corner buttons").
 
-**Search menus** (the Add search, Object search and command palette) are announced as a combobox over a list of
+**Search menus** (*since 2.3.0*; the Add search, Object search and command palette) are announced as a combobox over a list of
 results, so the highlighted result is read as you move with the arrows. The rows of the shader and flow graph trees are
 tree items, read with their level and whether they are selected.
 

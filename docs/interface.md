@@ -96,7 +96,7 @@ later in **Settings ▸ Account ▸ Email** ([Settings](settings.md#account)).
 setting**. Type a few letters, move with <kbd>↑</kbd> <kbd>↓</kbd>, press <kbd>Enter</kbd> to run it; <kbd>Esc</kbd> or
 a click outside closes it.
 
-Delete the `>` to search the scene's objects and your Explorer files together, or type `@` for objects only or `#` for
+*Since 2.3.0.* Delete the `>` to search the scene's objects and your Explorer files together, or type `@` for objects only or `#` for
 files only. <kbd>Tab</kbd> and <kbd>Shift</kbd>+<kbd>Tab</kbd> move through the modes (the chips under the field).
 
 | On a result | Key | What happens |

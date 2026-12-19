@@ -225,7 +225,7 @@ and *Scene shadow quality* (it opens Configure Scene ▸ Lights).
 
 ### Look files
 
-A look, and named looks such as *Dusk* or *Night*, live in `.tpenv` files:
+*Since 2.3.0.* A look, and named looks such as *Dusk* or *Night*, live in `.tpenv` files:
 
 - **`global.tpenv`** in your Library holds the project's looks and its default look, which a scene with no look of its
   own opens with. It opens and saves in the [Code tab](code-workspace.md) like any text file.
@@ -247,7 +247,7 @@ shadows**. It is a setting for this device: never saved in the scene and never s
 
 - **Auto**: what this kind of device draws. Today that is off on every device.
 - **On**: drawn whenever this device draws the scene's shadows (Basic, Soft or Far). Phones
-  and headsets draw them at half resolution to save frame time; computers draw them at full resolution.
+  and headsets draw them at half resolution to save frame time (*since 2.3.0*); computers draw them at full resolution.
 - **Off**: never drawn on this device.
 
 Next to the switch the menu shows what contact shadows cost on this computer (*costs about 2 ms*), measured while you
