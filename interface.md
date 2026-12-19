@@ -561,6 +561,10 @@ button, a label, a row, a window you drag by its body, or a toast or window peek
 floating window's body stays its drag handle, so controls there keep their exact size. A mouse is unchanged. To make
 controls bigger on screen too, raise the [UI scale](https://docs.theprototype.app/accessibility.md#ui-scale).
 
+**Sliders on touch** (*since 2.3.1*): on a phone or tablet every slider works the same way. Drag sideways to move it,
+swipe up or down to scroll the panel (the value stays), and a tap sets the value where you tapped when you lift your
+finger. Mouse, pen and keyboard are unchanged.
+
 - **Top**: the logo (main menu) on the left, a **Connect chip** in the middle and, on the right, the notification bell,
   the peers button (while someone is connected) and your picture. The chip shows the
   [status dot](https://docs.theprototype.app/connection.md#the-status-dot) with the state beside it (**Connected**, **Connecting…** or **Offline**)

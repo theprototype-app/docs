@@ -49,6 +49,14 @@ A position channel is stored as an **offset from its first key**, not as an abso
 
 Rotation, scale and the look channels are absolute. Only position works this way, because it is the one people move.
 
+### A clip changes only what it keys
+
+*Since 2.3.1.* A playing clip drives only the channels it has keys for. A clip that keys position or rotation leaves the
+colour, metalness, roughness and glow alone, so a recolour while it plays stays. A move, turn or resize typed in the
+Inspector, or made by the connected AI, after a clip stopped is kept, shows in the scene list and is saved, and a scene
+saved while a clip plays keeps your latest colour. When a playing clip keys what the AI edits, its answer says so
+(`drivenByClip`).
+
 !!! warning "This changed in 1.5.0"
     Clips saved before 1.5.0 are read the same way, so a movement authored in an older version now replays relative to the object's current position instead of snapping back to where it was keyed. For most scenes that is the behaviour you wanted. If a clip depended on returning to a fixed spot, re-key it where it belongs.
 

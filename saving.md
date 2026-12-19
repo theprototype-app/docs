@@ -29,6 +29,8 @@ GLTF and JSON join them once you offer them in Save options.
   Scene export. See [Publish & Export](https://docs.theprototype.app/publish-export.md#optimize-for-quest-web).
 - **Bake constraints** (1.75): a GLTF keeps the pose your [constraints and IK](https://docs.theprototype.app/constraints-and-ik.md#exporting-bake-constraints)
   make right now, instead of the pose you set by hand.
+- **Bake looks into textures** (*since 2.3.1*, on by default) and **Texture size** (1024 px or 2048 px): see
+  [GLTF keeps what you see](#gltf-keeps-what-you-see).
 
 Its **Save** remembers the options and saves; **Cancel** forgets the changes. On a folded phone the dialog opens full
 screen.
@@ -130,6 +132,25 @@ Rounded boxes are stored as numbers too (see [Rounded boxes](https://docs.thepro
 ## GLTF
 
 Turn it on first with **Save options ▸ Offer GLTF**. Exports the **selected objects** as standard GLTF. Use this to take your work into other 3D tools. With nothing selected it asks first and offers **Export all** for the whole scene. Loading accepts `.gltf` back. Animated flow effects are parked at their base pose during export so the file stores clean transforms. Animation clips leave as glTF animation. Since 1.59 they carry their material, visibility, light and field-of-view channels, and camera objects leave as glTF cameras (see [Animation ▸ Saving and export](https://docs.theprototype.app/animation.md#saving-and-export)).
+
+### GLTF keeps what you see
+
+*Since 2.3.1.* Objects drawn by a shader, and objects under [baked light](https://docs.theprototype.app/baked-light.md), are written as plain
+textures, so Blender, game engines and web viewers show the look you see in the app:
+
+- A shader's colour goes into the colour texture.
+- Baked light goes into an emissive texture, with its ambient occlusion as the occlusion texture, on a second UV set.
+  Light probes stay in the app.
+- Maps you baked from a detailed mesh already leave as they are.
+
+The scene itself is never changed. One progress row shows the bake, with **Cancel** (then no file is made), and a
+summary names every object left plain and why (for example a shader on a mesh with no UVs). It works for a GLTF save,
+**For Quest / web** and **Save as ▸ GLB or GLTF**, on a desktop; a phone or headset exports plain materials and says so.
+Turn it off with **Save options ▸ Bake looks into textures**.
+
+!!! note "For now"
+    A shader's colour is baked, not its roughness, metalness or glow, and a material's look animation does not follow
+    a baked copy.
 
 ## 3D print and AR
 

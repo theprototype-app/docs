@@ -55,6 +55,7 @@ Every page in one file: https://docs.theprototype.app/llms-full.txt
 - [3D Text](https://docs.theprototype.app/3d-text.md): Signs, titles, labels, a score over a goal: Add ▸ Text puts words in the scene. One text object does both looks:
 - [Snapping](https://docs.theprototype.app/snapping.md): Snapping makes things line up without you nudging them into place. There are two kinds, and they work together: a grid that quantises how far a drag moves, and element snapping that lands the…
 - [Measure, Align & Distribute](https://docs.theprototype.app/measure-align.md): Since 1.38 the Measure tool snaps to the geometry and chains segments, and a selection can be lined up, spaced out and dropped onto the ground in one click. Since 1.39 the measurements you keep…
+- [Section Cut](https://docs.theprototype.app/section-cut.md): Cuts are saved with the scene and everyone in the session sees them. Only editors can change them.
 - [Arrays, Layers & Tidy](https://docs.theprototype.app/arrange.md): Tools for scenes with many objects: repeat one object as a live array, sort objects onto layers, and tidy a selection with Select similar, Rename and Randomise. All of them are new in 1.74.
 - [Reference Images](https://docs.theprototype.app/reference-images.md): People on older versions see the plain image, without the flip, crop or grayscale.
 - [Decals](https://docs.theprototype.app/decals.md): Undo, redo, saving, sharing with people in the session, Photo mode, baked light and the Cinematic view all work with decals.
