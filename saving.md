@@ -64,7 +64,7 @@ if that scene is gone, the scene on screen stays. On Android, `.tp` and `.tpscen
 **Menu ▸ Templates** (**New from template…** in the Compact layout) opens a picker of ready-made scenes, in four tabs:
 
 - **General**: starting points and walkable kit levels, including a **Blank** card that clears the scene (it asks first).
-  **Motion starter** shows five things that move, one idea each (a bouncing ball, a turning sign, a breathing lamp, a
+  **Motion starter** (*since 2.3.0*) shows five things that move, one idea each (a bouncing ball, a turning sign, a breathing lamp, a
   fading cube and a door that opens when you click it): press Play, then open the [Animation window](https://docs.theprototype.app/animation.md) and
   pick Graph to see each curve.
 - **Examples**: worked showcases to pull apart and learn from. 1.22 adds five: **Aquarium**, **Pool party** and

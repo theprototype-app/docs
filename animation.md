@@ -78,7 +78,7 @@ Each clip also has its **fps** (what its key times mean, and the grid the arrow 
 
 ## Animate this
 
-Right-click (or long press) a value in the Inspector and pick **Animate this**. It adds a key at the object's playhead
+*Since 2.3.0.* Right-click (or long press) a value in the Inspector and pick **Animate this**. It adds a key at the object's playhead
 with the value it has now, and the Animation window opens in the bottom dock at that track. It works on Position,
 Rotation and Scale (the whole row, or one axis from its box), Color, Opacity, Roughness, Metalness, Emission strength
 and a light's Intensity. A connected AI keys the same channels with `key_object` and reads them with `list_clips`.
@@ -127,7 +127,7 @@ can shape a curve's easing by dragging them.
 
 ## Curves in VR
 
-In a headset, **Selected ▸ Curves** (with one object that has keys selected) opens a panel in front of you: one lane per
+*Since 2.3.0.* In a headset, **Selected ▸ Curves** (with one object that has keys selected) opens a panel in front of you: one lane per
 channel with its curve, its keys and the playhead. It follows playback and edits as they happen. It is view only; edit
 curves in the Animation window on a computer or phone.
 

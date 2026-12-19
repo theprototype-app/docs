@@ -243,6 +243,13 @@ Because a peer in another scene is looking at a different world:
 Open the same scene and all of it comes back. Nothing is lost by being apart. Their
 work is in the project, and travelling to their scene picks it up.
 
+**Files added to a scene** (*since 2.3.0*, **Settings ▸ Connection ▸ Editing together**): the host picks who gets the
+textures, sounds and other files a scene uses. **Whole session** (the default) lists them in the session's library
+for everyone. **Only people in that scene** keeps them to the people standing in that scene: someone in another scene
+does not see them listed and cannot fetch them. Files you share by hand in the Explorer reach the whole session either
+way. When the host shares less, files already on their way stop at once and the other person reads **Stopped by the
+host**.
+
 !!! note "Before anyone names a scene"
     A fresh session has no named scene, so everybody is in one **Untitled scene** and
     none of the above applies. The same goes for someone who has just joined: they

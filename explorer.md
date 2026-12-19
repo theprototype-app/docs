@@ -37,6 +37,8 @@ Drag files from your computer anywhere onto the Explorer panel:
 
 Items are capped at **25 MB** each. Images and models get generated thumbnails; audio and text show icon cards.
 
+**Paste from the clipboard** (*since 2.3.0*): Ctrl+V (Cmd+V on Mac) of a copied picture or file over the Explorer or the 3D view adds it like a drop. Over the 3D view a pasted picture is placed at the view centre at once (a 2:1 PNG or WebP offers **Use as sky**), and a model file imports.
+
 ### Add files… and New file
 
 *Since 1.54.3.* Phones and the Quest browser have no drag and drop, so the Explorer also opens your device's own file
