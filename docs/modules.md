@@ -115,6 +115,18 @@ shape's own size: not when it was placed turned on its side or moved by a later 
 everyone in the session sees it. The AI changes the same steps with `set_geometry {uuid, recipe}`, where a step can be
 `off`.
 
+### Mesh booleans (Manifold)
+
+*New in 2.5.0.* An official module that gives the [Boolean](mesh-editing.md#boolean) tool an engine whose result is
+always a closed mesh. The first time you run a boolean the app asks *Load the Mesh booleans module?* (**Load** or **Not
+now**); **Modules ▸ Load official modules when a tool needs them** can be **Ask** (the default) or **Always**. Without the
+module the built-in boolean works as before.
+
+A connected AI asks you before it loads the module: **Allow once**, **Always for official modules**, **Allow
+everything** or **No** (the row **Load official modules** under **Settings ▸ AI ▸ Assistant on your screen**). Its answer says which engine cut. Only
+official modules, checked against this app version, can be loaded this way; a module from a link is never loaded by
+the AI.
+
 ### Smart unwrap (xatlas)
 
 New in 1.28. It adds **Smart (xatlas)** to the [UV editor](uv-editor.md#smart-unwrap-xatlas)'s **Unwrap** menu:

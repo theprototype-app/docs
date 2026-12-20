@@ -600,6 +600,10 @@ joiners need the history sends it through `registerStateSync`.
 
 ## New in 2.5
 
+- **Boolean engines.** `api.registerBooleanBackend(key, label, load)` supplies the evaluate step of the
+  [Boolean](mesh-editing.md#boolean) tool, the way [registerUnwrapBackend](#registerunwrapbackend) does for unwrapping.
+  The app keeps its own checks before the cut and its clean-up after it; the official Mesh booleans module is built
+  this way.
 - **Object controls.** `api.registerObjectControls({rows, preview, commit, handles})` puts sliders, toggles and
   buttons for one object in **Inspector ▸ Model**, and drag handles on the object in the viewport. `rows(uuid)`
   returns range, toggle and button rows grouped into cards (at most 64 rows and 16 handles, one row per key; long

@@ -469,6 +469,15 @@ A cylinder subtracted from a box.
     - The inputs should be closed meshes: a mesh with holes gives a result with holes (the toast counts them).
     - Very large results are refused by the usual [size limit](#how-big-a-model-can-you-edit).
 
+*New in 2.5.0:* **booleans cut in the background**, so the page no longer freezes. A cut that takes longer than a moment
+shows what it is doing (*Subtract is working: cutting (3 of 4)*) with a **Cancel** button, and you can keep looking
+around while it runs. If one of the two shapes is moved or edited before the cut lands, nothing is replaced and a toast
+says to run it again.
+
+With the official [Mesh booleans module](modules.md#mesh-booleans-manifold) loaded, the result is always a closed mesh.
+The first time you run a boolean the app asks *Load the Mesh booleans module?* (**Load** or **Not now**). Without it the
+built-in boolean works as before.
+
 ## Proportional editing
 
 Switch **Proportional** on and moving one element drags its neighbourhood along, fading off with distance: smooth bulges and dips instead of a single crease. It works in **all three modes**: vertices, edges and faces.

@@ -508,6 +508,8 @@ Worlds ([Worlds with an agent](agent-world.md)):
 - **Edit Mesh by voice**: `edit_shape` `mesh` does loop cut, bridge, solidify, symmetrize, merge by distance,
   recalculate normals, triangulate and tris to quads. `align` lines objects up or spaces them evenly, `boolean` cuts
   one mesh out of another and `convert` merges a group into one mesh. Each is one undo step and reaches everyone.
+  *New in 2.5.0:* `boolean` may ask you first to load the official Mesh booleans module (closed results); the answer
+  says which engine cut.
 - **Sweep and loft**: `create_shape` `loft` sweeps a shape along another shape or a Path, or lofts it through sections
   (a vase through rings); you can edit it afterwards in the Inspector ([Sweep and loft](../vector-shapes.md#sweep-and-loft)).
   `edit_shape` `check` describes a build in words: what floats, what is buried, open edges, and its size against the
