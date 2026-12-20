@@ -192,3 +192,11 @@ node written as `node({...})`) and choose **Save to My nodes**. It is listed in 
   and **Download my data** includes them.
 - A connected AI can read your My nodes and place one, and can offer to keep a node it wrote: a card on your screen asks,
   and only your **Save** keeps it. It cannot delete from My nodes. See [Claude connector](ai/claude-connector.md).
+
+### Community nodes
+
+*Since 2.5.0.* The palette's **Community** group opens the [community library](community-library.md) showing nodes
+other people published. **Add to scene** or **Add to My nodes** asks you on a card every time. A published node's id
+starts with `by-` (`by-<handle>-<listing>/<name>`); no built-in or My nodes id uses that prefix. A community node's
+code runs with the sandbox rules for code from someone else, also after you add it to My nodes, until you edit and
+save it yourself.

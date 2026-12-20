@@ -298,6 +298,8 @@ nav:
     - Race: race.md
   - Community:
     - Publish, Play, Remix: community.md
+    - Community library: community-library.md
+    - Publish a kit: publish-a-kit.md
     - Publish & Export: publish-export.md
     - Publish your game: publish-your-game.md
     - Share a Game: share-a-game.md
