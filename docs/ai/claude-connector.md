@@ -555,6 +555,10 @@ Worlds ([Worlds with an agent](agent-world.md)):
   an approval card or a dialog is open, hold plain words only (at most 80 characters) and are not shown in a headset.
   They need a connection that may make changes, ask nothing, and each app can be switched off in
   **Settings ▸ Privacy** ([Guide marks](your-files-and-screen.md#reading-your-panels-and-pointing)).
+  *New in 2.5.0:* kind `path` is a hand-drawn line: `points` `[[x, y], ...]` (2 to 32; in the control's box from -0.5
+  to 1.5 when it is on a control, else 0 to 1 of the view), `head` (an arrow head at its end) and `text` (a few words at
+  its end); at most 96 points in one call. On a control the line follows it when the panel moves. A path is never drawn
+  over a permission or trust control: the answer's `where` then says it was not drawn and why.
 - **Notes with a drawing** (*since 2.4.0*): `update_objects` `note:new` and `note:<id>` take `marks` (an arrow with
   `points` [tail, head], a ring, or a path) that belong to the note: everyone sees them with it, they are saved with it,
   one Undo takes them back, and the Pins switch or the Open / Resolved filter hides them. They never show in Play,
