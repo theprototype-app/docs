@@ -30,8 +30,11 @@ choices that set a variable or jump to another part. Only the player who started
 | `# yes` | a part; the talk starts at the top and a part ends at the next `#` |
 | `[set gold += 5]` | changes a variable when the talk gets here |
 | `-> end` | finishes the talk |
+| `[if bread = 1] Aldric: Thanks!` | a line (or a choice) that shows only when the variable test is true (*since 2.3.2*) |
 | `@portrait Old Man = old-man.png` | Old Man's picture (a Library image) |
 | `// note` | a comment |
+
+The `[if ...]` test also takes `!=`, `<`, `>`, `<=` and `>=`, and `[if name]` and `[if not name]` for a variable that is set or not. The connected AI's `set_dialogue` takes `if` on lines and choices.
 
 ## Practical example
 

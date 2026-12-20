@@ -42,6 +42,8 @@ Right-click empty space ▸ **Add ▸ Effects ▸** places a small marker object
 **Rain** and **Snow** (1.22) are weather: **Add ▸ Effects ▸ Rain** places the emitter up at cloud height, and the drops fall
 about 6 m to the ground below it, drifting with a little wind. Pair them with [Water](water.md) for a storm over the sea.
 
+*Since 2.3.2.* Rain draws thin streaks along the fall instead of round specks. Rain or snow over an area may hold up to 4000 drops on quality High or Auto, 2000 on Medium, and 500 on Low and in a headset. The connected AI can ask for a density (drops per square metre) over the area instead of a count.
+
 A preset is just a starting point: every value below is editable afterwards. A Sparks emitter added before 1.27 keeps
 its old look.
 

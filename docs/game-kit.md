@@ -78,6 +78,12 @@ The round drives the app's shared game state, so HUD screens bound to a state an
 [pause menu](build-a-game.md#6-a-pause-menu-you-can-actually-click) keep working, and the pause menu's **Restart** restarts a kit
 round by itself.
 
+*Since 2.3.2.* **Each Play starts a fresh run.** In a scene with a HUD screen set to show "while playing", or with pickups
+or a score, and no Start button, menu screen or round logic of its own, pressing Play starts a run. The "while playing"
+screen shows in plain Play. Pickups, the score and Latch and Once nodes set to "reset each round" start again on every
+Play, so a second Play no longer opens with the gems gone. Leaving Play puts the game back on the menu. Pressing Play
+adds no undo step. Scenes that run their own game (a menu or title screen, a Set Game State or round node) work as before.
+
 ### Levels
 
 A level table with unlocks and stars.
@@ -137,6 +143,8 @@ Any player key counts for **Set score** and **Leader**: a peer id, or a name of 
 - Values: **Pickup available?** (wire it into a Visibility node to hide a taken pickup),
   **Pickups taken**, **Pickups left**.
 - Events: **On pickup**, **On pickup back**, **On all pickups taken** (a "collect them all" win).
+- *Since 2.3.2* a pickup can be a **goal**. It pulses **goal collected** instead of **collected** and is not counted
+  towards **all collected**.
 
 A pickup a module or behaviour registers can also be taken just by **walking into it**. The
 [gem arena recipe](gem-arena.md) is a whole collect-them-all game made of these nodes alone.
@@ -187,6 +195,23 @@ Steering for entities.
 
 Movers treat the scene's top-level objects in their walking band as obstacles, and stay inside
 the game's play bounds.
+
+### Race
+
+*Since 2.3.2.* The **Kit: Race** nodes make a race without wiring it by hand.
+
+- Put a **Race gate** node on each gate and number them 1, 2, 3. Players must pass them in that order. A gate out of
+  order counts nothing. The gate with the highest number is the finish line.
+- **Start race** sets the laps and whether the first to finish wins the round.
+- **Race time** counts up from the start and stops at the finish. Wire it into a HUD Text with the format `{t}` to show
+  it as `1:05.32`.
+- Values: the lap, the last and best lap time, and the best time on this device.
+- Events: a gate passed, a lap and the finish.
+- A player who falls comes back at their last gate.
+- Players who join through a play link cannot race yet.
+
+For a car to drive, set the [Character Controller](nodes/charcontroller.md#drive-a-kart) to **drive**. The connected AI
+gets `what_can_you_do {recipe: "race"}` for the calls: gates, laps, the clock on the HUD and the kart.
 
 ## For module authors and developers
 

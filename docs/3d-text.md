@@ -109,4 +109,6 @@ A scene saves the text's settings, never its mesh. If a scene was made with a ne
 
 ## With an agent
 
+*Since 2.3.2.* An agent can make a neon sign in one step: `create_text` with `neon: true` or a colour. The letters are thin and rounded, glow in one colour, and a light of the same colour shines on the sign. The colours match the Neon tube prop.
+
 Agents make text with **create_shape** `{action: "text"}`. For example: "a big solid HELLO with a bevel over the door". They change it with **edit_shape** `{action: "params"}`: words, font, size, depth, bevel, align, wrap width, anchor and colours. **assets** `{action: "fonts"}` lists the bundled fonts, your Library fonts and the fonts the scene uses. The `font` field takes a bundled font, any Google Fonts family name, or `{asset: "<hash>"}` for a Library font. A local agent can add a font file with `import_asset`. See [Shapes and modelling with an agent](ai/agent-geometry.md).

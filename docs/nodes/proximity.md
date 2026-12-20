@@ -4,6 +4,8 @@ True while two things are within a radius of each other: a distance sensor with 
 
 **Output:** boolean (card shows *near* / *far* live)
 
+*Since 2.3.2.* Select an object in the editor to see how far its Proximity, On Enter Area and walk-up talk reach, drawn as rings around it: yellow for proximity, orange for areas and teal for a talk. They are hidden in Play and never saved.
+
 ## Inputs
 
 | Handle | Type | Meaning |
