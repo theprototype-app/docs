@@ -272,6 +272,7 @@ The **Environment** section sets the scene's lighting and sky. Pick a preset chi
 | **Daylight** | Bright sky, strong sun, soft fog. |
 | **Sunset** | Warm, low sun. |
 | **Night** | Dim and cool. |
+| **Space** | *Since 2.4.0.* Stars all around on black, with no ground and no landscape, so the open walls of a ship or a station show space. A look file can ask for stars over its own background colour with `stars: true`; the AI sets it with `set_look` sky preset `space`. |
 | **Classic** | The pre-lighting look with the rig **off**. Bring your own lights. |
 | **Product shot**, **Cinematic**, **Stylised** | *New in 1.63.* Pro presets: they also set the tone mapping and a stack of post effects. See [Pro Look](pro-look.md). |
 

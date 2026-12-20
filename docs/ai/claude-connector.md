@@ -466,6 +466,8 @@ Worlds ([Worlds with an agent](agent-world.md)):
   and after. A press counts for everyone in the session, like your own; it never types into a text field. If you
   pressed Play yourself, the answer says so (`startedBy: "person"`) and Claude stops it only when you ask. Each asks
   you once on its own: **Start and stop Play for me** and **Press game buttons for me** ([It asks first](your-files-and-screen.md#it-asks-first)).
+  *Since 2.4.0* **Always** and **No** are kept the moment you press them, so an **Always** shows in **Settings ▸ Privacy**
+  at once and a **Revoke** stays a revoke.
 - **Layouts and windows**: `show` `arrange` makes several layout moves in one call, all or nothing, with one **Back**
   (put panels in the dock, a sidebar or a floating window, close them, split the dock side by side, group floating
   windows as tabs, set the dock height and sidebar widths). `show` `layout` lists, applies, saves and deletes your
@@ -523,6 +525,31 @@ Worlds ([Worlds with an agent](agent-world.md)):
   an approval card or a dialog is open, hold plain words only (at most 80 characters) and are not shown in a headset.
   They need a connection that may make changes, ask nothing, and each app can be switched off in
   **Settings ▸ Privacy** ([Guide marks](your-files-and-screen.md#reading-your-panels-and-pointing)).
+- **Notes with a drawing** (*since 2.4.0*): `update_objects` `note:new` and `note:<id>` take `marks` (an arrow with
+  `points` [tail, head], a ring, or a path) that belong to the note: everyone sees them with it, they are saved with it,
+  one Undo takes them back, and the Pins switch or the Open / Resolved filter hides them. They never show in Play,
+  Interact or a recording. `list_scene` with `notes` reads them. A **glow** guide mark outlines the object it points
+  at, on your screen only, and clears itself after a few seconds. It is the one guide mark a headset shows.
+- **Play check** (*since 2.4.0*): `play` `check` runs a short Play on your screen and tells Claude which nodes fired, the
+  game state, the HUD and any errors. It can put the player at an object or a point, then stops Play and puts back what
+  the run changed. You are asked first, "Let <app> test Play for you?"; an earlier **Always** for starting Play does not
+  cover it. It runs only while nobody else is connected, never in a headset and never over a Play that is already
+  running. <kbd>Esc</kbd> ends it early. See [Settings ▸ Privacy](../settings.md#ai-permissions).
+- **Scene panels** (*since 2.4.0*): `hud` `scene_panel` makes, changes, lists and deletes [scene
+  panels](../make-your-own-tools.md), and `show` `panel` with `press` presses a button of a panel whose script may run.
+  It asks first, and a panel from someone else stays off until you press **Allow**.
+- **My nodes** (*since 2.4.0*): `describe_node_types` with `source: "mine"` reads your [My nodes](../node-system.md#my-nodes)
+  (`search` finds the best matches) and `create_flow_nodes` places one by its id. `update_flow_nodes` with
+  `save_to_my_nodes` offers to keep a node Claude wrote: a card asks, and only your **Save** keeps it.
+- **Building** (*since 2.4.0*): `create_objects` and `update_objects` take `size: [w, h, d]` in metres, and
+  `rotationOrder` (such as `"YXZ"`). `create_objects` takes a `material` block applied with the build, and
+  `groups[].snap: "floor"`. `create_text` takes `on` and `face` to put a label on one side of an object, and `parentUuid`.
+  `animate_parts` takes `start: "near"` (with a radius) or `"click"` so a door opens as you walk up. `terrain` flatten
+  takes `level`, and a bowl takes `rim`. `convert_to_mesh` takes `byLook: true`. `scene` with `action: "export"` saves
+  the project as a `.tp` file after you press **Download** on the card.
+- **Saving** (*since 2.4.0*): the save answer carries `objectCount`, `bytes`, `leftOut` and a `warning` when the scene
+  shows more than the file took. `list_scene` reads the scene on screen and says how many objects are drafts or spawned
+  copies a save leaves out (`notSaved`). A save that would write an empty scene is refused.
 - **Your open panels**: `inspect` `tree` reads the controls in your open panels (their names, states and values) so Claude
   can tell you what to press and where, and `show` `point` rings one control for two seconds. Neither presses anything.
   It asks you first with a permission of its own ([Reading your panels](your-files-and-screen.md#reading-your-panels-and-pointing)).
