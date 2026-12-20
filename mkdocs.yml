@@ -321,6 +321,7 @@ nav:
     - "Recipe: better models with img2threejs": ai/img2threejs.md
     - "Recipe: pixel art with Pixling": ai/pixling.md
     - "Recipe: Agents + Blender": ai/agents-and-blender.md
+    - "Recipe: Agents that work together": ai/agents-that-work-together.md
     - Shapes and modelling with an agent: ai/agent-geometry.md
     - Worlds with an agent: ai/agent-world.md
     - Use any AI: ai/use-any-ai.md

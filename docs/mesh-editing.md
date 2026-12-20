@@ -654,7 +654,7 @@ Three separate limits, and they are different questions:
 |---|---|
 | **Commit** (~500k vertices) | The finished edit that replicates and lands in undo. |
 | **Live preview** (~15k vertices) | What streams to peers *during* a gesture. Above it your edit still works and still replicates. Peers just see the result when you let go instead of watching it move. |
-| **Edit Mesh entry** (2500 triangles) | How dense a mesh may be before the session refuses to open, so the interaction stays responsive. Raise it in **Settings ▸ VR** if your machine can take it. |
+| **Edit Mesh entry** (5000 triangles; 2500 before 2.5.0) | How dense a mesh may be before the session refuses to open, so the interaction stays responsive. Raise it in **Settings ▸ VR** if your machine can take it. |
 
 All three come from measurement rather than caution: the numbers are what the wire, the frame budget and memory actually stood up to.
 

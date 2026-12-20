@@ -598,6 +598,17 @@ It returns an unsubscribe, and is torn down with the module either way.
 There is no stored log: a module that needs the recent hits keeps its own list from `onHit`, and one whose late
 joiners need the history sends it through `registerStateSync`.
 
+## New in 2.5
+
+- **Object controls.** `api.registerObjectControls({rows, preview, commit, handles})` puts sliders, toggles and
+  buttons for one object in **Inspector ▸ Model**, and drag handles on the object in the viewport. `rows(uuid)`
+  returns range, toggle and button rows grouped into cards (at most 64 rows and 16 handles, one row per key; long
+  strings are cut). `preview(uuid, key, value)` runs while a slider or handle moves, on this device only;
+  `commit(uuid, key, value)` runs once on release and is where your module makes its own replicated, undoable write
+  (for example `api.replaceModel`). `handles(uuid)` gives dots at local points, each dragged along a local axis; orbit,
+  the gizmo and selection never see a handle press. Esc during a drag, a deselect, a delete or unloading the module
+  puts the value back. A viewer sees the rows but changes nothing, and `api.replaceModel` refuses a viewer.
+
 ## New in 2.2
 
 - **Models your module owns.** `api.placeModel(glb, {name, at, data})` stamps the object with your module's

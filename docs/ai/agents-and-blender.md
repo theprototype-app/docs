@@ -23,8 +23,8 @@ You need Blender on the same computer as Claude Code, with the blender-mcp add-o
 
 ## What to ask
 
-Agent tools cannot yet export an object from a session or replace one in place, so you do both ends and the agent does the work
-in Blender:
+*Since 2.5.0* an agent can swap its file in itself: `import_asset {path, replace: <object uuid>}` keeps the object
+(name, place, flows, physics) and changes the model, in one undo step. To do it by hand instead:
 
 1. **You** press **Edit in Blender…** on the fox. `Fox.glb` lands in your downloads.
 2. **Ask Claude Code**, naming the file:
@@ -38,3 +38,5 @@ The object keeps its flows, physics and clips, and one Ctrl+Z puts the old model
 
 !!! warning "blender-mcp runs code in Blender"
     Its server lets the agent run Python in your Blender. Save your work first, and read what it plans before you allow it.
+
+To hand jobs over from Claude on your phone, see [Agents that work together](agents-that-work-together.md).

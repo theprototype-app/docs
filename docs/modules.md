@@ -106,6 +106,15 @@ drop them on it. All 100 are drawn in **one draw call**. **Blocks: clear** remov
 Every player sees the same drop, but each computer simulates the pile itself, so the piles agree closely but not to the
 millimetre: the blocks are decoration, not game pieces.
 
+### Parametric modelling
+
+Parts built from a recipe (`create_part`). *Since 2.5.0 (module 1.3.0)* **Inspector ▸ Model** shows each recipe step as
+a card with sliders: move a step up or down, switch it off or on, remove it, or add a step. **Handles** lets you drag
+the part's width, height, depth or radius in the viewport (**Hide handles** takes them away). Handles show only for the
+shape's own size: not when it was placed turned on its side or moved by a later step. Every change is one undo step and
+everyone in the session sees it. The AI changes the same steps with `set_geometry {uuid, recipe}`, where a step can be
+`off`.
+
 ### Smart unwrap (xatlas)
 
 New in 1.28. It adds **Smart (xatlas)** to the [UV editor](uv-editor.md#smart-unwrap-xatlas)'s **Unwrap** menu:

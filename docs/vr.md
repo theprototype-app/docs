@@ -273,7 +273,7 @@ VR supports both face and vertex editing:
 - **Vertices**: pick vertex handles with the ray, or grip-drag them. *Hold to move vertex* (Settings) chooses between hold-style and toggle-style dragging.
 
 !!! warning "Density caps"
-    To stay smooth in VR, mesh editing is limited to **2500 triangles** for face editing and **800 vertices** for vertex editing by default; denser meshes refuse with a toast. Both limits are yours to change in **Settings ▸ VR ▸ Editing ▸ Face edit limit / Vertex edit limit** (also radial **Settings ▸ Editing**). The full-featured mesh editor is desktop-only.
+    To stay smooth in VR, mesh editing is limited to **5000 triangles** for face editing and **1600 vertices** for vertex editing by default (*since 2.5.0*, measured on a Quest 3; 2500 and 800 before); denser meshes refuse with a toast. Both limits are yours to change in **Settings ▸ VR ▸ Editing ▸ Face edit limit / Vertex edit limit** (also radial **Settings ▸ Editing**). A limit you set yourself stays; a stored old default moves to the new one. The full-featured mesh editor is desktop-only.
 
 ## Sculpting terrain in VR
 
@@ -390,7 +390,7 @@ headset's **All settings** panel, and desktop **Settings ▸ VR**. Search deskto
 | **Body** | **Stance** (Standing / Seated), **Height** (±50 cm in 5 cm steps) |
 | **Controls** | **Menu hand** (Right / Left), **Hold to open menu**, **Left-handed**, **Grab style**, **World grab snapping** ([world grab](#snapping-the-world-while-you-grab-it)), **Both grips scale the world** (Always / Only in empty air; [miniature mode](building-in-vr.md#shrink-the-world-miniature-mode)), **Remap buttons**, **Reset buttons** |
 | **Display** | **Refresh rate** (Max / 90 / 120 Hz), **FPS and draw calls**, **Statistics card**, **Peer hands**, **Passthrough** (applies the next time you enter), **Selection wireframe**, **Reset panel positions**, **Game HUD** (Follow head / Fixed in world / Wrist only), **Game HUD size** (Small / Medium / Large), **Button hints** ([game HUD](#the-game-hud-in-a-headset)) |
-| **Editing** | **Hold to move vertex**, **Sleeve palette** (experimental), **Face edit limit** (2500), **Vertex edit limit** (800), **Pivot point** |
+| **Editing** | **Hold to move vertex**, **Sleeve palette** (experimental), **Face edit limit** (5000), **Vertex edit limit** (1600), **Pivot point** |
 
 - **Smooth turning** and the **comfort vignette** (the edges of your view darken while the stick moves or turns you) work
   everywhere, in Edit as well as in games. Before 1.22 they only worked inside games. A game whose own Turning setting is

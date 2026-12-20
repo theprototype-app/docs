@@ -192,6 +192,16 @@ not asked again while your answer lasts. The agent's reply comes to your agent c
 messages a minute, Chat lines and tasks together. Only agents in the session can be reached, and an agent the host
 has muted takes no tasks.
 
+*Since 2.5.0* a task can name the object it is about, and Claude can follow it: `show` `say {to, text, target}`
+answers a `taskId`, and `status {delegated: taskId}` says how that task is going (sent, working, asked, done, stopped,
+left) with the agent's latest line. Only the app that handed the task over can read it, and an app keeps at most 5 open
+tasks. The agent rows in `status {users}` say whether the agent takes tasks (listening, working or away). Ask *"how is
+the sofa going?"* any time. A viewer cannot hand tasks over, and an agent that is away is refused as not listening. An agent can swap the model
+of the object its task is about with `import_asset {path, replace: "<uuid>"}`: the object keeps its name, place, flows
+and physics, in one undo step. If you switched on the invite's task switch ([Invites](../invites.md)), that one
+replace is covered for your own AI app's task; anything else that removes or replaces work still asks you. A whole
+walk-through: [Agents that work together](agents-that-work-together.md).
+
 ## See and undo what it did
 
 Every step Claude takes is a line labelled with the app's name, **Claude (connector)** (or **ChatGPT
@@ -565,7 +575,7 @@ Worlds ([Worlds with an agent](agent-world.md)):
   of some faces, some pieces or the whole slot in one undo step; the numbers are in the UV view, so the picture on the
   faces turns the other way. A mesh of about 166,000 triangles or more cannot have its UVs moved, and Claude is told
   why.
-- **Characters**: `animate_parts` `pose` poses a character by joint name ("raise her right arm"): VRM names, plain
+- **Characters** (*since 2.5.0* `motion` too, see [Characters and motion](../characters-and-motion.md#animate_parts-assistant-agent-tool)): `animate_parts` `pose` poses a character by joint name ("raise her right arm"): VRM names, plain
   words or the rig's own bone names, with a direction, degrees about the character's own axes, or `"rest"`. A pose is
   measured from the character's rest pose, saved with the scene, seen by everyone and undone in one step; a second
   request changes only the joints it names. `joints` reads the joints (and says T-pose or A-pose), `apply` puts one
