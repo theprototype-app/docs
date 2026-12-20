@@ -306,6 +306,10 @@ device your Statistics judges for.
   ([It asks first](your-files-and-screen.md#it-asks-first)).
 - `set_look` `uv` tiling is per material slot, and `shared: true` retiles every copy of a shared material. `material`
   with `faces` gives those faces their own slot, copied from the one they wore (look and tiling).
+- *New in 2.5.0:* `set_look` `paint` paints a whole object by rule ([Paint by rule](../uv-editor.md#paint-by-rule)):
+  `rule` (`edges`, `cavity` or `top`), `color` (or `channel` + `value`), `width` in metres, `angle`, `hardness`,
+  `opacity`, `erase`, `slot`. A shared material is answered by `shared`, never a dialog. The answer says how much was
+  painted, or why nothing was.
 - `edit_shape` `mesh` chains its steps (extrude, inset, extrude), and a step that fails takes the whole call back, so
   the mesh is as it was; the answer says so.
 - `set_look` `shader` / `edit_shader` answer per node: invalid code and the GPU compiler's refusal are errors (nothing

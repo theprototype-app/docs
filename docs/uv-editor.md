@@ -157,6 +157,21 @@ If the slot has no texture yet, painting creates one.
 Painting over a texture ends its link to the library image it was made from, so a later save in the
 [Image editor](image-editor.md#textures-and-their-images) will not paint over your strokes.
 
+### Paint by rule
+
+*New in 2.5.0.* **Paint by rule** in the Paint panel paints a whole object in one go, on the same paint layer the brush
+paints:
+
+| Rule | Paints | Good for |
+| --- | --- | --- |
+| **Edges** | along its outer edges | worn paint, rust |
+| **Cavity** | into its inner corners | dirt, grime |
+| **Top** | the faces that look up | snow, dust |
+
+It uses the brush colour (or value), channel and opacity; **Rule width** sets how far from the edge it reaches. It is
+one undo step, and everyone in the session sees the result. A mesh without clean UVs gets vertex colours, as the brush
+does. Only edges inside the one mesh count, not where it touches another object.
+
 ### Pen pressure
 
 Paint with a **pen** and pressure shapes the stroke. The **Pen pressure** switch in the Brush panel picks what pressing
