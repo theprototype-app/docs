@@ -53,6 +53,8 @@ Four tiles of a 24 m world:
 
 **Edges ▸ bowl** raises each tile toward its rim, so a grid of bowl tiles gives a basin ringed by high ground, the classic arena. **island** does the opposite for a single tile meant to sit in water or void.
 
+*Since 2.4.0.* A bowl takes a **rim** of 0 to 40 m that raises its wall above the floor, also on flat ground. The AI's `terrain` flatten takes a `level` (a world height, or `"first"` for the first pad's height), so pads along a track share one height.
+
 ## Sculpting by hand
 
 Right-click the terrain ▸ **Sculpt terrain**. This selects the object (which locks it so peers can't edit it at the same time) and opens the **Sculpt toolbar**, a floating tool palette you can drag anywhere.

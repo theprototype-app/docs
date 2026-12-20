@@ -33,7 +33,7 @@ Select it and open Properties ▸ **Text**. Type in the box. <kbd>Enter</kbd> st
 | **Align** | Left, centre, right, or justify, for text with more than one line |
 | **Wrap width** | Lines break at this width, in metres. 0 means a line only ends at <kbd>Enter</kbd> |
 | **Anchor** | Which point of the block sits on the object: one of nine, from top-left to bottom-right |
-| **Bold** / **Italic** | Flat Noto Sans only |
+| **Bold** / **Italic** | Flat Noto Sans only. *Since 2.4.0* bold loads its own weight 700 font from the app (Latin letters; bold text in another script falls back as before) |
 | **Outline** | Flat only: an outline around each letter, with its own colour |
 
 ### Solid letters

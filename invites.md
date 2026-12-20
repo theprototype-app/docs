@@ -33,6 +33,8 @@ join. The code is made on your device; the link goes nowhere else.
 1. Pick the settings:
     - **Role**: **View** or **Edit**. On theprototype.app (accounts and roles) the person or agent joins with exactly
       this role, with no approval. In the open-source build everyone edits, so the choice is hidden.
+      *Since 2.4.0* the Edit choice reads "Editors can use any file the scene can reference." The same line shows in the
+      role list and on a connection request.
     - **Expires**: 10 min / **30 min** / 24 h.
     - **Can be used by**: **1** person (the default) / 5 / 10 / 25. Each use is listed in Users.
 2. Press **Create invite link**, then copy one of three ways to hand it over:

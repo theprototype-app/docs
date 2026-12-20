@@ -39,6 +39,8 @@ With **reset each round** on, a set, reset or toggle from an earlier round count
 Latch falls back to **initial** when a new round starts, and also while the game is on its menu or the round is over.
 That is how a collected gem comes back next round with no reset wire to draw and nothing to send.
 
+*Since 2.4.0* a new Latch is set to **reset each Play**, so a switch turned on in one Play starts the next one off. Turn the toggle off to keep the state between Plays. Nodes in scenes saved before keep their state as they did.
+
 It only takes effect once the scene's game has been started at least once (see
 [Build a game](https://docs.theprototype.app/build-a-game.md)); in a scene without a game the Latch behaves as if the option were off. Off is the
 default, so a Latch in a graph without a game never changes because somebody pressed Start.

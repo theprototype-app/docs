@@ -154,6 +154,12 @@ Edit positions.
 Sign-in, account, settings, consent and payment stay out of reach at every level. A level is kept on this device only:
 it never comes from a settings file, a scene, another person or the AI itself.
 
+### Privacy rows for AI
+
+*Since 2.4.0.* **Settings ▸ Privacy** has **APP may run a Play check**, with **Revoke**. An older Always for starting
+Play does not cover it. The answers to the Play and game-button questions are kept the moment you press them. **Panels
+you allowed** lists the [scene panels](https://docs.theprototype.app/make-your-own-tools.md) whose scripts you let run, each with **Revoke**.
+
 ## Saving and resetting
 
 Changes save as you make them: there is no Save button; **Done** closes the window.

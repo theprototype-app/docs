@@ -21,6 +21,8 @@ Fades the lights in the connected object to a level: a dimmer, a sunrise, lights
 | fade | 0.5 | 0 – 10 seconds each time the level changes |
 | glow | on | dim the glowing parts too |
 
+*Since 2.4.0* a true or false wired into **level** means full or off from the first moment of Play, so a lamp driven by a switch starts dark when the switch is off.
+
 ## Practical example
 
 A dimmer: wire a **Slider** (0 – 1) into **level**. Each change fades over half a second.

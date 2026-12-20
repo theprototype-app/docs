@@ -16,6 +16,8 @@ Emits a particle effect *from* the connected object: the flow-graph version of t
 | color | color | tints the whole system (overrides the gradient) |
 | trigger | event | fires a **burst**-mode emitter on each pulse |
 
+*Since 2.4.0* a Particles node can name the object it works on, like Set Color and Visibility, so a button's click can start smoke on a pot somewhere else. Sound can too.
+
 ## Parameters
 
 Pick a **preset** on the card to seed everything, then adjust:
