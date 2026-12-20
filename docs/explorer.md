@@ -355,6 +355,13 @@ and your Library: **"<Host>'s session"**, with a banner over it: *You're in <Hos
 
 The chip in the Explorer header reads *used / granted* for everything this app keeps in your browser. Click it (or **Storage used…** under **Disk** in the right-click menu, or **Settings ▸ Explorer ▸ Storage used**) for the **Storage** breakdown: library files, old scene versions, deleted files, saved scenes and projects, autosave, prefabs, [material presets](materials.md), installed modules and the rest, each with a size, and, since 1.31, **Pack downloads** per pack with **Clear all pack downloads**. Tick what you want gone and press **Reclaim**; nothing is removed until you do, and it asks once more.
 
+*Since 2.5.0* two tabs of the app can save to the Library at the same time: each save keeps what the other tab added,
+renamed or removed, and the same holds for scene versions in the project. A Library list that could not be read at
+start (slow or unavailable browser storage) is read again later, never saved over with a nearly empty list. If the
+Library cannot record a save, the app says so and tries again, and keeps old scene versions until it lands: keep the
+tab open until it does. A tab left open in the background no longer writes its older scene over the crash-recovery
+copy of a newer change made in another tab.
+
 ## Files in and out
 
 A session downloads as a **`.tpscene`**, a whole project as a **`.tp`**, and both import back: from the logo menu's **Open…**, from the Sessions manager, or by dropping them on the Explorer. Right-click a scene ▸ **Download (.tpscene)**; the Library root's menu has **Export project (.tp)** and a folder's has **Export folder as .tp**; **Import project as folder (.tp)…** adds a `.tp` file's contents to your library as one folder without opening anything. See [Projects](projects.md#the-tp-file).
