@@ -33,6 +33,8 @@ With **reset each round** on, a Once spent in an earlier round counts as armed a
 collectible counts once **per round**. Between rounds (game menu, round over) a round-scoped Once lets nothing through,
 and a press there does not re-arm it.
 
+*Since 2.4.0* a new Once is set to **reset each Play**; turn the toggle off to keep its state between Plays. Nodes in scenes saved before keep their state as they did.
+
 It only takes effect once the scene's game has been started at least once (see [Build a game](../build-a-game.md)); in a
 scene without a game it behaves as if the option were off.
 

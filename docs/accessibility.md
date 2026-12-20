@@ -28,6 +28,12 @@ Every panel, sheet, dock, toolbar, menu, toast and the phone layout grows or shr
   have to resize them again.
 - The scale is applied before the app draws its first frame, so a reload never flashes the old size.
 - On a small phone, 150 % leaves less room for the scene; 120–130 % is often the best balance there.
+
+### If the whole page gets zoomed
+
+*Since 2.4.0.* Pinching outside the 3D view no longer zooms the page. If the page is zoomed anyway, a **Reset zoom**
+button appears, and pinching out on a menu works again. For bigger text use **UI scale** above, or turn on
+**Settings ▸ Controls ▸ Allow browser pinch zoom**.
 - *New in 1.63.* The scale also grows the panel tab strips and menus, so a touch screen can have bigger targets
   everywhere.
 - *New in 1.64.* On a touch screen, small buttons, tabs and menu rows also answer a tap a little outside their drawn

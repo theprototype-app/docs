@@ -195,6 +195,16 @@ project so only its files are shared: **Make project** or **Not now**.
 
 Making a project and **Work in** are sharing choices, so a connected AI cannot change them.
 
+*Since 2.4.0.* **Copy to my library** on a shared project keeps your copy up to date. Each time you are in that host's
+session again, files only the host changed are updated in your copy and new files are added, with one line telling you
+how many. Files you deleted or never copied are not fetched. If you and the host both changed a file, or the host
+deleted a file you still have, one question names them: **Take the host's version** first puts yours into a **Backups**
+folder inside the copy, and **Keep mine** leaves it alone until the host changes that file again. Your copy fetches up
+to 50 MB or 200 files a day on its own; beyond that a line with a **Download** button waits for you. Nothing of yours
+is sent to the host. Renames and folder moves on the host are not followed. The copy follows the host device it came
+from: another host that shows the same project does not touch it, and a copy from that host gets its own folder. A
+connected AI cannot answer the question. A project name with `/`, `\` or `*` gets those characters dropped in its folder name.
+
 ### Saving as a guest
 
 Your edits land in the host's scene. **Save on host** (Explorer, on the session's row) saves it into the host's

@@ -51,6 +51,11 @@ acts in your own tab, so there is no separate player to drive). Steps, up to 40 
 
 *Since 2.3.2.* A `walk` point may be a floor point `[x, z]`. The walk stands on the floor there.
 
+*Since 2.4.0.* A `walk` point may be an object (uuid or exact name); the walk stops a metre short of it. The walk moves
+the camera Play looks through, so Checkpoint pads, talking characters and area triggers notice the walker, and the
+answer also lists the Checkpoint pads reached and the dialogue lines that showed. On your own tab the same job is the
+Play check: see the [connector page](claude-connector.md).
+
 It answers with the nodes that fired (and on what), the game state before and after, the HUD values and any errors. It
 fires the same **source** events a player would (On Click, On Grab, On Enter, key presses), so an action node
 downstream runs exactly as in a real game. Firing an action node by itself does nothing, in a playtest as in Play.

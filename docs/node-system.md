@@ -177,3 +177,18 @@ below the graph.
 ## Custom nodes
 
 Right-click the canvas ▸ **Custom ▸ New custom node…** to open the **Node Designer**: name your node, add controls (`range` sliders with min/max/step, or `select` dropdowns), and write its code: a per-frame function of `object`, `base`, `data` (your controls + wired inputs) and `time`. **Save for everyone** replicates the definition, and instances appear in the palette's *Custom* group. See [Custom Node](nodes/customnode.md) and [Script](nodes/script.md).
+
+### My nodes
+
+*Since 2.4.0.* Keep a node you wrote in your account and add it to any scene. Right-click a node of your own (a Script
+node written as `node({...})`) and choose **Save to My nodes**. It is listed in the palette and the add menu under
+**My nodes**.
+
+- Saving a changed node again keeps the old one and adds the next version (1.0.0, 1.0.1, and so on). Scenes that use an
+  older version are offered an **Update**, as with library nodes.
+- A scene keeps its own copy of every node it uses, so it opens and runs for anyone, signed in or not. A node of the same
+  name from someone else never replaces the copy a scene holds.
+- Only you can see your nodes. My nodes needs a signed-in account on the hosted site. Deleting your account deletes them,
+  and **Download my data** includes them.
+- A connected AI can read your My nodes and place one, and can offer to keep a node it wrote: a card on your screen asks,
+  and only your **Save** keeps it. It cannot delete from My nodes. See [Claude connector](ai/claude-connector.md).
