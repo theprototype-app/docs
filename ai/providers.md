@@ -75,8 +75,13 @@ too large). There is no Temperature field for this provider.
 *Since 1.97.* The assistant tells the model which tools it can use, and that list takes tokens on every turn. To free
 tiers, small providers and self-hosted servers it now sends a **short** list (about a tenth of the size) and looks up
 any other tool when it needs it, so a first message fits a free tier. Anthropic, OpenAI, x.ai and Google get the
-**full** list. Change it per provider in **Settings ▸ AI ▸** your provider **▸ Tool list**: **Automatic**, **Short**
-or **Full**.
+**full** list, and so do their paid models on OpenRouter. Change it per provider in **Settings ▸ AI ▸** your provider
+**▸ Tool list**: **Automatic**, **Short** or **Full**. The row's text says which list Automatic picks for that address.
+
+What Short costs: when the model needs a tool that is not on the short list, it looks it up first, so a rare tool
+takes one extra step. If a capable model on a large plan keeps looking tools up, set it to **Full**. On a free tier, keep **Short**: the full list is around 78k
+tokens a first message, more than many free limits allow per minute. See also
+[Local & small models](https://docs.theprototype.app/ai/local-models.md#tool-list-short-by-default).
 
 ## Self-hosted / vLLM endpoints
 

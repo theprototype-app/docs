@@ -33303,8 +33303,13 @@ too large). There is no Temperature field for this provider.
 *Since 1.97.* The assistant tells the model which tools it can use, and that list takes tokens on every turn. To free
 tiers, small providers and self-hosted servers it now sends a **short** list (about a tenth of the size) and looks up
 any other tool when it needs it, so a first message fits a free tier. Anthropic, OpenAI, x.ai and Google get the
-**full** list. Change it per provider in **Settings ▸ AI ▸** your provider **▸ Tool list**: **Automatic**, **Short**
-or **Full**.
+**full** list, and so do their paid models on OpenRouter. Change it per provider in **Settings ▸ AI ▸** your provider
+**▸ Tool list**: **Automatic**, **Short** or **Full**. The row's text says which list Automatic picks for that address.
+
+What Short costs: when the model needs a tool that is not on the short list, it looks it up first, so a rare tool
+takes one extra step. If a capable model on a large plan keeps looking tools up, set it to **Full**. On a free tier, keep **Short**: the full list is around 78k
+tokens a first message, more than many free limits allow per minute. See also
+[Local & small models](https://docs.theprototype.app/ai/local-models.md#tool-list-short-by-default).
 
 ## Self-hosted / vLLM endpoints
 
@@ -33363,7 +33368,7 @@ The assistant runs fine against a self-hosted endpoint, which is the point of th
 **Custom** provider preset. But local setups have two recurring failure modes worth
 knowing about: a **mismatched tool-call parser** on the server, and a **model too small**
 for the multi-step work you're asking of it. This page covers both, plus what the
-**Physics tools** checkbox actually gates.
+**Physics tools** checkbox actually gates and why the **short tool list** is the default here.
 
 ## vLLM: use the right tool-call parser
 
@@ -33426,6 +33431,16 @@ vllm serve Qwen/Qwen3.5-32B-AWQ \
   --max-model-len 32768 \
   --gpu-memory-utilization 0.92
 ```
+
+## Tool list: short by default
+
+A self-hosted server gets the **short** tool list by default: the everyday tools with their fields (about 6.6k
+tokens a first message) instead of every tool (around 78k). The model looks up any other tool when it needs it,
+which costs one extra step for a rare tool.
+
+This matters for the context length you serve with. With `--max-model-len 32768` as in the example above, the full
+list alone does not fit, so leave **Settings ▸ AI ▸** your provider **▸ Tool list** on **Automatic** (or **Short**).
+Pick **Full** only when the server's context is well over 78k tokens. More in [AI Providers](https://docs.theprototype.app/ai/providers.md#tool-list-short-or-full).
 
 ## The "Physics tools" checkbox
 

@@ -4,7 +4,7 @@ The assistant runs fine against a self-hosted endpoint, which is the point of th
 **Custom** provider preset. But local setups have two recurring failure modes worth
 knowing about: a **mismatched tool-call parser** on the server, and a **model too small**
 for the multi-step work you're asking of it. This page covers both, plus what the
-**Physics tools** checkbox actually gates.
+**Physics tools** checkbox actually gates and why the **short tool list** is the default here.
 
 ## vLLM: use the right tool-call parser
 
@@ -67,6 +67,16 @@ vllm serve Qwen/Qwen3.5-32B-AWQ \
   --max-model-len 32768 \
   --gpu-memory-utilization 0.92
 ```
+
+## Tool list: short by default
+
+A self-hosted server gets the **short** tool list by default: the everyday tools with their fields (about 6.6k
+tokens a first message) instead of every tool (around 78k). The model looks up any other tool when it needs it,
+which costs one extra step for a rare tool.
+
+This matters for the context length you serve with. With `--max-model-len 32768` as in the example above, the full
+list alone does not fit, so leave **Settings ▸ AI ▸** your provider **▸ Tool list** on **Automatic** (or **Short**).
+Pick **Full** only when the server's context is well over 78k tokens. More in [AI Providers](https://docs.theprototype.app/ai/providers.md#tool-list-short-or-full).
 
 ## The "Physics tools" checkbox
 
