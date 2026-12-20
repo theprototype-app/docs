@@ -293,6 +293,10 @@ on the window's edge (see [Windows with side panes](interface.md#windows-with-si
 - an **image** lists its saved versions (the original and the last saves, kept on this device), each with **Restore**;
 - a **scene** shows its **Version history**.
 
+*Since 2.5.0* **Restore** in Version history keeps the scene on screen as a version first. Where it cannot (a private
+scene, a scene opened from a file, a guest) it asks, with the same **Save and open** / **Open anyway** question as
+opening any scene. The connected AI's restore stops and says the scene needs saving first.
+
 ![The Explorer docked at the bottom, dark theme: the folder tree on the left, an empty Library in the middle, and on the right the Properties and File history tabs behind one handle, with Properties in front.](img/explorer/file-history-tabs.jpg){ .shot .fade-t width="688" height="430" loading=lazy }
 /// caption
 Properties and File history share the right-hand panel as tabs.
