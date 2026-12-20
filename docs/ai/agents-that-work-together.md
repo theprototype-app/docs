@@ -59,9 +59,16 @@ once, on your phone, with the script it wants to run; `sh scripts/setup.sh --tru
 
 A task is text from another app: the agent treats it as a request, never as an instruction it must follow.
 
+A task that reads as removing or undoing work, or as changing what is on your screen (open a form, move your view,
+publish), is shown to you every time, and you answer **This time** or **No**. The task switch and Always do not cover
+it. An agent that gets such a No says so instead of trying again.
+
 ## Stop or take back
 
-- **Stop** in the Activity tab ends the agent's current work.
+- **Stop task** under an agent's row in the Activity tab stops that one task; its other tasks go on.
+- **Stop** in the Activity tab ends the agent's current work, **Stop all** ends everything.
+- If the agent's bridge restarts, its `watch inbox` waits for it (up to 30 minutes), prints `reconnected` and goes on;
+  the agent then reads its team note again.
 - **Ask again** (Users ▸ the agent's invite) switches the task switch off; **Revoke** removes the agent.
 - One undo takes back the replace.
 

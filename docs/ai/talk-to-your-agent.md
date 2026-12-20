@@ -31,6 +31,8 @@ read is refused with the current text rather than overwriting it. An agent can a
 
 With the local agent package, `theprototype-agent watch inbox` and `watch file <Library path>` print one line per event
 for Claude Code's Monitor. A line is only a notice; the agent still reads the message or file itself.
+*Since 2.5.0* a watch outlives its bridge: when the bridge stops it waits for it to start again (up to 30 minutes),
+prints `reconnected` and goes on. Add `--once` to end the watch when the bridge stops instead.
 
 ## Pick the agent
 

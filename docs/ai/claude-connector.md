@@ -128,6 +128,11 @@ In someone else's session it saves on the host. A viewer cannot save, a private 
 and Claude cannot write over a different scene: if the name it picks is taken, it is told to choose another or
 to ask you to open that scene first.
 
+*New in 2.5.0:* Claude can offer to **open a project file (.tp) from your device** with `scene {action: "open", file:
+true}`. You always get a card first: **Choose file** opens your own file picker, the file you pick still asks **Open
+project** before it replaces anything, and Claude never sees the file or its name. A viewer or guest cannot open a
+project this way.
+
 ### Importing files
 
 Claude can bring in a **3D model** with `assets` `import`: a glTF, GLB or OBJ it sends in parts, or
@@ -201,6 +206,13 @@ of the object its task is about with `import_asset {path, replace: "<uuid>"}`: t
 and physics, in one undo step. If you switched on the invite's task switch ([Invites](../invites.md)), that one
 replace is covered for your own AI app's task; anything else that removes or replaces work still asks you. A whole
 walk-through: [Agents that work together](agents-that-work-together.md).
+
+*New in 2.5.0:* **a risky task asks you every time.** A task that reads as removing or undoing work, or as changing
+what is on your screen (opening a form, moving your view, publishing), shows you the whole task, and you answer
+**This time** or **No**. Always and the invite's task switch do not cover such a task, and **Allow everything** still
+asks while it asks before removing things; a No is for that task only. What an agent reads from your AI app is marked
+with your name and "via their AI app". In **Activity**, each open task of an agent is listed under its row with who
+asked and its own **Stop task** button: stopping one task leaves the agent's other tasks running.
 
 ## See and undo what it did
 
@@ -414,6 +426,8 @@ Worlds ([Worlds with an agent](agent-world.md)):
   choices, and whether it is read-only. `paths` narrows it (`["light", "physics.lock"]`). `update_objects` takes `set`
   beside the old fields: `{"light.angle": 30, "physics.lock.rx": true, "tags.add": "coin"}`. One call is one undo step;
   a value out of range is refused with the range, never clamped, and each wrong path is refused on its own.
+  *New in 2.5.0:* when no row of an `update_objects` call applies (a bone of a rigged character, a locked object),
+  the error answer also carries each row's fields (`rows`: the character, the joint to pose, denied), not only words.
 - **Objects**: object (name, visible, shadows, render order, click-through), light (colour, intensity, distance, cone
   angle in degrees, penumbra, shadow map size, bias and softness), physics (body, mass, bounciness, friction, collider,
   sensor, collision groups, lock rotation or position per axis, continuous collision, gravity scale, damping), decal

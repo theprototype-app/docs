@@ -178,6 +178,30 @@ The host decides how much of their library a guest sees: **Connect ▸ ▾ (Info
 Changing it updates every guest's view straight away. The host's device answers a download only for files it is
 currently showing that guest, so narrowing the setting also stops downloads of files no longer shown.
 
+### My files in a scene
+
+*New in 2.5.0.* **Settings ▸ Connection ▸ Session ▸ My files in a scene** decides which of your own files reach the
+session because the scene uses them. It is for hosting people you do not know (a class, an open session).
+
+| Setting | Your files reach the session |
+| --- | --- |
+| **Any the scene uses** (default) | every file the scene uses, as before 2.5.0 |
+| **Only ones I added or shared** | only files that were in the scene before guests joined, or that you shared |
+
+With **Only ones I added or shared**, if an Editor makes the scene use another file of yours, it stays with you and you
+are asked: **Share** or **Keep private** (at most 3 files per question). A file the scene only points at is not pushed
+to the session either. The Editor role's sentence follows the setting wherever the role is given: "Editors can use the
+files you added or shared. You are asked about any other."
+
+Good to know:
+
+- The rule covers the running session. A reference left in a scene you saved after an earlier session counts as yours
+  next time, so check a scene's files before you host it again with new people.
+- A Share question left open for more than 2 minutes lapses; the file stays with you and is not asked about again until
+  you reload.
+- A file you add yourself while guests are linked is asked about once (Share).
+- The connected AI cannot change this setting: it is a privacy setting.
+
 ### Session projects
 
 *Since 2.3.2.* When the first person joins a session you host, you are asked once per session whether to turn it into a
@@ -418,6 +442,22 @@ saw them. There is nothing to set.
 
 A drop longer than the reconnect window (about 15 seconds, plus a dial already in flight) still ends the session for
 that person; they rejoin with the invite link.
+
+*New in 2.5.0:* **both sides keep working through a short drop.** When the link between two people drops for a few
+seconds and both go on editing, each object ends on both screens as the copy that was changed last, and an object one
+of you removed meanwhile stays removed. Before 2.5.0 the two sides swapped copies: your change went to the other person
+while their old copy came back to you. Limits:
+
+- it compares whole top-level objects (a group counts as one object); flows, joints and animation are not compared;
+- more than 512 changed objects in one drop fall back to the older behaviour;
+- moves made while the simulation or Play runs are not compared;
+- with **Settings ▸ Connection ▸ Limit floods from peers** on **Strict**, a drop that restores more than about 120 removed objects may need a second reconnect.
+
+**A host that reloads** (*new in 2.5.0*) gets the session's scene back, not an older autosave: when the host's page
+comes back with a copy from before the guests' latest changes, the guests' newer objects replace it and what they
+removed stays removed. When only an AI agent was connected, the agent's page hands the scene back to its reloaded host.
+**Save on host** never writes an empty file over a full scene: if the host's page holds no objects while the asking
+page does, the save is refused and says why. The connected AI's `scene` save answers the same way.
 
 ## Diagnostics you can copy
 
