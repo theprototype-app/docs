@@ -49,6 +49,8 @@ acts in your own tab, so there is no separate player to drive). Steps, up to 40 
 - `walk`: a point or a path, at walking speed · `look`: a point to face · `click` / `grab`: an object · `key`: a key code
   (`KeyE`), with `hold` seconds · `hud`: a HUD button · `wait`: seconds.
 
+*Since 2.3.2.* A `walk` point may be a floor point `[x, z]`. The walk stands on the floor there.
+
 It answers with the nodes that fired (and on what), the game state before and after, the HUD values and any errors. It
 fires the same **source** events a player would (On Click, On Grab, On Enter, key presses), so an action node
 downstream runs exactly as in a real game. Firing an action node by itself does nothing, in a playtest as in Play.

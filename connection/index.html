@@ -66,7 +66,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Connection", "url": "https://docs.theprototype.app/connection/", "description": "How peers find each other, how to invite someone into your scene, and how to point the app at a signaling server you trust.", "dateModified": "2026-12-18", "about": {"@type": "SoftwareApplication", "name": "ThePrototype", "softwareVersion": "1.71.0"}, "image": [{"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/connection/status-dot-phone.webp", "caption": "A folded phone's top bar: the chip keeps the connection dot."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/connection/peers-panel-desktop.webp", "caption": "The Connected panel on a computer."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/connection/public-rooms-phone.webp", "caption": "Public rooms under their own heading, apart from your session."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/connection/guests-see.webp", "caption": "Connect ▸ ▾ ▸ Info, where the host picks what guests see."}]}</script>
+        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Connection", "url": "https://docs.theprototype.app/connection/", "description": "How peers find each other, how to invite someone into your scene, and how to point the app at a signaling server you trust.", "dateModified": "2026-12-19", "about": {"@type": "SoftwareApplication", "name": "ThePrototype", "softwareVersion": "1.71.0"}, "image": [{"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/connection/status-dot-phone.webp", "caption": "A folded phone's top bar: the chip keeps the connection dot."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/connection/peers-panel-desktop.webp", "caption": "The Connected panel on a computer."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/connection/public-rooms-phone.webp", "caption": "Public rooms under their own heading, apart from your session."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/connection/guests-see.webp", "caption": "Connect ▸ ▾ ▸ Info, where the host picks what guests see."}]}</script>
 </head>
   
   
@@ -822,6 +822,15 @@
   <a href="#what-guests-see" class="md-nav__link">
     <span class="md-ellipsis">
       What guests see
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#session-projects" class="md-nav__link">
+    <span class="md-ellipsis">
+      Session projects
     </span>
   </a>
   
@@ -8176,6 +8185,15 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#session-projects" class="md-nav__link">
+    <span class="md-ellipsis">
+      Session projects
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#saving-as-a-guest" class="md-nav__link">
     <span class="md-ellipsis">
       Saving as a guest
@@ -8588,6 +8606,10 @@ join, a working invite link included, becomes an approval card, and you decide e
 <td>the above, plus every scene file on this device and every file already shared in the session</td>
 </tr>
 <tr>
+<td><strong>This project</strong> (<em>since 2.3.2</em>)</td>
+<td>only the files of the session's project, see <a href="#session-projects">Session projects</a></td>
+</tr>
+<tr>
 <td><strong>Whole library</strong></td>
 <td>every file and folder in your Library</td>
 </tr>
@@ -8599,6 +8621,21 @@ join, a working invite link included, becomes an approval card, and you decide e
 </table>
 <p>Changing it updates every guest's view straight away. The host's device answers a download only for files it is
 currently showing that guest, so narrowing the setting also stops downloads of files no longer shown.</p>
+<h3 id="session-projects">Session projects</h3>
+<p><em>Since 2.3.2.</em> When the first person joins a session you host, you are asked once per session whether to turn it into a
+project so only its files are shared: <strong>Make project</strong> or <strong>Not now</strong>.</p>
+<ul>
+<li><strong>Make project</strong> puts a copy of the open scene and every file it uses into a project folder named after the scene. You
+  can rename it any time.</li>
+<li><strong>Connect ▸ ▾ (Info) ▸ Work in</strong> picks where the session's files live: your project, <strong>New project for this session</strong>
+  or <strong>Library</strong>.</li>
+<li><strong>Guests see ▸ This project</strong> shows guests, and lets them fetch, only that project's files. They never see other
+  Library files or other projects.</li>
+<li>Files added during the session land in the project: drops, pastes, AI imports, saved scenes and versions.</li>
+<li>When the scene starts using a file that is not in the project, you are asked first whether to copy it in.</li>
+<li>Guests see the project by its name. When the host is away it stays greyed until the same host is back.</li>
+</ul>
+<p>Making a project and <strong>Work in</strong> are sharing choices, so a connected AI cannot change them.</p>
 <h3 id="saving-as-a-guest">Saving as a guest</h3>
 <p>Your edits land in the host's scene. <strong>Save on host</strong> (Explorer, on the session's row) saves it into the host's
 library; <strong>Copy to my library</strong> brings a file to yours. A view-only guest can copy, not save on host.</p>
@@ -8984,7 +9021,7 @@ never count as visits or errors.</p>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    2026-12-18
+    2026-12-19
   </span>
 
     

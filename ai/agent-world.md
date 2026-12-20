@@ -244,7 +244,10 @@ A sound or texture given as a URL becomes a file in the library **first**, the s
 ## Textures by name
 
 `set_material` takes `pattern`: `wood`, `planks`, `brick`, `tiles`, `marble`, `stone`, `concrete`, `metal`, `grass`,
-`sand`, `fabric`, `checker`, `stripes` or `noise`. The texture is drawn on the spot and stored in the library, so it
+`sand`, `fabric`, `checker`, `stripes` or `noise`. *Since 2.3.2* six offline CC0 photo textures from Poly Haven
+come with the app (162 KB in all): `cobbles`, `plaster`, `thatch`, `old-planks`, `cast-concrete` and `floor-tiles`. Use them
+the same way, for example `pattern: "cobbles"`. A photo keeps its own colours unless a colour is asked for. Credits are on
+the third-party notices page. The texture is drawn on the spot and stored in the library, so it
 reaches everyone like any other picture.
 
 - A plain name works, or `{name, colors, scale, seed, size}`. `colors` lists the colours dark first, `size` is 128 to

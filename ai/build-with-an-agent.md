@@ -130,6 +130,7 @@ before a join, scene tools answer *not connected — join first*. Then call `con
   refused with the fix: end each line with a real line break.
 - *Since 1.95* An edge can end on `"<id>.<handle>"`, in the text (`k -> <id>.hit`) and in the edge list
   (`{from, to: "<id>.hit"}`). An exact node ref or id is never split, and an explicit `toHandle` / `fromHandle` wins.
+- *Since 2.3.2* `create_flow_nodes` takes the new node types and accepts `.out` (also `.event`, `.main`) for the main output of a node that has named outputs. The refusal for an unknown output now lists the outputs there are. `what_can_you_do` has a new recipe, `walk-up`.
 - *Since 1.95* `graph` (on `create_flow_nodes` and `update_flow_nodes`) and `list_scene {flow}` also take an **object's
   name**, such as `"box called button"`. A name that matches one object is used (exact case first, then any case). With
   no match or several, the refusal lists up to five candidates as name and uuid, so the next call succeeds. A uuid and

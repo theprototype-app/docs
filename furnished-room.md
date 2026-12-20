@@ -68,6 +68,22 @@ A flat box with the **Water** material preset and **[Flowing Water](https://docs
 **[Grabbable](https://docs.theprototype.app/nodes/grabbable.md)** on the mug, release **stay**. Players carry it in Play without a physics
 simulation. On a remote control that should always go back to the coffee table: release **return**.
 
+## Props from the Add menu
+
+*Since 2.3.2.* **Add ▸ Props** holds ready-made props. Every size and choice stays editable in the Inspector.
+
+- **Room**: four walls with a door and window holes, and a floor.
+- **Mannequin**: pick a hat (cap, top hat, wizard, wide brim or helmet). It sways gently while it stands; **Idle sway** in
+  the Inspector turns that off. The sway is drawn only, so physics, picking and the session keep its rest pose.
+- **Lab glass**: **Beaker**, **Round flask**, **Test tube**, **Measuring cylinder**, **Test tube rack** (with tubes) and
+  **Bunsen burner**. You can fill them with a liquid and colour it.
+- **Cyclorama**: a seamless studio sweep, with side curves if you like.
+- **Neon tube**: straight, arc, ring, U or zigzag. It glows in its colour and lights what is near it.
+
+The connected AI finds them with `search_assets` (built-in kits, offline: `kit:Room`, `kit:Mannequin`, `kit:Beaker`,
+`kit:Flask`, `kit:TestTube`, `kit:MeasuringCylinder`, `kit:TubeRack`, `kit:Burner`, `kit:Cyclorama`, `kit:NeonTube`),
+places them with `place_asset` and changes their choices with `set_geometry`.
+
 ## Ask an agent
 
 Through the [Claude connector](https://docs.theprototype.app/ai/claude-connector.md) or the in-app assistant, describe the room: *"Make the door swing

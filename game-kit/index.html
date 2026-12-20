@@ -66,7 +66,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Game Kit", "url": "https://docs.theprototype.app/game-kit/", "description": "Almost every game needs the same handful of rules: how far a player may reach, a round with a countdown and a time limit, levels that unlock, a score, things to pick up, enemies that spawn, take…", "dateModified": "2026-12-09"}</script>
+        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Game Kit", "url": "https://docs.theprototype.app/game-kit/", "description": "Almost every game needs the same handful of rules: how far a player may reach, a round with a countdown and a time limit, levels that unlock, a score, things to pick up, enemies that spawn, take…", "dateModified": "2026-12-19"}</script>
 </head>
   
   
@@ -6906,6 +6906,15 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#race" class="md-nav__link">
+    <span class="md-ellipsis">
+      Race
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -8019,6 +8028,15 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#race" class="md-nav__link">
+    <span class="md-ellipsis">
+      Race
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -8126,6 +8144,11 @@ Debug console and an AI agent's <code>logs</code>) on every peer, including the 
 <p>The round drives the app's shared game state, so HUD screens bound to a state and the
 <a href="../build-a-game/#6-a-pause-menu-you-can-actually-click">pause menu</a> keep working, and the pause menu's <strong>Restart</strong> restarts a kit
 round by itself.</p>
+<p><em>Since 2.3.2.</em> <strong>Each Play starts a fresh run.</strong> In a scene with a HUD screen set to show "while playing", or with pickups
+or a score, and no Start button, menu screen or round logic of its own, pressing Play starts a run. The "while playing"
+screen shows in plain Play. Pickups, the score and Latch and Once nodes set to "reset each round" start again on every
+Play, so a second Play no longer opens with the gems gone. Leaving Play puts the game back on the menu. Pressing Play
+adds no undo step. Scenes that run their own game (a menu or title screen, a Set Game State or round node) work as before.</p>
 <h3 id="levels">Levels</h3>
 <p>A level table with unlocks and stars.</p>
 <ul>
@@ -8180,6 +8203,8 @@ game.</p>
 <li>Values: <strong>Pickup available?</strong> (wire it into a Visibility node to hide a taken pickup),
   <strong>Pickups taken</strong>, <strong>Pickups left</strong>.</li>
 <li>Events: <strong>On pickup</strong>, <strong>On pickup back</strong>, <strong>On all pickups taken</strong> (a "collect them all" win).</li>
+<li><em>Since 2.3.2</em> a pickup can be a <strong>goal</strong>. It pulses <strong>goal collected</strong> instead of <strong>collected</strong> and is not counted
+  towards <strong>all collected</strong>.</li>
 </ul>
 <p>A pickup a module or behaviour registers can also be taken just by <strong>walking into it</strong>. The
 <a href="../gem-arena/">gem arena recipe</a> is a whole collect-them-all game made of these nodes alone.</p>
@@ -8224,6 +8249,21 @@ credited to the player who asked.</p>
 </ul>
 <p>Movers treat the scene's top-level objects in their walking band as obstacles, and stay inside
 the game's play bounds.</p>
+<h3 id="race">Race</h3>
+<p><em>Since 2.3.2.</em> The <strong>Kit: Race</strong> nodes make a race without wiring it by hand.</p>
+<ul>
+<li>Put a <strong>Race gate</strong> node on each gate and number them 1, 2, 3. Players must pass them in that order. A gate out of
+  order counts nothing. The gate with the highest number is the finish line.</li>
+<li><strong>Start race</strong> sets the laps and whether the first to finish wins the round.</li>
+<li><strong>Race time</strong> counts up from the start and stops at the finish. Wire it into a HUD Text with the format <code>{t}</code> to show
+  it as <code>1:05.32</code>.</li>
+<li>Values: the lap, the last and best lap time, and the best time on this device.</li>
+<li>Events: a gate passed, a lap and the finish.</li>
+<li>A player who falls comes back at their last gate.</li>
+<li>Players who join through a play link cannot race yet.</li>
+</ul>
+<p>For a car to drive, set the <a href="../nodes/charcontroller/#drive-a-kart">Character Controller</a> to <strong>drive</strong>. The connected AI
+gets <code>what_can_you_do {recipe: "race"}</code> for the calls: gates, laps, the clock on the HUD and the kart.</p>
 <h2 id="for-module-authors-and-developers">For module authors and developers</h2>
 <p>Every node above has a code twin under <code>api.kit</code>; the full table of actions, reads and events is
 on the <a href="../module-sdk/#the-game-kit-apikit">Module SDK</a> page. Logic written as a
@@ -8254,7 +8294,7 @@ milliseconds. See <em>The game kit</em> in the core repo's <code>MODULES.md</cod
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    2026-12-09
+    2026-12-19
   </span>
 
     

@@ -208,7 +208,7 @@ While it waits for you (`wait_for_edit`, also with `since`), every answer says w
 button, undo, open a scene, clear, say to agents), a soft sound plays (it follows your sound levels) and Chat shows a
 line *Claude asks: ...* with the same question, so you see it even when the card is off-screen. In
 [hands-free](https://docs.theprototype.app/ai/assistant.md#hands-free) the question is read aloud, and saying "yes" or "no" (the whole phrase) answers
-it once, like pressing the button. **Always** and **Allow everything** are only ever a tap. While a question is open,
+it once, like pressing the button. **Always** and **Allow everything** are only ever a tap. *Since 2.3.2* the level an AI may act at without asking is set in [Settings ▸ AI ▸ Permissions](https://docs.theprototype.app/settings.md#ai-permissions). While a question is open,
 the AI's call answers at once with "waiting for the person on screen" instead of blocking.
 
 **Screenshots** have a 4:3 shape whatever your window's shape, except the *current* view, which keeps your canvas. Claude

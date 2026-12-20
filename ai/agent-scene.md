@@ -131,6 +131,8 @@ This is the same [spawn point](https://docs.theprototype.app/physics.md) as **Co
 
 The opening view is saved with the scene. Setting it does not move anyone's camera.
 
+*Since 2.3.2.* `mode: "kart"` drives a kart (see [Drive a kart](https://docs.theprototype.app/nodes/charcontroller.md#drive-a-kart)) with `topSpeed`, `accel` and `turnRate`.
+
 `third`, `orbit` and `fixed` are not Play cameras the app has yet: Play always looks through the player's own
 eyes. The tool says so and names what works today: a **Possess Object** node on a click or a key for a chase
 or orbit camera, or a camera object with **Set Active Camera** for a fixed shot.

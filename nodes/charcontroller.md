@@ -17,7 +17,10 @@ trigger. The node works by being in the scene.
 
 | Parameter | Default | Options |
 |---|---|---|
-| mode | fly | `fly`, `walk` |
+| mode | fly | `fly`, `walk`, `drive` (*since 2.3.2*) |
+| topSpeed | | drive only: the kart's top speed |
+| accel | | drive only: how fast it speeds up |
+| turnRate | | drive only: how fast it steers |
 | speed | 0.1 | 0.01 – 1: distance per frame (0.1 is about 6 m/s at 60 fps), the same number the scroll wheel changes |
 | jumpHeight | 1.2 | 0 – 5 m: how high a jump goes (walk mode) |
 | eyeHeight | 1.7 | 0.2 – 3 m: the eye's height above the ground (1.7 is a standing person) |
@@ -56,6 +59,16 @@ A held <kbd>Space</kbd> gives one jump, and landing with it still held doesn't j
 [jump height rule](https://docs.theprototype.app/game-kit.md) overrides **jumpHeight** while it is set. A gamepad drives the walker too (left
 stick moves, right stick looks; see **Settings ▸ Input**), and on a phone the
 [touch controls](https://docs.theprototype.app/touch-controls.md) add a **Jump** button.
+
+### Drive a kart
+
+*Since 2.3.2.* **drive** is a third mode. Forward and back are gas and brake (hold back to reverse). Left and right
+steer. The kart follows the ground and stops at walls like a walker. **topSpeed**, **accel** and **turnRate** are on the
+card. It works with keys, a gamepad stick and the touch stick. In VR the player walks. The player's own avatar is shown
+from behind, because there is no kart model yet.
+
+The connected AI sets it with `set_play_camera` `mode: "kart"` and `topSpeed`, `accel` and `turnRate`. The tool now says
+when a number was outside its range instead of changing it silently.
 
 ### More than one controller
 

@@ -75,6 +75,19 @@ Stairs keep the ramp-like hull, so things slide up them smoothly; pick **Exact m
 **Limits.** A convex hull works on a single mesh of up to 5000 vertices; a denser mesh (and **any group**) falls back
 to a box. When a collider looks wrong, turn on *Show collider* first: a fallback box is nearly always the answer.
 
+## Groups: one shape per part
+
+*Since 2.3.2.* A new group gets one physics shape per object in it, each by that object's own shape: a ball stays a ball
+and a wall keeps its doorway. Before, a group got one box around everything, which walled in a square covered by
+banners. A scene built inside one group is now walkable.
+
+**Properties ▸ Physics ▸ Collider** on a group offers **Per part**. Pick **Box** to get one box around the group on
+purpose. Groups in scenes saved before 2.3.2 keep their one box until you pick **Per part**. A dynamic group shares its
+mass between its parts by their size.
+
+The connected AI does the same with `collider: "compound"` on `set_physics` and `update_objects`. Groups it makes are
+per part.
+
 ## Exact mesh colliders
 
 **Collider ▸ Exact mesh (static)** makes the object's own triangles its collider, so concave scenery behaves as it looks:
@@ -155,6 +168,11 @@ Tick **Sensor** and the object stops colliding: things pass straight through it 
 overlap fires [On Enter](https://docs.theprototype.app/nodes/onenter.md) when something comes in and [On Exit](https://docs.theprototype.app/nodes/onexit.md) when it leaves, once per
 entry, on every peer. Use it for a doorway that opens as you approach, a lava pit, a scoring zone, a checkpoint, a
 finish line.
+
+*Since 2.3.2.* A sensor inside a group fires On Enter and On Exit too, for bodies and for the player, and is no longer
+part of the group's solid shape. Pickups, finish lines and areas can stay tidy in their group. For bodies a trigger in a
+group stays where it stood when the run started. The player is tested against where it is now. `set_physics` no longer
+warns about a trigger in a group; it still says so for a body in a group.
 
 A sensor is still a visible mesh, so give it a transparent material (or hide it) once it works. With *Show collider* on,
 a sensor draws **amber** instead of green.

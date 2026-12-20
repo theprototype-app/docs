@@ -128,6 +128,9 @@ node with code (Script, Behaviour, a module's node) opens that code. See
 | [**Timer**](https://docs.theprototype.app/nodes/timer.md) | A delay line: outputs its input as it was a set number of seconds ago. |
 | [**Distance**](https://docs.theprototype.app/nodes/distance.md) | Measures the live distance between two things in the scene. |
 | [**Proximity**](https://docs.theprototype.app/nodes/proximity.md) | True while two things are within a radius of each other - a distance sensor with the threshold built in. Set to: player to measure from object a to YOUR player (each peer reads its own player). |
+| **On Enter Area** (*since 2.3.2*) | Pulses when a player (or another object) comes within a radius of an object. **once** fires only the first time in each Play. A door that opens when you approach is two nodes and needs no Sensor or physics. |
+| **When True** (*since 2.3.2*) | Turns any true / false value into pulses. A library node. |
+| **Objectives** (*since 2.3.2*) | Remembers up to eight steps done in any order, with an output per step, a count, how many are left and a **done** pulse at the last one. A library node. |
 | [**Look At**](https://docs.theprototype.app/nodes/lookat.md) | Keeps the connected object facing a target - another object or a fixed point - every frame. |
 | [**Set Color**](https://docs.theprototype.app/nodes/setcolor.md) | Paints the connected object's material with a color, re-applied every frame. |
 | [**Visibility**](https://docs.theprototype.app/nodes/visibility.md) | Shows or hides the connected object based on a boolean. |
@@ -147,6 +150,8 @@ node with code (Script, Behaviour, a module's node) opens that code. See
 | [**On Rest**](https://docs.theprototype.app/nodes/onrest.md) | Fires a pulse when a physics body has finished moving - the counterpart to On Impact, which fires when it starts. |
 | [**Gamepad Button**](https://docs.theprototype.app/nodes/gamepadbutton.md) | Fires a pulse (or holds a level) while a gamepad button is pressed - the pad's counterpart of Key Press. |
 | [**Gamepad Axis**](https://docs.theprototype.app/nodes/gamepadaxis.md) | A gamepad stick axis (left or right stick, x or y) as a number between -1 and 1, with a dead zone (the L2/R2 triggers are Gamepad Button inputs). |
+
+*Since 2.3.2:* **Turntable** (Animation) spins an object at a set number of seconds per turn.
 
 ## Animation
 
@@ -247,6 +252,7 @@ every peer counts once. The [Game kit](https://docs.theprototype.app/game-kit.md
 | **Kit: Levels** | Go to a level, next level, finish a level, game mode; stars, unlocks and progress saved per device. |
 | **Kit: Score** | Add, set and reset the score, counted once; my score, best score and the leader. |
 | **Kit: Pickups** | Collect a pickup once for everybody, with respawn; how many are left; a "collect them all" event. |
+| **Kit: Race** (*since 2.3.2*) | Race gate, Start race and Race time; lap, last and best lap values; events for a gate passed, a lap and the finish. See [Race kit](https://docs.theprototype.app/game-kit.md#race). |
 | **Kit: Spawner** | Spawn entities as copies of a template, remove or clear them, count the living; an event when the wave is over. |
 | **Kit: Health** | Damage, area damage, heal and revive entities; their hit points; damaged, healed, died and revived events. |
 | **Kit: Mover** | Make entities chase a target round walls and each other, stop them, knock them back; an event when one is stuck. |

@@ -119,6 +119,41 @@ the reason) or **read** (it may look). Sign-in, account, privacy, payment, shari
 typing and spoken replies settings. See [AI Assistant](https://docs.theprototype.app/ai/assistant.md#spoken-replies) and
 [Pace](https://docs.theprototype.app/ai/claude-connector.md#pace-how-fast-an-ai-may-show-you-things).
 
+### AI permissions
+
+*Since 2.3.2.* **Settings ▸ AI** opens with **What AI apps may do without asking**. One level covers every AI, your own
+Assistant included:
+
+| Level | What it does |
+|---|---|
+| **Ask** | asks before each new kind of action |
+| **Allow everything** | only asks before removing or replacing work. It lasts until you close the tab |
+| **Bypass** | never asks. Pick **1 hour** (the default), **Until reload** or **Permanent** |
+
+Every question from a connected AI app also has an **Allow everything** button, except a question about removing or
+replacing work.
+
+A folded **Safety** section keeps some questions above your level. All three are on by default:
+
+- **Ask before removing or replacing work**: clear the scene, delete many things, undo or restore a turn or version, open
+  a scene over unsaved work, move files to Deleted.
+- **Ask before spending my AI credits**: an AI app hands a task to your Assistant, which runs on your provider key.
+- **Ask before an AI sees my reference pictures**: they leave this device.
+
+**Bypass everything** turns all three off. Turn it off again and they come back.
+
+Turn on **Set per connected app** to give **Your Assistant** and each connected AI app a level and Safety of their own.
+With it off, the one level applies to every AI.
+
+After you answer an AI question, a short note says what you chose and for how long, with **Change in Settings**. When a
+1 hour Bypass runs out, a note says so. In [hands-free](https://docs.theprototype.app/ai/assistant.md#hands-free) mode these notes are read out.
+
+While any AI is on Bypass, a **Bypass on** badge shows. Press it to change the level, or hide it in Permissions or in
+Edit positions.
+
+Sign-in, account, settings, consent and payment stay out of reach at every level. A level is kept on this device only:
+it never comes from a settings file, a scene, another person or the AI itself.
+
 ## Saving and resetting
 
 Changes save as you make them: there is no Save button; **Done** closes the window.
