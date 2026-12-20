@@ -432,6 +432,9 @@ Worlds ([Worlds with an agent](agent-world.md)):
   a value out of range is refused with the range, never clamped, and each wrong path is refused on its own.
   *New in 2.5.0:* when no row of an `update_objects` call applies (a bone of a rigged character, a locked object),
   the error answer also carries each row's fields (`rows`: the character, the joint to pose, denied), not only words.
+  A field `update_objects` does not know (a typo such as `Visible`, or a field from another tool) is named in the
+  answer's `ignored`, with the close spelling when there is one; the known fields in the same row still apply, and a
+  row of only unknown fields changes nothing and says so.
 - **Objects**: object (name, visible, shadows, render order, click-through), light (colour, intensity, distance, cone
   angle in degrees, penumbra, shadow map size, bias and softness), physics (body, mass, bounciness, friction, collider,
   sensor, collision groups, lock rotation or position per axis, continuous collision, gravity scale, damping), decal

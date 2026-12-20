@@ -86,6 +86,8 @@ With two or more objects selected, **Tidy ▸ Randomise** turns, resizes and mov
 - **Move X / Y / Z ±** in metres.
 
 The same **Seed** always gives the same result, and **New seed** tries another. One undo step.
+*Since 2.5.0* objects someone else in the session is holding (dragging or editing it, or a part inside it) stay put,
+and the message says how many.
 
 ### Spread out / Pull in
 
