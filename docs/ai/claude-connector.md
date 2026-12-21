@@ -275,14 +275,14 @@ exactly what the agent tools of the same job do, with the same limits:
 <!-- catalog:families -->
 | family | actions |
 |---|---|
-| `create_shape` | `lathe`, `tube`, `extrude`, `mesh`, `text`, `path`, `vector`, `loft`, `from_image` |
+| `create_shape` | `lathe`, `tube`, `extrude`, `mesh`, `text`, `path`, `vector`, `loft`, `part`, `from_image` |
 | `edit_shape` | `params`, `mesh`, `update`, `duplicate`, `pivot`, `simplify`, `align`, `boolean`, `convert`, `check`, `bones`, `deform`, `form`, `unwrap`, `uv`, `uv_islands`, `uv_transform` |
-| `set_look` | `material`, `list_materials`, `get_material`, `shader`, `edit_shader`, `assign_shader`, `shader_nodes`, `shader_preview`, `shader_code`, `shader_glsl`, `post`, `get_post`, `post_graph`, `sky`, `light`, `environment`, `quality`, `preset`, `bake`, `mesh_bake` |
+| `set_look` | `material`, `paint`, `list_materials`, `get_material`, `shader`, `edit_shader`, `assign_shader`, `shader_bake`, `mesh_bake`, `shader_nodes`, `shader_preview`, `shader_code`, `shader_glsl`, `post`, `get_post`, `post_graph`, `sky`, `light`, `environment`, `quality`, `preset`, `bake` |
 | `inspect` | `inspect`, `validate`, `logs`, `stats`, `debug`, `record`, `tree` |
 | `play` | `play`, `press` |
 | `assets` | `search`, `place`, `import`, `prefab`, `image`, `upload`, `fonts`, `reference` |
 | `effects` | `terrain`, `scatter`, `water`, `particles`, `sound`, `music` |
-| `hud` | `create`, `list`, `update`, `panel`, `select` |
+| `hud` | `create`, `list`, `update`, `panel`, `scene_panel`, `select` |
 | `game_setup` | `spawn`, `play_camera`, `levels`, `portal`, `checkpoint`, `loading`, `npc`, `title`, `pause`, `saves`, `dialogue` |
 | `timeline` | `list`, `create`, `edit`, `keys`, `clips`, `play`, `clip_file`, `open` |
 <!-- /catalog -->
