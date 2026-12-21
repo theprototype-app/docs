@@ -7,8 +7,8 @@ What you need:
 
 - theprototype open in a session you host, on your phone or computer.
 - The Claude connector for theprototype in the Claude app ([Claude connector](claude-connector.md)).
-- Claude Code on your computer, with Blender installed. Claude Code can run as a **remote-control** session, so you start
-  and watch it from the Claude app on your phone.
+- Claude Code on your computer, with Blender installed and `blender` on your PATH. Claude Code runs as a
+  **remote-control** session: you start it once on the computer, then watch and talk to it from the Claude app on your phone.
 
 ## Set it up once
 
@@ -19,23 +19,36 @@ npx -y degit theprototype-app/agent-skills/skills/take-jobs-from-voice ~/tp-agen
 cd ~/tp-agent && sh scripts/setup.sh
 ```
 
-The setup makes one folder, `~/tp-agent/exports`, adds the theprototype MCP server to Claude Code for this folder (it may
-read files in `exports` only), and writes a Claude Code **permission allowlist**: the theprototype tools and file writes in
-`exports`. Claude Code works without asking you at every step, and without full bypass. Each Blender run still asks you
-once, on your phone, with the script it wants to run; `sh scripts/setup.sh --trust-blender` allows Blender runs from
-`exports` too.
+The setup makes one folder, `~/tp-agent/exports`, installs the skill for Claude Code in this folder, adds the theprototype
+MCP server for this folder only (it may read files in `~/tp-agent` and `exports`, nothing else), and writes a Claude Code
+**permission allowlist**: the theprototype tools, file writes in `exports` and the model check script. Claude Code
+works without asking you at every step, and without full bypass. Each Blender run still asks you once, on your phone,
+with the script it wants to run; `sh scripts/setup.sh --trust-blender` allows Blender runs from `exports` too, which
+removes that last check: use it only on a machine with nothing private on it.
+
+On a Mac, Blender is not on your PATH after you install it, and a symlink to it does not work. The setup prints a
+one-line launcher to add when it does not find `blender`.
+
+Then start Claude Code in that folder as a remote-control session:
+
+```bash
+cd ~/tp-agent && claude remote-control --name tp-agent
+```
+
+The first time, Claude Code asks on the computer whether you trust the folder: answer yes. Leave the terminal open.
 
 ## Every session
 
-1. In theprototype: **Connect ▸ Invite ▸ AI agent**, role **Edit**. Copy the invite link.
-2. Optional: switch on **Let my AI apps give this agent tasks without asking me**. It lasts this session only and counts
-   for the first agent that joins by this invite. A task may swap the model of the one object it is about; you are still
-   asked before anything else is removed or replaced.
-3. On your phone, in the Claude app, open a remote-control session to Claude Code in `~/tp-agent`, and paste:
+1. In theprototype: **Invite** in the connection bar, the **AI agent** tab, **Create invite link**. An agent invite can
+   edit. Copy the **Link** row (not the MCP command: the setup already added the server).
+2. Optional: switch on **Let my AI apps give this agent tasks without asking me**. It lasts until you close or reload this
+   tab, and counts for the first agent that joins by this invite. A task may swap the model of the one object it is about;
+   you are still asked before anything else is removed or replaced.
+3. On your phone, in the Claude app, open the **tp-agent** session (Claude Code, remote control), and paste:
 
     > Connect to `<the invite link>` and listen for tasks.
 
-   The agent joins and shows in **Users** as listening.
+   The agent joins: the AI button in the connection bar lists it as *Listening* (it shows as **Claude**).
 4. Talk to Claude (voice works). Block out a sofa from boxes, then say *"make it a real sofa in Blender"*.
 
 ## What happens
@@ -44,7 +57,9 @@ once, on your phone, with the script it wants to run; `sh scripts/setup.sh --tru
   whenever you like; it reads the agent's latest line.
 - The sofa shows as being built, for everyone in the session.
 - The agent builds `sofa.glb` in Blender, in `exports`, and replaces the block-out with it. The object keeps its name,
-  place, flows and physics. One undo puts the block-out back.
+  place, flows and physics; the agent sets its scale back to 1 so the sofa is not squashed.
+- To put the block-out back: **Chat ▸ Assistant ▸ Agent activity**, **Undo** on the agent's steps (or **Undo Claude's
+  steps**). Ctrl+Z in your tab undoes your own and your AI app's steps, not the agent's.
 - The agent's last reply lands in the chat.
 
 ## What each side may do
@@ -70,7 +85,7 @@ it. An agent that gets such a No says so instead of trying again.
 - If the agent's bridge restarts, its `watch inbox` waits for it (up to 30 minutes), prints `reconnected` and goes on;
   the agent then reads its team note again.
 - **Ask again** (Users ▸ the agent's invite) switches the task switch off; **Revoke** removes the agent.
-- One undo takes back the replace.
+- **Undo** on the agent's steps in Agent activity takes back the replace.
 
 !!! warning "Blender in the background, not a live socket"
     The recipe runs Blender as `blender --background --python <script>` for each step. The live Blender MCP add-on runs any
