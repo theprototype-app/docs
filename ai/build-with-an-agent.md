@@ -274,6 +274,14 @@ Latch and Once, Who on On Enter / On Exit, To on Proximity were silently dropped
   card says how many objects go. A person's own request is never held.
 - *Since 1.94* The AI removes at most 10 objects on its own; past that you are asked. Removing means deleting, hiding,
   shrinking to nothing or moving far away, and a group counts with what is inside it.
+- *Since 2.5.0* **Busy markers**: when an agent works on an object, everyone sees it marked: an outline, a label
+  saying which agent is building it (for an agent working for someone, "<app> via <person>"), its latest status and
+  progress. Selecting a marked object asks you first (**Edit anyway** / **Leave it**); other agents leave it alone.
+  **Cancel** in the object menu stops that work. A marker that fails says why, with **Keep block-out** and **Retry**.
+  Screen readers hear the label when it changes. The agent sets its own marker with `update_objects`
+  `busy: {label, progress, status}`, `busy: {failed: "<why>"}` or `busy: false`; Edit anyway, Cancel, Keep block-out
+  and Retry are yours only.
+- *Since 2.5.0* an agent can take jobs from your AI apps: see [Agents that work together](https://docs.theprototype.app/ai/agents-that-work-together.md).
 - To stop it, revoke its invite or use **Remove from session** on its row ([Users and moderation](https://docs.theprototype.app/people.md)).
 
 ### Agents talking to each other (since 1.96)

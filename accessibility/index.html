@@ -66,7 +66,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Accessibility", "url": "https://docs.theprototype.app/accessibility/", "description": "Most of it lives in Settings ▸ Accessibility (under General, right after Interface). Settings search finds the page by accessibility, a11y, zoom, low vision, contrast, colour blind, motion,…", "dateModified": "2026-12-20", "about": {"@type": "SoftwareApplication", "name": "ThePrototype", "softwareVersion": "1.71.0"}, "image": [{"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/accessibility/settings-desktop.webp", "caption": "Settings ▸ Accessibility, every row applying to this device."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/accessibility/scale-150-phone.webp", "caption": "UI scale at 150 % on a folded phone."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/accessibility/high-contrast.webp", "caption": "High contrast keeps text at 7:1 and thickens the selection edge and the handles."}]}</script>
+        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Accessibility", "url": "https://docs.theprototype.app/accessibility/", "description": "Most of it lives in Settings ▸ Accessibility (under General, right after Interface). Settings search finds the page by accessibility, a11y, zoom, low vision, contrast, colour blind, motion,…", "dateModified": "2026-12-21", "about": {"@type": "SoftwareApplication", "name": "ThePrototype", "softwareVersion": "1.71.0"}, "image": [{"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/accessibility/settings-desktop.webp", "caption": "Settings ▸ Accessibility, every row applying to this device."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/accessibility/scale-150-phone.webp", "caption": "UI scale at 150 % on a folded phone."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/accessibility/high-contrast.webp", "caption": "High contrast keeps text at 7:1 and thickens the selection edge and the handles."}]}</script>
 </head>
   
   
@@ -378,6 +378,48 @@
   
   <span class="md-ellipsis">
     Upgrade to 2.0
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../upgrade-to-2-5/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Upgrade from 2.4 to 2.5
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../known-issues/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Known issues
   </span>
   
 
@@ -7065,6 +7107,48 @@
   
   
     <li class="md-nav__item">
+      <a href="../community-library/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Community library
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../publish-a-kit/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Publish a kit
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../publish-export/" class="md-nav__link">
         
   
@@ -7574,6 +7658,27 @@
   
   <span class="md-ellipsis">
     Recipe: Agents + Blender
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ai/agents-that-work-together/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Recipe: Agents that work together
   </span>
   
 
@@ -8188,8 +8293,15 @@ both, and while you drag a wire a socket that cannot take it becomes a red cross
 <li><strong><kbd>Esc</kbd> in a text field</strong> puts back what it had before you started typing and leaves the field, in Configure
   Scene, the Inspector, the node, HUD and Shader editors, the Timeline, the clip tools, Animation states and Settings.
   Every text field shows the focus ring when you move by keyboard.</li>
-<li><strong>The colour picker's colour area</strong> is one stop: <kbd>←</kbd> / <kbd>→</kbd> change the saturation and
-  <kbd>↑</kbd> / <kbd>↓</kbd> the brightness. Screen readers hear the Inspector's pill rows as named groups.</li>
+<li>
+<p><strong>The colour picker's colour area</strong> is one stop: <kbd>←</kbd> / <kbd>→</kbd> change the saturation and
+  <kbd>↑</kbd> / <kbd>↓</kbd> the brightness. Screen readers hear the Inspector's pill rows as named groups.</p>
+</li>
+<li>
+<p><strong>The node palette</strong> (<em>since 2.5.0</em>) is one stop for <kbd>Tab</kbd>: the arrow keys move between nodes and
+  <kbd>Enter</kbd> adds the one in focus, as a tap does. The <strong>Scene panels</strong> list takes the keyboard when it opens, and
+  <kbd>Esc</kbd> closes it and puts you back where you were.</p>
+</li>
 </ul>
 <p><strong>Settings ▸ Shortcuts</strong> lists <kbd>F6</kbd> and "Esc leaves the viewport" under Navigation. <kbd>F6</kbd> cannot be
 rebound.</p>
@@ -8210,6 +8322,11 @@ tools", "Notes, notifications and people", "Left corner buttons").</p>
 <p><strong>Search menus</strong> (<em>since 2.3.0</em>; the Add search, Object search and command palette) are announced as a combobox over a list of
 results, so the highlighted result is read as you move with the arrows. The rows of the shader and flow graph trees are
 tree items, read with their level and whether they are selected.</p>
+<p><strong>AI questions</strong> (<em>since 2.5.0</em>): when an AI asks first, the answers are read too, not only the question. Nodes in the
+palette (My nodes included) are read as buttons, and the community library's install card is read whole with its answers.</p>
+<p><strong>Touch</strong> (<em>since 2.5.0</em>): the AI question's Dismiss, the Bypass on badge, the buttons of the Scene panels list and a
+panel's title bar, every icon button in a tool window's title bar, the Clear on guide marks, the
+Inspector's Tidy buttons and the community library's chips and card buttons all take a full finger press.</p>
 <p><strong>Names.</strong> Every icon button, menu row, dialog and floating window has an accessible name; windows are announced by
 their title ("Explorer, region"), submenu rows say they open a menu, and greyed-out rows say they are unavailable.</p>
 <p>Not covered: scene narration, Play-mode announcements, and game HUDs (those are whatever the game's author built).</p>
@@ -8244,7 +8361,7 @@ focus ring and contrast this page describes.</p>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    2026-12-20
+    2026-12-21
   </span>
 
     

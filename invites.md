@@ -35,8 +35,15 @@ join. The code is made on your device; the link goes nowhere else.
       this role, with no approval. In the open-source build everyone edits, so the choice is hidden.
       *Since 2.4.0* the Edit choice reads "Editors can use any file the scene can reference." The same line shows in the
       role list and on a connection request.
+      *Since 2.5.0*, with [My files in a scene](https://docs.theprototype.app/connection.md#my-files-in-a-scene) set to **Only ones I added or
+      shared**, it reads "Editors can use the files you added or shared. You are asked about any other."
     - **Expires**: 10 min / **30 min** / 24 h.
     - **Can be used by**: **1** person (the default) / 5 / 10 / 25. Each use is listed in Users.
+    - *New in 2.5.0, AI agent tab:* **Let my AI apps give this agent tasks without asking me** (off by default). It
+      lasts this session only, in this tab only, and counts for the first agent that joins by this invite. Another
+      person's AI apps still ask them. A task may swap the model of
+      the one object it is about; you are still asked before anything else is removed or replaced. **Ask again** on
+      the agent's invite in Users, **Revoke**, or a reload switches it off. See [Agents that work together](https://docs.theprototype.app/ai/agents-that-work-together.md).
 2. Press **Create invite link**, then copy one of three ways to hand it over:
     - the **link**: `https://theprototype.app/#A1B2C&agent&invite=…`;
     - the **MCP command** (AI agent tab):

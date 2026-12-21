@@ -28,6 +28,7 @@ The zip is made in your browser. It holds:
 - your published scenes and games, as `.tpscene` files, with their details (`templates.json`);
 - your profile and your picture (`profile.json`);
 - your comments, your likes and your contest entries (`comments.json`, `likes.json`, `contest-entries.json`);
+- your [community library](https://docs.theprototype.app/community-library.md) kits and their versions (`library.json`, *since 2.5.0*);
 - `metadata.json`, which lists any file that could not be read.
 
 If a file cannot be read, the zip still downloads and says so: *Downloaded, but 1 file could not be read. They are

@@ -10,6 +10,8 @@ Every page in one file: https://docs.theprototype.app/llms-full.txt
 - [What's new](https://docs.theprototype.app/whats-new.md): Every ThePrototype release, newest first, with what changed in each one.
 - [What is new in 2.0](https://docs.theprototype.app/whats-new-2-0.md): What is new in ThePrototype 2.0, in plain words. One short tool list for AI, a node library, rebuilt starter templates, and one clean break with 1.x.
 - [Upgrade to 2.0](https://docs.theprototype.app/upgrade-to-2-0.md): How to move from ThePrototype 1.x to 2.0. What breaks, the old and new AI tool names, the agent package flags, module changes, and what to do about each.
+- [Upgrade from 2.4 to 2.5](https://docs.theprototype.app/upgrade-to-2-5.md): Moving from ThePrototype 2.4 to 2.5. Nothing to convert; a few behaviours changed for agents, scripts and the connected AI.
+- [Known issues](https://docs.theprototype.app/known-issues.md): What does not work yet, or works with limits, in ThePrototype 2.5. Plain words, kept up to date with each release.
 - [Controls](https://docs.theprototype.app/controls.md): How to move the camera, select and transform objects, and find every keyboard shortcut, on desktop and in VR.
 - [The Interface](https://docs.theprototype.app/interface.md): Since 1.30 every window, menu, dialog, the main HUD and the phone layout are built from one small kit of parts and one set of colours. This page is the map: where things are and what the shapes…
 - [New menus and panels](https://docs.theprototype.app/menus-and-panels.md): Layouts and window positions saved by an earlier version open the new windows: a docked or placed AI assistant opens Chat on its Assistant tab, and an Image editor tab opens the Preview.
@@ -301,6 +303,8 @@ Every page in one file: https://docs.theprototype.app/llms-full.txt
 ## Community
 
 - [Publish, Play, Remix](https://docs.theprototype.app/community.md): Publish the scene you are looking at, hand somebody a link, and they can play it in their browser, open it in the editor, or remix it into something of their own. Contests give you a reason to…
+- [Community library](https://docs.theprototype.app/community-library.md): Find and add community kits (nodes, systems and scenes other people published), what the Add card means, and what a kit's code can and cannot do.
+- [Publish a kit](https://docs.theprototype.app/publish-a-kit.md): Publishing needs a signed-in account with a handle (see Profiles and handles), the current terms accepted, and an account at least a day old. The Publish panel sits next to scene publishing. Fill in:
 - [Publish & Export](https://docs.theprototype.app/publish-export.md): Publishing works as before: sign in, title, tags, license, visibility, contest (see Community). When it is done you get two links:
 - [Publish your game](https://docs.theprototype.app/publish-your-game.md): A game you made here can go three places, and this page walks through each one:
 - [Share a Game](https://docs.theprototype.app/share-a-game.md): Publish a scene (Menu ▸ Publish / Export ▸ Publish, see Publish & Export) and you get its play link, https://theprototype.app/p/‹id›, with a QR code for a phone or a headset. The community page's…
@@ -328,6 +332,7 @@ Every page in one file: https://docs.theprototype.app/llms-full.txt
 - [Recipe: better models with img2threejs](https://docs.theprototype.app/ai/img2threejs.md): img2threejs rebuilds an object from one picture as procedural three.js code: a THREE.Group made of primitives and generated geometry, with a hierarchy of pivots and sockets (a lid that opens, a…
 - [Recipe: pixel art with Pixling](https://docs.theprototype.app/ai/pixling.md): Then one tool call brings the sheet AND its spec into the session:
 - [Recipe: Agents + Blender](https://docs.theprototype.app/ai/agents-and-blender.md): Claude Code with two MCP servers, theprototype's and blender-mcp (MIT, a separate project), can do the Blender half of a round trip for you: "fix the fox's armpit weights in Blender and put it back".
+- [Recipe: Agents that work together](https://docs.theprototype.app/ai/agents-that-work-together.md): What you need:
 - [Shapes and modelling with an agent](https://docs.theprototype.app/ai/agent-geometry.md): An agent joined to your session (Build with an AI agent) can do more than place boxes and spheres. Nine tools let it change an object's shape in place, turn a profile into a vase, sweep a rail…
 - [Worlds with an agent](https://docs.theprototype.app/ai/agent-world.md): An agent joined to your session (Build with an AI agent), Claude on claude.ai (Use theprototype from claude.ai and voice) and the in-app Assistant can build whole places: hills and a forest, a…
 - [Use any AI](https://docs.theprototype.app/ai/use-any-ai.md): theprototype works with AI in two different ways, and both live in one place: Settings ▸ AI. This page tells you which one you need, then how to set each one up.

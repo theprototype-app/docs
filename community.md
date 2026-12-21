@@ -268,6 +268,8 @@ Every scene page ends with **Report this scene**: pick a reason (**Spam**, **Not
 **Users** right-click someone's **Watch** ▸ **Report…**. The same reasons apply, plus **Harassment**. The person or
 host you report is never told who reported them; you can send up to 20 room and person reports an hour.
 
+**Report a kit** (*new in 2.5.0*): a [community library](https://docs.theprototype.app/community-library.md) kit's listing has **Report** too, with one more reason, **Harmful code**, which goes to the top of the queue. See [Report a kit](https://docs.theprototype.app/community-library.md#report-a-kit).
+
 Staff accounts have a **Staff · Insights & moderation** entry in the profile menu for the report queue and the visit
 totals; it is not shown to anyone else. Assets an author had no right to license are exactly what *Stolen work* is for: the license picker cannot express "all rights reserved", so a report and a takedown are how that is handled.
 

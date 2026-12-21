@@ -55,6 +55,9 @@ press opens the same menu:
 | **Download as** | **Chat file (.tpchat)** or **Markdown (.md)** |
 | **Delete** | Removes the chat (this was the bin button on the row) |
 
+*Since 2.5.0* a chat card in the Explorer's **Chats** folder has a menu too: **Download as ▸ Chat file (.tpchat)** or
+**Markdown (.md)**, and **Delete**.
+
 Chats with the in-app assistant carry the line **Kept on this device only** until you save one to the Explorer or
 download it. Session logs of other scenes offer one choice, **Delete**. To send chats along with a project, see
 [Save options](https://docs.theprototype.app/saving.md#save-options).

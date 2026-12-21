@@ -196,6 +196,13 @@ A snapshot of the scene, node graph and camera is written to your browser automa
 
 *Since 2.4.0.* When the tab is in the background (a phone put away, or you are talking to your AI while it builds), a change is saved within about two seconds, and a change made during a large save is written right after it. If the last save could not finish, **Restore previous session** says "This copy is older than your last change at (time), so the newest changes are not in it." and auto-restore adds the same line. A save never writes an empty scene over a good one: it is refused and says why. **Scene saved** shows the file size next to the object count, and a failed save to a file says so, with **Try again**.
 
+*Since 2.5.0.* The restore point keeps an **earlier copy** too, so an edit made before you answer the restore question
+no longer replaces the copy you wanted. The question then says *An earlier copy is also kept: N objects, saved (date).*
+with a **Restore earlier copy** button; restoring it keeps the newest copy as the earlier one. The Storage panel lists it
+as **Earlier restore point**, which you can remove. A smaller copy does not push a larger earlier one out for a week.
+Autosave never writes a broken restore point either: when the scene could not be exported, or the app was put away
+while a scene was still loading, the good copy stays, autosave says it could not write, and it tries again.
+
 If a snapshot exists when you open the app, a **Restore previous session?** dialog offers to bring it back. If the last attempt to restore it never finished a frame, the prompt warns you: that snapshot may be what stopped the app, so think before pressing **Restore**.
 
 **Auto-restore on load** (*Settings ▸ Scene*, off by default) skips the prompt: your last scene is simply there when the app opens, and a notice tells you it was restored so an empty canvas is still one click away.

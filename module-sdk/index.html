@@ -66,7 +66,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Module SDK", "url": "https://docs.theprototype.app/module-sdk/", "description": "Modules plug playable content into theprototype.app: instruments, game prototypes, generators, custom nodes and tools. A module registers itself through one register(api) call and everything it…", "dateModified": "2026-12-17"}</script>
+        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Module SDK", "url": "https://docs.theprototype.app/module-sdk/", "description": "Modules plug playable content into theprototype.app: instruments, game prototypes, generators, custom nodes and tools. A module registers itself through one register(api) call and everything it…", "dateModified": "2026-12-21"}</script>
 </head>
   
   
@@ -376,6 +376,48 @@
   
   <span class="md-ellipsis">
     Upgrade to 2.0
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../upgrade-to-2-5/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Upgrade from 2.4 to 2.5
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../known-issues/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Known issues
   </span>
   
 
@@ -6936,6 +6978,48 @@
   
   
     <li class="md-nav__item">
+      <a href="../community-library/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Community library
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../publish-a-kit/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Publish a kit
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../publish-export/" class="md-nav__link">
         
   
@@ -7461,6 +7545,27 @@
   
   
     <li class="md-nav__item">
+      <a href="../ai/agents-that-work-together/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Recipe: Agents that work together
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../ai/agent-geometry/" class="md-nav__link">
         
   
@@ -7959,6 +8064,15 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#new-in-25" class="md-nav__link">
+    <span class="md-ellipsis">
+      New in 2.5
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#new-in-22" class="md-nav__link">
     <span class="md-ellipsis">
       New in 2.2
@@ -8411,6 +8525,15 @@
         
       </ul>
     </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#new-in-25" class="md-nav__link">
+    <span class="md-ellipsis">
+      New in 2.5
+    </span>
+  </a>
   
 </li>
       
@@ -9165,6 +9288,21 @@ applied, so a rule derived from it agrees everywhere without a message of your o
 It returns an unsubscribe, and is torn down with the module either way.</p>
 <p>There is no stored log: a module that needs the recent hits keeps its own list from <code>onHit</code>, and one whose late
 joiners need the history sends it through <code>registerStateSync</code>.</p>
+<h2 id="new-in-25">New in 2.5</h2>
+<ul>
+<li><strong>Boolean engines.</strong> <code>api.registerBooleanBackend(key, label, load)</code> supplies the evaluate step of the
+  <a href="../mesh-editing/#boolean">Boolean</a> tool, the way <a href="#registerunwrapbackend">registerUnwrapBackend</a> does for unwrapping.
+  The app keeps its own checks before the cut and its clean-up after it; the official Mesh booleans module is built
+  this way.</li>
+<li><strong>Object controls.</strong> <code>api.registerObjectControls({rows, preview, commit, handles})</code> puts sliders, toggles and
+  buttons for one object in <strong>Inspector ▸ Model</strong>, and drag handles on the object in the viewport. <code>rows(uuid)</code>
+  returns range, toggle and button rows grouped into cards (at most 64 rows and 16 handles, one row per key; long
+  strings are cut). <code>preview(uuid, key, value)</code> runs while a slider or handle moves, on this device only;
+  <code>commit(uuid, key, value)</code> runs once on release and is where your module makes its own replicated, undoable write
+  (for example <code>api.replaceModel</code>). <code>handles(uuid)</code> gives dots at local points, each dragged along a local axis; orbit,
+  the gizmo and selection never see a handle press. Esc during a drag, a deselect, a delete or unloading the module
+  puts the value back. A viewer sees the rows but changes nothing, and <code>api.replaceModel</code> refuses a viewer.</li>
+</ul>
 <h2 id="new-in-22">New in 2.2</h2>
 <ul>
 <li><strong>Models your module owns.</strong> <code>api.placeModel(glb, {name, at, data})</code> stamps the object with your module's
@@ -9693,7 +9831,7 @@ examples.</p>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    2026-12-17
+    2026-12-21
   </span>
 
     

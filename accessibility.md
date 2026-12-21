@@ -131,6 +131,10 @@ Everything in the editor can be reached and used from the keyboard.
 - **The colour picker's colour area** is one stop: <kbd>←</kbd> / <kbd>→</kbd> change the saturation and
   <kbd>↑</kbd> / <kbd>↓</kbd> the brightness. Screen readers hear the Inspector's pill rows as named groups.
 
+- **The node palette** (*since 2.5.0*) is one stop for <kbd>Tab</kbd>: the arrow keys move between nodes and
+  <kbd>Enter</kbd> adds the one in focus, as a tap does. The **Scene panels** list takes the keyboard when it opens, and
+  <kbd>Esc</kbd> closes it and puts you back where you were.
+
 **Settings ▸ Shortcuts** lists <kbd>F6</kbd> and "Esc leaves the viewport" under Navigation. <kbd>F6</kbd> cannot be
 rebound.
 
@@ -154,6 +158,13 @@ tools", "Notes, notifications and people", "Left corner buttons").
 **Search menus** (*since 2.3.0*; the Add search, Object search and command palette) are announced as a combobox over a list of
 results, so the highlighted result is read as you move with the arrows. The rows of the shader and flow graph trees are
 tree items, read with their level and whether they are selected.
+
+**AI questions** (*since 2.5.0*): when an AI asks first, the answers are read too, not only the question. Nodes in the
+palette (My nodes included) are read as buttons, and the community library's install card is read whole with its answers.
+
+**Touch** (*since 2.5.0*): the AI question's Dismiss, the Bypass on badge, the buttons of the Scene panels list and a
+panel's title bar, every icon button in a tool window's title bar, the Clear on guide marks, the
+Inspector's Tidy buttons and the community library's chips and card buttons all take a full finger press.
 
 **Names.** Every icon button, menu row, dialog and floating window has an accessible name; windows are announced by
 their title ("Explorer, region"), submenu rows say they open a menu, and greyed-out rows say they are unavailable.

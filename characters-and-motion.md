@@ -287,6 +287,19 @@ each pose is one undo step, saved with the scene and seen by everyone, and a sec
 names. It can put one character's clip on another ("use the knight's walk on the robot") and set up the Locomotion
 preset ([the connector's list](https://docs.theprototype.app/ai/claude-connector.md#tool-families)).
 
+*Since 2.5.0* `action: "motion"` makes a character move over time by joint words ("wave", "nod", "a little bow"):
+`keys: [{t, joints, ease}]`, where `joints` takes the same words, degrees or `"rest"` as a pose, and `ease` is
+`smooth` (the default), `linear`, `ease-in`, `ease-out` or `stepped`. At most 40 keys and 20 seconds. Another motion
+call on the same clip edits the keys at the times it names; `reset: true` starts the clip again. The clip is called
+**Motion** unless it is given a name, and it shows in the Animation panel like any other clip.
+
+```json
+{ "action": "motion", "object": "Knight", "clip": "Wave", "keys": [
+  { "t": 0,   "joints": { "rightUpperArm": "up out" } },
+  { "t": 0.3, "joints": { "rightLowerArm": [0, 0, 30] } },
+  { "t": 0.6, "joints": { "rightLowerArm": [0, 0, -30] } } ] }
+```
+
 ## Re-rigged in another tool?
 
 [Replace model…](https://docs.theprototype.app/edit-in-blender.md#animations) swaps the file and keeps your clips, embedded and `.tpanim`, when their bones still exist.

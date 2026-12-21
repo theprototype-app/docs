@@ -66,7 +66,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Connection", "url": "https://docs.theprototype.app/connection/", "description": "How peers find each other, how to invite someone into your scene, and how to point the app at a signaling server you trust.", "dateModified": "2026-12-20", "about": {"@type": "SoftwareApplication", "name": "ThePrototype", "softwareVersion": "1.71.0"}, "image": [{"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/connection/status-dot-phone.webp", "caption": "A folded phone's top bar: the chip keeps the connection dot."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/connection/peers-panel-desktop.webp", "caption": "The Connected panel on a computer."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/connection/public-rooms-phone.webp", "caption": "Public rooms under their own heading, apart from your session."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/connection/guests-see.webp", "caption": "Connect ▸ ▾ ▸ Info, where the host picks what guests see."}]}</script>
+        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Connection", "url": "https://docs.theprototype.app/connection/", "description": "How peers find each other, how to invite someone into your scene, and how to point the app at a signaling server you trust.", "dateModified": "2026-12-21", "about": {"@type": "SoftwareApplication", "name": "ThePrototype", "softwareVersion": "1.71.0"}, "image": [{"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/connection/status-dot-phone.webp", "caption": "A folded phone's top bar: the chip keeps the connection dot."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/connection/peers-panel-desktop.webp", "caption": "The Connected panel on a computer."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/connection/public-rooms-phone.webp", "caption": "Public rooms under their own heading, apart from your session."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/connection/guests-see.webp", "caption": "Connect ▸ ▾ ▸ Info, where the host picks what guests see."}]}</script>
 </head>
   
   
@@ -378,6 +378,48 @@
   
   <span class="md-ellipsis">
     Upgrade to 2.0
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../upgrade-to-2-5/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Upgrade from 2.4 to 2.5
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../known-issues/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Known issues
   </span>
   
 
@@ -822,6 +864,15 @@
   <a href="#what-guests-see" class="md-nav__link">
     <span class="md-ellipsis">
       What guests see
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#my-files-in-a-scene" class="md-nav__link">
+    <span class="md-ellipsis">
+      My files in a scene
     </span>
   </a>
   
@@ -7266,6 +7317,48 @@
   
   
     <li class="md-nav__item">
+      <a href="../community-library/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Community library
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../publish-a-kit/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Publish a kit
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../publish-export/" class="md-nav__link">
         
   
@@ -7791,6 +7884,27 @@
   
   
     <li class="md-nav__item">
+      <a href="../ai/agents-that-work-together/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Recipe: Agents that work together
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../ai/agent-geometry/" class="md-nav__link">
         
   
@@ -8200,6 +8314,15 @@
   <a href="#what-guests-see" class="md-nav__link">
     <span class="md-ellipsis">
       What guests see
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#my-files-in-a-scene" class="md-nav__link">
+    <span class="md-ellipsis">
+      My files in a scene
     </span>
   </a>
   
@@ -8642,6 +8765,40 @@ join, a working invite link included, becomes an approval card, and you decide e
 </table>
 <p>Changing it updates every guest's view straight away. The host's device answers a download only for files it is
 currently showing that guest, so narrowing the setting also stops downloads of files no longer shown.</p>
+<h3 id="my-files-in-a-scene">My files in a scene</h3>
+<p><em>New in 2.5.0.</em> <strong>Settings ▸ Connection ▸ Session ▸ My files in a scene</strong> decides which of your own files reach the
+session because the scene uses them. It is for hosting people you do not know (a class, an open session).</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Your files reach the session</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Any the scene uses</strong> (default)</td>
+<td>every file the scene uses, as before 2.5.0</td>
+</tr>
+<tr>
+<td><strong>Only ones I added or shared</strong></td>
+<td>only files that were in the scene before guests joined, or that you shared</td>
+</tr>
+</tbody>
+</table>
+<p>With <strong>Only ones I added or shared</strong>, if an Editor makes the scene use another file of yours, it stays with you and you
+are asked: <strong>Share</strong> or <strong>Keep private</strong> (at most 3 files per question). A file the scene only points at is not pushed
+to the session either. The Editor role's sentence follows the setting wherever the role is given: "Editors can use the
+files you added or shared. You are asked about any other."</p>
+<p>Good to know:</p>
+<ul>
+<li>The rule covers the running session. A reference left in a scene you saved after an earlier session counts as yours
+  next time, so check a scene's files before you host it again with new people.</li>
+<li>A Share question left open for more than 2 minutes lapses; the file stays with you and is not asked about again until
+  you reload.</li>
+<li>A file you add yourself while guests are linked is asked about once (Share).</li>
+<li>The connected AI cannot change this setting: it is a privacy setting.</li>
+</ul>
 <h3 id="session-projects">Session projects</h3>
 <p><em>Since 2.3.2.</em> When the first person joins a session you host, you are asked once per session whether to turn it into a
 project so only its files are shared: <strong>Make project</strong> or <strong>Not now</strong>.</p>
@@ -8881,6 +9038,21 @@ hosted site, an Editor came back from such a drop as View-only. Their edits stay
 saw them. There is nothing to set.</p>
 <p>A drop longer than the reconnect window (about 15 seconds, plus a dial already in flight) still ends the session for
 that person; they rejoin with the invite link.</p>
+<p><em>New in 2.5.0:</em> <strong>both sides keep working through a short drop.</strong> When the link between two people drops for a few
+seconds and both go on editing, each object ends on both screens as the copy that was changed last, and an object one
+of you removed meanwhile stays removed. Before 2.5.0 the two sides swapped copies: your change went to the other person
+while their old copy came back to you. Limits:</p>
+<ul>
+<li>it compares whole top-level objects (a group counts as one object); flows, joints and animation are not compared;</li>
+<li>more than 512 changed objects in one drop fall back to the older behaviour;</li>
+<li>moves made while the simulation or Play runs are not compared;</li>
+<li>with <strong>Settings ▸ Connection ▸ Limit floods from peers</strong> on <strong>Strict</strong>, a drop that restores more than about 120 removed objects may need a second reconnect.</li>
+</ul>
+<p><strong>A host that reloads</strong> (<em>new in 2.5.0</em>) gets the session's scene back, not an older autosave: when the host's page
+comes back with a copy from before the guests' latest changes, the guests' newer objects replace it and what they
+removed stays removed. When only an AI agent was connected, the agent's page hands the scene back to its reloaded host.
+<strong>Save on host</strong> never writes an empty file over a full scene: if the host's page holds no objects while the asking
+page does, the save is refused and says why. The connected AI's <code>scene</code> save answers the same way.</p>
 <h2 id="diagnostics-you-can-copy">Diagnostics you can copy</h2>
 <p><strong>Settings ▸ About ▸ Copy diagnostics</strong> puts a bundle on your clipboard: the version, this session's peer and scene counts, the scene's <a href="../performance/">budget numbers</a>, the last uncaught error and the last 300 log lines. A toast confirms <em>Diagnostics copied to the clipboard</em>.</p>
 <p>Since 1.35 a line that repeats back-to-back is written <strong>once with a count</strong>: <code>WARN [console] … (×180, last 10:42:07.311)</code>, so a burst of one warning can no longer push the useful lines out of the log.</p>
@@ -9051,7 +9223,7 @@ never count as visits or errors.</p>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    2026-12-20
+    2026-12-21
   </span>
 
     

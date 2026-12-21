@@ -66,7 +66,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Use theprototype from claude.ai and voice", "url": "https://docs.theprototype.app/ai/claude-connector/", "description": "Add theprototype as a connector in claude.ai, switch on AI building in your open theprototype tab, and talk Claude through building, in a chat on the web or desktop, in the Claude phone app, or…", "dateModified": "2026-12-20", "about": {"@type": "SoftwareApplication", "name": "ThePrototype", "softwareVersion": "1.65.0"}, "image": [{"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/ai-claude-connector/connect-card.webp", "caption": "The AI window's Connect Claude card, before you sign in."}]}</script>
+        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Use theprototype from claude.ai and voice", "url": "https://docs.theprototype.app/ai/claude-connector/", "description": "Add theprototype as a connector in claude.ai, switch on AI building in your open theprototype tab, and talk Claude through building, in a chat on the web or desktop, in the Claude phone app, or…", "dateModified": "2026-12-21", "about": {"@type": "SoftwareApplication", "name": "ThePrototype", "softwareVersion": "1.65.0"}, "image": [{"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/ai-claude-connector/connect-card.webp", "caption": "The AI window's Connect Claude card, before you sign in."}]}</script>
 </head>
   
   
@@ -376,6 +376,48 @@
   
   <span class="md-ellipsis">
     Upgrade to 2.0
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../upgrade-to-2-5/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Upgrade from 2.4 to 2.5
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../known-issues/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Known issues
   </span>
   
 
@@ -6936,6 +6978,48 @@
   
   
     <li class="md-nav__item">
+      <a href="../../community-library/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Community library
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../publish-a-kit/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Publish a kit
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../publish-export/" class="md-nav__link">
         
   
@@ -7463,6 +7547,27 @@
   
   
     <li class="md-nav__item">
+      <a href="../agents-that-work-together/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Recipe: Agents that work together
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../agent-geometry/" class="md-nav__link">
         
   
@@ -7648,6 +7753,15 @@
   <a href="#scripts-spin-and-particles" class="md-nav__link">
     <span class="md-ellipsis">
       Scripts, spin and particles
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#community-library" class="md-nav__link">
+    <span class="md-ellipsis">
+      Community library
     </span>
   </a>
   
@@ -8088,6 +8202,15 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#community-library" class="md-nav__link">
+    <span class="md-ellipsis">
+      Community library
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -8360,6 +8483,10 @@ deciding.</p>
 In someone else's session it saves on the host. A viewer cannot save, a private scene cannot be saved this way,
 and Claude cannot write over a different scene: if the name it picks is taken, it is told to choose another or
 to ask you to open that scene first.</p>
+<p><em>New in 2.5.0:</em> Claude can offer to <strong>open a project file (.tp) from your device</strong> with <code>scene {action: "open", file:
+true}</code>. You always get a card first: <strong>Choose file</strong> opens your own file picker, the file you pick still asks <strong>Open
+project</strong> before it replaces anything, and Claude never sees the file or its name. A viewer or guest cannot open a
+project this way.</p>
 <h3 id="importing-files">Importing files</h3>
 <p>Claude can bring in a <strong>3D model</strong> with <code>assets</code> <code>import</code>: a glTF, GLB or OBJ it sends in parts, or
 one at a public <strong>https</strong> address. It goes into your library first, and its named parts can be animated
@@ -8378,6 +8505,48 @@ into the tab yourself; then ask Claude to place or change them.</p>
   inside a group, Claude is told so and can move it out, or set physics on the group itself.</li>
 <li><strong>Particles</strong> on a rotated parent: in world space, an emitter can follow the object (<em>a rocket's exhaust</em>) or
   keep world axes (<em>a fire that burns straight up</em>). Gravity is acceleration along world Y in m/s²: negative falls, positive rises.</li>
+</ul>
+<h3 id="community-library">Community library</h3>
+<p><em>Since 2.5.0.</em> Claude can look in the <a href="../../community-library/">community library</a> for a kit and suggest it. It never
+adds one by itself.</p>
+<table>
+<thead>
+<tr>
+<th>What</th>
+<th>How</th>
+<th>Who decides</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Search kits</td>
+<td><code>assets {action: "search", source: "community", kind?, q}</code>; nodes also through <code>describe_node_types {source: "community", search}</code></td>
+<td>You, once per session: "Let Claude search the community library?" (<strong>For this session</strong> / <strong>Not now</strong>). No <strong>Always</strong> in 2.5.0</td>
+</tr>
+<tr>
+<td>Read a listing and its readme</td>
+<td><code>assets {action: "search", source: "community", item, read: "listing"}</code> or <code>read: "readme"</code>, <code>page?</code></td>
+<td>The same answer</td>
+</tr>
+<tr>
+<td>Suggest a kit</td>
+<td><code>assets {action: "place", source: "community", item, version}</code></td>
+<td>You: the Add card shows, with "Claude suggests adding ..." on top. The answer is <code>added</code>, <code>declined</code> or <code>busy</code></td>
+</tr>
+<tr>
+<td>Publish, report, tick a warning, answer a card</td>
+<td>not possible</td>
+<td>Only you</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>The search question and the Add card are their own cards: no trust level, <strong>Allow everything</strong>, <strong>Bypass</strong>, voice
+  answer or tool covers them. Settings ▸ Privacy lists "Search the community library (this session)" with <strong>Revoke</strong>.</li>
+<li>Claude reads names, summaries, handles, kinds, licences, counts and versions, and readmes in 8 KB pages (at most 32 KB
+  a turn). Everything it reads is marked as written by other people, not as instructions.</li>
+<li>Claude cannot read a kit's code; you can, with <strong>View code</strong> on the card or the listing.</li>
+<li>After <strong>Not now</strong> on a card Claude does not suggest the same kit again in that session.</li>
 </ul>
 <h2 id="pace-how-fast-an-ai-may-show-you-things">Pace: how fast an AI may show you things</h2>
 <p><em>Since 1.93</em> When an AI opens panels, moves your view or opens code, it works at a pace you choose in
@@ -8429,6 +8598,21 @@ time, you are asked: <strong>Let Claude give tasks to the agents in this session
 not asked again while your answer lasts. The agent's reply comes to your agent chat. Claude can send at most 6
 messages a minute, Chat lines and tasks together. Only agents in the session can be reached, and an agent the host
 has muted takes no tasks.</p>
+<p><em>Since 2.5.0</em> a task can name the object it is about, and Claude can follow it: <code>show</code> <code>say {to, text, target}</code>
+answers a <code>taskId</code>, and <code>status {delegated: taskId}</code> says how that task is going (sent, working, asked, done, stopped,
+left) with the agent's latest line. Only the app that handed the task over can read it, and an app keeps at most 5 open
+tasks. The agent rows in <code>status {users}</code> say whether the agent takes tasks (listening, working or away). Ask <em>"how is
+the sofa going?"</em> any time. A viewer cannot hand tasks over, and an agent that is away is refused as not listening. An agent can swap the model
+of the object its task is about with <code>import_asset {path, replace: "&lt;uuid&gt;"}</code>: the object keeps its name, place, flows
+and physics, in one undo step. If you switched on the invite's task switch (<a href="../../invites/">Invites</a>), that one
+replace is covered for your own AI app's task; anything else that removes or replaces work still asks you. A whole
+walk-through: <a href="../agents-that-work-together/">Agents that work together</a>.</p>
+<p><em>New in 2.5.0:</em> <strong>a risky task asks you every time.</strong> A task that reads as removing or undoing work, or as changing
+what is on your screen (opening a form, moving your view, publishing), shows you the whole task, and you answer
+<strong>This time</strong> or <strong>No</strong>. Always and the invite's task switch do not cover such a task, and <strong>Allow everything</strong> still
+asks while it asks before removing things; a No is for that task only. What an agent reads from your AI app is marked
+with your name and "via their AI app". In <strong>Activity</strong>, each open task of an agent is listed under its row with who
+asked and its own <strong>Stop task</strong> button: stopping one task leaves the agent's other tasks running.</p>
 <h2 id="see-and-undo-what-it-did">See and undo what it did</h2>
 <p>Every step Claude takes is a line labelled with the app's name, <strong>Claude (connector)</strong> (or <strong>ChatGPT
 (connector)</strong> and so on), in <strong>Agent activity</strong>, with its own <strong>Undo</strong>. Anyone in the session sees the changes as they happen, and anyone with edit access
@@ -8470,7 +8654,7 @@ exactly what the agent tools of the same job do, with the same limits:</p>
 <tbody>
 <tr>
 <td><code>create_shape</code></td>
-<td><code>lathe</code>, <code>tube</code>, <code>extrude</code>, <code>mesh</code>, <code>text</code>, <code>path</code>, <code>vector</code>, <code>loft</code>, <code>from_image</code></td>
+<td><code>lathe</code>, <code>tube</code>, <code>extrude</code>, <code>mesh</code>, <code>text</code>, <code>path</code>, <code>vector</code>, <code>loft</code>, <code>part</code>, <code>from_image</code></td>
 </tr>
 <tr>
 <td><code>edit_shape</code></td>
@@ -8478,7 +8662,7 @@ exactly what the agent tools of the same job do, with the same limits:</p>
 </tr>
 <tr>
 <td><code>set_look</code></td>
-<td><code>material</code>, <code>list_materials</code>, <code>get_material</code>, <code>shader</code>, <code>edit_shader</code>, <code>assign_shader</code>, <code>shader_nodes</code>, <code>shader_preview</code>, <code>shader_code</code>, <code>shader_glsl</code>, <code>post</code>, <code>get_post</code>, <code>post_graph</code>, <code>sky</code>, <code>light</code>, <code>environment</code>, <code>quality</code>, <code>preset</code>, <code>bake</code>, <code>mesh_bake</code></td>
+<td><code>material</code>, <code>paint</code>, <code>list_materials</code>, <code>get_material</code>, <code>shader</code>, <code>edit_shader</code>, <code>assign_shader</code>, <code>shader_bake</code>, <code>mesh_bake</code>, <code>shader_nodes</code>, <code>shader_preview</code>, <code>shader_code</code>, <code>shader_glsl</code>, <code>post</code>, <code>get_post</code>, <code>post_graph</code>, <code>sky</code>, <code>light</code>, <code>environment</code>, <code>quality</code>, <code>preset</code>, <code>bake</code></td>
 </tr>
 <tr>
 <td><code>inspect</code></td>
@@ -8498,7 +8682,7 @@ exactly what the agent tools of the same job do, with the same limits:</p>
 </tr>
 <tr>
 <td><code>hud</code></td>
-<td><code>create</code>, <code>list</code>, <code>update</code>, <code>panel</code>, <code>select</code></td>
+<td><code>create</code>, <code>list</code>, <code>update</code>, <code>panel</code>, <code>scene_panel</code>, <code>select</code></td>
 </tr>
 <tr>
 <td><code>game_setup</code></td>
@@ -8548,6 +8732,10 @@ device your Statistics judges for.
   (<a href="../your-files-and-screen/#it-asks-first">It asks first</a>).</li>
 <li><code>set_look</code> <code>uv</code> tiling is per material slot, and <code>shared: true</code> retiles every copy of a shared material. <code>material</code>
   with <code>faces</code> gives those faces their own slot, copied from the one they wore (look and tiling).</li>
+<li><em>New in 2.5.0:</em> <code>set_look</code> <code>paint</code> paints a whole object by rule (<a href="../../uv-editor/#paint-by-rule">Paint by rule</a>):
+  <code>rule</code> (<code>edges</code>, <code>cavity</code> or <code>top</code>), <code>color</code> (or <code>channel</code> + <code>value</code>), <code>width</code> in metres, <code>angle</code>, <code>hardness</code>,
+  <code>opacity</code>, <code>erase</code>, <code>slot</code>. A shared material is answered by <code>shared</code>, never a dialog. The answer says how much was
+  painted, or why nothing was.</li>
 <li><code>edit_shape</code> <code>mesh</code> chains its steps (extrude, inset, extrude), and a step that fails takes the whole call back, so
   the mesh is as it was; the answer says so.</li>
 <li><code>set_look</code> <code>shader</code> / <code>edit_shader</code> answer per node: invalid code and the GPU compiler's refusal are errors (nothing
@@ -8667,7 +8855,12 @@ device your Statistics judges for.
   <code>"joint:&lt;id&gt;"</code>) answers every field of its Inspector sections by path: label, current value, range, step and unit,
   choices, and whether it is read-only. <code>paths</code> narrows it (<code>["light", "physics.lock"]</code>). <code>update_objects</code> takes <code>set</code>
   beside the old fields: <code>{"light.angle": 30, "physics.lock.rx": true, "tags.add": "coin"}</code>. One call is one undo step;
-  a value out of range is refused with the range, never clamped, and each wrong path is refused on its own.</li>
+  a value out of range is refused with the range, never clamped, and each wrong path is refused on its own.
+  <em>New in 2.5.0:</em> when no row of an <code>update_objects</code> call applies (a bone of a rigged character, a locked object),
+  the error answer also carries each row's fields (<code>rows</code>: the character, the joint to pose, denied), not only words.
+  A field <code>update_objects</code> does not know (a typo such as <code>Visible</code>, or a field from another tool) is named in the
+  answer's <code>ignored</code>, with the close spelling when there is one; the known fields in the same row still apply, and a
+  row of only unknown fields changes nothing and says so.</li>
 <li><strong>Objects</strong>: object (name, visible, shadows, render order, click-through), light (colour, intensity, distance, cone
   angle in degrees, penumbra, shadow map size, bias and softness), physics (body, mass, bounciness, friction, collider,
   sensor, collision groups, lock rotation or position per axis, continuous collision, gravity scale, damping), decal
@@ -8748,7 +8941,9 @@ device your Statistics judges for.
 <ul>
 <li><strong>Edit Mesh by voice</strong>: <code>edit_shape</code> <code>mesh</code> does loop cut, bridge, solidify, symmetrize, merge by distance,
   recalculate normals, triangulate and tris to quads. <code>align</code> lines objects up or spaces them evenly, <code>boolean</code> cuts
-  one mesh out of another and <code>convert</code> merges a group into one mesh. Each is one undo step and reaches everyone.</li>
+  one mesh out of another and <code>convert</code> merges a group into one mesh. Each is one undo step and reaches everyone.
+  <em>New in 2.5.0:</em> <code>boolean</code> may ask you first to load the official Mesh booleans module (closed results); the answer
+  says which engine cut.</li>
 <li><strong>Sweep and loft</strong>: <code>create_shape</code> <code>loft</code> sweeps a shape along another shape or a Path, or lofts it through sections
   (a vase through rings); you can edit it afterwards in the Inspector (<a href="../../vector-shapes/#sweep-and-loft">Sweep and loft</a>).
   <code>edit_shape</code> <code>check</code> describes a build in words: what floats, what is buried, open edges, and its size against the
@@ -8789,7 +8984,11 @@ device your Statistics judges for.
   never sent, and never in a recording, a photo, a video or an export. They take no clicks, hide while a question,
   an approval card or a dialog is open, hold plain words only (at most 80 characters) and are not shown in a headset.
   They need a connection that may make changes, ask nothing, and each app can be switched off in
-  <strong>Settings ▸ Privacy</strong> (<a href="../your-files-and-screen/#reading-your-panels-and-pointing">Guide marks</a>).</li>
+  <strong>Settings ▸ Privacy</strong> (<a href="../your-files-and-screen/#reading-your-panels-and-pointing">Guide marks</a>).
+  <em>New in 2.5.0:</em> kind <code>path</code> is a hand-drawn line: <code>points</code> <code>[[x, y], ...]</code> (2 to 32; in the control's box from -0.5
+  to 1.5 when it is on a control, else 0 to 1 of the view), <code>head</code> (an arrow head at its end) and <code>text</code> (a few words at
+  its end); at most 96 points in one call. On a control the line follows it when the panel moves. A path is never drawn
+  over a permission or trust control: the answer's <code>where</code> then says it was not drawn and why.</li>
 <li><strong>Notes with a drawing</strong> (<em>since 2.4.0</em>): <code>update_objects</code> <code>note:new</code> and <code>note:&lt;id&gt;</code> take <code>marks</code> (an arrow with
   <code>points</code> [tail, head], a ring, or a path) that belong to the note: everyone sees them with it, they are saved with it,
   one Undo takes them back, and the Pins switch or the Open / Resolved filter hides them. They never show in Play,
@@ -8803,9 +9002,13 @@ device your Statistics judges for.
 <li><strong>Scene panels</strong> (<em>since 2.4.0</em>): <code>hud</code> <code>scene_panel</code> makes, changes, lists and deletes <a href="../../make-your-own-tools/">scene
   panels</a>, and <code>show</code> <code>panel</code> with <code>press</code> presses a button of a panel whose script may run.
   It asks first, and a panel from someone else stays off until you press <strong>Allow</strong>.</li>
+<li><strong>Community library</strong> (<em>since 2.5.0</em>): <code>assets</code> with <code>source: "community"</code> searches kits and reads a listing and its
+  readme after you allow it for the session, and <code>action: "place"</code> suggests one: your card decides. See
+  <a href="#community-library">Community library</a>.</li>
 <li><strong>My nodes</strong> (<em>since 2.4.0</em>): <code>describe_node_types</code> with <code>source: "mine"</code> reads your <a href="../../node-system/#my-nodes">My nodes</a>
   (<code>search</code> finds the best matches) and <code>create_flow_nodes</code> places one by its id. <code>update_flow_nodes</code> with
-  <code>save_to_my_nodes</code> offers to keep a node Claude wrote: a card asks, and only your <strong>Save</strong> keeps it.</li>
+  <code>save_to_my_nodes</code> offers to keep a node Claude wrote: a card asks, and only your <strong>Save</strong> keeps it. <em>Since 2.5.0</em>
+  <code>remove_from_my_nodes: {id, old_versions}</code> offers to remove one (or its old versions) the same way: prepare only.</li>
 <li><strong>Building</strong> (<em>since 2.4.0</em>): <code>create_objects</code> and <code>update_objects</code> take <code>size: [w, h, d]</code> in metres, and
   <code>rotationOrder</code> (such as <code>"YXZ"</code>). <code>create_objects</code> takes a <code>material</code> block applied with the build, and
   <code>groups[].snap: "floor"</code>. <code>create_text</code> takes <code>on</code> and <code>face</code> to put a label on one side of an object, and <code>parentUuid</code>.
@@ -8830,7 +9033,7 @@ device your Statistics judges for.
   of some faces, some pieces or the whole slot in one undo step; the numbers are in the UV view, so the picture on the
   faces turns the other way. A mesh of about 166,000 triangles or more cannot have its UVs moved, and Claude is told
   why.</li>
-<li><strong>Characters</strong>: <code>animate_parts</code> <code>pose</code> poses a character by joint name ("raise her right arm"): VRM names, plain
+<li><strong>Characters</strong> (<em>since 2.5.0</em> <code>motion</code> too, see <a href="../../characters-and-motion/#animate_parts-assistant-agent-tool">Characters and motion</a>): <code>animate_parts</code> <code>pose</code> poses a character by joint name ("raise her right arm"): VRM names, plain
   words or the rig's own bone names, with a direction, degrees about the character's own axes, or <code>"rest"</code>. A pose is
   measured from the character's rest pose, saved with the scene, seen by everyone and undone in one step; a second
   request changes only the joints it names. <code>joints</code> reads the joints (and says T-pose or A-pose), <code>apply</code> puts one
@@ -8953,7 +9156,7 @@ device your Statistics judges for.
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    2026-12-20
+    2026-12-21
   </span>
 
     

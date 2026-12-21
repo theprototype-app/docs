@@ -144,7 +144,9 @@ press and where, and ring one control for two seconds to show you. It never pres
 - **Guide marks** (arrows, rings, numbered steps and short labels Claude draws on your screen instead of sending a
   picture) and the two-second ring ask nothing. Only you see them, they take no clicks, and **Clear** or
   <kbd>Esc</kbd> takes them away. Each app has a **Guide marks** switch in **Settings ▸ Privacy**, on to start with.
-  The first time an app draws, a notice says so. Off: nothing is drawn, and the app is told.
+  The first time an app draws, a notice says so. Off: nothing is drawn, and the app is told. *Since 2.5.0* a mark can
+  also be a hand-drawn line that underlines or circles a button or row on your panels and menus (never over a
+  permission or trust control); it follows its control when the panel moves.
 - **Giving a task to your Assistant.** An AI app can hand a job to the [Assistant](https://docs.theprototype.app/ai/assistant.md) built into
   theprototype, which does it in your tab on your own AI provider (so it may cost you credits). The first time, you
   are asked for that app: **Always**, **This time** or **No**; **Allow everything** never covers it. While it works, a

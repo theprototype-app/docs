@@ -491,7 +491,8 @@ commands…** (<kbd>Ctrl</kbd>+<kbd>K</kbd>, the [command palette](#the-command-
 
 *Since 1.99.1* the Search row and the Settings row stay fixed on a computer and an unfolded phone, and the list scrolls
 between them: rows fade where they slide under a fixed row, section labels stay at the top while their rows scroll, and
-the <kbd>↑</kbd> and <kbd>↓</kbd> keys reach the fixed rows too. A **Connect** section (Info, Rooms, Toasts) shows
+the <kbd>↑</kbd> and <kbd>↓</kbd> keys reach the fixed rows too. *Since 2.5.0* on a short window (a landscape phone) the
+main menu opens over the docked Connect bar. A **Connect** section (Info, Rooms, Toasts) shows
 while the Connect bar's More button is [removed](https://docs.theprototype.app/controls.md#the-connect-bar).
 
 - **File**: **Load** is now **Open…**. On the Save row, **Save** is greyed until something changed; **Save as…** opens

@@ -57,7 +57,7 @@ object list, a coloured dot marks an object's layer.
 
 ## Tidy a selection
 
-The **Tidy** section of **Properties** holds three tools.
+The **Tidy** section of **Properties** holds four tools.
 
 ### Select similar
 
@@ -86,6 +86,15 @@ With two or more objects selected, **Tidy ▸ Randomise** turns, resizes and mov
 - **Move X / Y / Z ±** in metres.
 
 The same **Seed** always gives the same result, and **New seed** tries another. One undo step.
+*Since 2.5.0* objects someone else in the session is holding (dragging or editing it, or a part inside it) stay put,
+and the message says how many.
+
+### Spread out / Pull in
+
+*New in 2.5.0.* An exploded view: select a group (or two or more objects) and press **Tidy ▸ Spread out** to move its
+parts apart from their common centre, or **Pull in** to bring them closer. **Spread by** (1.5 by default) sets how far.
+Parts only move; nothing is turned or resized. One undo step, and everyone in the session sees it. Parts someone else
+is holding stay put. Up to 300 parts at a time.
 
 ## With an agent
 
@@ -93,5 +102,7 @@ The same **Seed** always gives the same result, and **New seed** tries another. 
   reports an object's array.
 - `update_objects` takes `layer: "<name>"`: it makes the layer when the name is new, and `null` takes the object off its
   layer. `list_scene` reports each object's layer by name.
+- *Since 2.5.0* `update_objects` takes `spread` on a group: a factor from 0.1 to 10 (2 moves the parts apart, 0.5
+  pulls them in), the same as Spread out / Pull in.
 
 See [Build with an AI agent](https://docs.theprototype.app/ai/build-with-an-agent.md).

@@ -160,6 +160,17 @@ it never comes from a settings file, a scene, another person or the AI itself.
 Play does not cover it. The answers to the Play and game-button questions are kept the moment you press them. **Panels
 you allowed** lists the [scene panels](https://docs.theprototype.app/make-your-own-tools.md) whose scripts you let run, each with **Revoke**.
 
+### New rows in 2.5.0
+
+- **Settings ▸ Connection ▸ My files in a scene**: **Any the scene uses** (default, as before) or **Only ones I added or
+  shared**, for hosting people you do not know ([details](https://docs.theprototype.app/connection.md#my-files-in-a-scene)). The AI cannot change it.
+- **Settings ▸ VR ▸ Face edit limit** and **Vertex edit limit**: the defaults are now 5000 triangles and 1600 vertices
+  (were 2500 and 800). A device that still held the old default moves to the new one; a value you picked yourself
+  stays.
+- **Settings ▸ AI ▸ Assistant on your screen ▸ Load official modules**: lets a connected AI load an
+  official module, such as Mesh booleans, without asking each time. **Modules ▸ Load official modules when a tool
+  needs them** (**Ask** or **Always**) does the same for your own tool presses ([Mesh booleans](https://docs.theprototype.app/modules.md#mesh-booleans-manifold)).
+
 ## Saving and resetting
 
 Changes save as you make them: there is no Save button; **Done** closes the window.
