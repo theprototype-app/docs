@@ -172,7 +172,7 @@ tree items, read with their level and whether they are selected.
 palette (My nodes included) are read as buttons, and the community library's install card is read whole with its answers.
 
 **Touch** (*since 2.5.0*): the AI question's Dismiss, the Bypass on badge, the buttons of the Scene panels list and a
-panel's title bar, every icon button in a tool window's title bar, a sheet's grab bar, the Clear on guide marks, the
+panel's title bar, every icon button in a tool window's title bar, the Clear on guide marks, the
 Inspector's Tidy buttons and the community library's chips and card buttons all take a full finger press.
 
 **Names.** Every icon button, menu row, dialog and floating window has an accessible name; windows are announced by
