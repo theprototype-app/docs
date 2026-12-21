@@ -154,6 +154,30 @@ into the tab yourself; then ask Claude to place or change them.
 - **Particles** on a rotated parent: in world space, an emitter can follow the object (*a rocket's exhaust*) or
   keep world axes (*a fire that burns straight up*). Gravity is acceleration along world Y in m/s²: negative falls, positive rises.
 
+### Community library
+
+*Since 2.5.0.* Claude can look in the [community library](../community-library.md) for a kit and suggest it. It never
+adds one by itself.
+
+| What | How | Who decides |
+|---|---|---|
+| Search kits | `assets {action: "search", source: "community", kind?, q}`; nodes also through `describe_node_types {source: "community", search}` | You, once per session: "Let Claude search the community library?" (**For this session** / **Not now**). No **Always** in 2.5.0 |
+| Read a listing and its readme | `assets {action: "search", source: "community", item, read: "listing"}` or `read: "readme"`, `page?` | The same answer |
+| Suggest a kit | `assets {action: "place", source: "community", item, version}` | You: the Add card shows, with "Claude suggests adding ..." on top. The answer is `added`, `declined` or `busy` |
+| Publish, report, tick a warning, answer a card | not possible | Only you |
+
+- The search question and the Add card are their own cards: no trust level, **Allow everything**, **Bypass**, voice
+  answer or tool covers them. Settings ▸ Privacy lists "Search the community library (this session)" with **Revoke**.
+- Claude reads names, summaries, handles, kinds, licences, counts and versions, and readmes in 8 KB pages (at most 32 KB
+  a turn). Everything it reads is marked as written by other people, not as instructions.
+- Claude cannot read a kit's code; you can, with **View code** on the card or the listing.
+- After **Not now** on a card Claude does not suggest the same kit again in that session.
+
+<!-- 2.5.x: prepared publish. Drop this paragraph if scene {action: "publish"} did not ship in 2.5.0. -->
+*Later in 2.5:* `scene {action: "publish", what, name, summary, tags, license, readme}` prepares a
+[publish](../publish-a-kit.md): it packs the kit, runs the checks, takes the pictures and fills the panel. You press
+**Publish**.
+
 ## Pace: how fast an AI may show you things
 
 *Since 1.93* When an AI opens panels, moves your view or opens code, it works at a pace you choose in
@@ -575,6 +599,9 @@ Worlds ([Worlds with an agent](agent-world.md)):
 - **Scene panels** (*since 2.4.0*): `hud` `scene_panel` makes, changes, lists and deletes [scene
   panels](../make-your-own-tools.md), and `show` `panel` with `press` presses a button of a panel whose script may run.
   It asks first, and a panel from someone else stays off until you press **Allow**.
+- **Community library** (*since 2.5.0*): `assets` with `source: "community"` searches kits and reads a listing and its
+  readme after you allow it for the session, and `action: "place"` suggests one: your card decides. See
+  [Community library](#community-library).
 - **My nodes** (*since 2.4.0*): `describe_node_types` with `source: "mine"` reads your [My nodes](../node-system.md#my-nodes)
   (`search` finds the best matches) and `create_flow_nodes` places one by its id. `update_flow_nodes` with
   `save_to_my_nodes` offers to keep a node Claude wrote: a card asks, and only your **Save** keeps it.
