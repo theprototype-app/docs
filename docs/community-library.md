@@ -127,14 +127,12 @@ Every listing has **Report** (in the app and on the web; it needs a sign-in, and
 reason: **Spam**, **Not safe for work**, **Stolen work**, **Illegal content**, **Harmful code** or **Other**, and add a
 note if you like. **Harmful code** goes to the top of the moderators' queue.
 
-<!-- 2.5.x: the hold, below, matters once anyone can publish; it is live in 2.5.0 too. -->
 A kit reported by three different people (counting only accounts older than three days) is put **on hold**: its
 listing stays visible with an "under review" line, and nobody can add or download it until a moderator has looked.
 
 When a kit is removed or a version is withdrawn, downloads stop from the next request. A removed kit's files can
 never be published again.
 
-<!-- 2.5.x: open-time deny-list check (clib-mod core half). Drop this paragraph if it did not ship in 2.5.0. -->
 If a scene you open holds parts of a kit that was removed for harmful code, the app says "This kit was removed from
 the community library" and pauses that code until you choose **Keep running**. On play pages and in games exported
 after the removal the code does not start.

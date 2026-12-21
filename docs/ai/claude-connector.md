@@ -173,11 +173,6 @@ adds one by itself.
 - Claude cannot read a kit's code; you can, with **View code** on the card or the listing.
 - After **Not now** on a card Claude does not suggest the same kit again in that session.
 
-<!-- 2.5.x: prepared publish. Drop this paragraph if scene {action: "publish"} did not ship in 2.5.0. -->
-*Later in 2.5:* `scene {action: "publish", what, name, summary, tags, license, readme}` prepares a
-[publish](../publish-a-kit.md): it packs the kit, runs the checks, takes the pictures and fills the panel. You press
-**Publish**.
-
 ## Pace: how fast an AI may show you things
 
 *Since 1.93* When an AI opens panels, moves your view or opens code, it works at a pace you choose in
