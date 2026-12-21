@@ -599,7 +599,8 @@ Worlds ([Worlds with an agent](agent-world.md)):
   [Community library](#community-library).
 - **My nodes** (*since 2.4.0*): `describe_node_types` with `source: "mine"` reads your [My nodes](../node-system.md#my-nodes)
   (`search` finds the best matches) and `create_flow_nodes` places one by its id. `update_flow_nodes` with
-  `save_to_my_nodes` offers to keep a node Claude wrote: a card asks, and only your **Save** keeps it.
+  `save_to_my_nodes` offers to keep a node Claude wrote: a card asks, and only your **Save** keeps it. *Since 2.5.0*
+  `remove_from_my_nodes: {id, old_versions}` offers to remove one (or its old versions) the same way: prepare only.
 - **Building** (*since 2.4.0*): `create_objects` and `update_objects` take `size: [w, h, d]` in metres, and
   `rotationOrder` (such as `"YXZ"`). `create_objects` takes a `material` block applied with the build, and
   `groups[].snap: "floor"`. `create_text` takes `on` and `face` to put a label on one side of an object, and `parentUuid`.
