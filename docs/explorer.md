@@ -293,6 +293,10 @@ on the window's edge (see [Windows with side panes](interface.md#windows-with-si
 - an **image** lists its saved versions (the original and the last saves, kept on this device), each with **Restore**;
 - a **scene** shows its **Version history**.
 
+*Since 2.5.0* **Restore** in Version history keeps the scene on screen as a version first. Where it cannot (a private
+scene, a scene opened from a file, a guest) it asks, with the same **Save and open** / **Open anyway** question as
+opening any scene. The connected AI's restore stops and says the scene needs saving first.
+
 ![The Explorer docked at the bottom, dark theme: the folder tree on the left, an empty Library in the middle, and on the right the Properties and File history tabs behind one handle, with Properties in front.](img/explorer/file-history-tabs.jpg){ .shot .fade-t width="688" height="430" loading=lazy }
 /// caption
 Properties and File history share the right-hand panel as tabs.
@@ -350,6 +354,13 @@ and your Library: **"<Host>'s session"**, with a banner over it: *You're in <Hos
 ## Storage
 
 The chip in the Explorer header reads *used / granted* for everything this app keeps in your browser. Click it (or **Storage used…** under **Disk** in the right-click menu, or **Settings ▸ Explorer ▸ Storage used**) for the **Storage** breakdown: library files, old scene versions, deleted files, saved scenes and projects, autosave, prefabs, [material presets](materials.md), installed modules and the rest, each with a size, and, since 1.31, **Pack downloads** per pack with **Clear all pack downloads**. Tick what you want gone and press **Reclaim**; nothing is removed until you do, and it asks once more.
+
+*Since 2.5.0* two tabs of the app can save to the Library at the same time: each save keeps what the other tab added,
+renamed or removed, and the same holds for scene versions in the project. A Library list that could not be read at
+start (slow or unavailable browser storage) is read again later, never saved over with a nearly empty list. If the
+Library cannot record a save, the app says so and tries again, and keeps old scene versions until it lands: keep the
+tab open until it does. A tab left open in the background no longer writes its older scene over the crash-recovery
+copy of a newer change made in another tab.
 
 ## Files in and out
 

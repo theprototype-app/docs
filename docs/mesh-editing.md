@@ -469,6 +469,15 @@ A cylinder subtracted from a box.
     - The inputs should be closed meshes: a mesh with holes gives a result with holes (the toast counts them).
     - Very large results are refused by the usual [size limit](#how-big-a-model-can-you-edit).
 
+*New in 2.5.0:* **booleans cut in the background**, so the page no longer freezes. A cut that takes longer than a moment
+shows what it is doing (*Subtract is working: cutting (3 of 4)*) with a **Cancel** button, and you can keep looking
+around while it runs. If one of the two shapes is moved or edited before the cut lands, nothing is replaced and a toast
+says to run it again.
+
+With the official [Mesh booleans module](modules.md#mesh-booleans-manifold) loaded, the result is always a closed mesh.
+The first time you run a boolean the app asks *Load the Mesh booleans module?* (**Load** or **Not now**). Without it the
+built-in boolean works as before.
+
 ## Proportional editing
 
 Switch **Proportional** on and moving one element drags its neighbourhood along, fading off with distance: smooth bulges and dips instead of a single crease. It works in **all three modes**: vertices, edges and faces.
@@ -654,7 +663,7 @@ Three separate limits, and they are different questions:
 |---|---|
 | **Commit** (~500k vertices) | The finished edit that replicates and lands in undo. |
 | **Live preview** (~15k vertices) | What streams to peers *during* a gesture. Above it your edit still works and still replicates. Peers just see the result when you let go instead of watching it move. |
-| **Edit Mesh entry** (2500 triangles) | How dense a mesh may be before the session refuses to open, so the interaction stays responsive. Raise it in **Settings ▸ VR** if your machine can take it. |
+| **Edit Mesh entry** (5000 triangles; 2500 before 2.5.0) | How dense a mesh may be before the session refuses to open, so the interaction stays responsive. Raise it in **Settings ▸ VR** if your machine can take it. |
 
 All three come from measurement rather than caution: the numbers are what the wire, the frame budget and memory actually stood up to.
 

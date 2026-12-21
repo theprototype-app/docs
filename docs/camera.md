@@ -103,7 +103,9 @@ The **Show light helpers** toggle here draws icons for lights so you can see whe
 
 *Since 2.1.0.* Press **Shift+F** in the viewport to fly the editor camera. The mouse looks (the pointer is locked),
 **W A S D** move, **Q** and **E** go down and up, and the wheel sets the speed; a small chip shows it.
-**Shift+F**, **Enter** or **Esc** leave and keep the view.
+**Enter**, **Shift+F** or a click leave and keep the new view; switching tab or window keeps it too. *Since 2.5.0*
+**Esc** cancels the flight and puts the camera back exactly where it was when fly mode started. The chip says which
+is which.
 
 ## Camera objects
 

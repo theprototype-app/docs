@@ -128,6 +128,11 @@ In someone else's session it saves on the host. A viewer cannot save, a private 
 and Claude cannot write over a different scene: if the name it picks is taken, it is told to choose another or
 to ask you to open that scene first.
 
+*New in 2.5.0:* Claude can offer to **open a project file (.tp) from your device** with `scene {action: "open", file:
+true}`. You always get a card first: **Choose file** opens your own file picker, the file you pick still asks **Open
+project** before it replaces anything, and Claude never sees the file or its name. A viewer or guest cannot open a
+project this way.
+
 ### Importing files
 
 Claude can bring in a **3D model** with `assets` `import`: a glTF, GLB or OBJ it sends in parts, or
@@ -148,6 +153,25 @@ into the tab yourself; then ask Claude to place or change them.
   inside a group, Claude is told so and can move it out, or set physics on the group itself.
 - **Particles** on a rotated parent: in world space, an emitter can follow the object (*a rocket's exhaust*) or
   keep world axes (*a fire that burns straight up*). Gravity is acceleration along world Y in m/s²: negative falls, positive rises.
+
+### Community library
+
+*Since 2.5.0.* Claude can look in the [community library](../community-library.md) for a kit and suggest it. It never
+adds one by itself.
+
+| What | How | Who decides |
+|---|---|---|
+| Search kits | `assets {action: "search", source: "community", kind?, q}`; nodes also through `describe_node_types {source: "community", search}` | You, once per session: "Let Claude search the community library?" (**For this session** / **Not now**). No **Always** in 2.5.0 |
+| Read a listing and its readme | `assets {action: "search", source: "community", item, read: "listing"}` or `read: "readme"`, `page?` | The same answer |
+| Suggest a kit | `assets {action: "place", source: "community", item, version}` | You: the Add card shows, with "Claude suggests adding ..." on top. The answer is `added`, `declined` or `busy` |
+| Publish, report, tick a warning, answer a card | not possible | Only you |
+
+- The search question and the Add card are their own cards: no trust level, **Allow everything**, **Bypass**, voice
+  answer or tool covers them. Settings ▸ Privacy lists "Search the community library (this session)" with **Revoke**.
+- Claude reads names, summaries, handles, kinds, licences, counts and versions, and readmes in 8 KB pages (at most 32 KB
+  a turn). Everything it reads is marked as written by other people, not as instructions.
+- Claude cannot read a kit's code; you can, with **View code** on the card or the listing.
+- After **Not now** on a card Claude does not suggest the same kit again in that session.
 
 ## Pace: how fast an AI may show you things
 
@@ -192,6 +216,23 @@ not asked again while your answer lasts. The agent's reply comes to your agent c
 messages a minute, Chat lines and tasks together. Only agents in the session can be reached, and an agent the host
 has muted takes no tasks.
 
+*Since 2.5.0* a task can name the object it is about, and Claude can follow it: `show` `say {to, text, target}`
+answers a `taskId`, and `status {delegated: taskId}` says how that task is going (sent, working, asked, done, stopped,
+left) with the agent's latest line. Only the app that handed the task over can read it, and an app keeps at most 5 open
+tasks. The agent rows in `status {users}` say whether the agent takes tasks (listening, working or away). Ask *"how is
+the sofa going?"* any time. A viewer cannot hand tasks over, and an agent that is away is refused as not listening. An agent can swap the model
+of the object its task is about with `import_asset {path, replace: "<uuid>"}`: the object keeps its name, place, flows
+and physics, in one undo step. If you switched on the invite's task switch ([Invites](../invites.md)), that one
+replace is covered for your own AI app's task; anything else that removes or replaces work still asks you. A whole
+walk-through: [Agents that work together](agents-that-work-together.md).
+
+*New in 2.5.0:* **a risky task asks you every time.** A task that reads as removing or undoing work, or as changing
+what is on your screen (opening a form, moving your view, publishing), shows you the whole task, and you answer
+**This time** or **No**. Always and the invite's task switch do not cover such a task, and **Allow everything** still
+asks while it asks before removing things; a No is for that task only. What an agent reads from your AI app is marked
+with your name and "via their AI app". In **Activity**, each open task of an agent is listed under its row with who
+asked and its own **Stop task** button: stopping one task leaves the agent's other tasks running.
+
 ## See and undo what it did
 
 Every step Claude takes is a line labelled with the app's name, **Claude (connector)** (or **ChatGPT
@@ -234,14 +275,14 @@ exactly what the agent tools of the same job do, with the same limits:
 <!-- catalog:families -->
 | family | actions |
 |---|---|
-| `create_shape` | `lathe`, `tube`, `extrude`, `mesh`, `text`, `path`, `vector`, `loft`, `from_image` |
+| `create_shape` | `lathe`, `tube`, `extrude`, `mesh`, `text`, `path`, `vector`, `loft`, `part`, `from_image` |
 | `edit_shape` | `params`, `mesh`, `update`, `duplicate`, `pivot`, `simplify`, `align`, `boolean`, `convert`, `check`, `bones`, `deform`, `form`, `unwrap`, `uv`, `uv_islands`, `uv_transform` |
-| `set_look` | `material`, `list_materials`, `get_material`, `shader`, `edit_shader`, `assign_shader`, `shader_nodes`, `shader_preview`, `shader_code`, `shader_glsl`, `post`, `get_post`, `post_graph`, `sky`, `light`, `environment`, `quality`, `preset`, `bake`, `mesh_bake` |
+| `set_look` | `material`, `paint`, `list_materials`, `get_material`, `shader`, `edit_shader`, `assign_shader`, `shader_bake`, `mesh_bake`, `shader_nodes`, `shader_preview`, `shader_code`, `shader_glsl`, `post`, `get_post`, `post_graph`, `sky`, `light`, `environment`, `quality`, `preset`, `bake` |
 | `inspect` | `inspect`, `validate`, `logs`, `stats`, `debug`, `record`, `tree` |
 | `play` | `play`, `press` |
 | `assets` | `search`, `place`, `import`, `prefab`, `image`, `upload`, `fonts`, `reference` |
 | `effects` | `terrain`, `scatter`, `water`, `particles`, `sound`, `music` |
-| `hud` | `create`, `list`, `update`, `panel`, `select` |
+| `hud` | `create`, `list`, `update`, `panel`, `scene_panel`, `select` |
 | `game_setup` | `spawn`, `play_camera`, `levels`, `portal`, `checkpoint`, `loading`, `npc`, `title`, `pause`, `saves`, `dialogue` |
 | `timeline` | `list`, `create`, `edit`, `keys`, `clips`, `play`, `clip_file`, `open` |
 <!-- /catalog -->
@@ -284,6 +325,10 @@ device your Statistics judges for.
   ([It asks first](your-files-and-screen.md#it-asks-first)).
 - `set_look` `uv` tiling is per material slot, and `shared: true` retiles every copy of a shared material. `material`
   with `faces` gives those faces their own slot, copied from the one they wore (look and tiling).
+- *New in 2.5.0:* `set_look` `paint` paints a whole object by rule ([Paint by rule](../uv-editor.md#paint-by-rule)):
+  `rule` (`edges`, `cavity` or `top`), `color` (or `channel` + `value`), `width` in metres, `angle`, `hardness`,
+  `opacity`, `erase`, `slot`. A shared material is answered by `shared`, never a dialog. The answer says how much was
+  painted, or why nothing was.
 - `edit_shape` `mesh` chains its steps (extrude, inset, extrude), and a step that fails takes the whole call back, so
   the mesh is as it was; the answer says so.
 - `set_look` `shader` / `edit_shader` answer per node: invalid code and the GPU compiler's refusal are errors (nothing
@@ -404,6 +449,11 @@ Worlds ([Worlds with an agent](agent-world.md)):
   choices, and whether it is read-only. `paths` narrows it (`["light", "physics.lock"]`). `update_objects` takes `set`
   beside the old fields: `{"light.angle": 30, "physics.lock.rx": true, "tags.add": "coin"}`. One call is one undo step;
   a value out of range is refused with the range, never clamped, and each wrong path is refused on its own.
+  *New in 2.5.0:* when no row of an `update_objects` call applies (a bone of a rigged character, a locked object),
+  the error answer also carries each row's fields (`rows`: the character, the joint to pose, denied), not only words.
+  A field `update_objects` does not know (a typo such as `Visible`, or a field from another tool) is named in the
+  answer's `ignored`, with the close spelling when there is one; the known fields in the same row still apply, and a
+  row of only unknown fields changes nothing and says so.
 - **Objects**: object (name, visible, shadows, render order, click-through), light (colour, intensity, distance, cone
   angle in degrees, penumbra, shadow map size, bias and softness), physics (body, mass, bounciness, friction, collider,
   sensor, collision groups, lock rotation or position per axis, continuous collision, gravity scale, damping), decal
@@ -484,6 +534,8 @@ Worlds ([Worlds with an agent](agent-world.md)):
 - **Edit Mesh by voice**: `edit_shape` `mesh` does loop cut, bridge, solidify, symmetrize, merge by distance,
   recalculate normals, triangulate and tris to quads. `align` lines objects up or spaces them evenly, `boolean` cuts
   one mesh out of another and `convert` merges a group into one mesh. Each is one undo step and reaches everyone.
+  *New in 2.5.0:* `boolean` may ask you first to load the official Mesh booleans module (closed results); the answer
+  says which engine cut.
 - **Sweep and loft**: `create_shape` `loft` sweeps a shape along another shape or a Path, or lofts it through sections
   (a vase through rings); you can edit it afterwards in the Inspector ([Sweep and loft](../vector-shapes.md#sweep-and-loft)).
   `edit_shape` `check` describes a build in words: what floats, what is buried, open edges, and its size against the
@@ -525,6 +577,10 @@ Worlds ([Worlds with an agent](agent-world.md)):
   an approval card or a dialog is open, hold plain words only (at most 80 characters) and are not shown in a headset.
   They need a connection that may make changes, ask nothing, and each app can be switched off in
   **Settings ▸ Privacy** ([Guide marks](your-files-and-screen.md#reading-your-panels-and-pointing)).
+  *New in 2.5.0:* kind `path` is a hand-drawn line: `points` `[[x, y], ...]` (2 to 32; in the control's box from -0.5
+  to 1.5 when it is on a control, else 0 to 1 of the view), `head` (an arrow head at its end) and `text` (a few words at
+  its end); at most 96 points in one call. On a control the line follows it when the panel moves. A path is never drawn
+  over a permission or trust control: the answer's `where` then says it was not drawn and why.
 - **Notes with a drawing** (*since 2.4.0*): `update_objects` `note:new` and `note:<id>` take `marks` (an arrow with
   `points` [tail, head], a ring, or a path) that belong to the note: everyone sees them with it, they are saved with it,
   one Undo takes them back, and the Pins switch or the Open / Resolved filter hides them. They never show in Play,
@@ -538,9 +594,13 @@ Worlds ([Worlds with an agent](agent-world.md)):
 - **Scene panels** (*since 2.4.0*): `hud` `scene_panel` makes, changes, lists and deletes [scene
   panels](../make-your-own-tools.md), and `show` `panel` with `press` presses a button of a panel whose script may run.
   It asks first, and a panel from someone else stays off until you press **Allow**.
+- **Community library** (*since 2.5.0*): `assets` with `source: "community"` searches kits and reads a listing and its
+  readme after you allow it for the session, and `action: "place"` suggests one: your card decides. See
+  [Community library](#community-library).
 - **My nodes** (*since 2.4.0*): `describe_node_types` with `source: "mine"` reads your [My nodes](../node-system.md#my-nodes)
   (`search` finds the best matches) and `create_flow_nodes` places one by its id. `update_flow_nodes` with
-  `save_to_my_nodes` offers to keep a node Claude wrote: a card asks, and only your **Save** keeps it.
+  `save_to_my_nodes` offers to keep a node Claude wrote: a card asks, and only your **Save** keeps it. *Since 2.5.0*
+  `remove_from_my_nodes: {id, old_versions}` offers to remove one (or its old versions) the same way: prepare only.
 - **Building** (*since 2.4.0*): `create_objects` and `update_objects` take `size: [w, h, d]` in metres, and
   `rotationOrder` (such as `"YXZ"`). `create_objects` takes a `material` block applied with the build, and
   `groups[].snap: "floor"`. `create_text` takes `on` and `face` to put a label on one side of an object, and `parentUuid`.
@@ -565,7 +625,7 @@ Worlds ([Worlds with an agent](agent-world.md)):
   of some faces, some pieces or the whole slot in one undo step; the numbers are in the UV view, so the picture on the
   faces turns the other way. A mesh of about 166,000 triangles or more cannot have its UVs moved, and Claude is told
   why.
-- **Characters**: `animate_parts` `pose` poses a character by joint name ("raise her right arm"): VRM names, plain
+- **Characters** (*since 2.5.0* `motion` too, see [Characters and motion](../characters-and-motion.md#animate_parts-assistant-agent-tool)): `animate_parts` `pose` poses a character by joint name ("raise her right arm"): VRM names, plain
   words or the rig's own bone names, with a direction, degrees about the character's own axes, or `"rest"`. A pose is
   measured from the character's rest pose, saved with the scene, seen by everyone and undone in one step; a second
   request changes only the joints it names. `joints` reads the joints (and says T-pose or A-pose), `apply` puts one
