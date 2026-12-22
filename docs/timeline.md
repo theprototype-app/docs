@@ -109,6 +109,11 @@ every key afterwards. One undo takes it away.
 **Follow** keeps its distance from an object that moves in the sequence. If the object has no keys there, the camera is tied to
 it instead. It cannot follow motion that is only in a model's bones, such as a walk in place.
 
+**Your own moves.** Animate a camera once, pick its shot and press **Save as my move**. The move is kept around the selected
+object, or around the object the camera looks at. It then waits in **Camera move** under **My moves**: it fits the size of
+the object you use it on and starts from the side you see. Rename and delete are beside it. Moves are files in your Library,
+in the **Camera moves** folder, so you can share them or keep them in a project.
+
 ### Smoothing a recorded take
 
 A take filmed by hand wobbles. On a **Property** track, the **…** menu's **Smooth keys** evens out the wobble and keeps
