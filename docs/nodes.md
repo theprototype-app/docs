@@ -26,8 +26,8 @@ node with code (Script, Behaviour, a module's node) opens that code. See
 
 | Node | What it does |
 |---|---|
-| [**Object Selector**](nodes/objectselector.md) | Binds the graph to a scene object - the sink every effect must reach, and an object reference for sensor nodes. |
-| **Fired Object** | *New in 1.82.* Wire a trigger in: it outputs the object the trigger fired for last, so one flow over many objects knows which one was clicked or touched. See [One flow, many objects](object-flows.md#one-flow-many-objects). |
+| [**Object Selector**](nodes/objectselector.md) | Binds the graph to a scene object - the sink every effect must reach, and an object reference for sensor nodes. Pick by tag, group or name to drive many objects with one flow: effects act on every match, triggers fire for any of them. |
+| **Fired Object** | The object a trigger fired for - which star was clicked, which coin was entered. Pairs with an Object Selector that picks by tag, group or name. *New in 1.82.* See [One flow, many objects](object-flows.md#one-flow-many-objects). |
 | [**Velocity**](nodes/velocity.md) | Outputs how fast the connected object is moving right now, in metres per second. |
 | [**Measure**](nodes/measure.md) | Reads a number off an object: how tall it is, where its top is, how fast it is going. |
 | [**Spawn**](nodes/spawn.md) | Makes copies of an object while the simulation runs - crates off a conveyor, targets, debris, ammo, waves of anything. |
@@ -50,9 +50,9 @@ node with code (Script, Behaviour, a module's node) opens that code. See
 | [**Set Active Camera**](nodes/setcamera.md) | Makes a camera object the active view for every player when a pulse arrives. |
 | [**Camera Rig**](nodes/camerarig.md) | Moves a camera object: it follows the target at an offset and/or turns to look at it, with damping (seconds of lag). Wire it into an Object Selector that picks a camera. It never moves the editor view or another player's view - look through the camera (Set Active Camera) to see it. |
 | **Camera Follow 2D** | The 2D camera: moves a camera object in x and y after the target, with a dead zone (the target moves freely inside it), damping (seconds of lag), an offset and optional bounds that keep the view inside the level; its depth (z) never changes. Wire it into an Object Selector that picks a camera, and look through that camera (Set Active Camera). Each player's view follows on its own. |
+| [**Set form**](nodes/setform.md) | Blends a deformed object (one with a lattice) to one of its saved forms over the seconds given when a pulse arrives; 'rest' is the undeformed shape. Pick the form from the object's list (Inspector > Deform saves them). Each player's screen runs the blend; the saved shape is not changed, and it comes back when Play stops. *Since 1.97.* See [deformed objects](deform.md). |
 | [**Set Look**](nodes/setlook.md) | Switches a camera's look (its post-processing) on or off when a pulse arrives, and by default looks through that camera too. |
 | [**Set Look Preset**](nodes/setlookpreset.md) | Blends this view to a named look when a pulse arrives: the scene's own looks, then the project's global.tpenv, then a preset such as Night. Blend is in seconds. This device only; the scene look comes back when Play ends. |
-| [**Set form**](nodes/setform.md) | Blends a [deformed](deform.md) object to one of its saved forms when a pulse arrives. Since 1.97. |
 | [**Start camera**](nodes/gamestart.md) | Start camera: the camera every player looks through when the game state becomes playing (a late joiner too). A setting, not an event - it never pulses; use On Play start or On Game State to react. |
 | [**On Play start**](nodes/onplaystart.md) | Fires once when Play begins - by default when the first player presses Play (every peer pulses), or with who: me when you press Play. The place to reset the score, spawn the gems and arm timers. |
 | [**On Play stop**](nodes/onplaystop.md) | Fires once when Play ends - by default when the last player leaves Play (every peer pulses), or with who: me when you leave. |
@@ -62,15 +62,18 @@ node with code (Script, Behaviour, a module's node) opens that code. See
 | [**Get Variable**](nodes/getvariable.md) | Reads a named scene variable as a value - the read side of Set Variable, live on every peer. |
 | [**Store Value**](nodes/storevalue.md) | Saves a value on THIS device when a pulse arrives (set, keep the max or min, or add) - a best score or a level reached that survives a reload; never sent to other players. |
 | [**Stored Value**](nodes/storedvalue.md) | Reads what Store Value saved on this device, as a number or text - the read side of a best score; each player sees their own. |
+| [**On Page Event**](nodes/onpageevent.md) | Pulses when the embedding web page fires this event (public in Publish > Embed); value carries what it sent. Embedded copy only. |
+| [**Send to Page**](nodes/sendtopage.md) | Sends this event name and value to the embedding web page when a pulse arrives (public in Publish > Embed). Not in the editor. |
+| [**Set Variant**](nodes/setvariant.md) | Shows a saved material variant on the wired object when a pulse arrives; the name comes from the variant input, else the field. This device only. |
 | [**Game Value**](nodes/gamevalue.md) | Reads one game value (score, round clock, best, level, stars, lives, a variable, a stored or a published value) and writes it as text - a number, a clock (1:04.2), 3 / 10, a percent or stars - for HUD Text; its value output feeds HUD Bar. For: me shows each player their own entry of a value kept per player (a map keyed by player, such as a behaviour's team or score). |
-| [**Camera Shake**](nodes/camerashake.md) | Shakes the Play camera on a trigger (strength, seconds, frequency) - on this device only, never in VR; who: me = the player who made the pulse, everyone = every player. Reduced motion turns it down. |
-| [**Screen Flash**](nodes/screenflash.md) | Flashes a colour over the screen that fades out (a hit, a pickup) - on this device; who: me or everyone. Reduced motion keeps it faint. |
-| [**Hit Pause**](nodes/hitpause.md) | Holds this device's picture for a few milliseconds on a trigger (a hit-stop). The game, the clock and physics keep running. |
-| [**Vibrate**](nodes/vibrate.md) | Vibrates the player's gamepad, Android phone or VR controllers on a trigger (a pattern, or your own strength and length; one hand or both; who: me or everyone) - only in Interact or Play. *Since 1.79.* |
+| [**Camera Shake**](nodes/camerashake.md) | Shakes the Play camera on a trigger (strength, seconds, frequency) - on this device only, never in VR; who: me = the player who made the pulse, everyone = every player. Reduced motion turns it down. With vibrate on, the same player feels a rumble sized to the shake. |
+| [**Screen Flash**](nodes/screenflash.md) | Flashes a colour over the screen that fades out (a hit, a pickup) - on this device; who: me or everyone. Reduced motion keeps it faint. With vibrate on, a light tap goes with it. |
+| [**Hit Pause**](nodes/hitpause.md) | Holds this device's picture for a few milliseconds on a trigger (a hit-stop). The game, the clock and physics keep running. With vibrate on, a hit buzz goes with it. |
 | [**Announce**](nodes/announce.md) | Shows a big banner - 'Ring 2 reached', 'GOAL!' - on every screen and in VR when a pulse arrives in Play; {v} in the text shows a wired number. In Edit it draws no banner: the line goes to the Debugger's Console with its time and this node. |
 | [**Game Sound**](nodes/gamesound.md) | Plays one of the built-in game sounds (coin, ring, levelup, cheer...) when a pulse arrives, at the wired object if one is wired; no sound files needed. |
 | [**Effect Burst**](nodes/effectburst.md) | Fires a short sparkle, confetti, smoke or sparks burst at the wired object (or in front of the player) when a pulse arrives; pooled and local to each device. |
-| [**Controller Buzz**](nodes/hapticpulse.md) | Buzzes the VR controllers with a named pattern (tap, bump, success...) when a pulse arrives - only in Interact or Play, never while editing. |
+| [**Controller Buzz**](nodes/hapticpulse.md) | Buzzes the VR controllers with a named pattern (tap, bump, success...) when a pulse arrives, on every player - only in Interact or Play, never while editing. Vibrate also reaches gamepads and phones. |
+| [**Vibrate**](nodes/vibrate.md) | Vibrates the player's gamepad, Android phone or VR controllers with a pattern (tap, bump, hit, rumble...) or a custom strength and length - only the player who made the pulse (who: me) or everyone, only in Interact or Play, and only when that player has Vibration on. *Since 1.79.* |
 | [**Game Music**](nodes/gamemusic.md) | Plays a looping built-in music preset while you are in Interact or Play - always, or only during a round; wire 'on' to switch it by a condition. |
 | [**Game Setting**](nodes/gamesetting.md) | Declares one row in the game's Settings (a toggle, a range or a choice) and outputs this player's value - saved on this device for this game, never shared. |
 | [**Grabbable**](nodes/grabbable.md) | Lets players pick the connected object up in Play and carry it - no physics needed - and on release it stays where it was put, or (release return) glides back to where it was taken from after a moment: a cup on a table, a book on a shelf, a key that returns to its hook. Every peer sees it move. |
@@ -84,7 +87,7 @@ node with code (Script, Behaviour, a module's node) opens that code. See
 
 | Node | What it does |
 |---|---|
-| [**Character Controller**](nodes/charcontroller.md) | Sets how the player moves in Play - fly or walk, speed, jump and eye height, gravity - driving the player's own view rather than an object (the newest one in the scene wins). Speed 0.1 = 6 m/s, the same at any frame rate. Camera: first person, third person (behind you; walls pull it in), side-scroller (a locked plane, the view ahead) or top-down (a fixed angle); the wheel zooms the last three and your own avatar is drawn. VR stays first person. |
+| [**Character Controller**](nodes/charcontroller.md) | Sets how the player moves in Play - fly, walk or drive, speed, jump and eye height, gravity - driving the player's own view rather than an object (the newest one in the scene wins). Speed 0.1 = 6 m/s, the same at any frame rate. Drive is a kart: forward and back are gas and brake, left and right steer, with its own top speed (m/s), acceleration and turn rate; it follows the ground like a walker and in VR the player walks. Camera: first person, third person (behind you; walls pull it in), side-scroller (a locked plane, the view ahead) or top-down (a fixed angle); the wheel zooms the last three and your own avatar is drawn. VR stays first person. |
 | [**Move Input**](nodes/moveinput.md) | This player's WASD keys as two numbers, x (A/D) and y (W/S), each -1 to 1 - read on every device for its own player. |
 | [**Possess Object**](nodes/possessnode.md) | Puts the player in control of the connected object when a pulse arrives - a vehicle, a turret, a ball. W/S (or the left stick) drive it, A/D turn it, Space (or gamepad A) jumps (Jump height; 0 = no jump), Esc hands it back. |
 | [**Camera Follow**](nodes/camerafollow.md) | On a pulse, the camera flies behind the target object and follows it until stop is pulsed - for an object something else moves (the sim, a clip). |
@@ -105,13 +108,13 @@ node with code (Script, Behaviour, a module's node) opens that code. See
 | [**Leaderboard**](nodes/leaderboard.md) | Ranks the players by their own per-player variable (laps, score) into a HUD List element, highest or lowest first, top N rows. |
 | [**HUD Input**](nodes/hudinput.md) | Reads a HUD control as a value - a slider's number, a toggle's on/off, a dropdown's or tabs' choice, a text field's text. |
 | [**HUD Set Input**](nodes/hudset.md) | Writes a value into a HUD input element when a pulse arrives - to prefill, clear or correct it. |
-| [**Dialogue**](nodes/dialogue.md) | A conversation in a box at the bottom of the player's screen (a panel in VR): lines as 'Speaker: text', choices as '> text [set name = 1] -> part', parts as '# part'. Only the player who started it sees it; it pulses when the talk ends. |
+| [**Dialogue**](nodes/dialogue.md) | A conversation in a box at the bottom of the player's screen (a panel in VR): lines as 'Speaker: text', choices as '> text [set name = 1] -> part', parts as '# part', and '[if name = 1]' in front of a line, a jump or a choice so the talk branches on an earlier choice. Only the player who started it sees it; it pulses when the talk ends. |
 
 ## Logic
 
 | Node | What it does |
 |---|---|
-| [**Script**](nodes/script.md) | Your own JavaScript - an effect that moves its object every frame, or (with declared typed inputs and outputs) a small pure function whose return feeds other nodes. v2 scripts also get `api`: object(uuid or name), raycast(from, dir), and in effects keys() (this device only) and spawn('/create ...') (the host spawns once for everyone). An effect runs every frame, in edit mode and in play, in a sandbox, on a view of its object: position, rotation, scale, quaternion, visible, userData, and material.color, emissive, emissiveIntensity, roughness, metalness, opacity, transparent, wireframe, visible. Change those in place (object.rotation.y = 1, object.material.color.set('#f00')); nothing else reaches the object. Every frame starts again from the base pose (position, rotation, scale and visible; material changes stay), so object.rotation.y += 0.02 lands at base + 0.02 and stays there: to keep turning write object.rotation.y = base.rot[1] + elapsed * speed (base holds pos, rot and scale as arrays). `time` is the shared clock, seconds of the day, so it is a large number that every peer agrees on. `elapsed` is seconds since Play started (shared from the round's Start in a game round, otherwise from this peer's own Play press, and in the editor from when this tab last left Play). |
+| [**Script**](nodes/script.md) | Your own JavaScript - an effect that moves its object every frame, or (with declared typed inputs and outputs) a small pure function whose return feeds other nodes. v2 scripts also get `api`: object(uuid or name), raycast(from, dir), and in effects keys() (this device only) and spawn('/create ...') (the host spawns once for everyone). On an object with bones (a rigged model, or one create_bones gave a skeleton) an effect also gets api.bone(name) (position, quaternion, rotation, rest, reset(), rotateX/Y/Z(a), worldPosition()), api.bones() (the names), api.ik({chain: [upper, lower, end], target: [x, y, z], pole}) (world space; three bones bend toward the pole, longer chains curl), api.ground(point or a list of points) (the surface straight below: height, point, normal) and api.motion() (velocity, speed, heading, turnRate, distance). Bones start every frame from their own pose like the object does, so a script that stops leaves the skeleton at rest, and no pose is sent: every peer runs the script. For a walk every peer sees on the same legs take the phase from api.motion().distance while its shared is true (a Follow Path moves the object), otherwise from time. An effect runs every frame, in edit mode and in play, in a sandbox, on a view of its object: position, rotation, scale, quaternion, visible, userData, and material.color, emissive, emissiveIntensity, roughness, metalness, opacity, transparent, wireframe, visible. Change those in place (object.rotation.y = 1, object.material.color.set('#f00')); nothing else reaches the object. Every frame starts again from the base pose (position, rotation, scale and visible; material changes stay), so object.rotation.y += 0.02 lands at base + 0.02 and stays there: to keep turning write object.rotation.y = base.rot[1] + elapsed * speed (base holds pos, rot and scale as arrays). `time` is the shared clock, seconds of the day, so it is a large number that every peer agrees on. `elapsed` is seconds since Play started (shared from the round's Start in a game round, otherwise from this peer's own Play press, and in the editor from when this tab last left Play). |
 | [**Behaviour**](nodes/behaviour.md) | Game logic written as a small JavaScript file (params, replicated state, event handlers, kit calls) - run once on the authority peer, with a live node view of its events, state and knobs. |
 | [**Code link**](nodes/coderef.md) | Points at the module or kit file whose code runs part of this game - double-click (or Open code) to read it. It does nothing at runtime; it is how the Main graph shows where every rule lives. |
 | [**Math**](nodes/math.md) | Combines numbers (+ - * / min max mod pow) or shapes one: sin/cos (b scales them, 0 = 1), abs, round, floor, clamp to 0..b, negate. + input adds sockets (up to 8) for + - * / min max. |
@@ -127,18 +130,21 @@ node with code (Script, Behaviour, a module's node) opens that code. See
 | [**Loop**](nodes/loop.md) | Sweeps a number from one value to another over time, repeating - a ready-made animation ramp. |
 | [**Timer**](nodes/timer.md) | A delay line: outputs its input as it was a set number of seconds ago. |
 | [**Distance**](nodes/distance.md) | Measures the live distance between two things in the scene. |
-| [**Proximity**](nodes/proximity.md) | True while two things are within a radius of each other - a distance sensor with the threshold built in. Set to: player to measure from object a to YOUR player (each peer reads its own player). |
-| **On Enter Area** (*since 2.3.2*) | Pulses when a player (or another object) comes within a radius of an object. **once** fires only the first time in each Play. A door that opens when you approach is two nodes and needs no Sensor or physics. |
-| **When True** (*since 2.3.2*) | Turns any true / false value into pulses. A library node. |
-| **Objectives** (*since 2.3.2*) | Remembers up to eight steps done in any order, with an output per step, a count, how many are left and a **done** pulse at the last one. A library node. |
+| [**Proximity**](nodes/proximity.md) | True while two things are within a radius of each other - a distance sensor with the threshold built in. Set to: player to measure from object a to YOUR player (each peer reads its own player). Leave a unwired in an object's own graph to measure from that object. |
+| **On Enter Area** | Fires a pulse when a player walks within a radius of the object - the walk-up trigger for a door, a story point or a finish line, with no Sensor and no physics. Put it in the object's own graph (or wire the object into a). to: object fires when the object wired into b comes near instead. once: only the first time in each Play. For a shaped trigger volume use On Enter. *Since 2.3.2.* |
 | [**Look At**](nodes/lookat.md) | Keeps the connected object facing a target - another object or a fixed point - every frame. |
 | [**Set Color**](nodes/setcolor.md) | Paints the connected object's material with a color, re-applied every frame. |
 | [**Visibility**](nodes/visibility.md) | Shows or hides the connected object based on a boolean. |
 | [**Set Shader Uniform**](nodes/setuniform.md) | Writes a number, a colour or a vector inside an object's shader graph, so a trigger, a timer or a counter can drive how the material looks. |
 | [**Set Constraint Weight**](nodes/constraintweight.md) | Sets the weight (0-1) of one of the object's constraints (1 = the first in Inspector > Constraints) while it runs: fade an IK reach or a look-at in and out. |
 | [**Set Constraint Target**](nodes/constrainttarget.md) | Points one of the object's constraints (1 = the first in Inspector > Constraints) at another object while it runs. |
+| **Walk on Legs** | Switches the object's Walk on legs (Inspector > Constraints) on or off while it runs, and sets its pace (1 = as authored, 2 = steps twice as fast) and its stepping (by distance, or the same feet for everyone). The legs rest when it is off. What moves the body (a path, a player, physics) sets its speed. |
+| **When True** (*since 2.3.2*) | Turns any true / false value into pulses. A library node. |
+| **Objectives** (*since 2.3.2*) | Remembers up to eight steps done in any order, with an output per step, a count, how many are left and a **done** pulse at the last one. A library node. |
 
 ## Triggers
+
+*Since 2.3.2:* **Turntable** (Animation) spins an object at a set number of seconds per turn.
 
 | Node | What it does |
 |---|---|
@@ -151,16 +157,15 @@ node with code (Script, Behaviour, a module's node) opens that code. See
 | [**Gamepad Button**](nodes/gamepadbutton.md) | Fires a pulse (or holds a level) while a gamepad button is pressed - the pad's counterpart of Key Press. |
 | [**Gamepad Axis**](nodes/gamepadaxis.md) | A gamepad stick axis (left or right stick, x or y) as a number between -1 and 1, with a dead zone (the L2/R2 triggers are Gamepad Button inputs). |
 
-*Since 2.3.2:* **Turntable** (Animation) spins an object at a set number of seconds per turn.
-
 ## Animation
 
 | Node | What it does |
 |---|---|
 | [**Hover Animate**](nodes/hoveranimate.md) | Swings, wobbles or pops its object when its trigger pulses (wire an On Hover in). energy adds a swing per hover (a bell), once / restart / while / stop / inout pick how repeats behave; a sound can play at the start or at each swing's end. Every player sees the same motion. |
-| [**Toggle Animation**](nodes/toggleanim.md) | Moves its object between poses - closed and open by default, or more named poses (ajar...). trigger toggles, open / close go there, go to takes the pose named in 'pose'. Outputs isOpen, moving, pose and the opened / closed pulses. The state is shared and saved, so late joiners see the same door. |
+| [**Toggle Animation**](nodes/toggleanim.md) | Moves its object between poses - closed and open by default, or more named poses (ajar...). trigger toggles, open / close go there, go to takes the pose named in 'pose'. Outputs isOpen, moving, pose and the opened / closed pulses. The state is shared and saved, so late joiners see the same door. With no poses, open = a quarter turn about Y (a door); for a lid or a hatch give poses (see its poses field) or use Rotate To with axis x, pivot back. |
 | [**Shake**](nodes/shake.md) | Jitters the connected object around its resting position - rumble, nervousness, impact feedback. |
 | [**Spin**](nodes/spin.md) | Rotates the connected object continuously around one axis. |
+| **Turntable** | Turns its object slowly round and round, said in seconds per full turn - the product-shot or showroom spin. It turns about the object's own up axis and origin, eases in from rest, and reverse turns it the other way. Put a group on it to turn everything inside, a camera included. |
 | [**Rotate / Motor**](nodes/rotor.md) | Turns the connected object about its own local axis (and its origin, so a wheel turns on its hub) at a set rpm with a spin-up. Paddles and scoops it turns carry water from Fluid emitters. On a dynamic physics body during a simulation it becomes a real motor: torque-limited, so a load slows it. |
 | [**Float Along Flow**](nodes/flowfloat.md) | Carries the connected object along a Flow path - a leaf, a toy boat - from where you placed it, at the path's speed, bobbing and turning with the current, looping at the end. Uses the nearest Flow path unless one is wired. |
 | [**Bounce**](nodes/bounce.md) | Bounces the connected object up and down off its resting height, like a dribbled ball. |
@@ -189,6 +194,8 @@ node with code (Script, Behaviour, a module's node) opens that code. See
 | **On Animation State** | Fires a pulse when the object's Animation states enter a state (leave the name empty for any state). |
 | [**Play Sequence**](nodes/playseq.md) | Plays, stops, toggles or restarts a Timeline sequence (camera shots, clips, audio, events) for every player when a pulse arrives. |
 | [**On Sequence Event**](nodes/onseqevent.md) | Fires a pulse when a running Timeline sequence passes a named event, or reaches its end ('end'). |
+| **Set Joint Target** | Sends a servo joint (Inspector > Constraints > Servo) to a target angle, or a slide to a target length, at its speed. Wire a trigger to move on a pulse; unwired, it follows the value (a HUD slider through HUD Input). |
+| **Joint Reached Target** | Fires a pulse when a servo joint on the connected object finishes its move: it reached its target, or a stroke stop held it. |
 
 ## Physics
 
@@ -221,8 +228,8 @@ object) and an **other** output (the body it touched). See [Contact filters](col
 | [**Light Colour Cycle**](nodes/lightcycle.md) | Cycles the colour of the connected object's lights (and glowing parts) through the rainbow or a list of colours - a disco light, a warning beacon, a mood lamp - identical on every peer. |
 | [**Highlight**](nodes/highlight.md) | Makes the connected object glow while you point at it (a VR laser, the play-mode crosshair, the mouse in Interact or a phone tap), or while a boolean wired into on is true. Each player sees their own; pair it with Press Button and On Click for a button that feels pressable. |
 | [**Press Button**](nodes/pressbutton.md) | Pushes the connected object in along one of its own axes and springs it back each time a pulse arrives (On Click into press). Every player sees the same press at the same moment. |
-| [**Sound**](nodes/sound.md) | Plays an Explorer audio clip on the connected object when a pulse arrives - spatial, replicated, by content hash. |
-| [**Particles**](nodes/particle.md) | Emits a particle effect from the connected object - a preset burst, a stream, a trail. gravity is the acceleration along world Y in m/s^2: negative falls (-9.8 is real gravity), positive rises like smoke. |
+| [**Sound**](nodes/sound.md) | Plays an Explorer audio clip on the connected object when a pulse arrives - spatial, replicated, by content hash. target (an object uuid) plays it at that object from any graph. |
+| [**Particles**](nodes/particle.md) | Emits a particle effect from the connected object - a preset burst, a stream, a trail. gravity is the acceleration along world Y in m/s^2: negative falls (-9.8 is real gravity), positive rises like smoke. target (an object uuid) emits from that object from any graph, so a button's click can start smoke elsewhere. |
 | [**Jiggle**](nodes/jiggle.md) | Makes the connected object jiggle - it lags behind when moved, wobbles like jelly on impact and sways in the wind; skinned models swing their bone chains. |
 
 ## Music
