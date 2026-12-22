@@ -65,6 +65,7 @@ A script cannot freeze the app:
 
 - **A loop that never ends** is stopped after a million iterations in one run, and the card shows a *Script loop limit*
   error.
+- **Code that uses too much memory** is stopped with a notice on its node; edit it to run it again. Code you made here may use 256 MB, code that came from elsewhere 32 MB per kit.
 - **A script that is slow every frame** (more than about 8 ms, for half a second in a row) is paused, with a
   *paused: too slow* badge on the card, so the rest of the scene keeps its frame rate. Editing its code starts it again.
 
