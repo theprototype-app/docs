@@ -66,7 +66,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Flow Nodes", "url": "https://docs.theprototype.app/nodes/", "description": "Every node the Flow editor offers, grouped exactly as the palette groups them. Each node's one-line description is the same text the editor shows in its info pane (and the palette's tooltip) when…", "dateModified": "2026-12-19"}</script>
+        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Flow Nodes", "url": "https://docs.theprototype.app/nodes/", "description": "Every node the Flow editor offers, grouped exactly as the palette groups them. Each node's one-line description is the same text the editor shows in its info pane (and the palette's tooltip) when…", "dateModified": "2026-12-23"}</script>
 </head>
   
   
@@ -1211,6 +1211,27 @@
   
   
     <li class="md-nav__item">
+      <a href="../cloth-and-ropes/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Cloth and Ropes
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../splines/" class="md-nav__link">
         
   
@@ -1825,6 +1846,27 @@
   
   <span class="md-ellipsis">
     Water
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../weather/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Wind, rain and storms
   </span>
   
 
@@ -2916,6 +2958,27 @@
   
   <span class="md-ellipsis">
     Stamp Decal
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="readrope/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Read Rope
   </span>
   
 
@@ -5485,6 +5548,48 @@
   
   <span class="md-ellipsis">
     Wind Sway
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="holdcloth/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Hold Cloth
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ropelength/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Rope Length
   </span>
   
 
@@ -8268,15 +8373,35 @@ node with code (Script, Behaviour, a module's node) opens that code. See
 <tbody>
 <tr>
 <td><a href="objectselector/"><strong>Object Selector</strong></a></td>
-<td>Binds the graph to a scene object - the sink every effect must reach, and an object reference for sensor nodes.</td>
+<td>Binds the graph to a scene object - the sink every effect must reach, and an object reference for sensor nodes. Pick by tag, group or name to drive many objects with one flow: effects act on every match, triggers fire for any of them.</td>
 </tr>
 <tr>
 <td><strong>Fired Object</strong></td>
-<td><em>New in 1.82.</em> Wire a trigger in: it outputs the object the trigger fired for last, so one flow over many objects knows which one was clicked or touched. See <a href="../object-flows/#one-flow-many-objects">One flow, many objects</a>.</td>
+<td>The object a trigger fired for - which star was clicked, which coin was entered. Pairs with an Object Selector that picks by tag, group or name. <em>New in 1.82.</em> See <a href="../object-flows/#one-flow-many-objects">One flow, many objects</a>.</td>
 </tr>
 <tr>
 <td><a href="velocity/"><strong>Velocity</strong></a></td>
 <td>Outputs how fast the connected object is moving right now, in metres per second.</td>
+</tr>
+<tr>
+<td><strong>Read Wind</strong></td>
+<td>The wind where an object stands: speed in m/s, its direction in degrees and as a vector - for a windmill, a weather vane, or a gust that sets something off (compare the speed).</td>
+</tr>
+<tr>
+<td><strong>On Tear</strong></td>
+<td>Fires when a cloth starts to tear, at every new tear, or when a piece comes off; torn says how much of it has come apart (0 whole, 1 in rags). Works on an object that moves as cloth with Tears on.</td>
+</tr>
+<tr>
+<td><strong>Tear Cloth</strong></td>
+<td>Tears a cloth when triggered: along its weak seam, down the middle, across, into strips, or where the object wired into blade has its longest edge. Works while the game runs; when it stops the cloth is whole again.</td>
+</tr>
+<tr>
+<td><a href="readrope/"><strong>Read Rope</strong></a></td>
+<td>How taut a rope is (0 slack, 1 pulled straight), the metres between its ends and its length: compare it to ring a bell or snap a trap.</td>
+</tr>
+<tr>
+<td><strong>Set Wind</strong></td>
+<td>Sets the wind of the whole scene while it is on (strength, direction, gusts); off gives the scene its own wind back. The same for everyone, someone who joins later too.</td>
 </tr>
 <tr>
 <td><a href="measure/"><strong>Measure</strong></a></td>
@@ -8289,6 +8414,18 @@ node with code (Script, Behaviour, a module's node) opens that code. See
 <tr>
 <td><a href="decalstamp/"><strong>Stamp Decal</strong></a></td>
 <td>Presses a mark onto a surface - a footprint, a scorch, a paint splat - where the wired On Impact touched (or at a point you wire). Marks last for the run, the oldest go past the cap.</td>
+</tr>
+<tr>
+<td><strong>Lightning</strong></td>
+<td>Strikes lightning when a pulse arrives: at the wired point, at the connected object, or at a random place <code>distance</code> metres away. Everyone sees the same bolt; thunder follows at the speed of sound for each listener. At most two flashes a second whatever the graph asks, softer with reduced flashing.</td>
+</tr>
+<tr>
+<td><strong>Set Storm</strong></td>
+<td>Changes the storm for this Play when a pulse arrives: off, distant, rolling, violent, or scene (the storm the scene was saved with). The scene's own storm comes back when Play ends; someone who joins later sees that one.</td>
+</tr>
+<tr>
+<td><strong>On Lightning</strong></td>
+<td>Pulses at every strike of the scene's storm, at the same moment for everyone: at the flash, or when the thunder reaches the middle of the scene. within (metres) keeps only close strikes. Needs a storm in the scene or a Set Storm node; Lightning nodes do not count, wire their trigger instead.</td>
 </tr>
 </tbody>
 </table>
@@ -8345,6 +8482,10 @@ node with code (Script, Behaviour, a module's node) opens that code. See
 <td>The 2D camera: moves a camera object in x and y after the target, with a dead zone (the target moves freely inside it), damping (seconds of lag), an offset and optional bounds that keep the view inside the level; its depth (z) never changes. Wire it into an Object Selector that picks a camera, and look through that camera (Set Active Camera). Each player's view follows on its own.</td>
 </tr>
 <tr>
+<td><a href="setform/"><strong>Set form</strong></a></td>
+<td>Blends a deformed object (one with a lattice) to one of its saved forms over the seconds given when a pulse arrives; 'rest' is the undeformed shape. Pick the form from the object's list (Inspector &gt; Deform saves them). Each player's screen runs the blend; the saved shape is not changed, and it comes back when Play stops. <em>Since 1.97.</em> See <a href="../deform/">deformed objects</a>.</td>
+</tr>
+<tr>
 <td><a href="setlook/"><strong>Set Look</strong></a></td>
 <td>Switches a camera's look (its post-processing) on or off when a pulse arrives, and by default looks through that camera too.</td>
 </tr>
@@ -8353,8 +8494,8 @@ node with code (Script, Behaviour, a module's node) opens that code. See
 <td>Blends this view to a named look when a pulse arrives: the scene's own looks, then the project's global.tpenv, then a preset such as Night. Blend is in seconds. This device only; the scene look comes back when Play ends.</td>
 </tr>
 <tr>
-<td><a href="setform/"><strong>Set form</strong></a></td>
-<td>Blends a <a href="../deform/">deformed</a> object to one of its saved forms when a pulse arrives. Since 1.97.</td>
+<td><strong>Set Rain</strong></td>
+<td>Starts or stops the rain in Play when a pulse arrives: level 0 lets everything dry, 1 is a downpour, over the seconds given. Surfaces darken and shine, puddles gather on level ground and roofs keep the ground dry. Everyone in the session gets it; the scene's own rain comes back when Play ends.</td>
 </tr>
 <tr>
 <td><a href="gamestart/"><strong>Start camera</strong></a></td>
@@ -8393,24 +8534,32 @@ node with code (Script, Behaviour, a module's node) opens that code. See
 <td>Reads what Store Value saved on this device, as a number or text - the read side of a best score; each player sees their own.</td>
 </tr>
 <tr>
+<td><a href="onpageevent/"><strong>On Page Event</strong></a></td>
+<td>Pulses when the embedding web page fires this event (public in Publish &gt; Embed); value carries what it sent. Embedded copy only.</td>
+</tr>
+<tr>
+<td><a href="sendtopage/"><strong>Send to Page</strong></a></td>
+<td>Sends this event name and value to the embedding web page when a pulse arrives (public in Publish &gt; Embed). Not in the editor.</td>
+</tr>
+<tr>
+<td><a href="setvariant/"><strong>Set Variant</strong></a></td>
+<td>Shows a saved material variant on the wired object when a pulse arrives; the name comes from the variant input, else the field. This device only.</td>
+</tr>
+<tr>
 <td><a href="gamevalue/"><strong>Game Value</strong></a></td>
 <td>Reads one game value (score, round clock, best, level, stars, lives, a variable, a stored or a published value) and writes it as text - a number, a clock (1:04.2), 3 / 10, a percent or stars - for HUD Text; its value output feeds HUD Bar. For: me shows each player their own entry of a value kept per player (a map keyed by player, such as a behaviour's team or score).</td>
 </tr>
 <tr>
 <td><a href="camerashake/"><strong>Camera Shake</strong></a></td>
-<td>Shakes the Play camera on a trigger (strength, seconds, frequency) - on this device only, never in VR; who: me = the player who made the pulse, everyone = every player. Reduced motion turns it down.</td>
+<td>Shakes the Play camera on a trigger (strength, seconds, frequency) - on this device only, never in VR; who: me = the player who made the pulse, everyone = every player. Reduced motion turns it down. With vibrate on, the same player feels a rumble sized to the shake.</td>
 </tr>
 <tr>
 <td><a href="screenflash/"><strong>Screen Flash</strong></a></td>
-<td>Flashes a colour over the screen that fades out (a hit, a pickup) - on this device; who: me or everyone. Reduced motion keeps it faint.</td>
+<td>Flashes a colour over the screen that fades out (a hit, a pickup) - on this device; who: me or everyone. Reduced motion keeps it faint. With vibrate on, a light tap goes with it.</td>
 </tr>
 <tr>
 <td><a href="hitpause/"><strong>Hit Pause</strong></a></td>
-<td>Holds this device's picture for a few milliseconds on a trigger (a hit-stop). The game, the clock and physics keep running.</td>
-</tr>
-<tr>
-<td><a href="vibrate/"><strong>Vibrate</strong></a></td>
-<td>Vibrates the player's gamepad, Android phone or VR controllers on a trigger (a pattern, or your own strength and length; one hand or both; who: me or everyone) - only in Interact or Play. <em>Since 1.79.</em></td>
+<td>Holds this device's picture for a few milliseconds on a trigger (a hit-stop). The game, the clock and physics keep running. With vibrate on, a hit buzz goes with it.</td>
 </tr>
 <tr>
 <td><a href="announce/"><strong>Announce</strong></a></td>
@@ -8426,7 +8575,11 @@ node with code (Script, Behaviour, a module's node) opens that code. See
 </tr>
 <tr>
 <td><a href="hapticpulse/"><strong>Controller Buzz</strong></a></td>
-<td>Buzzes the VR controllers with a named pattern (tap, bump, success...) when a pulse arrives - only in Interact or Play, never while editing.</td>
+<td>Buzzes the VR controllers with a named pattern (tap, bump, success...) when a pulse arrives, on every player - only in Interact or Play, never while editing. Vibrate also reaches gamepads and phones.</td>
+</tr>
+<tr>
+<td><a href="vibrate/"><strong>Vibrate</strong></a></td>
+<td>Vibrates the player's gamepad, Android phone or VR controllers with a pattern (tap, bump, hit, rumble...) or a custom strength and length - only the player who made the pulse (who: me) or everyone, only in Interact or Play, and only when that player has Vibration on. <em>Since 1.79.</em></td>
 </tr>
 <tr>
 <td><a href="gamemusic/"><strong>Game Music</strong></a></td>
@@ -8473,7 +8626,7 @@ node with code (Script, Behaviour, a module's node) opens that code. See
 <tbody>
 <tr>
 <td><a href="charcontroller/"><strong>Character Controller</strong></a></td>
-<td>Sets how the player moves in Play - fly or walk, speed, jump and eye height, gravity - driving the player's own view rather than an object (the newest one in the scene wins). Speed 0.1 = 6 m/s, the same at any frame rate. Camera: first person, third person (behind you; walls pull it in), side-scroller (a locked plane, the view ahead) or top-down (a fixed angle); the wheel zooms the last three and your own avatar is drawn. VR stays first person.</td>
+<td>Sets how the player moves in Play - fly, walk or drive, speed, jump and eye height, gravity - driving the player's own view rather than an object (the newest one in the scene wins). Speed 0.1 = 6 m/s, the same at any frame rate. Drive is a kart: forward and back are gas and brake, left and right steer, with its own top speed (m/s), acceleration and turn rate; it follows the ground like a walker and in VR the player walks. Camera: first person, third person (behind you; walls pull it in), side-scroller (a locked plane, the view ahead) or top-down (a fixed angle); the wheel zooms the last three and your own avatar is drawn. VR stays first person.</td>
 </tr>
 <tr>
 <td><a href="moveinput/"><strong>Move Input</strong></a></td>
@@ -8548,7 +8701,7 @@ node with code (Script, Behaviour, a module's node) opens that code. See
 </tr>
 <tr>
 <td><a href="dialogue/"><strong>Dialogue</strong></a></td>
-<td>A conversation in a box at the bottom of the player's screen (a panel in VR): lines as 'Speaker: text', choices as '&gt; text [set name = 1] -&gt; part', parts as '# part'. Only the player who started it sees it; it pulses when the talk ends.</td>
+<td>A conversation in a box at the bottom of the player's screen (a panel in VR): lines as 'Speaker: text', choices as '&gt; text [set name = 1] -&gt; part', parts as '# part', and '[if name = 1]' in front of a line, a jump or a choice so the talk branches on an earlier choice. Only the player who started it sees it; it pulses when the talk ends.</td>
 </tr>
 </tbody>
 </table>
@@ -8563,7 +8716,7 @@ node with code (Script, Behaviour, a module's node) opens that code. See
 <tbody>
 <tr>
 <td><a href="script/"><strong>Script</strong></a></td>
-<td>Your own JavaScript - an effect that moves its object every frame, or (with declared typed inputs and outputs) a small pure function whose return feeds other nodes. v2 scripts also get <code>api</code>: object(uuid or name), raycast(from, dir), and in effects keys() (this device only) and spawn('/create ...') (the host spawns once for everyone). An effect runs every frame, in edit mode and in play, in a sandbox, on a view of its object: position, rotation, scale, quaternion, visible, userData, and material.color, emissive, emissiveIntensity, roughness, metalness, opacity, transparent, wireframe, visible. Change those in place (object.rotation.y = 1, object.material.color.set('#f00')); nothing else reaches the object. Every frame starts again from the base pose (position, rotation, scale and visible; material changes stay), so object.rotation.y += 0.02 lands at base + 0.02 and stays there: to keep turning write object.rotation.y = base.rot[1] + elapsed * speed (base holds pos, rot and scale as arrays). <code>time</code> is the shared clock, seconds of the day, so it is a large number that every peer agrees on. <code>elapsed</code> is seconds since Play started (shared from the round's Start in a game round, otherwise from this peer's own Play press, and in the editor from when this tab last left Play).</td>
+<td>Your own JavaScript - an effect that moves its object every frame, or (with declared typed inputs and outputs) a small pure function whose return feeds other nodes. v2 scripts also get <code>api</code>: object(uuid or name), raycast(from, dir), and in effects keys() (this device only) and spawn('/create ...') (the host spawns once for everyone). On an object with bones (a rigged model, or one create_bones gave a skeleton) an effect also gets api.bone(name) (position, quaternion, rotation, rest, reset(), rotateX/Y/Z(a), worldPosition()), api.bones() (the names), api.ik({chain: [upper, lower, end], target: [x, y, z], pole}) (world space; three bones bend toward the pole, longer chains curl), api.ground(point or a list of points) (the surface straight below: height, point, normal) and api.motion() (velocity, speed, heading, turnRate, distance). Bones start every frame from their own pose like the object does, so a script that stops leaves the skeleton at rest, and no pose is sent: every peer runs the script. For a walk every peer sees on the same legs take the phase from api.motion().distance while its shared is true (a Follow Path moves the object), otherwise from time. An effect runs every frame, in edit mode and in play, in a sandbox, on a view of its object: position, rotation, scale, quaternion, visible, userData, and material.color, emissive, emissiveIntensity, roughness, metalness, opacity, transparent, wireframe, visible. Change those in place (object.rotation.y = 1, object.material.color.set('#f00')); nothing else reaches the object. Every frame starts again from the base pose (position, rotation, scale and visible; material changes stay), so object.rotation.y += 0.02 lands at base + 0.02 and stays there: to keep turning write object.rotation.y = base.rot[1] + elapsed * speed (base holds pos, rot and scale as arrays). <code>time</code> is the shared clock, seconds of the day, so it is a large number that every peer agrees on. <code>elapsed</code> is seconds since Play started (shared from the round's Start in a game round, otherwise from this peer's own Play press, and in the editor from when this tab last left Play).</td>
 </tr>
 <tr>
 <td><a href="behaviour/"><strong>Behaviour</strong></a></td>
@@ -8627,19 +8780,11 @@ node with code (Script, Behaviour, a module's node) opens that code. See
 </tr>
 <tr>
 <td><a href="proximity/"><strong>Proximity</strong></a></td>
-<td>True while two things are within a radius of each other - a distance sensor with the threshold built in. Set to: player to measure from object a to YOUR player (each peer reads its own player).</td>
+<td>True while two things are within a radius of each other - a distance sensor with the threshold built in. Set to: player to measure from object a to YOUR player (each peer reads its own player). Leave a unwired in an object's own graph to measure from that object.</td>
 </tr>
 <tr>
-<td><strong>On Enter Area</strong> (<em>since 2.3.2</em>)</td>
-<td>Pulses when a player (or another object) comes within a radius of an object. <strong>once</strong> fires only the first time in each Play. A door that opens when you approach is two nodes and needs no Sensor or physics.</td>
-</tr>
-<tr>
-<td><strong>When True</strong> (<em>since 2.3.2</em>)</td>
-<td>Turns any true / false value into pulses. A library node.</td>
-</tr>
-<tr>
-<td><strong>Objectives</strong> (<em>since 2.3.2</em>)</td>
-<td>Remembers up to eight steps done in any order, with an output per step, a count, how many are left and a <strong>done</strong> pulse at the last one. A library node.</td>
+<td><strong>On Enter Area</strong></td>
+<td>Fires a pulse when a player walks within a radius of the object - the walk-up trigger for a door, a story point or a finish line, with no Sensor and no physics. Put it in the object's own graph (or wire the object into a). to: object fires when the object wired into b comes near instead. once: only the first time in each Play. For a shaped trigger volume use On Enter. <em>Since 2.3.2.</em></td>
 </tr>
 <tr>
 <td><a href="lookat/"><strong>Look At</strong></a></td>
@@ -8665,9 +8810,22 @@ node with code (Script, Behaviour, a module's node) opens that code. See
 <td><a href="constrainttarget/"><strong>Set Constraint Target</strong></a></td>
 <td>Points one of the object's constraints (1 = the first in Inspector &gt; Constraints) at another object while it runs.</td>
 </tr>
+<tr>
+<td><strong>Walk on Legs</strong></td>
+<td>Switches the object's Walk on legs (Inspector &gt; Constraints) on or off while it runs, and sets its pace (1 = as authored, 2 = steps twice as fast) and its stepping (by distance, or the same feet for everyone). The legs rest when it is off. What moves the body (a path, a player, physics) sets its speed.</td>
+</tr>
+<tr>
+<td><strong>When True</strong> (<em>since 2.3.2</em>)</td>
+<td>Turns any true / false value into pulses. A library node.</td>
+</tr>
+<tr>
+<td><strong>Objectives</strong> (<em>since 2.3.2</em>)</td>
+<td>Remembers up to eight steps done in any order, with an output per step, a count, how many are left and a <strong>done</strong> pulse at the last one. A library node.</td>
+</tr>
 </tbody>
 </table>
 <h2 id="triggers">Triggers</h2>
+<p><em>Since 2.3.2:</em> <strong>Turntable</strong> (Animation) spins an object at a set number of seconds per turn.</p>
 <table>
 <thead>
 <tr>
@@ -8710,7 +8868,6 @@ node with code (Script, Behaviour, a module's node) opens that code. See
 </tr>
 </tbody>
 </table>
-<p><em>Since 2.3.2:</em> <strong>Turntable</strong> (Animation) spins an object at a set number of seconds per turn.</p>
 <h2 id="animation">Animation</h2>
 <table>
 <thead>
@@ -8726,7 +8883,7 @@ node with code (Script, Behaviour, a module's node) opens that code. See
 </tr>
 <tr>
 <td><a href="toggleanim/"><strong>Toggle Animation</strong></a></td>
-<td>Moves its object between poses - closed and open by default, or more named poses (ajar...). trigger toggles, open / close go there, go to takes the pose named in 'pose'. Outputs isOpen, moving, pose and the opened / closed pulses. The state is shared and saved, so late joiners see the same door.</td>
+<td>Moves its object between poses - closed and open by default, or more named poses (ajar...). trigger toggles, open / close go there, go to takes the pose named in 'pose'. Outputs isOpen, moving, pose and the opened / closed pulses. The state is shared and saved, so late joiners see the same door. With no poses, open = a quarter turn about Y (a door); for a lid or a hatch give poses (see its poses field) or use Rotate To with axis x, pivot back.</td>
 </tr>
 <tr>
 <td><a href="shake/"><strong>Shake</strong></a></td>
@@ -8735,6 +8892,10 @@ node with code (Script, Behaviour, a module's node) opens that code. See
 <tr>
 <td><a href="spin/"><strong>Spin</strong></a></td>
 <td>Rotates the connected object continuously around one axis.</td>
+</tr>
+<tr>
+<td><strong>Turntable</strong></td>
+<td>Turns its object slowly round and round, said in seconds per full turn - the product-shot or showroom spin. It turns about the object's own up axis and origin, eases in from rest, and reverse turns it the other way. Put a group on it to turn everything inside, a camera included.</td>
 </tr>
 <tr>
 <td><a href="rotor/"><strong>Rotate / Motor</strong></a></td>
@@ -8798,7 +8959,31 @@ node with code (Script, Behaviour, a module's node) opens that code. See
 </tr>
 <tr>
 <td><a href="windsway/"><strong>Wind Sway</strong></a></td>
-<td>Makes the connected object sway in the wind - a plant, a tree, grass lean and shiver in gusts from their foot (anchor bottom), a flag or a banner waves from its pole (mode flag, anchor left) - identical on every peer. A shader effect: physics and picking keep the rest pose.</td>
+<td>Makes the connected object sway in the wind - a plant, a tree, grass lean and shiver in gusts from their foot (anchor bottom), a flag or a banner waves from its pole (mode flag, anchor left; it needs points along the cloth, so subdivide a plain box or plane) - identical on every peer. With wind set to scene (a new node is) it follows the scene wind and Wind Zones. A shader effect: physics and picking keep the rest pose.</td>
+</tr>
+<tr>
+<td><strong>Wind Zone</strong></td>
+<td>Turns the connected object into a fan, a wind tunnel or a blast of air: sway, jiggle and particles that follow the scene wind move in it. Wire strength or on to switch it. It does not push physics bodies or players.</td>
+</tr>
+<tr>
+<td><a href="holdcloth/"><strong>Hold Cloth</strong></a></td>
+<td>Lets go of a cloth's pins or takes it up again, and turns up how much wind it catches: a curtain that drops on a press, a banner that unfurls. Works on an object that moves as cloth.</td>
+</tr>
+<tr>
+<td><a href="ropelength/"><strong>Rope Length</strong></a></td>
+<td>Sets how long a rope, cable or chain is while it is on: wire a tween to wind a winch, lower a swing or lift a crate (Holds weight on).</td>
+</tr>
+<tr>
+<td><strong>Relief Depth</strong></td>
+<td>Sets how much of its deep relief the connected object shows: 0 is a flat face, 1 is the full depth set in the Inspector. Wire a moving number into amount and stones rise out of a wall or a carving fades away. The look only: physics keeps the flat face.</td>
+</tr>
+<tr>
+<td><strong>Wetness</strong></td>
+<td>Makes the connected object look wet: darker, smoother, with a film of water. Wire a number into amount to soak it or dry it over time, and turn off "rain reaches it too" for something the scene rain should leave alone. The look only: nothing gets heavier or slippery.</td>
+</tr>
+<tr>
+<td><strong>Wet Zone</strong></td>
+<td>A ball round the connected object where things dry or get wet: a fire or a sun lamp keeps the ground near it dry in the rain, a sprinkler or a waterfall wets it. The four zones nearest to you are drawn.</td>
 </tr>
 <tr>
 <td><a href="waterflow/"><strong>Flowing Water</strong></a></td>
@@ -8847,6 +9032,14 @@ node with code (Script, Behaviour, a module's node) opens that code. See
 <tr>
 <td><a href="onseqevent/"><strong>On Sequence Event</strong></a></td>
 <td>Fires a pulse when a running Timeline sequence passes a named event, or reaches its end ('end').</td>
+</tr>
+<tr>
+<td><strong>Set Joint Target</strong></td>
+<td>Sends a servo joint (Inspector &gt; Constraints &gt; Servo) to a target angle, or a slide to a target length, at its speed. Wire a trigger to move on a pulse; unwired, it follows the value (a HUD slider through HUD Input).</td>
+</tr>
+<tr>
+<td><strong>Joint Reached Target</strong></td>
+<td>Fires a pulse when a servo joint on the connected object finishes its move: it reached its target, or a stroke stop held it.</td>
 </tr>
 </tbody>
 </table>
@@ -8950,15 +9143,15 @@ object) and an <strong>other</strong> output (the body it touched). See <a href=
 </tr>
 <tr>
 <td><a href="sound/"><strong>Sound</strong></a></td>
-<td>Plays an Explorer audio clip on the connected object when a pulse arrives - spatial, replicated, by content hash.</td>
+<td>Plays an Explorer audio clip on the connected object when a pulse arrives - spatial, replicated, by content hash. target (an object uuid) plays it at that object from any graph.</td>
 </tr>
 <tr>
 <td><a href="particle/"><strong>Particles</strong></a></td>
-<td>Emits a particle effect from the connected object - a preset burst, a stream, a trail. gravity is the acceleration along world Y in m/s^2: negative falls (-9.8 is real gravity), positive rises like smoke.</td>
+<td>Emits a particle effect from the connected object - a preset burst, a stream, a trail. gravity is the acceleration along world Y in m/s^2: negative falls (-9.8 is real gravity), positive rises like smoke. target (an object uuid) emits from that object from any graph, so a button's click can start smoke elsewhere.</td>
 </tr>
 <tr>
 <td><a href="jiggle/"><strong>Jiggle</strong></a></td>
-<td>Makes the connected object jiggle - it lags behind when moved, wobbles like jelly on impact and sways in the wind; skinned models swing their bone chains.</td>
+<td>Makes the connected object jiggle - it lags behind when moved, wobbles like jelly on impact and sways in the scene wind; skinned models swing their bone chains.</td>
 </tr>
 </tbody>
 </table>
@@ -9079,7 +9272,7 @@ every peer counts once. The <a href="../game-kit/#the-pieces">Game kit</a> page 
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    2026-12-19
+    2026-12-23
   </span>
 
     

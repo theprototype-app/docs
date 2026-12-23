@@ -66,7 +66,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Accessibility", "url": "https://docs.theprototype.app/accessibility/", "description": "Most of it lives in Settings ▸ Accessibility (under General, right after Interface). Settings search finds the page by accessibility, a11y, zoom, low vision, contrast, colour blind, motion,…", "dateModified": "2026-12-21", "about": {"@type": "SoftwareApplication", "name": "ThePrototype", "softwareVersion": "1.71.0"}, "image": [{"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/accessibility/settings-desktop.webp", "caption": "Settings ▸ Accessibility, every row applying to this device."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/accessibility/scale-150-phone.webp", "caption": "UI scale at 150 % on a folded phone."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/accessibility/high-contrast.webp", "caption": "High contrast keeps text at 7:1 and thickens the selection edge and the handles."}]}</script>
+        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Accessibility", "url": "https://docs.theprototype.app/accessibility/", "description": "Most of it lives in Settings ▸ Accessibility (under General, right after Interface). Settings search finds the page by accessibility, a11y, zoom, low vision, contrast, colour blind, motion,…", "dateModified": "2026-12-23", "about": {"@type": "SoftwareApplication", "name": "ThePrototype", "softwareVersion": "1.71.0"}, "image": [{"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/accessibility/settings-desktop.webp", "caption": "Settings ▸ Accessibility, every row applying to this device."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/accessibility/scale-150-phone.webp", "caption": "UI scale at 150 % on a folded phone."}, {"@type": "ImageObject", "contentUrl": "https://docs.theprototype.app/img/accessibility/high-contrast.webp", "caption": "High contrast keeps text at 7:1 and thickens the selection edge and the handles."}]}</script>
 </head>
   
   
@@ -674,6 +674,15 @@
   <a href="#motion" class="md-nav__link">
     <span class="md-ellipsis">
       Motion
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#flashing-lights" class="md-nav__link">
+    <span class="md-ellipsis">
+      Flashing lights
     </span>
   </a>
   
@@ -1340,6 +1349,27 @@
   
   
     <li class="md-nav__item">
+      <a href="../cloth-and-ropes/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Cloth and Ropes
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../splines/" class="md-nav__link">
         
   
@@ -1954,6 +1984,27 @@
   
   <span class="md-ellipsis">
     Water
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../weather/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Wind, rain and storms
   </span>
   
 
@@ -2886,6 +2937,27 @@
   
   <span class="md-ellipsis">
     Stamp Decal
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../nodes/readrope/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Read Rope
   </span>
   
 
@@ -5455,6 +5527,48 @@
   
   <span class="md-ellipsis">
     Wind Sway
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../nodes/holdcloth/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Hold Cloth
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../nodes/ropelength/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Rope Length
   </span>
   
 
@@ -8088,6 +8202,15 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#flashing-lights" class="md-nav__link">
+    <span class="md-ellipsis">
+      Flashing lights
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#keyboard-navigation" class="md-nav__link">
     <span class="md-ellipsis">
       Keyboard navigation
@@ -8258,8 +8381,12 @@ both, and while you drag a wire a socket that cannot take it becomes a red cross
 </ul>
 <p>Games play normally either way: this covers the editor's own interface and camera moves. The one exception (since
 1.74): with <em>Reduce</em>, a game's <a href="../nodes/camerashake/">Camera Shake</a> is a quarter as strong and its
-<a href="../nodes/screenflash/">Screen Flash</a> a third. For VR comfort see the
+<a href="../nodes/screenflash/">Screen Flash</a> a slow, soft glow. For VR comfort see the
 <a href="../vr/#comfort-for-everyone">VR Guide</a>.</p>
+<h2 id="flashing-lights">Flashing lights</h2>
+<p><em>Since 2.6.</em> Lightning and the <a href="../nodes/screenflash/">Screen Flash</a> node never flash more than twice in one second, for
+everyone. <strong>Settings ▸ Accessibility ▸ Flashing lights</strong> turns them into a slow, soft glow on this device. It follows your
+reduced motion setting by default.</p>
 <h2 id="keyboard-navigation">Keyboard navigation</h2>
 <p>Everything in the editor can be reached and used from the keyboard.</p>
 <ul>
@@ -8361,7 +8488,7 @@ focus ring and contrast this page describes.</p>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    2026-12-21
+    2026-12-23
   </span>
 
     

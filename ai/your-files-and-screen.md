@@ -113,6 +113,15 @@ other permission you gave (another app's, or a
 *Since 1.92* the preferences question is listed there too, and so is each app that may see your reference images,
 each with **Revoke**; **Revoke all** also takes back the answers about reference images.
 
+### Buttons that wait a moment { #buttons-wait }
+
+*Since 2.6.* The buttons of a question from an AI app take a press 0.7 seconds after they are in view, so a click already on
+its way cannot answer one. A button that moves while it still waits, because another notice came or went, starts its wait
+again. Requests to join wait the same way: **View only**, **Editor access** and **Approve**. **Reject** answers at once.
+
+An AI app can have three questions open at a time. While they wait, a further one is not shown, and the app hears that the
+earlier ones are still open. That is not counted as a No.
+
 ### When it waits
 
 - It does nothing while you drag an object, draw a selection box or type somewhere else. It tries again a moment

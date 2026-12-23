@@ -91,6 +91,21 @@ it.
 
 A track's **…** menu renames it, moves it up or down, or deletes it; its speaker button mutes it.
 
+### A camera move in one press
+
+*New in 2.6.0.* Select an object and press **Camera move** in the Timeline's toolbar. Pick **Push in**, **Pull back**, **Orbit**,
+**Rise up** or **Follow**, with a length, an easing and, for Orbit, how far round it goes. With nothing selected the move frames
+the whole scene. The shot goes in at the playhead with a camera of its own and normal position and rotation keys, so you can edit
+every key afterwards. One undo takes it away.
+
+**Follow** keeps its distance from an object that moves in the sequence. If the object has no keys there, the camera is tied to
+it instead. It cannot follow motion that is only in a model's bones, such as a walk in place.
+
+**Your own moves.** Animate a camera once, pick its shot and press **Save as my move**. The move is kept around the selected
+object, or around the object the camera looks at. It then waits in **Camera move** under **My moves**: it fits the size of
+the object you use it on and starts from the side you see. Rename and delete are beside it. Moves are files in your Library,
+in the **Camera moves** folder, so you can share them or keep them in a project.
+
 ### Smoothing a recorded take
 
 A take filmed by hand wobbles. On a **Property** track, the **…** menu's **Smooth keys** evens out the wobble and keeps
@@ -327,7 +342,8 @@ captions.
 - **Cast**: a uuid or a name, `find:` and some words, or `prefab:` and a prefab's name. Anything the app cannot find
   becomes a labelled **stand-in** box, so the story still plays.
 - **Camera**: the shot in words (wide, medium, close, low, top, over the shoulder) and a move (push in, pull out, pan,
-  orbit). A beat with no camera gets a wide shot on its first cast member.
+  orbit, rise up). The camera also takes `angle` (how far an orbit goes, in degrees) and `ease`. A beat with no camera
+  gets a wide shot on its first cast member.
 - **Action**: move, drop or jump, with a pace and a stagger.
 - A beat with no duration gets 3 seconds.
 - A shot list can carry a `style` sheet for the whole sequence.
