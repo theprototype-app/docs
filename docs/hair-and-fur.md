@@ -29,7 +29,7 @@ object, an imported model or a group. An animal made of many parts gets one coat
 
 | Control | What it does |
 |---|---|
-| **Length**, **Thickness** | The coat |
+| **Length**, **Thickness** | The coat. Fur length is a share of the object's longest side, so a bigger copy has longer fur. |
 | **Lies flat**, **Combed** | Which way the hairs lie, and how flat |
 | **Tufts**, **Messy**, **Hair variation** | How even it is |
 | **Moves in the wind** | How much it sways |
@@ -41,6 +41,7 @@ its length from 0 to 1.
 ## Grass
 
 **Lawn** and **Tall grass** cover a ground of any size, on hills too. The blades stand round wherever you are.
+**Height in metres** sets how tall they are.
 
 **Add ▸ Effects** has a **Fur ball** and **Tall grass** to try.
 
@@ -59,3 +60,17 @@ path-traced [photo](photo-mode.md).
 ## With an AI
 
 A [connected AI](ai/build-with-an-agent.md) can set all of it: "give the dog a short brown coat and put it in tall grass".
+These are fields of `update_objects`:
+
+| Field | Values |
+|---|---|
+| `object.fur` | `short`, `fox` (Thick fur), `long`, `plush`, `rug`, `lawn`, `meadow` (Tall grass) or `none` |
+| `object.furLength` | Grass: metres. Fur: a share of the object's longest side. |
+| `object.furDensity`, `furLie`, `furClump`, `furMessy`, `furVariation`, `furShine`, `furSway` | 0 to 1 |
+| `object.furComb`, `furColor`, `furTip` | Which way it lies (`out` is forward), and the two colours |
+| `object.hair` | `natural`, `silky`, `coarse`, `fine`, `doll` or `none` |
+| `object.hairStyle` | `short`, `bob`, `long`, `curly`, `spiky` or `none`: grows real strands |
+| `object.hairLength`, `hairCurl`, `hairHold`, `hairVolume`, `hairColor` | The cut and its colour. Length is in heights of the object. |
+
+!!! tip "Put fur on the animal's group"
+    Then all its parts share one coat. Keep horns and noses outside that group.
