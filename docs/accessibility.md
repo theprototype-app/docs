@@ -100,8 +100,14 @@ both, and while you drag a wire a socket that cannot take it becomes a red cross
 
 Games play normally either way: this covers the editor's own interface and camera moves. The one exception (since
 1.74): with *Reduce*, a game's [Camera Shake](nodes/camerashake.md) is a quarter as strong and its
-[Screen Flash](nodes/screenflash.md) a third. For VR comfort see the
+[Screen Flash](nodes/screenflash.md) a slow, soft glow. For VR comfort see the
 [VR Guide](vr.md#comfort-for-everyone).
+
+## Flashing lights { #flashing-lights }
+
+*Since 2.6.* Lightning and the [Screen Flash](nodes/screenflash.md) node never flash more than twice in one second, for
+everyone. **Settings ▸ Accessibility ▸ Flashing lights** turns them into a slow, soft glow on this device. It follows your
+reduced motion setting by default.
 
 ## Keyboard navigation
 
