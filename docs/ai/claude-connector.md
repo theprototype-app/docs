@@ -154,6 +154,12 @@ into the tab yourself; then ask Claude to place or change them.
 - **Particles** on a rotated parent: in world space, an emitter can follow the object (*a rocket's exhaust*) or
   keep world axes (*a fire that burns straight up*). Gravity is acceleration along world Y in m/s²: negative falls, positive rises.
 
+### Build with a program
+
+*Since 2.6.* A connected AI app can write a short program that computes one detailed object: bevels, cloth, wood grain,
+cut-outs, lettering, worn edges, soft shading where parts meet. You are asked before every run and can read the whole
+program first. It cannot reach the page, your files or the network, and the result is one model in one undo step.
+
 ### Community library
 
 *Since 2.5.0.* Claude can look in the [community library](../community-library.md) for a kit and suggest it. It never

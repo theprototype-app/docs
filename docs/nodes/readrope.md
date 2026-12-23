@@ -1,6 +1,6 @@
 # Read Rope
 
-*Since 2.7.* Says how taut a [rope, cable or chain](../cloth-and-ropes.md) is.
+*Since 2.6.* Says how taut a [rope, cable or chain](../cloth-and-ropes.md) is.
 
 ## Inputs
 

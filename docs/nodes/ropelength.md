@@ -1,6 +1,6 @@
 # Rope Length
 
-*Since 2.7.* A winch: sets how long a [rope, cable or chain](../cloth-and-ropes.md) is. Wire its output into the rope.
+*Since 2.6.* A winch: sets how long a [rope, cable or chain](../cloth-and-ropes.md) is. Wire its output into the rope.
 
 ## Parameters
 

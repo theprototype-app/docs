@@ -22,7 +22,7 @@ Flashes a colour over the screen that fades out: red when you are hit, gold for 
 
 The flash is drawn on each player's own screen and never blocks clicks. Nothing is saved or changed in the scene.
 
-With **Settings ▸ Accessibility ▸ Movement ▸ Motion** set to *Reduce*, the flash is a third as strong. See
+With **Settings ▸ Accessibility ▸ Movement ▸ Motion** set to *Reduce*, the flash becomes a slow, soft glow. See
 [Motion](../accessibility.md#motion).
 
 !!! note "who: me and Delay"

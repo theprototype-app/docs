@@ -78,6 +78,22 @@ The Maps rows in the Material section.
   any map. It applies to all of the material's maps together, the colour image included. A negative tile mirrors
   the image.
 
+### Height and deep relief { #deep-relief }
+
+*Since 2.6.* The **Height** row draws a height picture as real depth: white is high, black is low. Stones stand out of a flat
+face, hide each other and shade each other.
+
+- **Ready surface**: ten to pick from (cobbles, bricks, stone blocks, rough stone, planks, roof tiles, cracked earth, metal
+  panels, hexagon tiles, carved stone).
+- **Make height from**: makes a height picture from the normal map or another picture.
+- **Shades itself** lets the stones throw shade on each other; **Cut the edges** cuts the outline along the relief.
+- In the [rain](weather.md#rain), water stands flat in the gaps and the stones rise out of it.
+- A **Relief Depth** node moves the depth.
+
+The relief is a look: physics keeps the flat face, and it throws no shadow onto other objects. Phones and headsets draw a
+lighter version that fades out at 9 m. If the pattern stretches on a box with narrow sides, open the
+[UV editor](uv-editor.md), choose **Unwrap ▸ Box**, then pick the surface again.
+
 ### Load a set of maps…
 
 Texture sites and PBR tools hand you a material as several files: `wood_color.jpg`, `wood_normal.png`,

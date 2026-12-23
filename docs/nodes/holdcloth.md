@@ -1,6 +1,6 @@
 # Hold Cloth
 
-*Since 2.7.* Lets a [cloth](../cloth-and-ropes.md) go and hangs it up again, or changes how much wind it catches. Wire its
+*Since 2.6.* Lets a [cloth](../cloth-and-ropes.md) go and hangs it up again, or changes how much wind it catches. Wire its
 output into the object that moves as cloth.
 
 ## Parameters

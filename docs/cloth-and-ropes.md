@@ -1,6 +1,6 @@
 # Cloth and ropes
 
-*Since 2.7.* A flag that waves, a curtain that hangs in folds, a tablecloth over a table, a rope between two posts, a
+*Since 2.6.* A flag that waves, a curtain that hangs in folds, a tablecloth over a table, a rope between two posts, a
 chain that carries a crate. Cloth and ropes move by themselves in the scene's wind, while you edit and while you play.
 
 ## Add one
@@ -36,6 +36,17 @@ not see-through, and drawn on both sides; the ready-made cloths are.
 
 !!! note "Cloth does not push things"
     Cloth lies on objects, but a ball that lands on it does not get carried. To hold weight, use a rope.
+
+## Tears
+
+Turn on **Tears** and the cloth gives way while the game runs: pulled too hard by a gale, hit by something heavy, or cut by
+the object you pick under **Cut by**. A **Weak seam** gives first. Everyone sees the same tear in the same place, also someone
+who joins later, and the cloth is whole again when the run stops.
+
+- **Torn already** makes it with rags and holes, for old banners and pirate flags.
+- **Loose threads** sets how far torn edges fray.
+- A mesh with several materials shows its first one once it is torn.
+- In the node editor, **On Tear** fires when it tears and **Tear Cloth** tears it.
 
 ## Ropes, cables and chains
 
