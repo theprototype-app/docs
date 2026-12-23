@@ -50,6 +50,7 @@ this too, under **What photos cannot show**.
 | [Shader-graph](shader-graph.md) materials | The object's base material. The graph's colours, patterns and movement are not drawn. |
 | Your own GLSL shaders | Left out |
 | Flat text, particles, lines, sprites | Left out |
+| [Hair, fur and grass](hair-and-fur.md) that grow on an object | Left out |
 | [Scene look](post-processing.md) effects (bloom, grade, vignette …) | Not applied: the photo is the clean render with the scene's tone mapping and exposure |
 | Water | A still, glassy surface |
 | Hemisphere and ambient light | Replaced by sky light in the same colours |

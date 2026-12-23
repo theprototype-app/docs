@@ -45,6 +45,8 @@ nav:
     - Mesh Editing: mesh-editing.md
     - Deform: deform.md
     - Cloth and Ropes: cloth-and-ropes.md
+    - Things that Break: breaking.md
+    - "Hair, Fur and Grass": hair-and-fur.md
     - Splines: splines.md
     - 2D Scenes: 2d-scenes.md
     - Vector Shapes and SVG: vector-shapes.md
