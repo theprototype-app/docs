@@ -32,6 +32,7 @@ node with code (Script, Behaviour, a module's node) opens that code. See
 | [**Measure**](nodes/measure.md) | Reads a number off an object: how tall it is, where its top is, how fast it is going. |
 | [**Spawn**](nodes/spawn.md) | Makes copies of an object while the simulation runs - crates off a conveyor, targets, debris, ammo, waves of anything. |
 | [**Stamp Decal**](nodes/decalstamp.md) | Presses a mark onto a surface - a footprint, a scorch, a paint splat - where the wired On Impact touched (or at a point you wire). Marks last for the run, the oldest go past the cap. |
+| [**Read Rope**](nodes/readrope.md) | Says how taut a [rope, cable or chain](cloth-and-ropes.md) is, and the metres between its ends. Since 2.7. |
 
 ## Object Flow
 
@@ -177,6 +178,8 @@ node with code (Script, Behaviour, a module's node) opens that code. See
 | [**Orient to Velocity**](nodes/orientvelocity.md) | Turns the connected object to face the way it is moving, smoothly, leaning into turns - put it after Wander, Orbit or any mover so it looks where it goes. |
 | [**Body Wave**](nodes/bodywave.md) | Bends the connected object with a wave travelling along its body - a swimming fish, a snake, a flag, a tail - stronger and faster the faster it moves, curving into turns. A shader effect: physics and picking keep the rest pose. |
 | [**Wind Sway**](nodes/windsway.md) | Makes the connected object sway in the wind - a plant, a tree, grass lean and shiver in gusts from their foot (anchor bottom), a flag or a banner waves from its pole (mode flag, anchor left) - identical on every peer. A shader effect: physics and picking keep the rest pose. |
+| [**Hold Cloth**](nodes/holdcloth.md) | Lets a [cloth](cloth-and-ropes.md) go and hangs it up again, or changes how much wind it catches. Since 2.7. |
+| [**Rope Length**](nodes/ropelength.md) | A winch: sets how long a [rope, cable or chain](cloth-and-ropes.md) is. Since 2.7. |
 | [**Flowing Water**](nodes/waterflow.md) | Makes the connected surface flow like water - its textures scroll with the current (speed, direction) and the surface swells gently - a river, a fountain basin, an aquarium top. Best with the Water material preset; a plain material gets ripples of its own. |
 | [**Animation Finished**](nodes/animfinished.md) | Fires a pulse when the connected object's animation clip reaches its end. |
 | [**Animation Marker**](nodes/animmarker.md) | Fires a pulse when the connected object's animation passes a named marker. |
