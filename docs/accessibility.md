@@ -109,6 +109,11 @@ Games play normally either way: this covers the editor's own interface and camer
 everyone. **Settings ▸ Accessibility ▸ Flashing lights** turns them into a slow, soft glow on this device. It follows your
 reduced motion setting by default.
 
+*Since 2.7.* Sky, fog, exposure, light and post effects changes made by other people in a session show at most twice a second,
+or once in two seconds with reduced flashing. You always end on the newest one. The limit also holds for looks changed by game
+logic (Set Look, Set Look Preset), for scenes loaded one after another, and for the look of a person you watch. Changes you
+make yourself show at once.
+
 ## Keyboard navigation
 
 Everything in the editor can be reached and used from the keyboard.
