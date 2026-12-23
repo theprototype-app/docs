@@ -32,6 +32,8 @@ node with code (Script, Behaviour, a module's node) opens that code. See
 | **Read Wind** | The wind where an object stands: speed in m/s, its direction in degrees and as a vector - for a windmill, a weather vane, or a gust that sets something off (compare the speed). |
 | **On Tear** | Fires when a cloth starts to tear, at every new tear, or when a piece comes off; torn says how much of it has come apart (0 whole, 1 in rags). Works on an object that moves as cloth with Tears on. |
 | **Tear Cloth** | Tears a cloth when triggered: along its weak seam, down the middle, across, into strips, or where the object wired into blade has its longest edge. Works while the game runs; when it stops the cloth is whole again. |
+| **On Break** | Fires when a breakable object breaks for the first time, at every new hit that takes pieces out, or when nothing of it stands any more; broken says how much of it is out (0 whole, 1 gone), place is where it was hit. Works on an object with Breakable on. |
+| **Break** | Breaks a breakable object when triggered: all of it, or only what is within radius of a place, or makes it whole again (mend). Works while the game runs; when it stops everything is whole again. |
 | [**Read Rope**](https://docs.theprototype.app/nodes/readrope.md) | How taut a rope is (0 slack, 1 pulled straight), the metres between its ends and its length: compare it to ring a bell or snap a trap. |
 | **Set Wind** | Sets the wind of the whole scene while it is on (strength, direction, gusts); off gives the scene its own wind back. The same for everyone, someone who joins later too. |
 | [**Measure**](https://docs.theprototype.app/nodes/measure.md) | Reads a number off an object: how tall it is, where its top is, how fast it is going. |

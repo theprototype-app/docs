@@ -269,7 +269,7 @@ Latch and Once, Who on On Enter / On Exit, To on Proximity were silently dropped
   it can still read the scene but builds nothing, and waits for its host (10 minutes by default). When the host is
   back, the agent asks to come in again (the ordinary approval card) and carries on.
 - *Since 1.94* When another agent or an AI app asks an agent to delete, clear, undo or overwrite, the session host is
-  asked first: **Allow once** / **No**. Allow once covers that one action; No means it is not done and that request
+  asked first: **Allow once** / **No**. Allow once covers that one call: a repeat asks again (since 2.7); No means it is not done and that request
   ends. A viewer's agent cannot ask for this at all. An Allow once on the owner's card is the press for that call; the
   card says how many objects go. A person's own request is never held.
 - *Since 1.94* The AI removes at most 10 objects on its own; past that you are asked. Removing means deleting, hiding,

@@ -75,6 +75,8 @@ who joins later, and the cloth is whole again when the run stops.
 
 ## With other people
 
+What tears is decided by one device in the session; the others follow it.
+
 Everyone sees the same cloth hang from the same place in the same wind, and so does someone who joins later. The small folds
 are worked out on each device, so they are not the same to the millimetre. Cloth and ropes are saved, undone and published
 with the scene.

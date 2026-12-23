@@ -89,7 +89,7 @@ A small mark on an element on the stage means something is wired to it, so a but
 
 | Kind | What it is |
 |---|---|
-| **Button** | fires an event when pressed. Give it an action, or read it with a [HUD Button](https://docs.theprototype.app/nodes/hudbutton.md) node. *Since 1.74*: **sound** plays a press sound for the player who pressed (*none* by default), and **value** is what the button passes on to its HUD Button node |
+| **Button** | fires an event when pressed. Give it an action, or read it with a [HUD Button](https://docs.theprototype.app/nodes/hudbutton.md) node. *Since 1.74*: **sound** plays a press sound for the player who pressed (*none* by default), and **value** is what the button passes on to its HUD Button node. *Since 2.7*: **opens** makes it open the menu, settings, accessibility or help. |
 | **Slider** | drag for a number |
 | **Toggle** | on or off (reads as 1 or 0) |
 | **Dropdown** | one of a list (read its index or its text) |
