@@ -180,6 +180,12 @@ A legacy scene format, hidden by default. Enable it via **Save options ▸ Offer
 **Save current scene** on a scene too large to write out says it is too large to save (*since 1.91*; it used to fail
 without a word).
 
+*Since 2.7.1* a very large scene (past about 127 MB in memory) is stored in this browser in parts, so it opens again;
+before, it could come back empty. If a scene cannot be opened, a message says so.
+
+A model with bones over 12 MB is saved with smaller textures, or whole when that does not help (*since 2.7.1*; before, it
+was left out of the saved scene). The model on screen does not change.
+
 ### Accepting a load keeps a backup
 
 *Since 1.91.* When you accept a session someone else proposed, the app keeps a backup of your own scene first. A card

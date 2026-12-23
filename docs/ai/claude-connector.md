@@ -623,6 +623,13 @@ Worlds ([Worlds with an agent](agent-world.md)):
   editor, viewer or guest), their device (desktop, phone or headset), their scene, whether they are playing or
   editing, and what they are holding. It only reads: roles, invites and approvals stay yours. In a look-only
   connection, plain `status` and `status` with `users: true` give the same people list.
+- **A standard look, a blind compare and a movement on one sheet** (*since 2.7.1*): ask Claude for "a standard look at
+  the fox" and `screenshot` `look: true` draws it from the same four cameras every time, once in the scene's light and
+  once in plain grey, where only the form is left; the answer's `hold` brings back the same cameras after a change. Ask
+  for "a blind compare of the two foxes" and `look: {blind: true}` shows two to four objects as A, B and so on in a
+  hidden order, so Claude judges before it knows which is which. Ask to see "the walk as a strip" and
+  `strip: {seconds, frames}` takes 2 to 12 pictures over up to 10 seconds from one still camera. `shading: "grey"` shows
+  any single picture in plain grey.
 - **UV maps**: `screenshot` with `view: "uv"` and an object shows that object's UV map over its texture, or over a
   labelled test grid (`uv: {show: "grid"}`: columns A-H left to right, rows 1-8 bottom to top); each piece is numbered
   in its own colour, darker where two pieces overlap, and `uv: {slot}` picks another material slot. It is never a
@@ -636,8 +643,8 @@ Worlds ([Worlds with an agent](agent-world.md)):
   measured from the character's rest pose, saved with the scene, seen by everyone and undone in one step; a second
   request changes only the joints it names. `joints` reads the joints (and says T-pose or A-pose), `apply` puts one
   character's clip, a clip file or a Motion pack clip on another, and `locomotion` sets up the
-  [Locomotion preset](../characters-and-motion.md#animation-states-a-locomotion-state-machine). A pose on a rig over
-  12 MB is refused, because the scene could not save it.
+  [Locomotion preset](../characters-and-motion.md#animation-states-a-locomotion-state-machine). A character of any
+  size can be posed (*since 2.7.1*; one over 12 MB was refused before).
 - **Legs and machines**: `rig` has three new kinds. `walk`, on the body itself, makes it walk on its legs (stride,
   step height, step time, stepping by distance or by the clock; `{id, stride}` changes only the feel), and the answer
   lists the legs it found. `servo` turns or slides a joint to a target at its speed and with an ease, and `stroke`
