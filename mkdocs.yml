@@ -261,6 +261,7 @@ nav:
         - Blink: nodes/blink.md
         - Light Switch: nodes/lightswitch.md
         - Light Intensity: nodes/lightintensity.md
+        - Light Flicker: nodes/lightflicker.md
         - Light Colour Cycle: nodes/lightcycle.md
         - Highlight: nodes/highlight.md
         - Press Button: nodes/pressbutton.md

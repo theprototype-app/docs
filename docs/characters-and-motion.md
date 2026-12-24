@@ -265,6 +265,20 @@ Animation window ▸ **Animation states…** opens the states window for the sel
 - The graph is part of the character: it is saved, replicated and exported with it, and every peer
   runs it itself, so a character looks the same for everyone without extra traffic.
 
+## Make four-legged clips
+
+*New in 2.8.* An animal on four legs whose skeleton the bones step made can get its movement from that skeleton: idle,
+walk, trot, gallop, sit and howl, played by how fast it moves. Open the object menu, **Character ▸ Make four-legged
+clips**, and choose **Pick by its body**, **Moves like a wolf or dog** or **Moves like a cat**. It is one step to undo. A
+connected AI does the same with `animate_parts` and `action: "creature"`; clips that are there already are replaced only
+with `reset: true`.
+
+## Face shapes
+
+*New in 2.8.* A model with face shapes (shape keys such as a blink or a snarl) keeps them when it is saved, shared or gets
+new clips. The Inspector has a **Face** slider for each shape, and the **Set Expression** node drives them too. A held face
+stays while a clip plays. A connected AI sets one with `update_objects`: `{"face.blink": 1}`.
+
 ## Bones for things you build
 
 *New in 1.91.* A model you made in the app (one mesh, or a group of parts such as a body, head, legs and tail) can get
