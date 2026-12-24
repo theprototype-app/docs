@@ -15,6 +15,7 @@ two highlights, strands, and light coming through at the edges. It needs a Stand
 | **Length**, **Thickness**, **Curl**, **Volume** | The cut |
 | **Hold** | How much it keeps its shape instead of hanging |
 | **Grows down to** | How far down the head it grows |
+| **Moves in the wind** | How much it sways: 0 keeps it still (new in 2.8) |
 | **Combed** | **Down**, **Back** or **Parted** |
 | **Hair colour** | Its own colour, or the object's |
 | **Clumps when wet** | How much soaked hair draws together into locks |
@@ -34,6 +35,10 @@ object, an imported model or a group. An animal made of many parts gets one coat
 | **Tufts**, **Messy**, **Hair variation** | How even it is |
 | **Moves in the wind** | How much it sways |
 | **Fur colour**, **Tip colour** | One colour at the root, another at the tips |
+
+**By body part** (*new in 2.8*): an animal with bones has the choice **Length and direction ▸ By body part**. The coat is
+worked out from its bones, short on the face and the legs, long on the neck and the tail, each part combed its own way. A
+slider for each part then changes its length on its own; a mane starts at 0.
 
 A model can bring its own coat in a `_FUR` vertex attribute: the first three numbers are the way the hair lies, the fourth
 its length from 0 to 1.
@@ -68,9 +73,11 @@ These are fields of `update_objects`:
 | `object.furLength` | Grass: metres. Fur: a share of the object's longest side. |
 | `object.furDensity`, `furLie`, `furClump`, `furMessy`, `furVariation`, `furShine`, `furSway` | 0 to 1 |
 | `object.furComb`, `furColor`, `furTip` | Which way it lies (`out` is forward), and the two colours |
+| `object.furFace`, `furEars`, `furNeck`, `furBack`, `furBelly`, `furLegs`, `furTail`, `furMane` | 0 to 2: the length of one body part, for an animal with bones (new in 2.8) |
 | `object.hair` | `natural`, `silky`, `coarse`, `fine`, `doll` or `none` |
 | `object.hairStyle` | `short`, `bob`, `long`, `curly`, `spiky` or `none`: grows real strands |
 | `object.hairLength`, `hairCurl`, `hairHold`, `hairVolume`, `hairColor` | The cut and its colour. Length is in heights of the object. |
+| `object.hairSway` | 0 to 1: how much long hair moves in the wind (new in 2.8) |
 
 !!! tip "Put fur on the animal's group"
     Then all its parts share one coat. Keep horns and noses outside that group.
