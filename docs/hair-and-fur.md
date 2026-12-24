@@ -15,6 +15,7 @@ two highlights, strands, and light coming through at the edges. It needs a Stand
 | **Length**, **Thickness**, **Curl**, **Volume** | The cut |
 | **Hold** | How much it keeps its shape instead of hanging |
 | **Grows down to** | How far down the head it grows |
+| **Moves in the wind** | How much it sways: 0 keeps it still (new in 2.8) |
 | **Combed** | **Down**, **Back** or **Parted** |
 | **Hair colour** | Its own colour, or the object's |
 | **Clumps when wet** | How much soaked hair draws together into locks |
@@ -71,6 +72,7 @@ These are fields of `update_objects`:
 | `object.hair` | `natural`, `silky`, `coarse`, `fine`, `doll` or `none` |
 | `object.hairStyle` | `short`, `bob`, `long`, `curly`, `spiky` or `none`: grows real strands |
 | `object.hairLength`, `hairCurl`, `hairHold`, `hairVolume`, `hairColor` | The cut and its colour. Length is in heights of the object. |
+| `object.hairSway` | 0 to 1: how much long hair moves in the wind (new in 2.8) |
 
 !!! tip "Put fur on the animal's group"
     Then all its parts share one coat. Keep horns and noses outside that group.

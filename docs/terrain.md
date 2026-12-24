@@ -78,6 +78,16 @@ Each brush stroke (from pressing down to lifting the pointer) is **one undo step
 Since 1.28 you can sculpt terrain from a VR headset too: radial menu ▸ **Add ▸ Terrain**, or select a terrain and
 pick **Selected ▸ Sculpt terrain**. See [Sculpting terrain in VR](vr.md#sculpting-terrain-in-vr).
 
+### Turning the view with a brush in hand
+
+*New in 2.8.* This holds for every brush in the 3D view: sculpt, terrain paint, scatter, painting on a model, the weight
+brush and freehand drawing.
+
+- One finger or the left mouse button only paints. Beside the object it does nothing, so the view stays put.
+- **Two fingers** or a **right-button drag** turn the view. If the first finger had begun a stroke, that stroke is dropped.
+- **Two-finger zoom** is off, so your view does not jump while you paint. Switch it on beside the brush's other
+  settings: one switch for all brushes, this device only. A connected AI cannot set it for you. The mouse wheel always zooms.
+
 ### Sculpting any mesh
 
 The same brush works on **any** mesh, not just terrain: right-click an object ▸ **Sculpt mesh**. The difference is which way the brush pushes: on terrain it moves the surface straight up and down, on a mesh it moves along the surface's own normals, so you can bulge and dent a shape from any angle. **Flatten** pulls toward the plane you first touched and **Smooth** relaxes the surface toward its local average, exactly as on terrain.
