@@ -94,8 +94,10 @@ Keep the phone plugged in and the app in front while it renders.
 
 ## Limits
 
-- What moves on its own clock (flow-graph spins, physics) plays at its own pace during an export; the timeline, its
-  shots and clips, and the turntable / flythrough camera are frame-exact.
+- *New in 2.8:* what moves by itself (long hair, fur, cloth, physics, wind, rain, water, flow effects) goes by the film's
+  own time, so it moves evenly however slow the device is. A value a flow computes from its **Time** node and fluid tanks
+  still play at their own pace.
+- If you run the physics for others in the session, the simulation goes at the film's pace while the export runs.
 - An imported model's own clips do not move in a timeline export (the same as scrubbing the Timeline); clips made in
   the [Animation](animation.md) editor do.
 - Sounds a flow or a module plays on its own clock are not in the file (see [Sound](#sound)).
