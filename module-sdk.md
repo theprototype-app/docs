@@ -597,6 +597,15 @@ It returns an unsubscribe, and is torn down with the module either way.
 There is no stored log: a module that needs the recent hits keeps its own list from `onHit`, and one whose late
 joiners need the history sends it through `registerStateSync`.
 
+## New in 2.8
+
+- **Face shapes** (official modules only). `api.setShapes(uuid, parts, opts)` adds shapes such as a blink to the model the
+  person has **selected**, as one undo step; everyone sees them and they save with the scene. Each part names a mesh and
+  gives, for each shape, how far every point moves. Limits: 4 meshes a call, 8 shapes a mesh, 200,000 points a mesh, 12 MB
+  for the finished model, two seconds between calls. It rejects with a plain sentence when it may not write.
+- `api.holdFace(uuid, weights, opts)` shows a face (`{blink: 1}`, at most 16 shapes) on this screen only; `null` ends it.
+  With `{keep: true}` (official modules, the selected model) it is held for everyone, one undo step a gesture.
+
 ## New in 2.5
 
 - **Boolean engines.** `api.registerBooleanBackend(key, label, load)` supplies the evaluate step of the

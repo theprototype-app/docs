@@ -204,9 +204,10 @@ Both apply when you [paint on the model](https://docs.theprototype.app/mesh-pain
 *New in 1.79:*
 
 - One finger uses the active tool. **Two fingers** pinch to zoom (toward the point between them) and move together to
-  pan. A second finger landing never leaves a dot: the stroke the first finger started is dropped.
-- **Pen only draws** (on by default): once a pen has touched the screen, fingers stop painting. One finger pans, two
-  pinch-zoom, so your other hand can rest on the screen. A palm under the pen is ignored. Turn it off in the Brush
+  pan. Since 2.8, with **Paint** armed they only move the picture, unless **Two-finger zoom** in the Brush panel is on,
+  and one finger beside the picture does nothing. A second finger landing never leaves a dot: the stroke the first finger started is dropped.
+- **Pen only draws** (on by default): once a pen has touched the screen, fingers stop painting. One finger does nothing
+  (until 2.8 it panned), two move the view, so your other hand can rest on the screen. A palm under the pen is ignored. Turn it off in the Brush
   panel or in **Settings ▸ Controls ▸ Pen and touch** to paint with a finger too.
 - The mouse wheel zooms toward the pointer here and in the [image preview](https://docs.theprototype.app/explorer.md); the preview also pinch-zooms
   about your fingers. On a tablet, fingers on an image in the preview zoom and pan the **image** (they used to move the
