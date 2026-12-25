@@ -66,7 +66,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Hair, Fur and Grass", "url": "https://docs.theprototype.app/hair-and-fur/", "description": "Long hair costs a known amount. A screen grows it on its biggest few objects: six on a computer, two on a phone, none on a headset yet. The others keep the hair look.", "dateModified": "2026-12-24"}</script>
+        </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Hair, Fur and Grass", "url": "https://docs.theprototype.app/hair-and-fur/", "description": "Rain wets long hair on a head of any size, on an animal and on a figure made in one piece. A hat is not a roof; under a real roof the hair stays dry. Wet skin gets a little darker and keeps its…", "dateModified": "2026-12-25"}</script>
 </head>
   
   
@@ -8259,7 +8259,19 @@ two highlights, strands, and light coming through at the edges. It needs a Stand
 </tr>
 <tr>
 <td><strong>Moves in the wind</strong></td>
-<td>How much it sways: 0 keeps it still (new in 2.8)</td>
+<td>From calm to wild. 0 is calm, but no longer fully still (since 2.9); 0.5 is how it comes</td>
+</tr>
+<tr>
+<td><strong>Hair over the face and head</strong></td>
+<td>In wind: 0 leaves the face clear, at 1 locks wrap over it (new in 2.9)</td>
+</tr>
+<tr>
+<td><strong>Wet hair, tidy to soaked</strong></td>
+<td>How far wet hair falls into dark, heavy clumps. It shows only when the hair is wet (new in 2.9)</td>
+</tr>
+<tr>
+<td><strong>Hair collides with</strong></td>
+<td><strong>Off</strong>, <strong>Body only</strong> (as it comes) or <strong>Body + chosen</strong>: up to four objects the hair also lies on (new in 2.9)</td>
 </tr>
 <tr>
 <td><strong>Combed</strong></td>
@@ -8275,6 +8287,9 @@ two highlights, strands, and light coming through at the edges. It needs a Stand
 </tr>
 </tbody>
 </table>
+<p>Rain wets long hair on a head of any size, on an animal and on a figure made in one piece. A hat is not a roof; under a
+real roof the hair stays dry. Wet skin gets a little darker and keeps its own colour.</p>
+<p>With reduced motion switched on, hair stays still.</p>
 <p>Long hair costs a known amount. A screen grows it on its biggest few objects: six on a computer, two on a phone, none on a
 headset yet. The others keep the hair look.</p>
 <h2 id="fur">Fur</h2>
@@ -8390,7 +8405,19 @@ These are fields of <code>update_objects</code>:</p>
 </tr>
 <tr>
 <td><code>object.hairSway</code></td>
-<td>0 to 1: how much long hair moves in the wind (new in 2.8)</td>
+<td>0 to 1: how long hair moves in the wind, calm to wild. 0 is calm, not still (since 2.9)</td>
+</tr>
+<tr>
+<td><code>object.hairOver</code></td>
+<td>0 to 1: how much of it the wind lays over the face and head (new in 2.9)</td>
+</tr>
+<tr>
+<td><code>object.hairSoaked</code></td>
+<td>0 to 1: wet hair from tidy to soaked (new in 2.9)</td>
+</tr>
+<tr>
+<td><code>object.hairCollides</code></td>
+<td><code>off</code>, <code>body</code> or <code>chosen</code> (the body and the objects the person picked in the Inspector) (new in 2.9)</td>
 </tr>
 </tbody>
 </table>
@@ -8418,7 +8445,7 @@ These are fields of <code>update_objects</code>:</p>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    2026-12-24
+    2026-12-25
   </span>
 
     
