@@ -11,7 +11,7 @@ rc=0
 node release.cjs --out "$OUT" || rc=$?
 [ $rc = 2 ] && exit 2
 MKDOCS=../../venv/bin/mkdocs
-[ -x "$MKDOCS" ] || MKDOCS=/home/deck/.code/theprototype-app/docs/venv/bin/mkdocs
+[ -x "$MKDOCS" ] || MKDOCS="$(git rev-parse --path-format=absolute --git-common-dir)/../venv/bin/mkdocs"
 [ -x "$MKDOCS" ] || MKDOCS=mkdocs
 (cd ../.. && "$MKDOCS" build --strict -q -d "$OUT/site") || rc=1
 exit $rc

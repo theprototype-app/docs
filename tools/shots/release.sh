@@ -19,7 +19,7 @@ export APP_URL
 node release.cjs "$V" --apply --out "$OUT"; r12=$?
 
 MKDOCS=../../venv/bin/mkdocs
-[ -x "$MKDOCS" ] || MKDOCS=/home/deck/.code/theprototype-app/docs/venv/bin/mkdocs
+[ -x "$MKDOCS" ] || MKDOCS="$(git rev-parse --path-format=absolute --git-common-dir)/../venv/bin/mkdocs"
 [ -x "$MKDOCS" ] || MKDOCS=mkdocs
 (cd ../.. && "$MKDOCS" build --strict -q -d "$OUT/site") > "$OUT/build.log" 2>&1; rb=$?
 
