@@ -19,6 +19,8 @@ Every release, newest first. The same notes open in the app from the logo menu (
 - **New row: Hair over the face and head.** At 0 the wind leaves the face clear, at 1 locks wrap over it.
 - **New row: Wet hair, tidy to soaked.** It shows when the hair is wet.
 - **New choice: Hair collides with.** Off, Body only (as it comes), or Body + chosen: pick up to four objects the hair lies on, such as a chair or a bag.
+- **Soaked spiky hair lies down.**
+- Long straight hair falls down at the temples.
 - **Hair turns with the head at once** when a character turns round in one step.
 - Hair throws a soft shadow on the face it frames, not dark spots with square steps.
 
@@ -33,6 +35,9 @@ Every release, newest first. The same notes open in the app from the logo menu (
 
 - The two nearest heads have hair drawn as thin single hairs, with warm shade between them. Curls have depth again.
 - A head with long hair keeps the colour of its skin and its parting in the rain.
+- Hair shows the colour you set more truly, so browns can look darker than before, and the same colour can look different in the two looks. In the normal look hair is a little brighter and warmer. Pick a lighter colour if you liked the old one.
+- While the view starts, the last picture stands still instead of a dark area. Switching it on and off quickly ends as you last asked.
+- When you pick another haircut, the old one stays whole until the new one is drawn. Picked quickly one after the other, the last one stays, and the head is never without hair.
 
 **Games**
 
@@ -61,9 +66,12 @@ Every release, newest first. The same notes open in the app from the logo menu (
 **Known limits**
 
 
-- The first time rain falls on a scene with hair, it takes a little longer to start: [[NUMBER: first rain, 2.9.0 v 2.8.0, seconds]].
-- When a light's shadow is switched on in the editor for the first time, the picture can stand still for about a second: [[NUMBER: light shadow, seconds]].
-- On phones, some wet cuts are drawn one step less sharp to stay smooth: [[NUMBER: which cuts and sharpness; REMOVE this line if it no longer holds on the final sha]].
+- A new haircut appears after about 0.5 to 2 seconds; the old one stays whole until the new one is drawn. In 2.8.0 it changed at once.
+- Switching to the Cinematic view: the first time ever the picture stands still for about 2.8 seconds (2.8.0: about 2.5 seconds dark), later for about 1.4 seconds (2.8.0: about 1.0 seconds dark). It is a little slower than 2.8.0, but never dark. Right after it the hair first shows as simpler ribbons and gets finer.
+- When you add a light or switch its shadow on while hair is in view, the picture can stand still for about one and a half to two seconds. This happens in the editor, not in Play.
+- The first time you open a scene with several heads of long hair, the empty grid shows about half a second longer than in 2.8.0. Then every head has painted hair, and the real hair follows head by head.
+- On a phone, the first visit shows dry hair after about 2.3 seconds (2.8.0: about 1.8 seconds).
+- The first time rain falls on a scene with hair, the picture stands still for about 0.8 seconds with five heads (2.8.0: about 0.4 seconds).
 
 ## 2.8.0: Animals that move, steady films
 
