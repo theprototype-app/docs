@@ -49,6 +49,11 @@ Un-starring every screen means nothing shows until a node, a game state or a pee
 A scene with at least one screen bound to a game state counts as a **game**: its menu waits for **Start** instead of
 painting itself over the editor, and the play button's menu offers **Test play**.
 
+**Time and best** (*new in 2.9*): a finish screen shows the time and the score of the round with the best on this device, and
+says **New best!** when it was beaten. The best is kept for each level, in this browser only. A time counts on a won round,
+not when the clock runs out. The score is the Game Kit's own, or a variable called `score`. The lines stay away when your
+screen already shows a best; the switch **time and best** on the screen turns them off.
+
 ## Placing elements
 
 - **Click** an element to select it, **drag** to move, drag the grip at its bottom-right corner to resize; <kbd>Shift</kbd> adds to the selection.

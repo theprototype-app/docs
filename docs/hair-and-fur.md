@@ -15,10 +15,18 @@ two highlights, strands, and light coming through at the edges. It needs a Stand
 | **Length**, **Thickness**, **Curl**, **Volume** | The cut |
 | **Hold** | How much it keeps its shape instead of hanging |
 | **Grows down to** | How far down the head it grows |
-| **Moves in the wind** | How much it sways: 0 keeps it still (new in 2.8) |
+| **Moves in the wind** | From calm to wild. 0 is calm, but no longer fully still (since 2.9); 0.5 is how it comes |
+| **Hair over the face and head** | In wind: 0 leaves the face clear, at 1 locks wrap over it (new in 2.9) |
+| **Wet hair, tidy to soaked** | How far wet hair falls into dark, heavy clumps. It shows only when the hair is wet (new in 2.9) |
+| **Hair collides with** | **Off**, **Body only** (as it comes) or **Body + chosen**: up to four objects the hair also lies on (new in 2.9) |
 | **Combed** | **Down**, **Back** or **Parted** |
 | **Hair colour** | Its own colour, or the object's |
 | **Clumps when wet** | How much soaked hair draws together into locks |
+
+Rain wets long hair on a head of any size, on an animal and on a figure made in one piece. A hat is not a roof; under a
+real roof the hair stays dry. Wet skin gets a little darker and keeps its own colour.
+
+With reduced motion switched on, hair stays still.
 
 Long hair costs a known amount. A screen grows it on its biggest few objects: six on a computer, two on a phone, none on a
 headset yet. The others keep the hair look.
@@ -77,7 +85,10 @@ These are fields of `update_objects`:
 | `object.hair` | `natural`, `silky`, `coarse`, `fine`, `doll` or `none` |
 | `object.hairStyle` | `short`, `bob`, `long`, `curly`, `spiky` or `none`: grows real strands |
 | `object.hairLength`, `hairCurl`, `hairHold`, `hairVolume`, `hairColor` | The cut and its colour. Length is in heights of the object. |
-| `object.hairSway` | 0 to 1: how much long hair moves in the wind (new in 2.8) |
+| `object.hairSway` | 0 to 1: how long hair moves in the wind, calm to wild. 0 is calm, not still (since 2.9) |
+| `object.hairOver` | 0 to 1: how much of it the wind lays over the face and head (new in 2.9) |
+| `object.hairSoaked` | 0 to 1: wet hair from tidy to soaked (new in 2.9) |
+| `object.hairCollides` | `off`, `body` or `chosen` (the body and the objects the person picked in the Inspector) (new in 2.9) |
 
 !!! tip "Put fur on the animal's group"
     Then all its parts share one coat. Keep horns and noses outside that group.
