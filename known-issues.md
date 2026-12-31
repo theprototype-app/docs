@@ -10,6 +10,10 @@ instead. Fixed issues move to [What's new](https://docs.theprototype.app/whats-n
   by itself.
 - **Rarely, one picture is lost in the Cinematic view** when the scene is saved in the moment a new text appears. The
   next picture is right again.
+- **Joining right after an assistant built something.** Someone who joins in that short moment can miss a change made
+  in the same moment, and a model of more than 400 parts made then does not reach them.
+- **Curly hair seen from very close is slower on a phone**: about 2.4 ms more per picture than in 2.9.1 (about 53
+  instead of 58 pictures a second on an Honor foldable).
 
 The three lines listed here for 2.10.1 are repaired: a page that loses its graphics right after opening gets a second
 try, the Cinematic view gives up with a message instead of staying at "entering", and **Restore** in a shared session
