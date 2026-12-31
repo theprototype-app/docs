@@ -8,15 +8,16 @@ What we know does not work yet, or works only within limits, in **2.5.0**. Each 
 instead. Fixed issues move to [What's new](whats-new.md). Found something that is not here? Open an issue on
 [GitHub](https://github.com/theprototype-app/core/issues).
 
-## Also known in 2.10.1 (not new in it)
+## Also known in 2.10.2 (not new in it)
 
-- **Rarely the page says "This page did not load" right after opening.** Reload helps.
-- **Rarely, switching to the Cinematic view stays at "entering".** Switching it off and on does not help: reload the
-  page and choose **Restore** when the app asks "Restore previous session?". In a shared session, see the next line
-  about **Dismiss**.
-- **Reloading during a shared session.** If you reload while somebody else changes an imported model or its animation,
-  choose **Dismiss** when the app asks "Restore previous session?". **Restore** puts your older copy of that model back,
-  on your screen only; the others keep the new one.
+- **On a Mac in Chrome, switching the Cinematic view on again takes up to about 5 seconds.** Wait for it; it comes on
+  by itself.
+- **Rarely, one picture is lost in the Cinematic view** when the scene is saved in the moment a new text appears. The
+  next picture is right again.
+
+The three lines listed here for 2.10.1 are repaired: a page that loses its graphics right after opening gets a second
+try, the Cinematic view gives up with a message instead of staying at "entering", and **Restore** in a shared session
+keeps the newer copy of a model.
 
 The limits of each release are listed with it in [What's new](whats-new.md). The sections below were written for 2.5.0.
 
