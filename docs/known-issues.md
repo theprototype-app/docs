@@ -14,7 +14,7 @@ instead. Fixed issues move to [What's new](whats-new.md). Found something that i
   by itself.
 - **Rarely, one picture is lost in the Cinematic view** when the scene is saved in the moment a new text appears. The
   next picture is right again.
-- **Curly hair seen from very close is slower on a phone**: about 2.4 ms more per picture than in 2.9.1 (about 53
+- **Curly hair seen from very close is slower on a phone** (measured with 2.10.2): about 2.4 ms more per picture than in 2.9.1 (about 53
   instead of 58 pictures a second on an Honor foldable).
 - **In VR the talk panel of a dialogue**, if it has no place of its own, can open to the side of your view.
 - **In the night street example the street looks dry for the first few seconds.** It turns wet by itself. Play links

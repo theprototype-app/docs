@@ -35,7 +35,7 @@ Every release, newest first. The same notes open in the app from the logo menu (
 
 
 - **Fixed: lights no longer stop the picture** when you hide, show or undo them, or another person changes one.
-- **Fixed: rivers lie on the ground** and move in the Cinematic view too.
+- **Fixed: rivers lie on the ground** and move in the Cinematic view too. Rivers you shaped yourself are left as they are.
 - **Fixed:** 3D labels with Japanese, Korean, emoji or other rare letters no longer stay invisible.
 
 **VR**
