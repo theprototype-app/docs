@@ -8,20 +8,19 @@ What we know does not work yet, or works only within limits, in **2.5.0**. Each 
 instead. Fixed issues move to [What's new](whats-new.md). Found something that is not here? Open an issue on
 [GitHub](https://github.com/theprototype-app/core/issues).
 
-## Also known in 2.10.2 (not new in it)
+## Also known in 2.11.0 (not new in it)
 
 - **On a Mac in Chrome, switching the Cinematic view on again takes up to about 5 seconds.** Wait for it; it comes on
   by itself.
 - **Rarely, one picture is lost in the Cinematic view** when the scene is saved in the moment a new text appears. The
   next picture is right again.
-- **Joining right after an assistant built something.** Someone who joins in that short moment can miss a change made
-  in the same moment, and a model of more than 400 parts made then does not reach them.
 - **Curly hair seen from very close is slower on a phone**: about 2.4 ms more per picture than in 2.9.1 (about 53
   instead of 58 pictures a second on an Honor foldable).
+- **In VR the talk panel of a dialogue**, if it has no place of its own, can open to the side of your view.
+- **In the night street example the street looks dry for the first few seconds.** It turns wet by itself. Play links
+  do not show this.
 
-The three lines listed here for 2.10.1 are repaired: a page that loses its graphics right after opening gets a second
-try, the Cinematic view gives up with a message instead of staying at "entering", and **Restore** in a shared session
-keeps the newer copy of a model.
+The line listed here for 2.10.2 about joining right after an assistant built something is repaired in 2.11.0.
 
 The limits of each release are listed with it in [What's new](whats-new.md). The sections below were written for 2.5.0.
 
