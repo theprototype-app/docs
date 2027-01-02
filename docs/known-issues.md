@@ -19,6 +19,7 @@ instead. Fixed issues move to [What's new](whats-new.md). Found something that i
 - **In VR the talk panel of a dialogue**, if it has no place of its own, can open to the side of your view.
 - **In the night street example the street looks dry for the first few seconds.** It turns wet by itself. Play links
   do not show this.
+- **An AI that joins a scene of more than 3000 objects waits without end.** Fixed in 2.11.1.
 
 The line listed here for 2.10.2 about joining right after an assistant built something is repaired in 2.11.0.
 
