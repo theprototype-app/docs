@@ -4,20 +4,20 @@ What we know does not work yet, or works only within limits, in **2.5.0**. Each 
 instead. Fixed issues move to [What's new](https://docs.theprototype.app/whats-new.md). Found something that is not here? Open an issue on
 [GitHub](https://github.com/theprototype-app/core/issues).
 
-## Also known in 2.10.2 (not new in it)
+## Also known in 2.11.0 (not new in it)
 
 - **On a Mac in Chrome, switching the Cinematic view on again takes up to about 5 seconds.** Wait for it; it comes on
   by itself.
 - **Rarely, one picture is lost in the Cinematic view** when the scene is saved in the moment a new text appears. The
   next picture is right again.
-- **Joining right after an assistant built something.** Someone who joins in that short moment can miss a change made
-  in the same moment, and a model of more than 400 parts made then does not reach them.
-- **Curly hair seen from very close is slower on a phone**: about 2.4 ms more per picture than in 2.9.1 (about 53
+- **Curly hair seen from very close is slower on a phone** (measured with 2.10.2): about 2.4 ms more per picture than in 2.9.1 (about 53
   instead of 58 pictures a second on an Honor foldable).
+- **In VR the talk panel of a dialogue**, if it has no place of its own, can open to the side of your view.
+- **In the night street example the street looks dry for the first few seconds.** It turns wet by itself. Play links
+  do not show this.
+- **An AI that joins a scene of more than 3000 objects waits without end.** Fixed in 2.11.1.
 
-The three lines listed here for 2.10.1 are repaired: a page that loses its graphics right after opening gets a second
-try, the Cinematic view gives up with a message instead of staying at "entering", and **Restore** in a shared session
-keeps the newer copy of a model.
+The line listed here for 2.10.2 about joining right after an assistant built something is repaired in 2.11.0.
 
 The limits of each release are listed with it in [What's new](https://docs.theprototype.app/whats-new.md). The sections below were written for 2.5.0.
 
@@ -63,6 +63,8 @@ The limits of each release are listed with it in [What's new](https://docs.thepr
 - **The Cinematic view** draws a few things as plain stand-ins: shader-graph materials and hand-written shaders (their
   base colour), fluid tanks, particle effects, painted terrain layers and jiggle. Gaussian splats are hidden while it
   is on. A note under the Preview pill names the ones in your scene. See [Cinematic view](https://docs.theprototype.app/cinematic-view.md).
+- **Rivers in the Cinematic view** now show the moving surface and the edge foam of plain rivers, as the normal view
+  does. A river whose own material is hidden shows only its edge foam, in both views.
 
 ## For contributors
 
