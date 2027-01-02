@@ -4,7 +4,7 @@ What we know does not work yet, or works only within limits, in **2.5.0**. Each 
 instead. Fixed issues move to [What's new](https://docs.theprototype.app/whats-new.md). Found something that is not here? Open an issue on
 [GitHub](https://github.com/theprototype-app/core/issues).
 
-## Also known in 2.11.0 (not new in it)
+## Also known in 2.11.1 (not new in it)
 
 - **On a Mac in Chrome, switching the Cinematic view on again takes up to about 5 seconds.** Wait for it; it comes on
   by itself.
@@ -12,12 +12,13 @@ instead. Fixed issues move to [What's new](https://docs.theprototype.app/whats-n
   next picture is right again.
 - **Curly hair seen from very close is slower on a phone** (measured with 2.10.2): about 2.4 ms more per picture than in 2.9.1 (about 53
   instead of 58 pictures a second on an Honor foldable).
-- **In VR the talk panel of a dialogue**, if it has no place of its own, can open to the side of your view.
+- **In VR the background picture of a game's title screen is not drawn.** The scene stays behind the title.
 - **In the night street example the street looks dry for the first few seconds.** It turns wet by itself. Play links
   do not show this.
-- **An AI that joins a scene of more than 3000 objects waits without end.** Fixed in 2.11.1.
+- **An AI cannot load a scene of more than 10,000 objects.** Nothing is loaded for it and it is told so.
 
-The line listed here for 2.10.2 about joining right after an assistant built something is repaired in 2.11.0.
+Repaired in 2.11.1: an AI that joins a scene of more than 3,000 objects gets it, and a dialogue's talk panel in VR opens
+in front of you.
 
 The limits of each release are listed with it in [What's new](https://docs.theprototype.app/whats-new.md). The sections below were written for 2.5.0.
 
