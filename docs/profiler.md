@@ -171,8 +171,19 @@ Report a problem: box what is wrong, add a note, choose whether to send it.
 **In a headset** the VR keyboard asks what is wrong. Say where on the screen. When you are signed in, its title says
 that <kbd>Enter</kbd> sends it.
 
-**What is sent:** the picture, your note and boxes, the app version and your device (and the frame data, if ticked),
-with your account only when **Send as** is ticked. Nothing leaves the device unless you press **Send**.
+### What is sent { #what-is-sent }
+
+The picture, your note and boxes, the app version and your device (and the frame data, if ticked), with your account
+only when **Send as** is ticked. Nothing leaves the device unless you press **Send**.
+
+*New in 2.12.* In a game with other players the dialog can also offer **Include the last 30 s of play: where you and
+the other players moved, objects and scores. No names, chat or voice.** Under it you see how many players and
+seconds it holds. The tick is **off at first**, and the recorder behind it is off until you turn it on (the dialog
+offers that when it is off; the first report can still go without it). It holds players as P1, P2 ..., their
+positions (others and headset players to 25 cm), object movement, grabs, throws and hits, and the game's numbers and
+Behaviour state with every text replaced by its length. It is never sent from a headset, **Save on this device**
+keeps the report without it, and the server keeps it for 30 days. Details:
+[Privacy: the last 30 s of play](privacy.md#last-30-s-of-play).
 
 The report also carries the scene's budget lines: the device profile they were judged by (`phone`, `vr` or `desktop`),
 the worst tier, and each budget with its value. *Changed in 1.89.1:* a phone is judged by phone limits (it used to

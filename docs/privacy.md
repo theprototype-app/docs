@@ -42,6 +42,34 @@ No account, no IP address, no scene content, no names, no cookie, and nothing th
 - A crash that kills the tab (common when a phone or headset runs out of memory) is reported on the tab's **next
   load**, as kind *crash*.
 
+## The last 30 s of play { #last-30-s-of-play }
+
+*New in 2.12.* A bug in a game with other players often only makes sense when you see how everyone moved. So
+[Report a bug](profiler.md#report-a-bug) can carry the **last 30 seconds of play**. The recorder is **off until you
+turn it on**: in **Settings ▸ Privacy ▸ Keep the last 30 s of play for problem reports**, or from the report dialog,
+which offers to turn it on so you can make the problem happen again. While it is off nothing is recorded.
+
+- **What it holds:** where you and **the other players** moved, how objects moved, grabs, throws and hits, and the
+  game's numbers (score, round, health) and the state of its Behaviours. Players are **P1, P2 ...** in the order they
+  joined; there are no names.
+- **The other players' movement goes out on your yes alone.** They are not asked and not told. They are numbers, not
+  names, but someone who was there could still tell who was who.
+- **Kept coarse on purpose:** other players, and anyone in a headset, to 25 cm; height to 25 cm; facing to 15
+  degrees; an object held in a hand to 10 cm and 15 degrees. No hands, no head tilt.
+- **Never in it:** names, account, peer or session ids, invite links, chat, voice, object names, texts (a text becomes
+  its length, like `text:12`), long typed numbers (a number of 7 or more digits becomes its count of digits), pictures
+  or files.
+- **Nothing is recorded** when anyone in the session shares a physical room with another player, or while you use
+  passthrough: positions there are places in a real home.
+- **Only in memory**, only while you play in a shared session, at most the last 30 s; leaving or reloading clears it,
+  and turning the switch off empties it at once.
+- **It leaves your device only when you tick** *Include the last 30 s of play* (off at first) **and press Send.** It
+  is never sent from a headset, never in the automatic [performance reports](profiler.md#send-performance-reports),
+  and never in a Profiler recording: **Save on this device** keeps the report without it.
+- **Kept 30 days.** A report sent without an account is deleted after 30 days. With an account, the play part is
+  removed from the report after 30 days; the rest of the report stays. Copies in our backups are gone within
+  **30 days** after that. The server refuses a play part that holds anything else.
+
 ## Anonymous counters
 
 theprototype.app also counts things in aggregate: page visits and plays of a published scene. These are totals:
