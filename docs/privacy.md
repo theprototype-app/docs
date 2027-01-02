@@ -67,8 +67,8 @@ which offers to turn it on so you can make the problem happen again. While it is
   is never sent from a headset, never in the automatic [performance reports](profiler.md#send-performance-reports),
   and never in a Profiler recording: **Save on this device** keeps the report without it.
 - **Kept 30 days.** A report sent without an account is deleted after 30 days. With an account, the play part is
-  removed from the report after 30 days; the rest of the report stays. The server refuses a play part that holds
-  anything else.
+  removed from the report after 30 days; the rest of the report stays. Copies in our backups are gone within
+  **30 days** after that. The server refuses a play part that holds anything else.
 
 ## Anonymous counters
 
