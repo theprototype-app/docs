@@ -66,6 +66,8 @@ The limits of each release are listed with it in [What's new](whats-new.md). The
 - **The Cinematic view** draws a few things as plain stand-ins: shader-graph materials and hand-written shaders (their
   base colour), fluid tanks, particle effects, painted terrain layers and jiggle. Gaussian splats are hidden while it
   is on. A note under the Preview pill names the ones in your scene. See [Cinematic view](cinematic-view.md).
+- **Rivers in the Cinematic view** now show the moving surface and the edge foam of plain rivers, as the normal view
+  does. A river whose own material is hidden shows only its edge foam, in both views.
 
 ## For contributors
 
